@@ -1,3 +1,4 @@
+import { windowFrameDocument, windowFrameText } from "@shared/browserFrames";
 import { cardNavigationParts } from "@shared/cardParts";
 import {
   cardDataNames,
@@ -1139,7 +1140,7 @@ function SrcdocCardBody(props: SrcdocProps) {
       sandbox={FRAME_SANDBOX}
       allow={FRAME_ALLOW}
       scrolling="no"
-      srcDoc={shown}
+      srcDoc={windowFrameDocument(shown)}
       onLoad={() => setLoaded(true)}
       data-frame-drawn={drawn ? "" : undefined}
       data-frame-reveal={fade ? "" : undefined}
@@ -1334,7 +1335,7 @@ function ScriptedCardBody(props: SrcdocProps) {
       sandbox={FRAME_SANDBOX}
       allow={FRAME_ALLOW}
       scrolling="no"
-      src={state.mount.url}
+      src={windowFrameText(state.mount.url)}
       data-frame-mount={state.mount.mountId}
       data-frame-drawn={drawn ? "" : undefined}
       data-frame-held={heldDrawn && !drawn ? "" : undefined}
