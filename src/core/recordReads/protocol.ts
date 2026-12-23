@@ -75,7 +75,8 @@ export type RecordRead =
   | { kind: "lostSaves"; input: Record<string, never> }
   | { kind: "sessionTurns"; input: { path: string } }
   | { kind: "warmTask"; input: { taskId: string } }
-  | { kind: "warmTable"; input: WarmTableInput };
+  | { kind: "warmTable"; input: WarmTableInput }
+  | { kind: "indexStep"; input: Record<string, never> };
 export type RecordAnswer =
   | TaskSelection
   | ClosedTaskSearch
@@ -94,7 +95,8 @@ export type RecordAnswer =
   | LostSave[]
   | SessionTurnsRead
   | WarmTaskAnswer
-  | WarmTableAnswer;
+  | WarmTableAnswer
+  | { more: boolean };
 export type RecordParent =
   | { type: "open"; path: string }
   | { type: "batch"; reads: { id: number; request: RecordRead }[] };
