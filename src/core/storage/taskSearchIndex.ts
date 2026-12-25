@@ -1,9 +1,12 @@
 import { createHash } from "node:crypto";
-import { rmSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { TASK_SEARCH_FILE } from "../paths";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
+import {
+  attachTaskSearch,
+  deleteTaskSearchFile,
+  noteTaskSearchDamage,
+  taskSearchUnusable,
+} from "./taskSearchFile";
 import {
   allTaskParts,
   cardParts,
@@ -14,7 +17,7 @@ import {
   type TaskSearchSource,
   taskParts,
 } from "./taskSearchParts";
-import { indexWords, TASK_SEARCH_TOKENIZER } from "./taskSearchWords";
+import { indexWords } from "./taskSearchWords";
 
 /**
  * Triggers on the record's own tables queue each changed part by what changed
@@ -106,6 +109,12 @@ function createTriggers(db: AppDatabase): void {
 }
 
 /**
+ * The generation a migration gives, the same on every record so two fresh ones
+ * hold the same rows; the index's first open gives the record its own.
+ */
+const UNOPENED = "unopened";
+
+/**
  * What the record itself holds for the task search index: the triggers' queue
  * of changed rows, and one row that says which index is this record's
  * (`generation`, a new one whenever the index has to start from nothing) and
@@ -126,7 +135,7 @@ export function addTaskSearchIndex(db: AppDatabase): void {
       generation TEXT NOT NULL,
       pruned INTEGER NOT NULL DEFAULT 0
     );
-    INSERT INTO task_search_record (id, generation) VALUES (1, lower(hex(randomblob(16))));
+    INSERT INTO task_search_record (id, generation) VALUES (1, '${UNOPENED}');
   `);
   createTriggers(db);
 }
@@ -139,86 +148,6 @@ export function hasTaskSearchIndex(db: AppDatabase): boolean {
       .prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'task_search_record'")
       .get() !== undefined
   );
-}
-
-/** The shape of the index file's tables: a file of any other is emptied and filled again. */
-const TASK_SEARCH_FILE_VERSION = 1;
-
-/**
- * Attach the index's file to a connection on the record, as `words`, and make
- * its tables when they are missing; a record in memory keeps it in memory. A
- * file that is no database, or a damaged one, holds nothing the record does
- * not, so it is deleted and made again. A read-only connection attaches the
- * file as another connection made it.
- *
- * `task_search_parts` names each FTS5 row's task, source and reference and a
- * digest of its words, for the FTS5 table keeps no copy of them.
- * `task_search_later` holds the parts of a long task its step left for later,
- * and `task_search_fill` the record the rows are of, the fill's place in it
- * (null once every task is in), the last queued change taken in, and the rows
- * written since the index was last emptied beside those it holds.
- */
-export function attachTaskSearch(db: AppDatabase): void {
-  const attached = () =>
-    (db.pragma("database_list") as { name: string }[]).some(({ name }) => name === "words");
-  if (attached()) return;
-  const file = db.memory ? ":memory:" : join(dirname(db.name), TASK_SEARCH_FILE);
-  const attach = () => {
-    // i18n-exempt: SQL, never shown to a person
-    db.prepare("ATTACH ? AS words").run(file);
-    if (!db.readonly) makeTables(db);
-  };
-  try {
-    attach();
-  } catch (caught) {
-    const code = String((caught as { code?: unknown }).code);
-    if (db.memory || db.readonly || !/^SQLITE_(NOTADB|CORRUPT)/.test(code)) throw caught;
-    if (attached()) db.exec("DETACH words");
-    for (const suffix of ["", "-wal", "-shm"]) rmSync(`${file}${suffix}`, { force: true });
-    attach();
-  }
-}
-
-function makeTables(db: AppDatabase): void {
-  db.pragma("words.journal_mode = WAL");
-  const version = () => db.pragma("words.user_version", { simple: true });
-  if (version() === TASK_SEARCH_FILE_VERSION) return;
-  db.transaction(() => {
-    // i18n-exempt: SQL, never shown to a person
-    db.exec(`
-      DROP TABLE IF EXISTS words.task_search;
-      DROP TABLE IF EXISTS words.task_search_parts;
-      DROP TABLE IF EXISTS words.task_search_later;
-      DROP TABLE IF EXISTS words.task_search_fill;
-      CREATE TABLE words.task_search_parts (
-        id INTEGER PRIMARY KEY,
-        task_id TEXT NOT NULL,
-        source TEXT NOT NULL,
-        ref TEXT NOT NULL,
-        digest TEXT NOT NULL,
-        UNIQUE (source, ref)
-      );
-      CREATE INDEX words.task_search_parts_task ON task_search_parts (task_id);
-      CREATE VIRTUAL TABLE words.task_search USING fts5 (
-        words, content = '', contentless_delete = 1, tokenize = "${TASK_SEARCH_TOKENIZER}"
-      );
-      CREATE TABLE words.task_search_later (
-        kind TEXT NOT NULL,
-        ref TEXT NOT NULL,
-        PRIMARY KEY (kind, ref)
-      ) WITHOUT ROWID;
-      CREATE TABLE words.task_search_fill (
-        id INTEGER PRIMARY KEY CHECK (id = 1),
-        generation TEXT NOT NULL,
-        after_rowid INTEGER,
-        taken INTEGER NOT NULL DEFAULT 0,
-        written INTEGER NOT NULL DEFAULT 0,
-        live INTEGER NOT NULL DEFAULT 0
-      );
-      INSERT INTO words.task_search_fill (id, generation) VALUES (1, '');
-      PRAGMA words.user_version = ${TASK_SEARCH_FILE_VERSION};
-    `);
-  })();
 }
 
 /** Tasks one fill step reads: a long task's parts are a few hundred rows. */
@@ -266,6 +195,33 @@ const QUEUE_KIND: Record<Exclude<TaskSearchSource, "title" | "goal">, QueueRow["
 };
 
 /**
+ * This record's index, or none for a record from before it. A file that
+ * cannot be opened never fails the caller: a search then finds tasks by key,
+ * title and goal. Only the main process's start may `remake` a damaged one
+ * (`deleteTaskSearchFile`); the record process marks it and goes without.
+ */
+export function openTaskSearchIndex(
+  db: AppDatabase,
+  { remake }: { remake: boolean },
+): TaskSearchIndex | undefined {
+  if (!hasTaskSearchIndex(db)) return undefined;
+  try {
+    try {
+      if (remake && taskSearchUnusable(db)) deleteTaskSearchFile(db);
+      return new TaskSearchIndex(db);
+    } catch (caught) {
+      if (!noteTaskSearchDamage(db, caught) || !remake) throw caught;
+      deleteTaskSearchFile(db);
+      return new TaskSearchIndex(db);
+    }
+  } catch (caught) {
+    // i18n-exempt: a developer log line
+    console.warn(`[tasks] the word index could not be opened: ${String(caught)}`);
+    return undefined;
+  }
+}
+
+/**
  * The one writer of the task search index. In the app it writes from the
  * record process's own connection (`RecordReadEngine`): a search catches it
  * up before it reads (`catchUpForSearch`), and the core asks for one `step`
@@ -287,6 +243,7 @@ export class TaskSearchIndex {
   ) {
     attachTaskSearch(db);
     this.ensureTriggers();
+    if (this.generation() === UNOPENED) this.db.transaction(() => this.startOver())();
     if (!this.ofThisRecord()) this.write(() => this.empty());
   }
 
@@ -305,6 +262,12 @@ export class TaskSearchIndex {
     return (
       fill.generation === generation && fill.taken >= pruned && fill.taken <= this.lastQueued()
     );
+  }
+
+  private generation(): string {
+    // i18n-exempt: SQL, never shown to a person
+    const sql = "SELECT generation FROM task_search_record WHERE id = 1";
+    return prepared(this.db, sql).pluck().get() as string;
   }
 
   /** The number of the newest change ever queued. */
@@ -336,10 +299,10 @@ export class TaskSearchIndex {
       ).map((row) => row.name),
     );
     if (TASK_SEARCH_TRIGGER_NAMES.every((name) => names.has(name))) return;
-    this.write(() => {
+    this.db.transaction(() => {
       createTriggers(this.db);
       this.startOver();
-    });
+    })();
   }
 
   /**
@@ -383,11 +346,11 @@ export class TaskSearchIndex {
   }
 
   /**
-   * Empty the index under a new generation, on the main process alone, since
-   * it writes the record. The purge calls this inside its own write, so
-   * purged words go with the record; the two files are not committed as one,
-   * and an index the purge's commit missed has the old generation, which the
-   * next start empties.
+   * Say in the record that its index starts from nothing, on the main process
+   * alone, since it writes the record. The purge calls this inside its own
+   * write, and `clear` once that is committed: SQLite refuses every later
+   * statement of a transaction in which the FTS5 table met damage, so a
+   * damaged index would take the purge back.
    */
   startOver(): void {
     this.db
@@ -396,7 +359,20 @@ export class TaskSearchIndex {
       .run();
     // i18n-exempt: SQL, never shown to a person
     this.db.prepare("DELETE FROM task_search_queue").run();
-    this.empty();
+  }
+
+  /**
+   * Empty the index after `startOver`. One that cannot be emptied, or that a
+   * stop came before, keeps the old generation, which the next start empties;
+   * no search serves its words meanwhile, since each find is joined to a task
+   * of the record.
+   */
+  clear(): void {
+    try {
+      this.write(() => this.empty());
+    } catch (caught) {
+      this.failed(caught);
+    }
   }
 
   /**
@@ -517,8 +493,18 @@ export class TaskSearchIndex {
     }
   }
 
-  /** Log a failure unless it is the one logged last. */
+  /** Whether the index waits for the next start to make its damaged file again. */
+  damaged(): boolean {
+    try {
+      return taskSearchUnusable(this.db);
+    } catch {
+      return true;
+    }
+  }
+
+  /** Log a failure unless it is the one logged last, and mark a damaged file for the next start. */
   failed(caught: unknown, log: (line: string) => void = this.warn): void {
+    noteTaskSearchDamage(this.db, caught);
     const line = `[tasks] the word index did not catch up: ${String(caught)}`;
     if (line !== this.lastFailure) log(line);
     this.lastFailure = line;
@@ -531,9 +517,14 @@ export class TaskSearchIndex {
 
   /** One step of background work: queued changes first, then the fill, then a refill once drifted. */
   step(): boolean {
-    const more = this.catchUp() || this.fillStep() || this.refillIfDrifted() || this.queued();
-    this.passed();
-    return more;
+    try {
+      const more = this.catchUp() || this.fillStep() || this.refillIfDrifted() || this.queued();
+      this.passed();
+      return more;
+    } catch (caught) {
+      noteTaskSearchDamage(this.db, caught);
+      throw caught;
+    }
   }
 
   private drifted(): boolean {
@@ -810,16 +801,18 @@ export function scheduleTaskSearchIndex(
       if (index.hasWork()) more = await step();
       else index.prune();
       index.passed();
+      if (!fillLogged && index.filled() && fillStart !== undefined) {
+        fillLogged = true;
+        options.log?.(
+          `[tasks] the word index took in every task in ${Math.round(performance.now() - fillStart)} ms`,
+        );
+      }
     } catch (caught) {
       index.failed(caught, options.log);
+      // No step can pass until the next start makes the file again.
+      if (index.damaged()) return;
     }
     if (cancelled || options.open?.() === false) return;
-    if (!fillLogged && index.filled() && fillStart !== undefined) {
-      fillLogged = true;
-      options.log?.(
-        `[tasks] the word index took in every task in ${Math.round(performance.now() - fillStart)} ms`,
-      );
-    }
     later(more ? Math.min(performance.now() - began, idleMs) : idleMs);
   };
   later(0);

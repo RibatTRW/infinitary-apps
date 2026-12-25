@@ -1270,7 +1270,7 @@ a change after that has a later number and waits for the next step.
 The main process deletes the changes taken in once more than 50 of them stand (`TaskSearchIndex.prune`).
 The purge,
 on the main process,
-empties the index in its own write (`startOver`).
+starts the index over in its own write (`startOver`) and empties it as soon as that is committed (`clear`).
 
 The file holds nothing the record does not,
 so losing it costs one more fill.
@@ -1279,10 +1279,23 @@ and as the index opens,
 one of another record,
 one beside a record put back from an older copy,
 or one that lost its last writes is emptied and fills again (`TaskSearchIndex.ofThisRecord`).
-A file that is missing or damaged as it opens is made again.
+A missing file is made again as it opens.
+Damage shows only on the page a read or write reaches,
+so whichever meets it marks the file by taking the version off its first page (`noteTaskSearchDamage`),
+the background stops stepping,
+searches go on with the key,
+title and goal finds,
+and the main process's next start,
+before the record process opens the file,
+deletes it and makes it again (`openTaskSearchIndex`).
+No state of this file stops a start or a purge:
+a purge that cannot empty it leaves it under the record's old generation,
+which the next start empties,
+and no search serves its words meanwhile,
+since each find is joined to a task of the record.
 A home move,
 a copy on another computer and a development copy leave it behind,
-and a record set aside once the first mate moved away takes its index's file with it by deleting it (`setAsideRecord`).
+and a record set aside once the first mate moved away takes it along (`setAsideRecord`).
 
 A search first takes in the queued changes in the record process, before that batch's read (`catchUpForSearch`):
 all of them up to 50 (`TASK_SEARCH_WAITING_ROWS`),

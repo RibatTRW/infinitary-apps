@@ -15,6 +15,7 @@ import { TaskService } from "../tasks/taskService";
 import { CardStore } from "./cardStore";
 import { type AppDatabase, openDatabase } from "./db";
 import {
+  scheduleTaskSearchIndex,
   TASK_SEARCH_REFILL_SHARE,
   TASK_SEARCH_STEP_MAX_CHARS,
   TASK_SEARCH_WAITING_ROWS,
@@ -370,9 +371,9 @@ describe("the record's word index (INF-8383 part 1)", () => {
     expect(landed).toBeGreaterThan(0);
   });
 
-  // The freeze journey failed on this change: every commit of the index to the
-  // record's file made the main process drop the copies it keeps of the record
-  // (keptTaskRecords.ts) and build them again on the main thread.
+  // A commit to the record's file by another connection makes the main process
+  // drop the copies it keeps of the record (keptTaskRecords.ts) and build them
+  // again on the main thread.
   it("commits nothing to the record's file while it fills, catches up and fills again", () => {
     const w = besideWorld(() => {});
     try {
@@ -396,51 +397,129 @@ describe("the record's word index (INF-8383 part 1)", () => {
     }
   });
 
-  it.each([
-    ["is missing", (file: string) => rmSync(file)],
-    ["is no database", (file: string) => writeFileSync(file, "not a database".repeat(400))],
+  /** A closed record in a file with a full index, beside earlier copies of both files. */
+  function closedRecord() {
+    const dir = scratchDir("infinitary-task-search-file-");
+    const record = join(dir, "firstmate.db");
+    const index = join(dir, TASK_SEARCH_FILE);
+    const w = world({ db: openDatabase(dir) });
+    seedTask(w.tasks, { id: "a", title: "Survey the quay", status: "running" });
+    w.index.catchUpAll();
+    w.db.pragma("wal_checkpoint(TRUNCATE)");
+    const older = { record: readFileSync(record), index: readFileSync(index) };
+    for (let at = 0; at <= TASK_SEARCH_WAITING_ROWS; at++)
+      w.tasks.turns.recordReport("a", { text: `Sounding${at} held`, summary: "Held" });
+    w.index.catchUpAll();
+    return { dir, record, index, older, w };
+  }
+
+  /** Overwrites pages of a closed index file: every one past the first, or the FTS5 table's own rows alone. */
+  function damagePages(file: string, which: "all but the first" | "the words"): void {
+    const db = new Database(file);
+    const size = db.pragma("page_size", { simple: true }) as number;
+    const pages = db.pragma("page_count", { simple: true }) as number;
+    const words = db
+      .prepare("SELECT rootpage FROM sqlite_master WHERE name = 'task_search_data'")
+      .pluck()
+      .get() as number;
+    db.close();
+    const bytes = readFileSync(file);
+    const hit =
+      which === "the words" ? [words] : Array.from({ length: pages - 1 }, (_, at) => at + 2);
+    for (const page of hit) bytes.fill(0x5a, (page - 1) * size, page * size);
+    writeFileSync(file, bytes);
+  }
+
+  type Closed = ReturnType<typeof closedRecord>;
+  it.each<[string, (closed: Closed) => void]>([
+    ["is missing", ({ index }) => rmSync(index)],
+    ["is no database", ({ index }) => writeFileSync(index, "not a database".repeat(400))],
+    ["is damaged past its first page", ({ index }) => damagePages(index, "all but the first")],
     [
       "is of another record",
-      (file: string) => {
+      ({ index }) => {
         const other = world({ db: openDatabase(scratchDir("infinitary-task-search-other-")) });
-        seedTask(other.tasks, {
-          id: "other",
-          title: "Archive the quokka files",
-          status: "running",
-        });
+        seedTask(other.tasks, { id: "other", title: "Archive the quokka", status: "running" });
         other.index.catchUpAll();
         other.db.close();
-        copyFileSync(join(dirname(other.db.name), TASK_SEARCH_FILE), file);
+        copyFileSync(join(dirname(other.db.name), TASK_SEARCH_FILE), index);
       },
     ],
     [
       "is older than the changes the record let go",
-      (file: string, older: Buffer) => writeFileSync(file, older),
+      ({ index, older }) => writeFileSync(index, older.index),
     ],
-  ])("fills again from the record at the next start when its file %s", (_, damage) => {
-    const dir = scratchDir("infinitary-task-search-file-");
-    const file = join(dir, TASK_SEARCH_FILE);
-    const first = world({ db: openDatabase(dir) });
-    seedTask(first.tasks, { id: "a", title: "Survey the quay", status: "running" });
-    first.index.catchUpAll();
-    first.db.pragma("words.wal_checkpoint(TRUNCATE)");
-    const older = readFileSync(file);
-    for (let at = 0; at <= TASK_SEARCH_WAITING_ROWS; at++)
-      first.tasks.turns.recordReport("a", { text: `Sounding${at} held`, summary: "Held" });
-    first.index.catchUpAll();
-    first.index.prune();
-    first.db.close();
-    damage(file, older);
-    const w = world({ db: openDatabase(dir) });
+    [
+      "is newer than a record put back from a copy",
+      ({ record, older }) => writeFileSync(record, older.record),
+    ],
+  ])("fills again from the record at the next start when its file %s", (_, change) => {
+    const closed = closedRecord();
+    closed.w.index.prune();
+    closed.w.db.close();
+    change(closed);
+    const w = world({ db: openDatabase(closed.dir) });
     try {
       expect(w.index.filled()).toBe(false);
       w.index.catchUpAll();
       const kept = indexContents(w.db);
-      expect(kept.length).toBeGreaterThan(TASK_SEARCH_WAITING_ROWS);
       w.index.rebuild();
       expect(kept).toEqual(indexContents(w.db));
+      expect(searchOrder(w, "quay")).toEqual(["a"]);
     } finally {
       w.db.close();
+    }
+  });
+
+  it("goes on with title finds when a step meets damage, and the next start makes the file again", async () => {
+    const { dir, index, w: first } = closedRecord();
+    first.db.close();
+    damagePages(index, "the words");
+    const w = world({ db: openDatabase(dir) });
+    // The start finds nothing wrong: it reads none of the damaged page.
+    expect(w.index.filled()).toBe(true);
+    for (let at = 0; at <= TASK_SEARCH_WAITING_ROWS; at++)
+      w.tasks.turns.recordReport("a", { text: `Buoy${at} held`, summary: "Held" });
+    const lines: string[] = [];
+    const cancel = scheduleTaskSearchIndex(w.index, {
+      idleMs: 1,
+      reader: { available: false, indexStep: () => Promise.reject(new Error("no process")) },
+      log: (line) => lines.push(line),
+    });
+    await vi.waitFor(() => expect(lines).toHaveLength(1));
+    const looks = vi.spyOn(w.index, "hasWork");
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(looks).not.toHaveBeenCalled();
+    cancel();
+    expect(w.tasks.select({ text: "quay", limit: 30, skip: 0 }).ids).toEqual(["a"]);
+    w.db.close();
+
+    const next = world({ db: openDatabase(dir) });
+    try {
+      expect(next.index.filled()).toBe(false);
+      next.index.catchUpAll();
+      expect(searchOrder(next, `Buoy${TASK_SEARCH_WAITING_ROWS}`)).toEqual(["a"]);
+      expect(next.index.damaged()).toBe(false);
+    } finally {
+      next.db.close();
+    }
+  });
+
+  it("purges the record when the index's file is damaged, and the next start holds no purged word", () => {
+    const { dir, index, w: first } = closedRecord();
+    first.db.close();
+    damagePages(index, "the words");
+    const w = world({ db: openDatabase(dir) });
+    expect(w.tasks.archive.purge()).toBe(1);
+    expect(w.tasks.list()).toEqual([]);
+    expect(searchOrder(w, "sounding0")).toEqual([]);
+    w.db.close();
+    const next = world({ db: openDatabase(dir) });
+    try {
+      expect(indexContents(next.db)).toEqual(["orphans:0"]);
+      expect(rankTotals(next.db)[0] ?? 0).toBe(0);
+    } finally {
+      next.db.close();
     }
   });
 
@@ -470,7 +549,7 @@ describe("the record's word index (INF-8383 part 1)", () => {
     expect(refills).toBeGreaterThan(0);
   });
 
-  it("empties in the purge's own write, before any catch-up", () => {
+  it("empties with the purge, before any catch-up", () => {
     const rng = mulberry32(SEED + 6);
     const w = world();
     const ids: string[] = [];
