@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
-import { removeNow } from "../files/removeNow";
 import { TASK_SEARCH_FILE, taskSearchFilesIn } from "../paths";
+import { removeAll } from "../removeWhole";
 import type { AppDatabase } from "./db";
 import { TASK_SEARCH_TOKENIZER } from "./taskSearchWords";
 
@@ -76,7 +76,9 @@ export function deleteTaskSearchFile(db: AppDatabase): void {
   // i18n-exempt: SQL, never shown to a person
   if (attached(db)) db.exec("DETACH words");
   if (db.memory) return;
-  for (const path of taskSearchFilesIn(dirname(db.name))) removeNow(path);
+  // i18n-exempt: a developer log line
+  for (const path of taskSearchFilesIn(dirname(db.name)))
+    if (!removeAll(path)) throw new Error(`could not delete ${path}`);
 }
 
 function makeTables(db: AppDatabase): void {

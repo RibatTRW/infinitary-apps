@@ -1,4 +1,4 @@
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { cardReplyText, replyWithSettings } from "@shared/cardAnswerLines";
 import type { CardNote } from "@shared/cardNotes";
 import type { Card, CardAnswer } from "@shared/cards";
@@ -7,6 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
 import { bundleRecordProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { damageTaskSearchFile } from "../../../tests/helpers/taskSearchDamage";
 import { SHELL_WHOLE_MAX_CHARACTERS, shapeAppToolAnswer } from "../axi/appToolAnswers";
 import { renderAppToolReply } from "../axi/appToolCommands";
 import { TASK_AXI_COMMAND } from "../axi/appToolRegistry";
@@ -17,6 +18,7 @@ import {
   servedNewestWords,
   servedResolutionForTask,
 } from "../orchestrator/readerResolution";
+import { TASK_SEARCH_FILE } from "../paths";
 import { createTasksQueryTool } from "../pi/taskTools";
 import { RecordReader } from "../recordReads/recordReader";
 import { forkChildProcess } from "../sql/forkChildProcess";
@@ -47,8 +49,7 @@ afterAll(async () => {
   await Promise.all(readers.map((reader) => reader.dispose()));
 });
 
-function world(start = Date.now()) {
-  const dir = scratchDir("infinitary-task-search-");
+function world(start = Date.now(), dir = scratchDir("infinitary-task-search-")) {
   const path = join(dir, "firstmate.db");
   const db = openDatabase(dir);
   // CardStore stamps a choice with the real clock and a closing offer is the
@@ -643,6 +644,74 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
       w.db.close();
     }
   });
+
+  // INF-16648's review: a damaged index file never stops the app. Its record
+  // process meets the damage, on its read-only connection in a search and on
+  // its writer in a step, and the main process learns of it from the file
+  // alone, since a step's failure reaches it as text.
+  it.each<{ meets: string; meet: (w: World) => Promise<void> }>([
+    {
+      meets: "a search",
+      meet: async (w) => {
+        const rows = rowsOf((await w.tool.run({ text: "quay" })).text);
+        expect(rows.map((row) => row.match?.in)).toEqual(["title"]);
+      },
+    },
+    {
+      meets: "a background step",
+      meet: async (w) => {
+        const index = w.tasks.searchIndex;
+        if (!index) throw new Error("the record has no word index");
+        for (let at = 0; at <= TASK_SEARCH_WAITING_ROWS; at++)
+          w.tasks.turns.recordReport("quay", { text: `Buoy${at} held`, summary: "Held" });
+        const looks = vi.spyOn(index, "hasWork");
+        const lines: string[] = [];
+        const cancel = scheduleTaskSearchIndex(index, {
+          idleMs: 1,
+          reader: w.reader,
+          log: (line) => lines.push(line),
+        });
+        try {
+          await vi.waitFor(() => expect(lines).toHaveLength(1), 10_000);
+          const seen = looks.mock.calls.length;
+          await new Promise((resolve) => setTimeout(resolve, 100));
+          expect(looks.mock.calls.length).toBe(seen);
+        } finally {
+          cancel();
+        }
+      },
+    },
+  ])(
+    "marks a damaged index file from the record process when $meets meets it, and the next start makes it again",
+    async ({ meet }) => {
+      const first = world();
+      const dir = dirname(first.path);
+      seedTask(first.tasks, { id: "quay", title: "Survey the quay", status: "running" });
+      first.tasks.turns.recordReport("quay", { text: "The bar carries a wombat", summary: "Done" });
+      first.tasks.searchIndex?.catchUpAll();
+      first.db.close();
+      damageTaskSearchFile(join(dir, TASK_SEARCH_FILE), "the words");
+
+      const w = world(Date.now(), dir);
+      try {
+        expect(w.tasks.searchIndex?.damaged()).toBe(false);
+        await meet(w);
+        expect(w.tasks.searchIndex?.damaged()).toBe(true);
+      } finally {
+        await w.reader.dispose();
+        w.db.close();
+      }
+
+      const next = world(Date.now(), dir);
+      try {
+        while (await next.reader.indexStep()) {}
+        const rows = rowsOf((await next.tool.run({ text: "wombat" })).text);
+        expect(rows.map((row) => row.match?.in)).toEqual(["report"]);
+      } finally {
+        next.db.close();
+      }
+    },
+  );
 
   // The plan: "Searches run with today's filters". The marker filter names a
   // task by a bare `id`, which the word index's join of two tables with one

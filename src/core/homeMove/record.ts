@@ -11,10 +11,10 @@ import {
   readdirSync,
   readSync,
   renameSync,
+  rmSync,
 } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
-import { removeNow } from "../files/removeNow";
 import { TASK_SEARCH_FILE } from "../paths";
 import { STOPS_FILE_NAME } from "../tasks/taskStops";
 
@@ -421,7 +421,7 @@ function pruneEmpty(dir: string): boolean {
   let empty = true;
   for (const entry of entries)
     if (!entry.isDirectory() || !pruneEmpty(join(dir, entry.name))) empty = false;
-  if (empty) removeNow(dir);
+  if (empty) rmSync(dir, { recursive: true, force: true });
   return empty;
 }
 
@@ -430,7 +430,7 @@ export function removePlaced(userData: string, also: readonly string[] = []): vo
   for (const root of [...ASIDE_ROOTS, ...also]) {
     const at = join(userData, ...root.split("/"));
     for (const each of [at, ...DATABASE_SIDECARS.map((suffix) => `${at}${suffix}`)])
-      removeNow(each);
+      rmSync(each, { recursive: true, force: true });
   }
 }
 
