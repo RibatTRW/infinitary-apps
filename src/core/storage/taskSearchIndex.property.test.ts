@@ -1,18 +1,24 @@
+import { copyFileSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import type { Card, CardAnswer } from "@shared/cards";
 import { foldForSearch } from "@shared/searchText";
+import Database from "better-sqlite3";
 import { describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { CardService } from "../orchestrator/cardService";
+import { TASK_SEARCH_FILE } from "../paths";
 import { seedTask } from "../tasks/seedTask";
 import { exportTaskRecords, parseTaskExport } from "../tasks/taskExport";
 import { TaskService } from "../tasks/taskService";
 import { CardStore } from "./cardStore";
-import type { AppDatabase } from "./db";
+import { type AppDatabase, openDatabase } from "./db";
 import {
   TASK_SEARCH_REFILL_SHARE,
   TASK_SEARCH_STEP_MAX_CHARS,
-  type TaskSearchIndex,
+  TASK_SEARCH_WAITING_ROWS,
+  TaskSearchIndex,
 } from "./taskSearchIndex";
 import { TASK_SEARCH_PART_MAX_CHARS } from "./taskSearchParts";
 import { selectTasks } from "./taskSelection";
@@ -68,8 +74,8 @@ function sentence(rng: () => number, length = 3 + Math.floor(rng() * 8)): string
   return Array.from({ length }, () => pick(rng, WORDS)).join(" ");
 }
 
-function world(options: { sameMoment?: boolean } = {}) {
-  const db = freshDatabase();
+function world(options: { sameMoment?: boolean; db?: AppDatabase } = {}) {
+  const db = options.db ?? freshDatabase();
   // CardStore stamps a choice with the real clock and a closing offer is the
   // one chosen at or after it (closingAction), so this clock starts at the
   // real time and runs ahead of it.
@@ -117,45 +123,40 @@ function world(options: { sameMoment?: boolean } = {}) {
 type World = ReturnType<typeof world>;
 
 /**
- * Run `between` after each read a step makes before it takes the lock, where
- * the main process's commits land beside the record process's writer. Answers
- * the restore.
+ * A record in a file, with a second index on a connection of its own, as the
+ * record process has it. `between` runs in the middle of that index's steps,
+ * after it began to read the record and before it commits, where the main
+ * process's own commits land.
  */
-function landBetween(db: AppDatabase, between: () => void): () => void {
-  const transaction = db.transaction;
-  let landing = false;
-  db.transaction = ((fn: (...args: unknown[]) => unknown) => {
-    const whole = transaction.call(db, fn);
-    const deferred = (...args: unknown[]) => {
-      const answer = whole.deferred(...args);
-      if (!db.inTransaction && !landing) {
-        landing = true;
-        try {
-          between();
-        } finally {
-          landing = false;
-        }
-      }
-      return answer;
-    };
-    // A bound function adds no frame of this file to the stack, so the
-    // statement check still finds the app's caller of each write.
-    return Object.assign(whole.bind(undefined), {
-      default: whole.default,
-      deferred,
-      immediate: whole.immediate,
-      exclusive: whole.exclusive,
-    });
-  }) as AppDatabase["transaction"];
-  return () => {
-    db.transaction = transaction;
+function besideWorld(between: (w: World) => void) {
+  const w = world({ db: openDatabase(scratchDir("infinitary-task-search-beside-")) });
+  const writer = new Database(w.db.name, { fileMustExist: true });
+  const index = new TaskSearchIndex(writer);
+  const { prepare } = writer;
+  // The step's own insert of a part's words, once it has read them.
+  const insertsWords = /^INSERT INTO task_search \(rowid/;
+  writer.prepare = ((sql: string) => {
+    const statement = prepare.call(writer, sql);
+    if (!insertsWords.test(sql)) return statement;
+    const { run } = statement;
+    statement.run = ((...args: unknown[]) => {
+      between(w);
+      return run.call(statement, ...args);
+    }) as typeof statement.run;
+    return statement;
+  }) as AppDatabase["prepare"];
+  return {
+    ...w,
+    main: w.index,
+    index,
+    close: () => writer.close(),
   };
 }
 
 /** Every index row, as its part and the words FTS5 holds for it at each place. */
 function indexContents(db: AppDatabase): string[] {
   db.exec(
-    "CREATE VIRTUAL TABLE IF NOT EXISTS temp.task_search_terms USING fts5vocab(main, task_search, instance)",
+    "CREATE VIRTUAL TABLE IF NOT EXISTS temp.task_search_terms USING fts5vocab(words, task_search, instance)",
   );
   const rows = db
     .prepare(
@@ -208,7 +209,7 @@ const ANSWER = (rng: () => number): CardAnswer[] => [
 ];
 
 /** One random write through the app's own writers. */
-function write(w: World, rng: () => number, ids: string[]): void {
+function write(w: World, rng: () => number, ids: string[], { purge = true } = {}): void {
   const live = ids.filter((id) => w.tasks.get(id));
   const some = () => pick(rng, live);
   const choice = rng();
@@ -295,7 +296,7 @@ function write(w: World, rng: () => number, ids: string[]): void {
     w.erased = true;
   } else if (choice < 0.87) {
     w.cardStore.deleteForTask(id);
-  } else if (choice < 0.9) {
+  } else if (purge && choice < 0.9) {
     // The purge empties the record; an import brings an export of it back.
     const lines = exportTaskRecords(w.tasks);
     w.tasks.archive.purge();
@@ -333,70 +334,114 @@ describe("the record's word index (INF-8383 part 1)", () => {
     expect(closings).toBeGreaterThan(0);
   });
 
-  it("equals one rebuilt from the record when writes land between a step's read and its write", () => {
-    // The captain's choice on INF-16749's review: "Shorten each step's hold on
-    // the lock". A step reads and prepares its words before it takes the
-    // lock, so the main process's writes can commit in between; each one
-    // here lands at that moment, during a first fill and after it.
+  it("equals one rebuilt from the record when the main process writes in the middle of the record process's step", () => {
     const rng = mulberry32(SEED + 1);
     let landed = 0;
-    for (let round = 0; round < 40; round++) {
-      const w = world();
+    for (let round = 0; round < 20; round++) {
       const ids: string[] = [];
-      const restore = landBetween(w.db, () => {
-        if (rng() < 0.5) return;
-        for (let n = 1 + Math.floor(rng() * 3); n > 0; n--) write(w, rng, ids);
+      let landing = false;
+      const w = besideWorld((main) => {
+        if (landing || rng() < 0.7) return;
+        landing = true;
+        for (let n = 1 + Math.floor(rng() * 3); n > 0; n--) write(main, rng, ids, { purge: false });
+        landing = false;
         landed++;
       });
       try {
-        const steps = 10 + Math.floor(rng() * 40);
+        const steps = 10 + Math.floor(rng() * 30);
         for (let step = 0; step < steps; step++) {
+          landing = true;
           write(w, rng, ids);
+          landing = false;
           if (rng() < 0.1) w.index.empty();
           if (rng() < 0.4) w.index.step();
+          if (rng() < 0.2) w.main.prune();
         }
         while (w.index.step()) {}
+        landing = true;
+        w.index.catchUpAll();
+        const kept = indexContents(w.db);
+        w.index.rebuild();
+        expect(kept, `round ${round}`).toEqual(indexContents(w.db));
       } finally {
-        restore();
+        w.close();
       }
-      w.index.catchUpAll();
-      const kept = indexContents(w.db);
-      w.index.rebuild();
-      expect(kept, `round ${round}`).toEqual(indexContents(w.db));
     }
     expect(landed).toBeGreaterThan(0);
   });
 
-  it("writes no purged task when a purge and an import land between a fill step's read and its write", () => {
-    // Emptying the index while a task exists puts the fill's cursor at the
-    // record's start, where this step's read stands. The purge deletes every
-    // task before it empties the index, so it leaves the cursor null, and the
-    // import of another record then puts other tasks where the read stood.
-    const w = world();
-    seedTask(w.tasks, { id: "gone", title: "Archive the quokka files", status: "running" });
-    const other = world();
-    seedTask(other.tasks, { id: "kept", title: "Tidy the wombat settings", status: "running" });
-    const lines = exportTaskRecords(other.tasks);
-    w.index.empty();
-    let landed = false;
-    const restore = landBetween(w.db, () => {
-      if (landed) return;
-      landed = true;
-      w.tasks.archive.purge();
-      w.tasks.archive.importRecords(parseTaskExport(lines.join("\n")));
-    });
+  // The freeze journey failed on this change: every commit of the index to the
+  // record's file made the main process drop the copies it keeps of the record
+  // (keptTaskRecords.ts) and build them again on the main thread.
+  it("commits nothing to the record's file while it fills, catches up and fills again", () => {
+    const w = besideWorld(() => {});
     try {
-      w.index.fillStep();
+      for (let at = 0; at < 60; at++) {
+        seedTask(w.tasks, { id: `t${at}`, title: `Chart the quay ${at}`, status: "running" });
+        w.tasks.turns.recordReport(`t${at}`, { text: `Sounding ${at} held`, summary: "Held" });
+      }
+      const commits = () => w.db.pragma("data_version", { simple: true });
+      const before = commits();
+      w.index.empty();
+      let steps = 0;
+      while (w.index.step()) steps++;
+      expect(steps).toBeGreaterThan(1);
+      expect(searchOrder(w, "sounding")).toHaveLength(60);
+      w.tasks.turns.recordReport("t0", { text: "Kept the wombat setting", summary: "Done" });
+      w.index.catchUpForSearch();
+      expect(searchOrder(w, "wombat")).toEqual(["t0"]);
+      expect(commits()).toBe(before);
     } finally {
-      restore();
+      w.close();
     }
-    w.index.catchUpAll();
-    const found = (text: string) => selectTasks(w.db, { text, limit: 10, skip: 0 }).ids;
-    expect(landed).toBe(true);
-    expect(found("quokka")).toEqual([]);
-    const kept = indexContents(w.db);
-    w.index.rebuild();
-    expect(kept).toEqual(indexContents(w.db));
+  });
+
+  it.each([
+    ["is missing", (file: string) => rmSync(file)],
+    ["is no database", (file: string) => writeFileSync(file, "not a database".repeat(400))],
+    [
+      "is of another record",
+      (file: string) => {
+        const other = world({ db: openDatabase(scratchDir("infinitary-task-search-other-")) });
+        seedTask(other.tasks, {
+          id: "other",
+          title: "Archive the quokka files",
+          status: "running",
+        });
+        other.index.catchUpAll();
+        other.db.close();
+        copyFileSync(join(dirname(other.db.name), TASK_SEARCH_FILE), file);
+      },
+    ],
+    [
+      "is older than the changes the record let go",
+      (file: string, older: Buffer) => writeFileSync(file, older),
+    ],
+  ])("fills again from the record at the next start when its file %s", (_, damage) => {
+    const dir = scratchDir("infinitary-task-search-file-");
+    const file = join(dir, TASK_SEARCH_FILE);
+    const first = world({ db: openDatabase(dir) });
+    seedTask(first.tasks, { id: "a", title: "Survey the quay", status: "running" });
+    first.index.catchUpAll();
+    first.db.pragma("words.wal_checkpoint(TRUNCATE)");
+    const older = readFileSync(file);
+    for (let at = 0; at <= TASK_SEARCH_WAITING_ROWS; at++)
+      first.tasks.turns.recordReport("a", { text: `Sounding${at} held`, summary: "Held" });
+    first.index.catchUpAll();
+    first.index.prune();
+    first.db.close();
+    damage(file, older);
+    const w = world({ db: openDatabase(dir) });
+    try {
+      expect(w.index.filled()).toBe(false);
+      w.index.catchUpAll();
+      const kept = indexContents(w.db);
+      expect(kept.length).toBeGreaterThan(TASK_SEARCH_WAITING_ROWS);
+      w.index.rebuild();
+      expect(kept).toEqual(indexContents(w.db));
+    } finally {
+      w.db.close();
+    }
   });
 
   it("keeps FTS5's row count within the refill share of the rows it holds, filling again past it", () => {
@@ -445,7 +490,7 @@ describe("the record's word index (INF-8383 part 1)", () => {
     const w = world();
     seedTask(w.tasks, { id: "a", title: "Repair the held batch", status: "idle" });
     w.index.catchUpAll();
-    w.db.exec("DROP TABLE task_search");
+    w.db.exec("DROP TABLE words.task_search");
     w.tasks.updateFields("a", { goal: "Find why the batch held" }, "captain");
     expect(w.tasks.select({ text: "held", limit: 30, skip: 0 }).ids).toEqual(["a"]);
   });
@@ -499,7 +544,9 @@ describe("the record's word index (INF-8383 part 1)", () => {
 
     for (const id of ids) w.tasks.turns.recordReport(id, { text: report, summary: "Checks ran" });
     expect(w.index.catchUp()).toBe(true);
-    const queued = w.db.prepare("SELECT COUNT(*) AS n FROM task_search_queue").get() as {
+    const queued = w.db
+      .prepare("SELECT COUNT(*) AS n FROM task_search_queue, task_search_fill WHERE seq > taken")
+      .get() as {
       n: number;
     };
     expect(queued.n).toBe(ids.length - Math.ceil(TASK_SEARCH_STEP_MAX_CHARS / report.length));
@@ -523,13 +570,13 @@ describe("the record's word index (INF-8383 part 1)", () => {
           .prepare("SELECT COUNT(*) AS n FROM task_search_parts WHERE source = 'report'")
           .get() as { n: number }
       ).n;
-    const queued = () =>
-      (w.db.prepare("SELECT COUNT(*) AS n FROM task_search_queue").get() as { n: number }).n;
+    const later = () =>
+      (w.db.prepare("SELECT COUNT(*) AS n FROM task_search_later").get() as { n: number }).n;
     w.index.empty();
     w.index.fillStep();
     const first = Math.ceil(TASK_SEARCH_STEP_MAX_CHARS / report.length);
     expect(rows()).toBe(first);
-    expect(queued()).toBe(reports - first);
+    expect(later()).toBe(reports - first);
     while (w.index.step()) {}
     expect(rows()).toBe(reports);
     const kept = indexContents(w.db);

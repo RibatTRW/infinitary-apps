@@ -44,11 +44,6 @@ export type WalPlace = {
   bigEndian: boolean;
 };
 
-/** How many of the log's frames, from its first, were read up to `place`. */
-export function framesRead(place: WalPlace): number {
-  return (place.offset - HEADER_BYTES) / (FRAME_HEADER_BYTES + place.pageSize);
-}
-
 export type WalReading =
   | {
       kind: "frames";

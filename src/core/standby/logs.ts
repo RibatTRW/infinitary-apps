@@ -3,7 +3,7 @@ import type { AppDatabase } from "../storage/db";
 import { FOLDS_IN_A_ROW, LOG_FOLD_FRAMES } from "../storage/logFold";
 import { type LogFolding, sqliteThread } from "../storage/sqliteThread";
 import { pinRead } from "./pinnedCopy";
-import { framesRead, readWal, type WalPlace } from "./wal";
+import { readWal, type WalPlace } from "./wal";
 
 /** A database of the record whose changes cross as pages: its place in the record and its writer here. */
 export type PagesDatabase = { path: string; connection: () => AppDatabase | null };
@@ -51,9 +51,6 @@ type Log = {
  * A read of the database, begun in the turn that read the log to its end and
  * held open until the fold ends, keeps every later frame to be read: SQLite
  * folds no frame past an open read's end, and begins no log again under one.
- * The word index's writer commits from the record process, so a commit can
- * still land between the two: the read then begins past what was read, and
- * the fold waits for the next read (`pinnedAsRead`).
  */
 export class StandbyLogs {
   private readonly logs = new Map<string, Log>();
@@ -155,14 +152,9 @@ export class StandbyLogs {
     const abs = this.host.abs(path);
     let end: Database.Database | undefined;
     try {
-      const pinned = this.pinnedAsRead(path, log, connection);
-      if (!pinned) {
-        log.foldsLeft = foldsLeft + 1;
-        return;
-      }
-      end = pinned.end;
+      end = pinRead(abs);
       // Asked once the read has begun: a read of a log folded whole holds nothing back, and such a log may begin again at once.
-      log.mayRestart = pinned.whole;
+      log.mayRestart = isWhole(connection, "NOOP");
     } catch (error) {
       end?.close();
       this.failed(path, error);
@@ -200,44 +192,15 @@ export class StandbyLogs {
     );
   }
 
-  /** Folds a log on this thread, no further than it was read. */
+  /** Folds a log in the turn that read it to its end, so nothing is written between the two. */
   private foldHere(path: string, log: Log, connection: AppDatabase): void {
-    let end: Database.Database | undefined;
     try {
-      end = this.pinnedAsRead(path, log, connection)?.end;
-      if (!end) return;
       log.mayRestart = isWhole(connection, "PASSIVE");
       log.since = 0;
       log.foldHere = false;
     } catch (error) {
       this.failed(path, error);
-    } finally {
-      end?.close();
     }
-  }
-
-  /**
-   * A read held open no further than the log was read, and whether the log
-   * is folded whole; null when a commit from another process landed since,
-   * which the next read takes in before anything is folded.
-   */
-  private pinnedAsRead(
-    path: string,
-    log: Log,
-    connection: AppDatabase,
-  ): { end: Database.Database; whole: boolean } | null {
-    const end = pinRead(this.host.abs(path));
-    try {
-      const now = logNow(connection, "NOOP");
-      if (log.place && now && now.log <= framesRead(log.place))
-        return { end, whole: now.log === now.checkpointed };
-    } catch (error) {
-      end.close();
-      throw error;
-    }
-    end.close();
-    this.host.readSoon();
-    return null;
   }
 
   private failed(path: string, error: unknown): void {
@@ -248,15 +211,9 @@ export class StandbyLogs {
 
 /** Whether every frame of the log is in the database's file, once this checkpoint ran. */
 function isWhole(connection: AppDatabase, mode: "NOOP" | "PASSIVE"): boolean {
-  const now = logNow(connection, mode);
-  return now !== undefined && now.log === now.checkpointed;
-}
-
-/** The log's length in frames and how many are in the database's file, once this checkpoint ran. */
-function logNow(connection: AppDatabase, mode: "NOOP" | "PASSIVE") {
   const [now] = connection.pragma(`wal_checkpoint(${mode})`) as {
     log: number;
     checkpointed: number;
   }[];
-  return now;
+  return now !== undefined && now.log === now.checkpointed;
 }
