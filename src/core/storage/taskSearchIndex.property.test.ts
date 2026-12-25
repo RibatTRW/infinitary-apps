@@ -138,7 +138,7 @@ function besideWorld(between: (w: World) => void) {
   writer.prepare = ((sql: string) => {
     const statement = prepare.call(writer, sql);
     if (!insertsWords.test(sql)) return statement;
-    const { run } = statement;
+    const run = statement.run as (...args: unknown[]) => Database.RunResult;
     statement.run = ((...args: unknown[]) => {
       between(w);
       return run.call(statement, ...args);
