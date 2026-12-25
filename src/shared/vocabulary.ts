@@ -444,7 +444,7 @@ export const READ_WORDS: Record<string, string> = {
   "quota.snapshot": "your plans' allowance",
   "tasks.board": "your tasks",
   "tasks.detail": "each task in full, with your words and its reports",
-  "tasks.search": "your closed tasks, found by a key or title",
+  "tasks.search": "your closed tasks, found by words in them, with the words that matched",
   get "tasks.asks"() {
     return m.panelReadsTaskAsks();
   },

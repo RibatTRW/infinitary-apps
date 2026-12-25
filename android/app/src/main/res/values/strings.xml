@@ -3980,7 +3980,7 @@
     <string name="nowPanelBoardDragStarted">Drag to a column. Each one says what the drop would do.</string>
     <string name="nowPanelBoardDropAsks">Drop task asks once. Cancel writes nothing.</string>
     <string name="nowPanelBoardDropChanged">%1$s changed. Look at it again before dropping it.</string>
-    <string name="nowPanelBoardEarlierCapped">The search stops at its newest matches. Type more of a key or title to narrow them.</string>
+    <string name="nowPanelBoardEarlierCapped">The search stops at its first matches. Type another word to narrow them.</string>
     <string name="nowPanelBoardEarlierReading">Looking for earlier tasks…</string>
     <string name="nowPanelBoardEarlierUnavailable">Earlier results are unavailable right now. Done · 7d still lists this week’s.</string>
     <string name="nowPanelBoardEmptyAsks">None of your messages has work on the board</string>
@@ -10895,6 +10895,12 @@
     </plurals>
     <string name="taskMarkersAdded">Markers added to this task: %1$s.</string>
     <string name="taskMarkersRemoved">Markers taken off this task: %1$s.</string>
+    <string name="taskMatchAnswer">In your answer</string>
+    <string name="taskMatchCard">In a card</string>
+    <string name="taskMatchGoal">In its goal</string>
+    <string name="taskMatchMessage">In your message</string>
+    <string name="taskMatchReply">In a reply</string>
+    <string name="taskMatchReport">In a report</string>
     <string name="taskMoveCrashHeld">The app stopped unexpectedly twice during its turn, so your first mate chooses how it goes on.</string>
     <string name="taskMoveWithFirstmate">It is with your first mate.</string>
     <string name="taskNextMoveCrewStopped">Its crewmate stopped it %1$s ago and moved it to the backlog: %3$s. It waits until %2$s, and nothing returns to review until it starts.</string>
