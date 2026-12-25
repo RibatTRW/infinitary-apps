@@ -1500,8 +1500,9 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val task = board["tasks"].list.first {
             it["key"].text in keys(search) && it["waitingCardId"].text == null && it["parentId"].text == null
         }
-        inReach(StandInComputer(mapOf(PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task,
-            PhoneRequest.`search`.raw to search["earlier"]!!)), dark = dark)
+        val computer = StandInComputer(mapOf(PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task,
+            PhoneRequest.`search`.raw to search["earlier"]!!))
+        inReach(computer, dark = dark)
         openSide("tab-tasks")
         compose.onNodeWithTag("task-${idOf(board, keys(all).first())}").assertIsDisplayed()
         picture("tasks-$look")
@@ -1510,8 +1511,8 @@ class PhoneScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("task-${task["id"].text}").assertIsDisplayed()
         picture("tasks-search-$look")
         // INF-8383 part 2: a row found in earlier work says where the words matched.
-        // Its group lies past the list's end, where a lazy list composes nothing, and comes once the computer answers.
-        until { runCatching { compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("group-earlier")) }.isSuccess }
+        // Its group comes once the computer answers, past the list's end, where a lazy list composes nothing.
+        until { computer.answer(); runCatching { compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("group-earlier")) }.isSuccess }
         val found = search["earlier"].list.first { it["match"]["in"].text == "report" }
         compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("task-${found["id"].text}"))
         compose.onNodeWithTag("task-match-${found["id"].text}", useUnmergedTree = true).assertIsDisplayed()
