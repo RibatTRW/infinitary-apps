@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { damageTaskSearchFile } from "../../../tests/helpers/taskSearchDamage";
 import { CardService } from "../orchestrator/cardService";
 import { TASK_SEARCH_FILE } from "../paths";
 import { seedTask } from "../tasks/seedTask";
@@ -413,28 +414,14 @@ describe("the record's word index (INF-8383 part 1)", () => {
     return { dir, record, index, older, w };
   }
 
-  /** Overwrites pages of a closed index file: every one past the first, or the FTS5 table's own rows alone. */
-  function damagePages(file: string, which: "all but the first" | "the words"): void {
-    const db = new Database(file);
-    const size = db.pragma("page_size", { simple: true }) as number;
-    const pages = db.pragma("page_count", { simple: true }) as number;
-    const words = db
-      .prepare("SELECT rootpage FROM sqlite_master WHERE name = 'task_search_data'")
-      .pluck()
-      .get() as number;
-    db.close();
-    const bytes = readFileSync(file);
-    const hit =
-      which === "the words" ? [words] : Array.from({ length: pages - 1 }, (_, at) => at + 2);
-    for (const page of hit) bytes.fill(0x5a, (page - 1) * size, page * size);
-    writeFileSync(file, bytes);
-  }
-
   type Closed = ReturnType<typeof closedRecord>;
   it.each<[string, (closed: Closed) => void]>([
     ["is missing", ({ index }) => rmSync(index)],
     ["is no database", ({ index }) => writeFileSync(index, "not a database".repeat(400))],
-    ["is damaged past its first page", ({ index }) => damagePages(index, "all but the first")],
+    [
+      "is damaged past its first page",
+      ({ index }) => damageTaskSearchFile(index, "all but the first"),
+    ],
     [
       "is of another record",
       ({ index }) => {
@@ -474,7 +461,7 @@ describe("the record's word index (INF-8383 part 1)", () => {
   it("goes on with title finds when a step meets damage, and the next start makes the file again", async () => {
     const { dir, index, w: first } = closedRecord();
     first.db.close();
-    damagePages(index, "the words");
+    damageTaskSearchFile(index, "the words");
     const w = world({ db: openDatabase(dir) });
     // The start finds nothing wrong: it reads none of the damaged page.
     expect(w.index.filled()).toBe(true);
@@ -508,7 +495,7 @@ describe("the record's word index (INF-8383 part 1)", () => {
   it("purges the record when the index's file is damaged, and the next start holds no purged word", () => {
     const { dir, index, w: first } = closedRecord();
     first.db.close();
-    damagePages(index, "the words");
+    damageTaskSearchFile(index, "the words");
     const w = world({ db: openDatabase(dir) });
     expect(w.tasks.archive.purge()).toBe(1);
     expect(w.tasks.list()).toEqual([]);

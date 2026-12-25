@@ -85,7 +85,7 @@ export class RecordReadEngine {
       }
     }
     try {
-      return this.db.transaction(() => {
+      return this.snapshot(() => {
         for (const { request } of reads) {
           if (request.kind !== "placed") continue;
           this.prices = { ...request.input.prices, ...this.prices };
@@ -118,9 +118,23 @@ export class RecordReadEngine {
             return { type: "error", id, message: String(error) };
           }
         });
-      })();
+      });
     } catch (error) {
       return reads.map(({ id }): RecordChild => ({ type: "error", id, message: String(error) }));
+    }
+  }
+
+  /**
+   * Reads of one moment. The transaction wrote nothing and ends by rolling
+   * back: SQLite refuses to commit one in which a read met a damaged page,
+   * such as the word index's, and every answer of the batch would be lost.
+   */
+  private snapshot<T>(read: () => T): T {
+    this.db.exec("BEGIN");
+    try {
+      return read();
+    } finally {
+      if (this.db.inTransaction) this.db.exec("ROLLBACK");
     }
   }
 
