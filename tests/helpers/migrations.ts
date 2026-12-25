@@ -19,7 +19,7 @@ export const ALL_VERSIONS = Array.from({ length: DATABASE_VERSION }, (_, index) 
  * columns of the record's tables, which SQLite refuses to drop under them.
  */
 export const REVERSE_TASK_SEARCH_INDEX = `${TASK_SEARCH_TRIGGER_NAMES.map((name) => `DROP TRIGGER ${name};`).join(" ")}
-DROP TABLE task_search; DROP TABLE task_search_parts; DROP TABLE task_search_queue; DROP TABLE task_search_fill;
+DROP TABLE task_search_queue; DROP TABLE task_search_record;
 `;
 /**
  * INF-1610 piece 2's ending of each captain message, undone, with the

@@ -15,10 +15,7 @@ import { type PagesChange, type PagesDatabase, StandbyLogs } from "./logs";
 // the turn that read the log to its end, so writes now land between that read
 // and the fold. The rule that has to survive it (docs/devices.md, "One
 // numbered stream"): a copy gets every page a commit wrote, and a fold never
-// loses a page unread, which would cost every copy a full copy. The review of
-// INF-16648 holds it for the word index's writer too, whose commit comes from
-// another process and can land between a read of the log and the fold it asks
-// for (`crossed`, once in an order, at each of its places).
+// loses a page unread, which would cost every copy a full copy.
 //
 // Checked over every order of commits, reads, folds and answers up to BOUND
 // steps, each begun at every state the record's own looks leave a log in. The
@@ -26,7 +23,7 @@ import { type PagesChange, type PagesDatabase, StandbyLogs } from "./logs";
 // only for the moment a fold runs and the moment its answer lands.
 
 const BOUND = 4;
-type Step = "note" | "bulk" | "read" | "crossed" | "fold" | "answer" | "fail";
+type Step = "note" | "bulk" | "read" | "fold" | "answer" | "fail";
 /** How the record's own looks left the log: written and not folded, folded whole, or a fold of theirs not yet run. */
 const LEFT = ["unfolded", "whole", "folding"] as const;
 
@@ -40,7 +37,7 @@ afterAll(() => {
 
 /** Plays one order on a log left as `left`, then a pause in the writes; answers the steps that could have come next. */
 async function play(
-  { db, commit, elsewhere }: ReturnType<typeof loggedDatabase>,
+  { db, commit }: ReturnType<typeof loggedDatabase>,
   left: (typeof LEFT)[number],
   order: readonly Step[],
 ): Promise<Step[]> {
@@ -67,14 +64,13 @@ async function play(
   expect(logs.read(from, null)).toBe(true);
   /** The copy: each page as it was when the stream began, then as the changes said. */
   let copy = pagesOf(db);
-  const read = (meanwhile?: () => void) => {
+  const read = () => {
     const kept = (change: PagesChange) => {
       expect(change.pageSize).toBe(LOG_PAGE);
       const next = Buffer.alloc(change.dbPages * LOG_PAGE);
       copy.copy(next);
       for (const [page, data] of change.pages) data.copy(next, (page - 1) * LOG_PAGE);
       copy = next;
-      meanwhile?.();
       return true;
     };
     expect(logs.read(from, kept), `a page was lost unread, ${label}`).toBe(true);
@@ -83,9 +79,7 @@ async function play(
   const steps: Record<Step, () => unknown> = {
     note: () => commit("note"),
     bulk: () => commit("bulk"),
-    read: () => read(),
-    // More rows than the closing note writes over, so a page lost here stays lost.
-    crossed: () => read(() => elsewhere("board")),
+    read,
     fold: () => thread.fold(),
     answer: () => thread.end("answer"),
     fail: () => thread.end("fail"),
@@ -95,7 +89,6 @@ async function play(
     "note",
     "bulk",
     "read",
-    "crossed",
     ...(thread.next === "asked" ? (["fold"] as const) : []),
     ...(thread.next === "folded" ? (["answer"] as const) : []),
     ...(thread.next !== "none" ? (["fail"] as const) : []),
@@ -122,26 +115,21 @@ async function play(
   return next;
 }
 
-/** Just under the orders each state gives, so a step that stopped acting fails its count. */
-const FEWEST = { unfolded: 1_000, whole: 290, folding: 1_300 };
-
-it.each(LEFT)(
-  `a copy gets every page and no fold loses one unread, in every order of ${BOUND} steps from a log left %s`,
-  async (left) => {
-    const record = loggedDatabase();
-    open.push(record.db, record.writer);
+it(`a copy gets every page and no fold loses one unread, in every order of ${BOUND} steps`, async () => {
+  const record = loggedDatabase();
+  open.push(record.db);
+  let played = 0;
+  for (const left of LEFT) {
     let orders: Step[][] = [[]];
-    let played = 0;
     for (let length = 0; length <= BOUND; length++) {
       const longer: Step[][] = [];
       for (const order of orders) {
         played += 1;
-        for (const step of await play(record, left, order))
-          if (step !== "crossed" || !order.includes(step)) longer.push([...order, step]);
+        for (const step of await play(record, left, order)) longer.push([...order, step]);
       }
       orders = longer;
     }
-    expect(played).toBeGreaterThan(FEWEST[left]);
-  },
-  130_000,
-);
+  }
+  // A step that stopped acting would leave far fewer orders to play.
+  expect(played).toBeGreaterThan(1_400);
+}, 120_000);

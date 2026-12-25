@@ -69,8 +69,7 @@ There is one copy per database connection, shared by every `TaskStore` and `Task
 - A reset drops everything; a presentation republish alone wrote no row and drops nothing.
 - `interruptLeftRunning`, which writes past the writer when `TaskService` is built, drops everything, so a service starts with an empty copy.
 - Another connection's commit drops everything: the copy compares SQLite's `PRAGMA data_version` before it serves, once per synchronous projection.
-  The word index's writer is such a connection,
-  so once the index is full it commits only for a search or a longer queue ("Searching the record by its words").
+  The word index's writer commits only to a file of its own for that reason ("Searching the record by its words").
 
 The copy is never read or filled inside a transaction, so every read inside a write is fresh and nothing a rollback takes back is kept.
 Only the task writer's store serves from it; a `TaskStore` built on its own keeps nothing and reads afresh.
@@ -1240,13 +1239,15 @@ the captain's messages attached to the task (`captain_asks`) and thread replies 
 A part other than the title and goal is read up to its first 50,000 characters (`TASK_SEARCH_PART_MAX_CHARS`):
 a few cards hold megabytes of pasted logs,
 and indexing one whole took a third of a second,
-whose write holds the record's write lock the main process's own writes wait on;
+which a search or a crewmate's start in the record process would wait for;
 a card body's cut moves back out of an entity,
 so no half entity is read as words.
 Words past the cut are not found by the word search; the title and goal match still reads the whole text, and a by-key read serves the whole part.
 
-The words live in one FTS5 index in the record database,
+The words live in one FTS5 index,
 `task_search`,
+in a file of its own beside the record's (`task-search.db`,
+`TASK_SEARCH_FILE`),
 which keeps no copy of the text (`contentless_delete`):
 one row per part,
 with its task,
@@ -1258,60 +1259,73 @@ so `#878` finds only the pull request while `878` finds both;
 each Chinese or Japanese character is its own token,
 so a typed word matches as a phrase inside a longer run (`src/core/storage/taskSearchWords.ts`).
 
+The index is not in the record's file because of what a commit there costs:
+a commit by any connection but the main process's makes that process drop every copy it keeps of the record ("The kept copy") and build it again on the main thread.
+The first fill commits thousands of times,
+and with the index in the record's file the freeze journey met stalls of up to 279 ms while it ran,
+against 178 ms without it (`docs/freeze-recorder.md`,
+"Before a change merges").
+SQLite tells a connection that another one committed to a file,
+never which one or what it wrote,
+so the copies cannot tell the index's commits from others in the same file.
+
 The index has one writer,
 `TaskSearchIndex`,
 and in the app it writes from the record process,
 on a connection of its own beside that process's read-only one (`src/core/recordReads/recordProcess.ts`),
-so the main thread never runs an index step;
-the main process's writes wait only for the record's write lock while a step's write holds it.
-Every transaction on a connection `openCheckedDatabase` opens,
-the main process's,
-takes that lock when it begins:
-a deferred one that reads before it writes is refused at once,
-never made to wait,
-when the index's connection holds the lock or committed since the read began.
-The record process's read-only connection keeps its reads deferred, since it never writes.
+so the main thread never runs an index step.
+That connection reads the record's file and writes only the index's,
+so it never holds the record's write lock and the main process's writes never wait for it.
+Each connection that uses the index attaches its file as `words` (`attachTaskSearch`).
 A host with no record process writes the index in its own process.
-Triggers on the record's own tables,
-which the main process writes,
-only queue the changed row's kind and id in `task_search_queue`;
-the writer reads each queued part again from its rows and replaces the index rows whose task or words changed,
+Triggers on the record's own tables only queue the changed row's kind and id in the record's `task_search_queue`,
+each under a number no later change takes,
+and a row changed again moves to the queue's end.
+The writer reads each queued part again from its rows,
+replaces the index rows whose task or words changed,
+and keeps the last number it took in its own file,
 so every write,
-erase and import reaches it the same way and the index holds what one rebuilt from the record holds once the queue is drained.
-The purge, on the main process, empties the index in its own write.
-Each step reads its rows and prepares their words first,
-without the lock,
-and takes the lock only to write them (`TaskSearchIndex.twoPhase`):
-a trigger counts each later change of a row already queued (`seq`),
-so a change that moved after the step's read stays queued for the next catch-up,
-and a fill step whose cursor moved,
-as a purge moves it,
-writes nothing.
+erase and import reaches it the same way and the index holds what one rebuilt from the record holds once the queue is taken in.
+A step reads the record as it stood at one moment;
+a change after that has a later number and waits for the next step.
+The main process deletes the changes taken in once more than 50 of them stand (`TaskSearchIndex.prune`).
+The purge,
+on the main process,
+empties the index in its own write (`startOver`).
+
+The file holds nothing the record does not,
+so losing it costs one more fill.
+The record names the index that is its own (`task_search_record.generation`) and the last queued change it deleted (`pruned`),
+and as the index opens,
+one of another record,
+one beside a record put back from an older copy,
+or one that lost its last writes is emptied and fills again (`TaskSearchIndex.ofThisRecord`).
+A file that is missing or damaged as it opens is made again.
+A home move,
+a copy on another computer and a development copy leave it behind,
+and a record set aside once the first mate moved away takes its index's file with it by deleting it (`setAsideRecord`).
+
 A search first takes in the queued changes in the record process, before that batch's read (`catchUpForSearch`):
 all of them up to 50 (`TASK_SEARCH_WAITING_ROWS`),
 and one step's worth while the index still fills.
 Once the index is full,
-the background leaves a queue of 50 or fewer for that search:
-each step commits on another connection than the main process's,
-and any such commit drops every task record the main process keeps ("The kept copy"),
-so a step for each report or card would have it build them all again.
+the background leaves a queue of 50 or fewer for that search,
+so a few new reports or cards never start the record process.
 A longer queue is taken in within a second.
 Once a second the main process looks at the queue,
 the fill's cursor and the drift (`TaskSearchIndex.hasWork`),
 and only when one has work does it ask the record process for a step (`RecordReader.indexStep`),
 so an index with nothing to do never starts that process.
 Each step bounds the words it writes to about 25,000 characters (`TASK_SEARCH_STEP_MAX_CHARS`):
-a fill step stops after the part that passes the bound and queues the rest of that task's parts,
+a fill step stops after the part that passes the bound and leaves the rest of that task's parts for later (`task_search_later`),
 and a catch-up,
 a search's among them,
 stops after the change that passes it;
 the next steps take in the rest.
 While more is left,
 the index rests after each step for as long as the step took,
-at most a second (`scheduleTaskSearchIndex`):
-a main process write that finds the lock held sleeps before it tries again,
-longer each time,
-so with no rest between steps it could wake inside a later one and wait for that too.
+at most a second (`scheduleTaskSearchIndex`),
+so a fill leaves the record process half its time for the reads it answers.
 A failed catch-up or word search is logged once, and the search answers the key and the title and goal finds alone.
 FTS5 never lowers the row and word totals bm25 ranks by when a row is deleted,
 so the ranking drifts from a fresh build's as parts are rewritten;

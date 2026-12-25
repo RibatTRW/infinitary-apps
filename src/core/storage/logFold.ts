@@ -59,8 +59,6 @@ export type LogFoldOptions = {
  * - SQLite's own fold stays as the limit: at `LOG_LIMIT_FRAMES`, and at its
  *   own threshold again from a fold that fails until one that does not, and
  *   once the looks stop.
- * - The word index's writer, in the record process, never folds: its commits
- *   count as new writes here, and the limit holds at this connection's next.
  * - While copies are kept on other computers, their stream sets SQLite's
  *   threshold to 0 and has the log folded once it has read every frame
  *   (`StandbyLogs`), so the looks leave such a log alone.
@@ -78,20 +76,18 @@ export function foldLogOffThread(
   const thread = options.thread ?? sqliteThread();
   // i18n-exempt: SQL, never shown to a person
   const changes = db.prepare("SELECT total_changes()").pluck();
-  /** Moves with every commit: this connection's in the first part, any other's, such as the word index's writer, in the second. */
-  const commits = () => `${changes.get()} ${db.pragma("data_version", { simple: true })}`;
   const setThreshold = (frames: number) => db.pragma(`wal_autocheckpoint = ${frames}`);
   let stopped = false;
   let failing = false;
   /** The writes there were when a fold was last asked for. */
-  let seen: string | undefined;
+  let seen: number | undefined;
   let folding: Promise<void> | undefined;
 
   const ours = () => !stopped && db.open && db.pragma("wal_autocheckpoint", { simple: true }) !== 0;
 
   const fold = async () => {
     for (let asked = 0; asked < FOLDS_IN_A_ROW && ours(); asked++) {
-      const written = commits();
+      const written = changes.get() as number;
       seen = written;
       let left: FoldedLog;
       try {
@@ -108,11 +104,11 @@ export function foldLogOffThread(
       setThreshold(LOG_LIMIT_FRAMES);
       failing = false;
       const readerHolds = left.folded < left.frames;
-      if (left.frames < LOG_FOLD_FRAMES || readerHolds || commits() === written) return;
+      if (left.frames < LOG_FOLD_FRAMES || readerHolds || changes.get() === written) return;
     }
   };
   const look = () => {
-    if (folding || !ours() || commits() === seen) return;
+    if (folding || !ours() || changes.get() === seen) return;
     folding = fold().finally(() => {
       folding = undefined;
     });

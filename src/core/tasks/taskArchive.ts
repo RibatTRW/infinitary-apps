@@ -133,7 +133,7 @@ export class TaskArchive {
       this.writer.pending.reset = true;
       const removed = this.writer.store.deleteAll();
       // The word index empties in the same write, so no purged word stays searchable.
-      this.tasks.searchIndex?.empty();
+      this.tasks.searchIndex?.startOver();
       return removed;
     });
     return run();

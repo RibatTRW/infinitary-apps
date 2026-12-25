@@ -3,10 +3,8 @@ import { cardReplyText, replyWithSettings } from "@shared/cardAnswerLines";
 import type { CardNote } from "@shared/cardNotes";
 import type { Card, CardAnswer } from "@shared/cards";
 import { WINDOW_SEARCH_ORDER } from "@shared/reviewWindow";
-import Database from "better-sqlite3";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
-import { logOf } from "../../../tests/helpers/heldLogThread";
 import { bundleRecordProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SHELL_WHOLE_MAX_CHARACTERS, shapeAppToolAnswer } from "../axi/appToolAnswers";
@@ -22,10 +20,8 @@ import {
 import { createTasksQueryTool } from "../pi/taskTools";
 import { RecordReader } from "../recordReads/recordReader";
 import { forkChildProcess } from "../sql/forkChildProcess";
-import { StandbyLogs } from "../standby/logs";
 import { CardStore } from "../storage/cardStore";
 import { openDatabase } from "../storage/db";
-import { LOG_FOLD_FRAMES } from "../storage/logFold";
 import { scheduleTaskSearchIndex, TASK_SEARCH_WAITING_ROWS } from "../storage/taskSearchIndex";
 import { seedTask } from "./seedTask";
 import { queryTasks, queryTasksAsync, type TaskQueryReach } from "./taskQuery";
@@ -570,11 +566,11 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     }
   });
 
-  // The review of INF-16648: the index's writer commits on a connection of
-  // its own, and another connection's commit makes the main process drop
-  // every task record it keeps, so a step after each report had the next read
-  // of the live tasks build them all again.
-  it("keeps the main process's task records after a report, and a search still finds its words", async () => {
+  // The freeze journey failed on this change: every commit of the index made
+  // the main process drop every task record it keeps, so the next read of the
+  // live tasks built them all again. A few new reports also wait for a search
+  // rather than start the record process.
+  it("keeps the main process's task records through a fill, a report and the search that finds its words", async () => {
     const w = world();
     const index = w.tasks.searchIndex;
     if (!index) throw new Error("the record has no word index");
@@ -585,6 +581,8 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
       filled = resolve;
     });
     index.empty();
+    const kept = w.tasks.get("quay");
+    expect(kept).toBeDefined();
     const looks = vi.spyOn(index, "hasWork");
     const cancel = scheduleTaskSearchIndex(index, {
       idleMs: 20,
@@ -594,10 +592,14 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     try {
       await full;
       const queued = () =>
-        (w.db.prepare("SELECT COUNT(*) AS n FROM task_search_queue").get() as { n: number }).n;
+        (
+          w.db
+            .prepare(
+              "SELECT COUNT(*) AS n FROM task_search_queue, task_search_fill WHERE seq > taken",
+            )
+            .get() as { n: number }
+        ).n;
       expect(queued()).toBe(0);
-      const kept = w.tasks.get("quay");
-      expect(kept).toBeDefined();
 
       w.tasks.turns.recordReport("bar", { text: "The bar carries a wombat buoy", summary: "Done" });
       const seen = looks.mock.calls.length;
@@ -608,6 +610,7 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
       const rows = rowsOf((await w.tool.run({ text: "wombat" })).text);
       expect(rows.map((row) => row.match?.in)).toEqual(["report"]);
       expect(queued()).toBe(0);
+      expect(w.tasks.get("quay")).toBe(kept);
     } finally {
       cancel();
       w.db.close();
@@ -660,96 +663,6 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
         ]);
       }
     } finally {
-      w.db.close();
-    }
-  });
-
-  it("steps the word index while copies are kept without folding a page their stream has not read", async () => {
-    // The review of INF-16648: the record process's writer kept SQLite's own
-    // fold, which the copies' stream turns off only on the main connection,
-    // so an index step could fold pages the stream had yet to read, and the
-    // step after it began the log again (docs/devices.md, "One numbered stream").
-    const w = world();
-    const from = { path: "firstmate.db", connection: () => w.db };
-    let soon = () => {};
-    const logs = new StandbyLogs({ abs: () => w.path, readSoon: () => soon(), log: () => {} });
-    try {
-      let reports = 0;
-      const report = () => {
-        const id = `kept-${reports++}`;
-        seedTask(w.tasks, { id, title: `Archive ${id}`, status: "running" });
-        w.tasks.turns.recordReport(id, {
-          text: "Wrote the archive as quokka files",
-          summary: "Step done",
-        });
-      };
-      // The stream folds the log it finds at its start, off this thread. Once
-      // that fold ended and the next read moved past it, nothing here folds.
-      w.db.pragma("wal_checkpoint(TRUNCATE)");
-      report();
-      const startFolded = new Promise<void>((resolve) => {
-        soon = resolve;
-      });
-      expect(logs.read(from, null)).toBe(true);
-      let copy = w.db.serialize();
-      const read = () =>
-        logs.read(from, ({ pageSize, dbPages, pages }) => {
-          const next = Buffer.alloc(dbPages * pageSize);
-          copy.copy(next);
-          for (const [page, data] of pages) data.copy(next, (page - 1) * pageSize);
-          copy = next;
-          return true;
-        });
-      await startFolded;
-      expect(read()).toBe(true);
-      report();
-      expect(read()).toBe(true);
-
-      while (logOf(w.db).frames < LOG_FOLD_FRAMES) report();
-      // Each round of steps commits to a log past SQLite's own threshold, and
-      // the report after it is the write that would begin a folded log again.
-      for (let round = 0; round < 2; round++) {
-        const written = logOf(w.db).frames;
-        while (await w.reader.indexStep()) {}
-        expect(logOf(w.db)).toMatchObject({ folded: 0 });
-        expect(logOf(w.db).frames).toBeGreaterThan(written);
-        report();
-      }
-
-      expect(read()).toBe(true);
-      expect(copy.equals(w.db.serialize())).toBe(true);
-    } finally {
-      logs.giveBack();
-      w.db.close();
-    }
-  });
-
-  it("keeps a main process transaction that reads before it writes from failing beside the index's writer", () => {
-    // The lab run of the captain's choice: with the index written on the
-    // record process's connection, the main process's writes failed at once
-    // with "database is locked". A connection opened as the record process
-    // opens its writer commits between this transaction's read and write.
-    const w = world();
-    const writer = new Database(w.path, { fileMustExist: true, timeout: 0 });
-    try {
-      seedTask(w.tasks, { id: "probe", title: "Lab probe writes", status: "running" });
-      let writerCommitted = true;
-      const write = w.db.transaction(() => {
-        w.db.prepare("SELECT COUNT(*) AS n FROM tasks").get();
-        try {
-          writer
-            .prepare("INSERT OR IGNORE INTO task_search_queue (kind, ref) VALUES ('task', 'gone')")
-            .run();
-        } catch {
-          writerCommitted = false;
-        }
-        w.tasks.turns.recordReport("probe", { text: "Kept the wombat setting", summary: "Done" });
-      });
-      expect(write).not.toThrow();
-      expect(writerCommitted).toBe(false);
-      expect(w.tasks.get("probe")?.outcomeSummary).toBe("Done");
-    } finally {
-      writer.close();
       w.db.close();
     }
   });

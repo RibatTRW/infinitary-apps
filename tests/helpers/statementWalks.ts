@@ -23,7 +23,7 @@ export const BOUNDED_TABLES: Record<string, string> = {
   card_drafts:
     "rows only for open cards: its triggers delete a card's rows when the card is resolved or removed",
   task_search_queue:
-    "TaskSearchIndex.catchUp deletes each queued change it reads; only changes since the last catch-up stay, and every search catches up",
+    "TaskSearchIndex.prune deletes the changes the index took in once a second when more than 50 stand; only those and the ones not yet taken in stay",
   card_links:
     "CardLinks.create refuses past the allowance's open links (CARD_LINK_ALLOWANCE), CardLinkStore.open deletes expired rows and End link deletes its row",
 };

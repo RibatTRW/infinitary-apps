@@ -247,8 +247,8 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "a shorter start is answered as no direction, with words to read the directions for the whole d: id; the whole id always names it",
     },
   },
-  // INF-8383 part 1's text search: 16 words and 10 rows are the plan's; each index step's write holds
-  // the record's write lock, which the main process's writes wait on.
+  // INF-8383 part 1's text search: 16 words and 10 rows are the plan's; a search or a crewmate's start
+  // waits for the index step the record process is on.
   "src/core/storage/taskSearchIndex.ts": {
     TASK_SEARCH_STEP_MAX_CHARS: physical("the next step goes on where this one stopped"),
   },
