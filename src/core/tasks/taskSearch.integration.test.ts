@@ -566,10 +566,10 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     }
   });
 
-  // The freeze journey failed on this change: every commit of the index made
-  // the main process drop every task record it keeps, so the next read of the
-  // live tasks built them all again. A few new reports also wait for a search
-  // rather than start the record process.
+  // An index commit in the record's file would make the main process drop every
+  // task record it keeps and build them all again at the next read of the live
+  // tasks. A few new reports wait for a search rather than start the record
+  // process.
   it("keeps the main process's task records through a fill, a report and the search that finds its words", async () => {
     const w = world();
     const index = w.tasks.searchIndex;

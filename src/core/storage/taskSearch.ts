@@ -1,6 +1,7 @@
 import { foldForSearch } from "@shared/searchText";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
+import { noteTaskSearchDamage } from "./taskSearchFile";
 import {
   partWords,
   TASK_SEARCH_SOURCES,
@@ -114,12 +115,13 @@ let lastWordFailure: string | undefined;
 /**
  * A read of the word tier, or `fallback` when it fails: the search still
  * answers today's key, title and goal finds. A failure is logged once until
- * a different one comes.
+ * a different one comes, and a damaged index file is marked for the next start.
  */
-export function wordTier<T>(read: () => T, fallback: T): T {
+export function wordTier<T>(db: AppDatabase, read: () => T, fallback: T): T {
   try {
     return read();
   } catch (caught) {
+    noteTaskSearchDamage(db, caught);
     const line = `[tasks] the word search failed, so it answers title and goal finds alone: ${String(caught)}`;
     if (line !== lastWordFailure) console.warn(line);
     lastWordFailure = line;

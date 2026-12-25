@@ -292,6 +292,11 @@ const local = appPathsFor(".");
  */
 export const TASK_SEARCH_FILE = "task-search.db";
 
+/** The word index's file in a data folder, with what SQLite keeps beside it. */
+export function taskSearchFilesIn(userData: string): string[] {
+  return ["", "-wal", "-shm"].map((suffix) => join(userData, `${TASK_SEARCH_FILE}${suffix}`));
+}
+
 export function readableAppPath(path: string): boolean {
   const [top, ...rest] = path.split(sep);
   if (top === "work") return readableWorkPath(rest.join(sep));

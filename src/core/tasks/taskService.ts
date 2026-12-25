@@ -59,7 +59,7 @@ import {
   type TaskReferenceKind,
 } from "../storage/taskReferenceStore";
 import { TaskRepetitionStore } from "../storage/taskRepetitionStore";
-import { hasTaskSearchIndex, TaskSearchIndex } from "../storage/taskSearchIndex";
+import { openTaskSearchIndex, type TaskSearchIndex } from "../storage/taskSearchIndex";
 import {
   type ClosedTaskSearch,
   type ClosedTaskSearchInput,
@@ -369,7 +369,8 @@ export class TaskService {
   readonly projects: ProjectStore;
   /**
    * The record's word index (docs/task-record.md, "Searching the record by
-   * its words"), the one writer of it; absent on a record from before it.
+   * its words"), the one writer of it; absent on a record from before it and
+   * while its file cannot be opened.
    */
   readonly searchIndex: TaskSearchIndex | undefined;
   private readonly writer: TaskWriter;
@@ -392,7 +393,7 @@ export class TaskService {
     this.archive = new TaskArchive(this.writer, this);
     this.closes = new RecordCloses(this.writer, this);
     this.filings = new CrewFilings(this.writer, this);
-    this.searchIndex = hasTaskSearchIndex(options.db) ? new TaskSearchIndex(options.db) : undefined;
+    this.searchIndex = openTaskSearchIndex(options.db, { remake: true });
     // Boot: a turn a dead process left streaming is interrupted, not
     // resurrected; an open row keeps waiting. The starts then return a
     // dispatch claimed before its worktree existed to the ready query.
