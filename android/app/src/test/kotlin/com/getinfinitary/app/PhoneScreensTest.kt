@@ -1510,7 +1510,8 @@ class PhoneScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("task-${task["id"].text}").assertIsDisplayed()
         picture("tasks-search-$look")
         // INF-8383 part 2: a row found in earlier work says where the words matched.
-        until { compose.onAllNodesWithTag("group-earlier").fetchSemanticsNodes().isNotEmpty() }
+        // Its group lies past the list's end, where a lazy list composes nothing, and comes once the computer answers.
+        until { runCatching { compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("group-earlier")) }.isSuccess }
         val found = search["earlier"].list.first { it["match"]["in"].text == "report" }
         compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("task-${found["id"].text}"))
         compose.onNodeWithTag("task-match-${found["id"].text}", useUnmergedTree = true).assertIsDisplayed()
