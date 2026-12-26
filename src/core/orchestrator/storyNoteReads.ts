@@ -3,6 +3,7 @@ import { type Card, isStoryNote } from "@shared/cards";
 import { currentCheckStatus } from "@shared/checkSnapshot";
 import { currentChange, currentReceipt, mergingClose } from "../storage/changeProjection";
 import type { MergeAuthorization, TaskRecord } from "../storage/taskRecords";
+import { closeLineOf } from "../tasks/taskCloses";
 import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
@@ -154,11 +155,7 @@ export class StoryNoteReads {
     const key = `${record.id}:${record.closedAt}`;
     const known = this.closes.get(key);
     if (known) return known;
-    const event = this.host.options.tasks
-      .timeline(record.id)
-      .findLast(
-        (item) => item.data?.status === record.status && item.data?.reason === record.closedReason,
-      );
+    const event = closeLineOf(this.host.options.tasks.timeline(record.id), record);
     const sentence = event?.data?.closingSentence;
     const close = {
       ...(event?.actor ? { actor: event.actor } : {}),
