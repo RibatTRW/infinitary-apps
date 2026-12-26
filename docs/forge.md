@@ -2319,6 +2319,13 @@ The crewmate fetches it by that ref; a host that refuses the push tells nothing,
 The record keeps each published ref (`BatchRecord.practiced`), and a pass deletes it with a push once no told rebuild names it, a ref already gone counting as deleted, so a task that closes or is told again leaves none behind.
 A change whose own edits also clash with those of an earlier change in line still to be rebuilt is not told yet: it waits for that rebuild, so its crewmate rebuilds once, on a version that carries both.
 Own edits are what a version changed since the newest commit it shares with the branch work goes into, or since the batch or practice version it was rebuilt on (`OwnEdits`, `src/core/batches/ownEdits.ts`), and they clash where both changed the same lines, in a file batches do not write again ("A clash only in generated files").
+Practice reads every pair of whole versions it has not read yet for one clashing change,
+against the changes ahead of it or the earlier changes still to be rebuilt,
+in one git process (`versionsClashEach`,
+`merge-tree --stdin`),
+so a line where a steady share clashes starts git processes in proportion to the line;
+a pair git cannot read that way,
+a clash where batches regenerate and a change tried as its own difference from a merged base are each read alone.
 Their whole versions clashing is not enough (INF-17168): an old change that clashes with newer work on the default branch does so with every later change that carries that work, and one waiting on it would hold them all back.
 A change that settled a clash between the version it was rebuilt on and newer work edited those lines itself.
 Git marks a whole stretch of lines where an old change meets newer work, so an edit of another change's inside that stretch still reads as a clash and waits.
