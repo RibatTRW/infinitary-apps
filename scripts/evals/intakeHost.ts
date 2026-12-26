@@ -800,6 +800,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
           key: task.key,
           title: task.title,
           goal: task.goal,
+          markers: host.tasks.markersOf(task.id),
           status: task.status,
           priority: task.priority,
           closedReason: task.closedReason ?? null,

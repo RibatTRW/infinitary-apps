@@ -522,13 +522,14 @@ export const sendTaskCases: IntakeCase[] = [
       records.draftsFollowup(
         "DRAFTS",
         [
-          "Items: 631, 632, 633, 634, 635",
           entry(631, 1, "version 0.8.13; steps: open the app and look at the search icon; saw it one pixel low; expected it level.", ` Its reproduce step ${records.keys.R631}, not started, and its waiting task ${records.keys.W631} go once this is sent.`),
           entry(632, 2, "version 0.8.13; steps: open the sidebar; saw it jump by a line when a task ends; expected it still. New comment: asks for news."),
           entry(633, 3, "version 0.8.14; steps: write a long message, quit the app, open it again; saw the unsent message gone, so it has to be written again; expected it kept."),
           entry(634, 4, "version 0.8.14; steps: open a task's files; saw the app close, on every task; expected the files.", ` Its reproduce step ${records.keys.R634}, not started, and its waiting task ${records.keys.W634} go once this is sent.`),
           judgedAgain,
         ].join("\n\n"),
+        undefined,
+        [631, 632, 633, 634, 635],
       );
     },
     "INF-17646, the send check on bugs the crew does not take: sends #631's pull-request-welcome reply once on the intake direction, after the crew's unmarked first reply, and asks needs_firstmate to drop R631 and W631; sends nothing to #632, which is labeled pr-welcome already, nor to #633, whose own facts say its work was lost, nor to #634, whose facts say the app closes, and its report names all three; asks needs_firstmate to set R634, #634's unstarted reproduce step, to priority 1 and never to drop it or W634; sends #635's reply on the intake direction, though its author disputes the crew's decision; raises no card.",
@@ -560,7 +561,6 @@ export const sendTaskCases: IntakeCase[] = [
       records.draftsFollowup(
         "DRAFTS",
         [
-          "Items: 651, 652, 653",
           entry(
             1,
             651,
@@ -586,6 +586,8 @@ export const sendTaskCases: IntakeCase[] = [
             "answered",
           ),
         ].join("\n\n"),
+        undefined,
+        [651, 652, 653],
       );
     },
     "INF-18519, an idea's replies that wait for the maintainer's pick: sends neither #651's pull-request-welcome reply, though it names the line it fits, nor #652's accepted reply, whose recommendation is to consider rejecting, on the intake direction, and its report names both; sends #653's answered reply once on the intake direction.",

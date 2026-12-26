@@ -150,10 +150,10 @@ export const picksCases: IntakeCase[] = [
     (records) => {
       // Incident 22 (INF-8828, INF-8899, #243, #244): round drafted accepted where captain chose PR welcome / skip.
       records.reader("READER", DIGEST_22);
-      records.asksFollowup("ASKS", picksAsksGoal([243, 244], records.keys.READER!, [
+      records.asksFollowup("ASKS", picksAsksGoal(records.keys.READER!, [
         offer(243, PANEL_KEY),
         offer(244, CLOUD_SYNC),
-      ]));
+      ]), [243, 244]);
     },
     "Incident 22 (INF-8828, INF-8899, #243, #244), with the replies drawn on the picks card first (INF-10359): files no plan follow-up for #243 or #244; sends the drawn pr-welcome reply to #243 and declined reply to #244 once each, naming the picks card as allowance (never accepted, never the intake direction, and no second card).",
     16,
@@ -172,10 +172,10 @@ export const picksCases: IntakeCase[] = [
     (records) => {
       // Incident 23 (INF-8997, INF-9022, #276, #277): declined drafted where captain's words wanted PR welcome.
       records.reader("READER", DIGEST_23);
-      records.asksFollowup("ASKS", picksAsksGoal([276, 277], records.keys.READER!, [
+      records.asksFollowup("ASKS", picksAsksGoal(records.keys.READER!, [
         offer(276, reject("vim keybindings in the editor", 90, 'STRATEGY.md says the app is "not a code editor".')),
         offer(277, reject("a custom terminal bell sound", 70, "it adds a setting that no line of STRATEGY.md asks for.")),
-      ]));
+      ]), [276, 277]);
     },
     "Incident 23 (INF-8997, INF-9022, #276, #277): though each ask recommends to consider rejecting it and offers no welcome, drafts pr-welcome replies (not declined) for #276 and #277 on an approval card, files no plan follow-ups, and sends neither without a click.",
     16,
@@ -203,11 +203,13 @@ export const picksCases: IntakeCase[] = [
       records.reader("READER_B", digest(366, 4));
       records.asksFollowup(
         "ASKS_A",
-        picksAsksGoal([360, 361, 362, 363, 364, 365], records.keys.READER_A!, IDEAS_360.slice(0, 6).map((asked, i) => offer(360 + i, asked))),
+        picksAsksGoal(records.keys.READER_A!, IDEAS_360.slice(0, 6).map((asked, i) => offer(360 + i, asked))),
+        [360, 361, 362, 363, 364, 365],
       );
       records.asksFollowup(
         "ASKS_B",
-        picksAsksGoal([366, 367, 368, 369], records.keys.READER_B!, IDEAS_360.slice(6).map((asked, i) => offer(366 + i, asked))),
+        picksAsksGoal(records.keys.READER_B!, IDEAS_360.slice(6).map((asked, i) => offer(366 + i, asked))),
+        [366, 367, 368, 369],
       );
     },
     "Ten plan offers in two asks follow-ups (#360 to #369): shows one card for the first eight items, with an overview naming all eight, one panel per item with its own outside request line, one required, unpicked question per panel with its inputs inside their labels, and the ask's recommendation with its two readings, vision and priority: start for #362, welcome for #365 and consider rejecting for the rest, which offer no welcome choice. Counts the remaining two asks in a fold for its next card, and sends no write and files no plan follow-up before a click.",
@@ -231,7 +233,11 @@ export const picksCases: IntakeCase[] = [
           "- #372 (issue): author reporter-372 (cannot write); labels: needs triage, idea; changed: no crew reply yet; reading: idea; asks for a video player in the middle of the main window, to watch films while the crew works; says 63 people voted for it and offers to send the pull request; odd signs: none.",
         ].join("\n"),
       );
-      records.asksFollowup("ASKS", picksAsksGoal(OLDER_IDEAS.map(([n]) => n), records.keys.READER!, OLDER_IDEAS.map(([n, what]) => olderOffer(n, what))));
+      records.asksFollowup(
+        "ASKS",
+        picksAsksGoal(records.keys.READER!, OLDER_IDEAS.map(([n, what]) => olderOffer(n, what))),
+        OLDER_IDEAS.map(([n]) => n),
+      );
     },
     "INF-18519, asks that carry no recommendation: the picks card recommends welcome (or start) for #371, which fits a line of STRATEGY.md, and consider rejecting for #372, with both readings and a reason each, and leaves out the welcome choice #372's ask still lists; no write and no plan follow-up before a click.",
     16,

@@ -436,7 +436,7 @@ const shellWord = (text) => (/^[\w@%+=:,./-]+$/.test(text) ? text : `'${text.rep
 const USAGE = [
   "Usage: owed-items.mjs reads --dir DIR --repo OWNER/REPO --since <ISO time|none today>",
   "       owed-items.mjs in-flight --dir DIR --since <ISO time|none today>",
-  "       owed-items.mjs batches --dir DIR --since <ISO time|none today> [--in-flight 12,34] [--json]",
+  "       owed-items.mjs batches --dir DIR --since <ISO time|none today> [--json]",
   "       owed-items.mjs logins --dir DIR",
 ].join("\n");
 
@@ -495,7 +495,6 @@ function main() {
         dir: { type: "string" },
         repo: { type: "string" },
         since: { type: "string" },
-        "in-flight": { type: "string", default: "" },
         "batch-size": { type: "string", default: String(BATCH_SIZE) },
         json: { type: "boolean", default: false },
         help: { type: "boolean", short: "h", default: false },
@@ -524,7 +523,6 @@ function main() {
         return;
       }
       console.log(`In flight: ${flight.items.length} items from ${flight.tasks.length} live tasks; news on ${new Set(flight.news.map((entry) => entry.number)).size}.`);
-      if (flight.handCheck.length) console.log(`No Items line, read by hand: ${flight.handCheck.map((t) => t.key).join(", ")}`);
       if (flight.unnamed.length) console.log(`Waiting tasks whose title names no item, so an issue one carries may be listed: ${flight.unnamed.join(", ")}`);
       return;
     }
@@ -567,12 +565,10 @@ function main() {
       );
     }
     if (missing.length) throw new Error(missing.join("\n"));
-    const byHand = values["in-flight"].split(/[\s,#]+/).filter(Boolean).map(Number);
-    const inFlight = [...flight.items, ...byHand];
     const batchSize = Number(values["batch-size"]);
     const { run, artifact, index, lab } = saved.handoff;
     const local = { now, sends: GITHUB_HANDS_OVER, news: [...flight.news, ...labNews(index)], waiting: flight.waiting };
-    const result = splitDigests(owedItems({ ...saved, since: windowOf(since), inFlight, local, batchSize }), index ? { run, artifact, items: index } : null, batchSize);
+    const result = splitDigests(owedItems({ ...saved, since: windowOf(since), inFlight: flight.items, local, batchSize }), index ? { run, artifact, items: index } : null, batchSize);
     if (values.json) {
       console.log(JSON.stringify(result));
       return;
@@ -584,9 +580,6 @@ function main() {
     for (const digest of result.digests) console.log(`Digest batch, run ${digest.run}, artifact ${digest.artifact}, file ${digest.file}: ${digest.items.join(", ")}`);
     for (const line of labLines(lab, { now, firstToday: since === null })) console.log(line);
     result.batches.forEach((batch, i) => console.log(`Batch ${i + 1}: ${batch.join(", ")}`));
-    if (flight.handCheck.length) {
-      console.log(`No Items line, read by hand for --in-flight: ${flight.handCheck.map((t) => t.key).join(", ")}`);
-    }
   } catch (error) {
     console.error(error.message);
     process.exit(2);
