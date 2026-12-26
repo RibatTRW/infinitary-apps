@@ -47,7 +47,7 @@ import { resizeWindow } from "./layout";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { mockModelsJson } from "./mockModels";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
-import { regionShot } from "./pictures";
+import { windowShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { activityFrame, expandDock } from "./rails";
 import { untilWelcomed } from "./replacedPage";
@@ -381,7 +381,7 @@ test("a stop signal nobody asked for is followed by a new start, and the third i
       await expect(noticeOver(page).getByRole("alertdialog")).toContainText(
         m.commandNoticeWindowHeld(),
       );
-      await regionShot(page.locator("body"), test.info().outputPath("held-after-three-stops.png"));
+      await windowShot(page, test.info().outputPath("held-after-three-stops.png"));
       expect(manager.running(LABEL)).toBe(false);
       expect(manager.runs(LABEL)).toHaveLength(3);
 
