@@ -40,6 +40,20 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/taskMoves.computerUnavailable.test.ts",
     ],
   },
+  // What a move offers, refuses or waits for is read further off: the spent allowance's refusal
+  // and the hours, unfinished and rehearsal moves through the move harness, and what a move
+  // leaves behind through two placed computers (INF-17673).
+  {
+    owns: (path) => path === "src/core/orchestrator/computerMoveEligibility.ts",
+    readers: [
+      "src/core/orchestrator/computerMoveSpent.test.ts",
+      "src/core/orchestrator/taskMoves.hours.test.ts",
+      "src/core/orchestrator/taskMoves.rehearsal.test.ts",
+      "src/core/orchestrator/taskMoves.unfinished.test.ts",
+      "src/core/placed/placedStuckStop.test.ts",
+      "src/core/placed/placedWorkingCopies.moves.test.ts",
+    ],
+  },
   // These Settings owners sit an extra import behind the built-in panel registration.
   {
     owns: (path) =>
@@ -1622,10 +1636,11 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/axi/appToolSwitch.ts",
     readers: ["src/core/core.lineWait.test.ts"],
   },
-  // The card tool refuses an unknown Settings section by listing the ones this file names,
-  // three imports away through settingsPlaces.ts (INF-17177, merge batch #2794).
+  // The card tool refuses an unknown Settings section by listing the ones showActions.ts names,
+  // three imports away through settingsPlaces.ts, which writes that refusal (INF-17177, merge
+  // batch #2794).
   {
-    owns: (path) => path === "src/shared/showActions.ts",
+    owns: (path) => path === "src/shared/showActions.ts" || path === "src/shared/settingsPlaces.ts",
     readers: ["src/core/pi/cardTool.test.ts"],
   },
 ];

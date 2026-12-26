@@ -796,6 +796,23 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // INF-17464 changed the refusal computerMoveSpent.test.ts compares whole, passed its branch
+  // check without that test and failed it locally.
+  it("selects the tests that read what a move offers or waits for when eligibility changes", () => {
+    const readers = [
+      "src/core/orchestrator/computerMoveSpent.test.ts",
+      "src/core/orchestrator/taskMoves.hours.test.ts",
+      "src/core/orchestrator/taskMoves.rehearsal.test.ts",
+      "src/core/orchestrator/taskMoves.unfinished.test.ts",
+      "src/core/placed/placedStuckStop.test.ts",
+      "src/core/placed/placedWorkingCopies.moves.test.ts",
+    ];
+    const eligibility = "src/core/orchestrator/computerMoveEligibility.ts";
+    expect(directUnitReach([eligibility], readers, root)).toEqual(readers);
+    expect(selectLinuxReach([eligibility], root).run).toEqual(expect.arrayContaining(readers));
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
   // The Integrations settings split keeps the tab's existing readers selected for each owner.
   it("retains the Integrations settings readers when an extracted owner changes", () => {
     const read = directUnitReach(
@@ -1259,6 +1276,7 @@ describe("local direct unit reach", () => {
   it.each([
     { folder: "src/core/axi", name: "appToolSwitch.ts", broke: "src/core/core.lineWait.test.ts" },
     { folder: "src/shared", name: "showActions.ts", broke: "src/core/pi/cardTool.test.ts" },
+    { folder: "src/shared", name: "settingsPlaces.ts", broke: "src/core/pi/cardTool.test.ts" },
   ])("routes $name to $broke, which failed in the merge batch", ({ folder, name, broke }) => {
     const [file = ""] = inFolder(folder, name);
     expect(directUnitReach([file], [broke], root)).toEqual([broke]);
