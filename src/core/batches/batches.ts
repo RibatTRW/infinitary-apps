@@ -466,6 +466,7 @@ export class Batches {
       stillAt: (repo) => this.stillAt(repo),
       tellOpen: (repoId, change, reason) => this.rebuilds.tellRebuild(repoId, change, reason),
       onPracticed: (repoId) => this.options.checksRead?.(repoId),
+      turn: (repoId, work) => this.serial(repoId, "job", work),
     });
     this.stories = new BatchStories({ options, label: (repo, open) => this.label(repo, open) });
     this.merges = new BatchMerges({
@@ -509,8 +510,9 @@ export class Batches {
   ): StackDisposition {
     const repo = this.options.repos.get(repoId);
     if (!repo || !this.options.practice) return "recover";
-    const serialize = (job: () => Promise<void>) => this.serial(repoId, "job", job);
-    return this.practice.stackDisposition(repo, taskId, childHead, parentId, parentHead, serialize);
+    // It takes the project's turns itself, a short one at a time.
+    const start = (job: () => Promise<void>) => job();
+    return this.practice.stackDisposition(repo, taskId, childHead, parentId, parentHead, start);
   }
 
   /** The open batch's checks as last read at its version; undefined before the first reading. */
@@ -529,6 +531,9 @@ export class Batches {
   /** The waiting line's latest practice snapshot for `repoId`, when it still matches the record. */
   practiceSnapshot = (repoId: string): BatchPracticeSnapshot | undefined =>
     this.practice.snapshot(repoId, this.record(repoId));
+
+  /** The end of the tries under way on a project's tip, or now with none (`BatchPractice.run`). */
+  fitted = (repoId: string): Promise<void> => this.practice.settled(repoId);
 
   /** Keeps a pass's reading of the open batch's checks, and says so only when it changed. */
   private read(repoId: string, head: string, items: readonly CheckItem[]): void {
@@ -1060,11 +1065,12 @@ export class Batches {
     lap("combine");
     await this.rebuilds.reconcileExcluded(repo);
     lap("excluded");
-    await this.rebuilds.tryLine(repo);
+    // The tip tries each waiting change, on the open batch's version too, outside this turn.
+    if (this.options.practice)
+      void this.practice.run(repo).catch((caught: unknown) => this.turnFailed(repoId, caught));
+    else await this.rebuilds.tryLine(repo);
     this.clashesEnded(repoId);
     lap("line");
-    if (this.options.practice) await this.practice.run(repo);
-    lap("practice");
     await this.leftovers.look(repo);
     lap("leftovers");
   }
@@ -1497,13 +1503,24 @@ export class Batches {
     );
     const retry = join === "retry" ? record.open : undefined;
     const retryHead = retry ? ((await this.moved(forge, retry)) ?? retry.head) : undefined;
-    const result = await (this.options.combine ?? combineChanges)({
-      ...(await batchCombineInput(this.options, repo, record)),
-      changes,
-      ...(fixTasks.size ? { fixTasks } : {}),
-      at,
-      ...(retry && retryHead ? { excludeHeads: [retry.head, retryHead, ...held] } : {}),
-    });
+    const input = await batchCombineInput(this.options, repo, record);
+    // A new batch takes the waiting line as the tip already combined it.
+    const fromTip =
+      this.options.practice &&
+      join === "none" &&
+      !record.open &&
+      !fixTasks.size &&
+      !holdBack.length;
+    const result = fromTip
+      ? await this.practice.form(repo, input, changes, at)
+      : await (this.options.combine ?? combineChanges)({
+          ...input,
+          changes,
+          ...(fixTasks.size ? { fixTasks } : {}),
+          at,
+          ...(retry && retryHead ? { excludeHeads: [retry.head, retryHead, ...held] } : {}),
+        });
+    if (!result) return record;
     // Stop rule (INF-5323): a combine of a held batch that cannot carry a held member,
     // or a combine of a batch that is or was held that cannot carry a declared fix, pushes nothing,
     // holds the batch at its version, records the refusal and wakes once.

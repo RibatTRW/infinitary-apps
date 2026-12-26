@@ -9,10 +9,13 @@ import {
 import type { RepoView } from "@shared/repos";
 import { resolvedWorkBranch } from "@shared/workingBranch";
 import { gitFailure } from "../workspace/git";
-import { KeptAncestry } from "../workspace/projectTags";
 import type { BatchesOptions } from "./batches";
 import { recordedVersions } from "./branchVersions";
+import { clashPartner } from "./clashPartner";
 import {
+  BASE_REF,
+  type Combined,
+  type CombineInput,
   combine as combineChanges,
   deleteRef,
   fetchDefault,
@@ -27,6 +30,7 @@ import { readingApprovals } from "./heldAnswers";
 import {
   carried,
   declarationsOf,
+  mainTold,
   mergedWith as mergedVersion,
   practiceTold,
   rebuildStands,
@@ -35,43 +39,42 @@ import {
   toldPractice,
 } from "./line";
 import { freeOf, goesBehind, without } from "./lineBehind";
-import { OwnEdits, type OwnVersion, ownVersion } from "./ownEdits";
+import { OwnEdits } from "./ownEdits";
 import { tellStackMain } from "./rebuild";
 import { trialStands } from "./repairSet";
 import {
   type PracticeReads,
   practiceBatchKey,
-  practiceChangeKey,
-  practiceInputsKey,
   type StackDisposition,
   stackPracticeKey,
   stackStands,
 } from "./stackPractice";
-import { stackRefsStand, versionsClashEach } from "./stackReplay";
+import { stackRefsStand } from "./stackReplay";
+import {
+  keepTip,
+  keptTip,
+  membersOf,
+  movedOnto,
+  named,
+  reworded,
+  standingTip,
+  TIP_HEAD_REF,
+  type TipMember,
+  triedKey,
+  type Verdict,
+  type WaitingTip,
+} from "./tip";
 import { BATCH_WORDS } from "./words";
 
-/** Where a practice combine keeps the default branch it read and the version it wrote. */
-const PRACTICE_BASE_REF = "refs/infinitary/practice/base";
-const PRACTICE_HEAD_REF = "refs/infinitary/practice/head";
+/** Where a try beside the batch's own combine keeps what it fetches (`CombineInput.scratch`). */
+const PRACTICE_REFS = "refs/infinitary/practice/";
+const PRACTICE_BASE_REF = `${PRACTICE_REFS}base`;
 
 /**
- * How many clash answers `BatchPractice` keeps: about twice the reads one practice of a
- * 60-change line asks (each clashing change against the default branch, and against every earlier
- * clashing change and every change that fits, whole and by their own edits), so a pass that size
- * still finds the last pass's answers, while keys of about 300 bytes keep it near three megabytes.
+ * How long a batch that forms goes on trying changes its tip has not taken yet, before it forms
+ * with those it has: the batch goes on time, and whoever writes the project's record waits for it.
  */
-const CLASH_ANSWERS_KEPT = 10_752;
-
-/** Where `BatchPractice` keeps a whole-version clash answer: every part but the folder is fixed. */
-function clashKey(
-  repoDir: string,
-  ours: string,
-  theirs: string,
-  from: string | undefined,
-  regenerates: boolean,
-): string {
-  return JSON.stringify([repoDir, ours, theirs, from ?? null, regenerates]);
-}
+const FORMING_TRIES_MS = 30_000;
 
 /**
  * `waiting-base`: practice skipped it because of another change it is built on, named by
@@ -79,6 +82,8 @@ function clashKey(
  * combine, or left out until it is brought onto that change's version in line; for a pull
  * request stacked on a branch no change in the line or the open batch has, `ahead` names the
  * open task whose branch that is.
+ * `waiting-repair`: held back for an earlier rebuild, read only from a record an earlier version
+ * of the app saved.
  * `clashes`: it clashes on a held batch's early run, where practice tells no rebuild until
  * that run's commit becomes the batch's version.
  * `clashes-branch`: an outside pull request that clashes with the branch work goes into, which
@@ -110,6 +115,8 @@ export type BatchPracticeSnapshot = {
   }[];
 };
 
+type Entry = BatchPracticeSnapshot["entries"][number];
+
 export type PracticeOwner = {
   options: Pick<
     BatchesOptions,
@@ -136,29 +143,79 @@ export type PracticeOwner = {
   tellOpen: (repoId: string, change: BatchChange, reason: string) => void;
   /** Notify listeners when a project's waiting-line practice reading changed. */
   onPracticed?: (repoId: string) => void;
+  /**
+   * One short turn at a project's record, in line with its passes and writes; absent, nothing
+   * else writes it. No git and no host is read inside one.
+   */
+  turn?: <T>(repoId: string, work: () => Promise<T>) => Promise<T>;
+};
+
+/** What one look at the record says the tip is to hold and stand on. */
+type Plan = {
+  repo: RepoView;
+  record: BatchRecord;
+  open: NonNullable<BatchRecord["open"]> | undefined;
+  /** The early run of a stale held batch, on which nothing is told (`earlyRunOf`). */
+  trial: ReturnType<typeof earlyRunOf>;
+  /** The changes the tip stands on: the early run's, or the open batch's. */
+  onMembers: readonly BatchMember[];
+  /** Whether each of those is approved now: none is offered to a crewmate otherwise. */
+  onApproved: boolean;
+  /** What the tip stands on, as one string (`practiceBatchKey`). */
+  target: string;
+  /** Every change the next batches could take, approved or not. */
+  coming: readonly BatchChange[];
+  /** The approved ones, in the order a batch takes them, less each that waits for another. */
+  line: readonly BatchChange[];
+  waiting: ReadonlyMap<string, { change: BatchChange; key: string }>;
+  heldBack: BatchPracticeSnapshot["entries"];
+  closed: (taskId: string) => boolean;
+};
+
+/** What git said of the plan's target, read again only once the target or the run is new. */
+type Ground = {
+  target: string;
+  defaultBranch: string;
+  main: string;
+  onto: string;
+  /** Whether each branch a stacked change stands on is still where the record has it. */
+  refsCurrent: boolean;
+  /** The batches formed from the tip when it was read: a forming reads the branch anew. */
+  formed: number;
+};
+
+type State = {
+  /** The clone the tip's commits are in. */
+  path: string;
+  tip?: WaitingTip;
+  /** Moves whenever a change leaves the tip, so what was tried on it is tried again. */
+  epoch: number;
+  verdicts: Map<string, Verdict>;
+  /** What no change's own key names: the branch's version, the regenerate setting, the refs. */
+  setting?: string;
+  /** The tip as this clone last kept it (`keepTip`). */
+  kept?: WaitingTip;
+  /** How many times a batch formed from the tip. */
+  formed: number;
 };
 
 /**
- * A change rebuilt while it waits (docs/forge.md, "A change rebuilt while it
- * waits"): while approved changes wait in line, each pass practices the next
- * batch's combine at home - the same combine, onto the open batch's version
- * or the default branch, with the line in the order the next batch takes it,
- * less each change whose approval does not stand and each that waits for one -
- * and the combine itself pushes or checks nothing. Each change it leaves out
- * for a clash has its crewmate told once to rebuild it now: on the default
- * branch for a clash with it alone while no batch is open, on the open
- * batch's version while no waiting change fits, and otherwise on the practice
- * version carrying every waiting change that fits, ahead of it or behind,
- * since it goes behind them all once rebuilt (`carried`). The app publishes
- * that version only then, under a ref that is no branch
- * (`PRACTICE_REF_PREFIX`), and deletes it once no told rebuild names it.
+ * The waiting batch's tip (docs/forge.md, "The waiting batch's tip"): the open batch's version
+ * or the default branch with each approved waiting change that fits on top, each as its own
+ * commit. A change is tried once, on the tip as it is, by the batch's own combine, and git runs
+ * outside the project's turn: the tip takes it in a short one that reads its approval again.
+ * One that clashes has its crewmate told once to rebuild it (docs/forge.md, "A change rebuilt
+ * while it waits"): on the default branch for a clash with it alone while no batch is open, on
+ * the open batch's version while the tip holds nothing more, and otherwise on the tip, which the
+ * app publishes only then, under a ref that is no branch (`PRACTICE_REF_PREFIX`), and deletes
+ * once no told rebuild names it. A batch forms from the tip (`form`).
  */
 export class BatchPractice {
-  /**
-   * Cached only in memory: practice repeats after a restart, a changed batch input
-   * or a different carrier-ref reading, not for rebuild instructions it just sent.
-   */
-  private readonly practiced = new Map<string, string>();
+  private readonly states = new Map<string, State>();
+  private readonly runs = new Map<
+    string,
+    { repo: RepoView; again: boolean; done: Promise<void> }
+  >();
 
   private readonly stacks = new Map<
     string,
@@ -166,57 +223,6 @@ export class BatchPractice {
   >();
 
   private readonly snapshots = new Map<string, BatchPracticeSnapshot>();
-
-  /**
-   * Clash answers, of whole versions and of own edits, by folder, both versions, what each is
-   * read from and the regenerate setting, for this app run. All but the folder and the setting
-   * are commits, which never change, so a practice repeated for a moved
-   * default branch or a new approval asks git only about pairs it has not read; a failed read
-   * is kept nowhere, so the next pass reads it again.
-   */
-  private readonly clashes = new KeptAncestry(CLASH_ANSWERS_KEPT);
-
-  private async clash(
-    repoDir: string,
-    ours: string,
-    theirs: string,
-    from: string | undefined,
-    regenerates: boolean,
-  ): Promise<boolean> {
-    const key = clashKey(repoDir, ours, theirs, from, regenerates);
-    return this.kept(key, () => versionsClash(repoDir, ours, theirs, from, regenerates));
-  }
-
-  /**
-   * Reads every pair of whole versions `clash` has no answer for in one git process, so comparing
-   * a clashing change with each change ahead of it starts one process, not one per change: with a
-   * steady share of a long line clashing, those would grow with the line times that share.
-   */
-  private async readClashes(
-    repoDir: string,
-    pairs: readonly (readonly [ours: string, theirs: string])[],
-    regenerates: boolean,
-  ): Promise<void> {
-    const unread = new Map<string, readonly [string, string]>();
-    for (const [ours, theirs] of pairs) {
-      const key = clashKey(repoDir, ours, theirs, undefined, regenerates);
-      if (this.clashes.get(key) === undefined) unread.set(key, [ours, theirs]);
-    }
-    if (unread.size < 2) return;
-    const answers = await versionsClashEach(repoDir, [...unread.values()], regenerates);
-    [...unread.keys()].forEach((key, i) => {
-      const answer = answers[i];
-      if (answer !== undefined) this.clashes.keep(key, answer);
-    });
-  }
-
-  private async kept(key: string, read: () => Promise<boolean>): Promise<boolean> {
-    const known = this.clashes.get(key);
-    if (known !== undefined) return known;
-    const answer = await read();
-    this.clashes.keep(key, answer);
-    return answer;
-  }
 
   snapshot(repoId: string, record: BatchRecord): BatchPracticeSnapshot | undefined {
     const kept = this.snapshots.get(repoId);
@@ -363,430 +369,561 @@ export class BatchPractice {
       tellStackMain(this.host, repo.id, this.host.record(repo.id), change, reason, target);
   }
 
-  async run(repo: RepoView): Promise<void> {
-    await this.deleteUnnamed(repo);
-    // Each reading of the whole line gets a turn of its own, here and below: what is awaited
-    // between two may end no turn, as git's kept answers do, and both would hold the app at once.
-    await nextTurn();
+  /**
+   * Bring a project's tip up to its line and tell each clash. One runs at a time: asked again
+   * meanwhile, it looks once more before it ends, and both asks end with it.
+   */
+  run(repo: RepoView): Promise<void> {
+    const running = this.runs.get(repo.id);
+    if (running) {
+      running.repo = repo;
+      running.again = true;
+      return running.done;
+    }
+    const run = { repo, again: false, done: Promise.resolve() };
+    this.runs.set(repo.id, run);
+    run.done = (async () => {
+      try {
+        do {
+          run.again = false;
+          await this.fit(run.repo);
+        } while (run.again);
+      } finally {
+        this.runs.delete(repo.id);
+      }
+    })();
+    return run.done;
+  }
+
+  /** The end of the run under way for a project, or now with none. */
+  settled(repoId: string): Promise<void> {
+    return this.runs.get(repoId)?.done ?? Promise.resolve();
+  }
+
+  private turn<T>(repo: RepoView, work: () => T): Promise<T> {
+    const run = async () => work();
+    return this.host.turn ? this.host.turn(repo.id, run) : run();
+  }
+
+  private state(repo: RepoView): State {
+    const known = this.states.get(repo.id);
+    if (known?.path === repo.path) return known;
+    const state: State = { path: repo.path, epoch: 0, verdicts: new Map(), formed: 0 };
+    this.states.set(repo.id, state);
+    return state;
+  }
+
+  private merged = (taskId: string): string | undefined => this.host.options.merged?.(taskId);
+
+  /**
+   * What the record asks of the tip now, with every approval read in one go; undefined while
+   * nothing can be tried: a stale batch waits to be combined again, except on its early run's
+   * commit, and a held one is stood on only while each change it holds is approved, for the next
+   * batch and never for its repair (the pinned choice).
+   */
+  private plan(repo: RepoView): Plan | undefined {
     const record = this.host.record(repo.id);
     const open = record.open?.members.length ? record.open : undefined;
-    // A stale batch is waiting to recombine, except onto its early run's commit, which only
-    // counts what fits there and tells nothing until that commit is the batch's version. A held
-    // batch's verified snapshot is permitted for provisional next-batch practice (pinned
-    // choice), never for admission to the held repair.
     const trial = earlyRunOf(record);
-    if (!this.host.options.rebuild || (open?.stale && !trial)) return;
-    if (open?.hold && open.hold.head !== open.head) return;
+    if (!this.host.options.rebuild || (open?.stale && !trial)) return undefined;
+    if (open?.hold && open.hold.head !== open.head) return undefined;
     const closed = (taskId: string) =>
       open?.members.some((m) => m.taskId === taskId) || !this.host.options.live(taskId);
-    // The line as the next batch takes it once the open batch is done, without a declared fix,
-    // which is never practiced, whichever batch takes it, and without a clashing version whose
-    // rebuild stands, which goes in no batch.
+    // Without a declared fix, which is never tried here, whichever batch takes it.
     const coming = carried({ ...record, open: undefined }, "none", closed).filter(
       (change) => declarationsOf(record, change).length === 0,
     );
-    // No crewmate is handed work that is not approved, so a change whose approval does not stand
-    // now, such as one still being checked, is tried by no practice and holds up only what waits
-    // for it.
-    const reads = this.reads(repo);
-    const onMembers = trial?.members ?? open?.members ?? [];
-    const version = (c: Pick<BatchChange, "taskId" | "head">) => `${c.taskId} ${c.head}`;
-    // Read together, before the first wait: an approval is no part of `record`, so one lost
-    // meanwhile would read as if the line had been chosen without it.
-    const chosen = this.reading(() => {
-      if (open?.hold && !open.members.every(reads.approved)) return undefined;
-      const line = without(coming, (change) => !reads.approved(change), closed);
+    return this.reading(() => {
+      const approved = (change: BatchChange) =>
+        this.approved(repo, change.taskId, change.head) === true;
+      const onApproved = open?.members.every(approved) ?? true;
+      if (open?.hold && !onApproved) return undefined;
+      // A change whose approval does not stand now, such as one being read again, is tried by
+      // nobody and holds up only what waits for it.
+      const line = without(coming, (change) => !approved(change), closed);
       return {
+        repo,
+        record,
+        open,
+        trial,
+        onMembers: trial?.members ?? open?.members ?? [],
+        onApproved,
+        target: practiceBatchKey(record),
+        coming,
         line,
-        inputsRead: practiceInputsKey(record, reads),
-        changesRead: new Map(
-          [...onMembers, ...line].map((c) => [version(c), practiceChangeKey(record, c, reads)]),
+        waiting: new Map(
+          line.map((change) => [
+            change.taskId,
+            { change, key: triedKey(record, change, this.merged) },
+          ]),
         ),
+        heldBack: standing(record, closed).practice(line),
+        closed,
       };
     });
-    if (!chosen) return;
-    const { line, inputsRead, changesRead } = chosen;
-    const heldBack = standing(record, closed).practice(line);
-    // A stacked change waiting for one that is not approved has nothing to recover from.
-    const heldStacks = new Map<string, StackDisposition>(
-      coming
-        .filter((change) => change.admission?.parent && !line.includes(change))
+  }
+
+  /** One run: a try, a tell or a step of the tip at a time, until nothing is owed. */
+  private async fit(repo: RepoView): Promise<void> {
+    await this.deleteUnnamed(repo);
+    const edits = new Map<boolean, OwnEdits>();
+    // Not told in this run, though owed: the next run asks again.
+    const later = new Set<string>();
+    let ground: Ground | undefined;
+    let worked = false;
+    // Each reading of the whole line gets a turn of the event loop of its own, here and below.
+    await nextTurn();
+    let plan = this.plan(repo);
+    for (;;) {
+      if (!plan || !this.host.stillAt(repo)) return;
+      if (plan.line.length === 0) return this.empty(repo, plan);
+      const formed = this.state(repo).formed;
+      if (ground?.target !== plan.target || ground.formed !== formed)
+        ground = await this.ground(repo, plan, formed);
+      if (!ground) return;
+      const state = await this.stand(repo, plan, ground);
+      if (!state) {
+        plan = this.plan(repo);
+        continue;
+      }
+      const tip = state.tip as WaitingTip;
+      const next = plan.line.find((change) => this.untried(state, plan as Plan, ground, change));
+      if (next) {
+        worked = true;
+        plan = await this.try(repo, plan, ground, state, tip, next);
+      } else {
+        const owed = plan.trial
+          ? undefined
+          : plan.line.find((change) => {
+              const verdict = state.verdicts.get(change.taskId);
+              return (
+                verdict?.left?.clash &&
+                !verdict.answered &&
+                !later.has(change.taskId) &&
+                !this.keepsPlace(plan as Plan, verdict.left)
+              );
+            });
+        if (owed) {
+          worked = true;
+          const regenerates = plan.record.regenerated !== undefined;
+          const own = edits.get(regenerates) ?? new OwnEdits(repo.path, regenerates);
+          edits.set(regenerates, own);
+          const told = await this.answer(repo, plan, ground, state, tip, owed, own);
+          if (told === "later") later.add(owed.taskId);
+        } else if (await this.finish(repo, plan, ground, state, worked)) return;
+        await nextTurn();
+        plan = this.plan(repo);
+      }
+    }
+  }
+
+  /** Nothing approved waits: what is held back is all there is to show. */
+  private empty(repo: RepoView, plan: Plan): void {
+    const heldStacks = this.waitingStacks(plan);
+    if (heldStacks.size && !plan.trial)
+      this.stacks.set(repo.id, { key: this.key(repo, plan.record), outcomes: heldStacks });
+    if (plan.heldBack.length) this.keep(repo.id, snapshotOf(plan, plan.heldBack));
+    else if (this.snapshots.delete(repo.id)) this.host.onPracticed?.(repo.id);
+  }
+
+  /** A stacked change waiting for one that is not approved has nothing to recover from. */
+  private waitingStacks(plan: Plan): Map<string, StackDisposition> {
+    return new Map(
+      plan.coming
+        .filter((change) => change.admission?.parent && !plan.waiting.has(change.taskId))
         .map((change) => [change.taskId, "wait"]),
     );
-    if (line.length === 0) {
-      if (heldStacks.size && !trial)
-        this.stacks.set(repo.id, { key: this.key(repo, record), outcomes: heldStacks });
-      if (heldBack.length === 0) {
-        if (this.snapshots.delete(repo.id)) this.host.onPracticed?.(repo.id);
-      } else this.keep(repo.id, snapshotOf(open, trial, heldBack));
-      return;
-    }
-    // The line's own writes wait for this practice, but its tasks keep moving while git runs
-    // here: an approval ends or is read again, a base merges. The practice goes on, and each
-    // change is told only while it and all it carries stand.
-    const batchRead = practiceBatchKey(record);
-    const batchStands = () =>
-      this.host.stillAt(repo) && practiceBatchKey(this.host.record(repo.id)) === batchRead;
-    const changesStand = (changes: readonly BatchChange[]) => {
-      const now = this.host.record(repo.id);
-      return changes.every((c) => practiceChangeKey(now, c, reads) === changesRead.get(version(c)));
-    };
+  }
+
+  /** Undefined when this clone misses the open batch's version: nothing to stand on. */
+  private async ground(repo: RepoView, plan: Plan, formed: number): Promise<Ground | undefined> {
     const forge = this.host.options.forgeFor(repo);
     const defaultBranch = await resolvedWorkBranch(repo.workingBranch, () => forge.defaultBranch());
-    const remote = repo.origin ? { remote: repo.origin } : {};
     const main = await fetchDefault({
       repoDir: repo.path,
       defaultBranch,
       ref: PRACTICE_BASE_REF,
-      ...remote,
+      ...(repo.origin ? { remote: repo.origin } : {}),
     });
-    const onto = trial?.head ?? open?.head ?? main;
-    // The open batch's version may be missing from this clone, as tryLine finds: nothing to practice on.
-    if (!(await readable(repo.path, onto))) return;
-    const stacksStand = (carries: readonly BatchMember[]) =>
-      !carries.some((c) => c.appliedParent) ||
-      (!!this.host.approved && this.stacksStand(repo, carries));
-    const refs = [...(open?.members ?? []), ...line];
+    const onto = plan.trial?.head ?? plan.open?.head ?? main;
+    if (!(await readable(repo.path, onto))) return undefined;
+    // A force-push outside the app changes no task row; a pass reads it here, not the idle sweep.
+    const refs = [...(plan.open?.members ?? []), ...plan.line];
     const lastStack = refs.findLastIndex(
       (c) =>
         c.admission?.parent &&
         refs.some((p) => p.taskId === c.after && p.head !== c.admission?.base),
     );
-    // A force-push outside the app changes no task row; the normal batch pass refreshes this input, not the idle sweep.
     const refsCurrent =
       lastStack < 0 ||
       (await stackRefsStand(repo.path, repo.origin ?? "origin", refs.slice(0, lastStack + 1)));
-    const regenerates = record.regenerated !== undefined;
-    const practicedKey = (stackKey: string) =>
-      JSON.stringify([main, onto, stackKey, refsCurrent, regenerates]);
-    if (this.practiced.get(repo.id) === practicedKey(this.key(repo, record))) return;
-    const inOpen = (taskId: string) =>
-      open?.members.find((member) => member.taskId === taskId)?.head;
-    const { merged } = this.host.options;
-    const mergedWith = (taskId: string) => inOpen(taskId) ?? mergedVersion(record, taskId, merged);
-    const result = await (this.host.options.combine ?? combineChanges)({
+    return { target: plan.target, defaultBranch, main, onto, refsCurrent, formed };
+  }
+
+  /**
+   * The project's state with its tip standing on `ground` and holding only what still stands.
+   * Undefined when the tip moved while git was asked: a batch forms from it in the project's own
+   * turn, beside a run outside one, and what the later of the two wrote is what stands.
+   */
+  private async stand(repo: RepoView, plan: Plan, ground: Ground): Promise<State | undefined> {
+    const state = this.state(repo);
+    const at = this.host.options.now();
+    const { tip: read, formed } = state;
+    const tip = read ?? (await keptTip(repo.path));
+    const known = tip && (await movedOnto(repo.path, tip, ground.onto, at));
+    const moved = known ?? { onto: ground.onto, members: [] };
+    const stood = standingTip(
+      moved,
+      plan.waiting,
+      (members) =>
+        ground.refsCurrent &&
+        !!this.host.approved &&
+        this.stacksStand(repo, [...plan.onMembers, ...members]),
+    );
+    const next = await reworded(repo.path, stood, plan.waiting, at);
+    if (state.tip !== read || state.formed !== formed) return undefined;
+    const setting = JSON.stringify([ground.refsCurrent, plan.record.regenerated !== undefined]);
+    if (!known || stood !== moved || state.setting !== setting) state.epoch += 1;
+    state.setting = setting;
+    state.tip = next;
+    state.kept ??= tip;
+    return state;
+  }
+
+  /** What a verdict on `change` rests on beside the change itself (`Verdict.on`). */
+  private restsOn(
+    state: State,
+    plan: Plan,
+    ground: Ground,
+    change: BatchChange,
+    clash: boolean,
+  ): string {
+    if (clash) return String(state.epoch);
+    const owners = [...(plan.open?.members ?? []), ...plan.record.line];
+    const parent = goesBehind(change, owners);
+    const on = parent && state.tip?.members.find(({ member }) => member.taskId === parent);
+    const base = change.after && owners.find((entry) => entry.taskId === change.after);
+    return JSON.stringify([
+      ...[state.epoch, ground.onto, ground.main, on ? on.member.head : null],
+      change.admission?.parent && base
+        ? this.host.options.stackReplay?.(plan.repo, change, base)
+        : null,
+    ]);
+  }
+
+  /** Whether `change` is owed a try on the tip as it is. */
+  private untried(
+    state: State,
+    plan: Plan,
+    ground: Ground | undefined,
+    change: BatchChange,
+  ): boolean {
+    if (!ground || state.tip?.members.some(({ member }) => member.taskId === change.taskId))
+      return false;
+    if (!change.admission?.parent && this.toldStands(state, plan, change)) return false;
+    return !this.verdictOf(state, plan, ground, change);
+  }
+
+  private verdictOf(
+    state: State,
+    plan: Plan,
+    ground: Ground,
+    change: BatchChange,
+  ): Verdict | undefined {
+    const verdict = state.verdicts.get(change.taskId);
+    if (!verdict || verdict.key !== plan.waiting.get(change.taskId)?.key) return undefined;
+    const on = this.restsOn(state, plan, ground, change, verdict.left?.clash === true);
+    return verdict.on === on ? verdict : undefined;
+  }
+
+  /**
+   * Whether the crewmate of `change` was told at this version and what it was told still stands:
+   * it is tried again only at a new version, or once the change it clashes with leaves. One told
+   * to come up to date with the default branch clashes with no change, so that branch moving is
+   * what may answer it.
+   */
+  private toldStands(state: State, plan: Plan, change: BatchChange): boolean {
+    const { record } = plan;
+    if (rebuildStands(record, change)) return true;
+    if (mainTold(record, change)) return false;
+    return (
+      rebuildTold(record, change) || practiceTold(record, change, this.stillComing(state, plan))
+    );
+  }
+
+  /**
+   * The changes a told rebuild may still find ahead of it: each on the tip, and each other that
+   * waits for its approval or its try rather than for a rebuild of its own.
+   */
+  private stillComing(state: State, plan: Plan): BatchChange[] {
+    const on = new Set(state.tip?.members.map(({ member }) => member.taskId));
+    return plan.coming.filter(
+      (change) =>
+        on.has(change.taskId) ||
+        (!state.verdicts.get(change.taskId)?.left?.clash &&
+          !plan.record.rebuilds?.some(
+            (told) => told.taskId === change.taskId && told.head === change.head,
+          )),
+    );
+  }
+
+  /**
+   * A stacked change and a part built on another's version keep their own place until what they
+   * build on merged: then each is a change of its own (INF-6854).
+   */
+  private keepsPlace(plan: Plan, left: Combined["leftOut"][number]): boolean {
+    const { change } = left;
+    if (left.stackFrom) return false;
+    return change.after
+      ? !this.baseMerged(plan, change.after)
+      : change.base !== undefined && !left.stackLanded;
+  }
+
+  private baseMerged(plan: Plan, taskId: string): boolean {
+    return (
+      !plan.open?.members.some((member) => member.taskId === taskId) &&
+      this.merged(taskId) !== undefined
+    );
+  }
+
+  private combineInput(
+    repo: RepoView,
+    plan: Plan,
+    ground: Ground,
+  ): Omit<CombineInput, "changes" | "tip"> {
+    const { options } = this.host;
+    const { record, open } = plan;
+    const mergedWith = (taskId: string) =>
+      open?.members.find((member) => member.taskId === taskId)?.head ??
+      mergedVersion(record, taskId, options.merged);
+    return {
       repoDir: repo.path,
-      defaultBranch,
-      ...remote,
-      changes: line,
-      priorMembers: onMembers,
-      defaultTip: main,
-      stackReplay: (child, parent) => this.host.options.stackReplay?.(repo, child, parent),
-      at: this.host.options.now(),
-      onto,
+      defaultBranch: ground.defaultBranch,
+      ...(repo.origin ? { remote: repo.origin } : {}),
+      priorMembers: plan.onMembers,
+      defaultTip: ground.main,
+      stackReplay: (child, parent) => options.stackReplay?.(repo, child, parent),
+      at: options.now(),
+      onto: ground.onto,
       ...(record.ways ? { mergeCommits: record.ways.merge } : {}),
-      ...(regenerates ? { regenerates } : {}),
-      keep: PRACTICE_HEAD_REF,
+      ...(record.regenerated !== undefined ? { regenerates: true } : {}),
+      keep: TIP_HEAD_REF,
+      scratch: PRACTICE_REFS,
       merged: mergedWith,
       versions: recordedVersions(record),
-      ...(this.host.options.unmergedBase ? { unmergedBase: this.host.options.unmergedBase } : {}),
-      ...(this.host.options.mergedBase ? { mergedBase: this.host.options.mergedBase } : {}),
-      ...(this.host.options.parentVersions
-        ? { parentVersions: this.host.options.parentVersions }
-        : {}),
+      ...(options.unmergedBase ? { unmergedBase: options.unmergedBase } : {}),
+      ...(options.mergedBase ? { mergedBase: options.mergedBase } : {}),
+      ...(options.parentVersions ? { parentVersions: options.parentVersions } : {}),
       mergedWith,
+    };
+  }
+
+  /**
+   * One change tried on the tip outside the project's turn, and its answer taken in one: only
+   * while the change and every one on the tip stand as they were tried, on the same tip. Anything
+   * else leaves the answer unread, and the next step tries on what is there then. Answers the
+   * plan read in that turn.
+   */
+  private async try(
+    repo: RepoView,
+    plan: Plan,
+    ground: Ground,
+    state: State,
+    tip: WaitingTip,
+    change: BatchChange,
+  ): Promise<Plan | undefined> {
+    const key = plan.waiting.get(change.taskId)?.key as string;
+    const result = await (this.host.options.combine ?? combineChanges)({
+      ...this.combineInput(repo, plan, ground),
+      tip: membersOf(tip),
+      changes: [change],
     });
-    if (!batchStands() || !stacksStand(onMembers)) return;
-    const outcomes = new Map(heldStacks);
-    for (const c of line) {
-      if (!c.admission?.parent) continue;
-      outcomes.set(
-        c.taskId,
-        result.members.some((m) => m.taskId === c.taskId && m.appliedParent)
-          ? "carry"
-          : refsCurrent && result.waiting?.some((w) => w.taskId === c.taskId)
-            ? "wait"
-            : "recover",
-      );
-    }
-    const baseMerged = (taskId: string) => !inOpen(taskId) && merged?.(taskId) !== undefined;
-    // Where a stacked change's branch may belong to another change: the open batch and the line
-    // (INF-15989).
-    const owners = [...(open?.members ?? []), ...record.line];
-    // A stacked change skipped because the batch so far does not hold its branch waits for the
-    // change whose branch that is, or, with no such change in the line or the open batch, for the
-    // open task whose branch it is, such as one not approved yet (INF-15998).
-    const stackedBehind = (change: BatchChange) =>
-      goesBehind(change, owners) ??
-      (change.base === undefined ? undefined : this.host.options.branchTask?.(repo, change.base));
-    const openMembers = (open?.members ?? []).map(({ taskId, head, title }) => ({
-      taskId,
-      head,
-      title,
-    }));
-    // The changes still to be rebuilt ahead of each one, in line order, and what each was built on.
-    type Clashing = { change: BatchChange; carried: string | undefined };
-    const clashing: Clashing[] = [];
-    const ownVersions = new Map<BatchChange, OwnVersion>();
-    const own = async ({ change, carried }: Clashing) => {
-      const known = ownVersions.get(change);
-      if (known) return known;
-      const read = await ownVersion(repo.path, main, change.head, carried);
-      ownVersions.set(change, read);
-      return read;
+    const left = result.leftOut[0];
+    // The combine leaves an outside pull request out with the same reason when it clashes with
+    // the open batch it was tried on, so the branch itself is asked.
+    const clashesBranch =
+      change.fork !== undefined &&
+      left?.reason === LEFT_OUT_WORDS.conflict &&
+      (await versionsClash(repo.path, ground.main, change.head));
+    await nextTurn();
+    return this.turn(repo, () => {
+      const now = this.stands(repo, plan, state, tip, [change]);
+      if (!now?.stands) return now?.plan;
+      const joined = result.members[tip.members.length];
+      if (joined) {
+        state.tip = { onto: tip.onto, members: [...tip.members, { key, member: joined }] };
+        state.verdicts.delete(change.taskId);
+      } else {
+        const clash = left?.clash === true;
+        state.verdicts.set(change.taskId, {
+          key,
+          on: this.restsOn(state, now.plan, ground, change, clash),
+          ...(left ? { left } : {}),
+          ...(clashesBranch ? { clashesBranch: true } : {}),
+        });
+        if (left?.stackMain && !plan.trial)
+          this.tellStackMain(repo, change, left.reason, left.stackMain);
+      }
+      this.show(repo, now.plan, ground, state);
+      return now.plan;
+    });
+  }
+
+  /**
+   * The record read again before anything is written: whether the batch, the tip, each change on
+   * it and each of `changes` stand as `plan` had them. Undefined once nothing can be tried.
+   */
+  private stands(
+    repo: RepoView,
+    plan: Plan,
+    state: State,
+    tip: WaitingTip,
+    changes: readonly BatchChange[],
+  ): { plan: Plan; stands: boolean } | undefined {
+    if (!this.host.stillAt(repo)) return undefined;
+    const now = this.plan(repo);
+    if (!now) return undefined;
+    const same = ({ taskId }: Pick<BatchChange, "taskId">) =>
+      now.waiting.get(taskId)?.key === plan.waiting.get(taskId)?.key;
+    return {
+      plan: now,
+      stands:
+        now.target === plan.target &&
+        state.tip === tip &&
+        changes.every(same) &&
+        tip.members.every(({ member }) => same(member)) &&
+        this.stacksStand(repo, [...now.onMembers, ...membersOf(tip)]),
     };
-    const ownEdits = new OwnEdits(repo.path, regenerates);
-    const ownEditsClash = async (one: Clashing, other: Clashing) => {
-      const [first, second] = [await own(one), await own(other)];
-      const key = JSON.stringify(["own-edits", repo.path, first, second, regenerates]);
-      return this.kept(key, () => ownEdits.clash(first, second));
+  }
+
+  /**
+   * Have a clashing change's crewmate told to rebuild it on the tip as it is. `later` when the
+   * record moved meanwhile, so this run's next look, or the next run, decides again.
+   */
+  private async answer(
+    repo: RepoView,
+    plan: Plan,
+    ground: Ground,
+    state: State,
+    tip: WaitingTip,
+    change: BatchChange,
+    edits: OwnEdits,
+  ): Promise<"done" | "later"> {
+    const verdict = state.verdicts.get(change.taskId) as Verdict;
+    const left = verdict.left as Combined["leftOut"][number];
+    const { open, record } = plan;
+    const settle = (answered: Verdict["answered"]) => {
+      if (state.verdicts.get(change.taskId) === verdict)
+        state.verdicts.set(change.taskId, { ...verdict, answered });
+      this.show(repo, plan, ground, state);
+      return "done" as const;
     };
-    // Whether two changes edit the same lines themselves. Their whole versions clashing says less:
-    // one that clashes with newer work on the default branch does so with every change built on
-    // that newer work.
-    const editsClash = async (one: Clashing, other: Clashing, from: string | undefined) =>
-      (await this.clash(repo.path, one.change.head, other.change.head, from, regenerates)) &&
-      (await ownEditsClash(one, other));
-    const snapshotEntries: BatchPracticeSnapshot["entries"] = [...heldBack];
-    const waitsBase = (change: BatchChange, ahead: string) =>
-      snapshotEntries.push({
-        taskId: change.taskId,
+    if (
+      rebuildTold(record, change) ||
+      rebuildStands(record, change) ||
+      practiceTold(record, change, this.stillComing(state, plan))
+    )
+      return settle("told");
+    const regenerates = record.regenerated !== undefined;
+    // Tried as the combine carries it: a part whose base merged, as its own difference from it.
+    const from =
+      left.stackFrom ??
+      (change.after
+        ? await mergedBaseIn(repo.path, change.head, this.merged(change.after))
+        : undefined);
+    // The combine marks a change built on a version no pass offered it.
+    const { onBatch } = left.change;
+    // The version told is a commit of the tip, so it carries the changes up to the first that
+    // would wait for this one.
+    const free = freeOf(plan.line, change, plan.closed);
+    const on = membersOf(tip);
+    const bound = on.findIndex((m) => !free.some((one) => one.taskId === m.taskId));
+    const fitting = bound < 0 ? on : on.slice(0, bound);
+    const mainClash =
+      !left.stackFrom &&
+      !open &&
+      !onBatch &&
+      (await versionsClash(repo.path, ground.main, change.head, from, regenerates));
+    const partner =
+      fitting.find((member) => member.taskId === left.ahead) ??
+      (await clashPartner({
+        repoDir: repo.path,
         head: change.head,
-        state: "waiting-base",
-        ahead,
+        from,
+        carried: left.stackFrom ?? onBatch?.head ?? from,
+        holds: onBatch?.members ?? [],
+        chain: [...plan.onMembers, ...fitting],
+        root: open?.base ?? ground.main,
+        main: ground.main,
+        regenerates,
+        edits,
+      }));
+    // A change that clashes with the default branch and with no change that fits, with no batch to
+    // build on, is brought up to date with that branch: it needs no version carrying others.
+    const mainOnly = mainClash && !partner;
+    const ahead = mainOnly ? [] : fitting;
+    const carries = [...(open?.members ?? []), ...ahead];
+    const members = carries.map(({ taskId, head }) => ({ taskId, head }));
+    const target = ahead.at(-1)?.commit ?? ground.onto;
+    const reason = this.reasonFor(plan, left, { mainOnly, ahead, partner, target });
+    const stands = () => {
+      const now = this.stands(repo, plan, state, tip, [change]);
+      return now?.stands === true && now.plan.onApproved;
+    };
+    if (open && !open.hold && target === open.head) {
+      await nextTurn();
+      return this.turn(repo, () => {
+        if (!stands()) return "later";
+        this.host.tellOpen(
+          repo.id,
+          change,
+          left.holdsVersion ? left.reason : LEFT_OUT_WORDS.clashesBatch,
+        );
+        return settle("told");
       });
-    for (const change of line) {
-      if (!batchStands()) return;
-      if (result.members.some((m) => m.taskId === change.taskId && m.head === change.head)) {
-        snapshotEntries.push({ taskId: change.taskId, head: change.head, state: "fits" });
-        continue;
-      }
-      if (result.waiting?.some((w) => w.taskId === change.taskId && w.head === change.head)) {
-        if (change.after) waitsBase(change, change.after);
-        continue;
-      }
-      const left = result.leftOut.find((entry) => entry.change.taskId === change.taskId);
-      if (left?.stackMain && !trial && changesStand([change]))
-        this.tellStackMain(repo, change, left.reason, left.stackMain);
-      if (!left?.clash) {
-        if (left?.reason === LEFT_OUT_WORDS.moved) {
-          snapshotEntries.push({ taskId: change.taskId, head: change.head, state: "moved" });
-          continue;
-        }
-        // The combine leaves an outside pull request out with the same reason when it clashes
-        // with the open batch it was tried on, so the branch itself is asked.
-        if (
-          change.fork !== undefined &&
-          left?.reason === LEFT_OUT_WORDS.conflict &&
-          (await this.clash(repo.path, main, change.head, undefined, false))
-        ) {
-          snapshotEntries.push({
-            taskId: change.taskId,
-            head: change.head,
-            state: "clashes-branch",
-          });
-          continue;
-        }
-        const behind = left?.stacked
-          ? stackedBehind(change)
-          : left?.behind
-            ? goesBehind(change, owners)
-            : undefined;
-        if (behind !== undefined && !baseMerged(behind)) waitsBase(change, behind);
-        continue;
-      }
-      // A stacked change and a part built on another's version keep their own place until
-      // what they build on merged: then each is a change of its own (INF-6854), so a stacked
-      // pull request is not left untried until a batch forms.
-      if (
-        !left.stackFrom &&
-        (change.after ? !baseMerged(change.after) : change.base && !left.stackLanded)
-      ) {
-        const behind = goesBehind(change, owners);
-        if (behind !== undefined) waitsBase(change, behind);
-        continue;
-      }
-      // The rebuild owner alone can supply a usable target for an intervening clash.
-      if (left.stackFrom) outcomes.set(change.taskId, "wait");
-      // Tried as the combine carries it: a part whose base merged, as its own difference from it.
-      const from =
-        left.stackFrom ??
-        (change.after
-          ? await mergedBaseIn(repo.path, change.head, merged?.(change.after))
-          : undefined);
-      // The combine marks a change built on a version no pass offered it.
-      const { onBatch } = left.change;
-      const entry = { change, carried: left.stackFrom ?? onBatch?.head ?? from };
-      const earlier = [...clashing];
-      clashing.push(entry);
-      const rebuilding = () =>
-        snapshotEntries.push({
-          taskId: change.taskId,
-          head: change.head,
-          state: "rebuilding",
-          ...(left.ahead ? { ahead: left.ahead } : {}),
-        });
-      const current = this.host.record(repo.id);
-      if (rebuildTold(current, change) || rebuildStands(current, change)) {
-        rebuilding();
-        continue;
-      }
-      const mainClash =
-        !left.stackFrom &&
-        !open &&
-        !onBatch &&
-        (await this.clash(repo.path, main, change.head, from, regenerates));
-      // A kept instruction stands while each change it settles a clash with is merged, in the open
-      // batch or still fits in line: the batch ahead merging is no reason to tell the crewmate
-      // again, nor is one of them waiting there for its approval to be read.
-      const stillWaiting = mainClash
-        ? coming
-        : [...result.members, ...coming.filter((entry) => !line.includes(entry))];
-      if (practiceTold(current, change, stillWaiting)) {
-        if (left.stackFrom) outcomes.set(change.taskId, "rebuild");
-        rebuilding();
-        continue;
-      }
-      // The version told is a commit of the practice, so it carries the changes up to the first
-      // that would wait for this one.
-      const free = freeOf(line, change, closed);
-      const bound = result.members.findIndex((m) => !free.some((one) => one.taskId === m.taskId));
-      const fitting = bound < 0 ? result.members : result.members.slice(0, bound);
-      const settles: string[] = [];
-      const compared = trial ? [] : [...(open?.members ?? []), ...fitting];
-      if (from === undefined)
-        await this.readClashes(
-          repo.path,
-          compared.map((member) => [member.head, change.head]),
-          regenerates,
-        );
-      for (const member of compared)
-        if (await editsClash({ change: member, carried: member.onBatch?.head }, entry, from))
-          settles.push(member.taskId);
-      // A change that clashes with the default branch and with no change that fits, with no batch
-      // to build on, is brought up to date with that branch: it needs no version carrying others.
-      const mainOnly = mainClash && settles.length === 0;
-      const ahead = mainOnly ? [] : fitting;
-      const carries = [
-        ...openMembers,
-        ...ahead.map(({ taskId, head, title }) => ({ taskId, head, title })),
-      ];
-      const members = carries.map(({ taskId, head }) => ({ taskId, head }));
-      // A change whose own edits also clash with those of an earlier one still to be rebuilt waits
-      // for that rebuild, so its crewmate rebuilds once, on a version that carries both.
-      let waitsOnEarlier: BatchChange | undefined;
-      const rebuildingAhead = mainOnly ? [] : earlier;
-      if (from === undefined)
-        await this.readClashes(
-          repo.path,
-          rebuildingAhead.map(({ change: one }) => [one.head, change.head]),
-          regenerates,
-        );
-      for (const before of rebuildingAhead)
-        if (await editsClash(before, entry, from)) {
-          waitsOnEarlier = before.change;
-          break;
-        }
-      if (waitsOnEarlier) {
-        snapshotEntries.push({
-          taskId: change.taskId,
-          head: change.head,
-          state: "waiting-repair",
-          ahead: waitsOnEarlier.taskId,
-        });
-        continue;
-      }
-      if (trial) {
-        snapshotEntries.push({
-          taskId: change.taskId,
-          head: change.head,
-          state: "clashes",
-          ...(left.ahead ? { ahead: left.ahead } : {}),
-        });
-        continue;
-      }
-      // Read again after every wait, before publishing or waking: this change and every change it
-      // carries, each at its version and approved. One that moved holds back only the changes that
-      // carry it, and the next pass reads those again.
-      const carriedMembers = [...(open?.members ?? []), ...ahead];
-      const stands = () =>
-        this.reading(
-          () =>
-            batchStands() &&
-            changesStand([change, ...carriedMembers]) &&
-            carriedMembers.every(reads.approved) &&
-            stacksStand(carriedMembers),
-        );
+    }
+    let branch = ground.defaultBranch;
+    if (members.length) {
+      branch = `${PRACTICE_REF_PREFIX}${randomBytes(4).toString("hex")}`;
       await nextTurn();
-      // It clashes though it cannot be told yet, so it keeps its reading: the next pass, which
-      // follows any such move, tells it on a version without what moved.
-      if (!stands()) {
-        rebuilding();
-        continue;
-      }
-      const on = ahead.at(-1)?.commit ?? onto;
-      if (open && !open.hold && on === open.head) {
-        const reason = left.holdsVersion ? left.reason : LEFT_OUT_WORDS.clashesBatch;
-        this.host.tellOpen(repo.id, change, reason);
-        if (left.stackFrom) outcomes.set(change.taskId, "rebuild");
-        rebuilding();
-        continue;
-      }
-      let reason = mainOnly ? LEFT_OUT_WORDS.conflict : left.reason;
-      if (left.holdsVersion) reason = left.reason;
-      else if (!mainOnly && left.ahead)
-        reason = LEFT_OUT_WORDS.aheadInLine(
-          result.members.find((m) => m.taskId === left.ahead)?.title ?? "",
-        );
-      // A rebuilt version's batch reason names no change ahead, and asks for a rebuild on the
-      // batch's version as it is now: told onto any other version, a crewmate that follows it
-      // leaves out the changes ahead, which the next practice tells it back onto (INF-10344).
-      // Name the first change ahead it clashes with, skipping each it carries at that change's
-      // version, whose copy is already in it, so git would read the two as clashing over lines
-      // the crewmate already resolved; with none, what it no longer combines with beneath them:
-      // the open batch's changes, or the branch work goes into.
-      else if (!mainOnly) {
-        if (onBatch && on !== open?.head)
-          reason = open ? LEFT_OUT_WORDS.clashesBatch : LEFT_OUT_WORDS.conflict;
-        for (const member of ahead) {
-          const inVersion = onBatch?.members.some(
-            (built) => built.taskId === member.taskId && built.head === member.head,
-          );
-          if (!inVersion && settles.includes(member.taskId)) {
-            reason = LEFT_OUT_WORDS.aheadInLine(member.title);
-            break;
-          }
-        }
-      }
-      await nextTurn();
-      if (!stands()) {
-        rebuilding();
-        continue;
-      }
-      let branch = defaultBranch;
-      if (members.length) {
-        branch = `${PRACTICE_REF_PREFIX}${randomBytes(4).toString("hex")}`;
-        // Kept to delete before the push, so a push that never comes back is still deleted.
+      // Kept to delete before the push, so a push that never comes back is still deleted.
+      const named = await this.turn(repo, () => {
+        if (!stands()) return false;
         const latest = this.host.record(repo.id);
-        this.host.save(repo.id, {
-          ...latest,
-          practiced: [...(latest.practiced ?? []), branch],
-        });
-        // A host that refuses such a ref tells nothing: the change is left out as the batch forms.
-        const pushed = await pushRef({ repoDir: repo.path, ref: branch, head: on, ...remote }).then(
-          () => true,
-          () => false,
-        );
-        if (!pushed) continue;
-        if (!stands()) {
-          rebuilding();
-          continue;
-        }
-      }
+        const practiced = [...(latest.practiced ?? []), branch];
+        this.host.save(repo.id, { ...latest, practiced });
+        return true;
+      });
+      if (!named) return "later";
+      const pushed = await pushRef({
+        repoDir: repo.path,
+        ref: branch,
+        head: target,
+        ...(repo.origin ? { remote: repo.origin } : {}),
+      }).then(
+        () => true,
+        () => false,
+      );
+      // A host that refuses such a ref tells nothing: the change is left out as the batch forms.
+      if (!pushed) return settle("unpublished");
+    }
+    await nextTurn();
+    return this.turn(repo, () => {
+      if (!stands()) return "later";
+      const settles = partner ? { settles: [partner.taskId] } : {};
       const told = toldPractice(
         this.host.record(repo.id),
         change,
-        { on, branch, members, ...(settles.length ? { settles } : {}) },
+        { on: target, branch, members, ...settles },
         this.host.options.now(),
       );
       this.host.save(repo.id, told.record);
-      if (left.stackFrom) outcomes.set(change.taskId, "rebuild");
-      rebuilding();
+      settle("told");
       this.host.options.taskNote(
         change.taskId,
         members.length
-          ? BATCH_WORDS.rebuildWaiting(reason, on)
-          : BATCH_WORDS.rebuildMain(reason, on),
+          ? BATCH_WORDS.rebuildWaiting(reason, target)
+          : BATCH_WORDS.rebuildMain(reason, target),
       );
       this.host.options.rebuild?.({
         change,
@@ -795,44 +932,228 @@ export class BatchPractice {
         ...(open ? { open } : {}),
         carries: carries.map(({ taskId, title }) => ({ taskId, title })),
       });
-    }
-    await nextTurn();
-    const settled = this.reading(() => {
-      if (!batchStands() || !stacksStand(onMembers)) return undefined;
-      // A change that moved meanwhile, and one carried from a stacked parent that did, has no
-      // reading; the others' stands.
-      const moved = new Set(onMembers.filter((c) => !changesStand([c])).map((c) => c.taskId));
-      for (const c of line) {
-        const stacked = result.members.some((m) => m.taskId === c.taskId && m.appliedParent);
-        if (!changesStand([c]) || (stacked && c.after && moved.has(c.after))) moved.add(c.taskId);
-      }
-      // One that moved, or was approved only since this practice began, is read by the next pass,
-      // which practices them all.
-      const now = this.host.record(repo.id);
-      const unmoved =
-        practiceInputsKey(now, reads) === inputsRead &&
-        stacksStand([...onMembers, ...result.members]);
-      return { moved, stackKey: unmoved ? this.key(repo, now) : undefined };
+      return "done";
     });
-    if (!settled) return;
-    const { moved } = settled;
-    if (settled.stackKey !== undefined) {
-      this.practiced.set(repo.id, practicedKey(settled.stackKey));
-      // A stack's disposition waits while the batch is stale; a reading on the early run decides nothing.
-      if (!trial) this.stacks.set(repo.id, { key: settled.stackKey, outcomes });
+  }
+
+  /** Why the crewmate rebuilds, naming the change it clashes with where the version told adds it. */
+  private reasonFor(
+    plan: Plan,
+    left: Combined["leftOut"][number],
+    told: {
+      mainOnly: boolean;
+      ahead: readonly BatchMember[];
+      partner: BatchMember | undefined;
+      target: string;
+    },
+  ): string {
+    const { ahead, partner } = told;
+    if (left.holdsVersion) return left.reason;
+    if (told.mainOnly) return LEFT_OUT_WORDS.conflict;
+    if (partner && ahead.includes(partner)) return LEFT_OUT_WORDS.aheadInLine(partner.title);
+    // A rebuilt version's own reason names no change and asks for a rebuild on the batch's
+    // version as it is now: told onto any other version, a crewmate that follows it leaves out
+    // the changes ahead (INF-10344). What it no longer combines with is beneath them.
+    if (left.change.onBatch && told.target !== plan.open?.head)
+      return plan.open ? LEFT_OUT_WORDS.clashesBatch : LEFT_OUT_WORDS.conflict;
+    return left.reason;
+  }
+
+  /** Where one waiting change stands, as the panel reads it; undefined until it is known. */
+  private entryOf(
+    plan: Plan,
+    ground: Ground,
+    state: State,
+    change: BatchChange,
+  ): Entry | undefined {
+    const { taskId, head } = change;
+    if (state.tip?.members.some(({ member }) => member.taskId === taskId))
+      return { taskId, head, state: "fits" };
+    const verdict = this.verdictOf(state, plan, ground, change);
+    const left = verdict?.left;
+    const owners = [...(plan.open?.members ?? []), ...plan.record.line];
+    const waits = (ahead: string | undefined) =>
+      ahead === undefined || this.baseMerged(plan, ahead)
+        ? undefined
+        : { taskId, head, state: "waiting-base" as const, ahead };
+    if (verdict && !left)
+      return change.after
+        ? { taskId, head, state: "waiting-base", ahead: change.after }
+        : undefined;
+    if (left && !left.clash) {
+      if (left.reason === LEFT_OUT_WORDS.moved) return { taskId, head, state: "moved" };
+      if (verdict?.clashesBranch) return { taskId, head, state: "clashes-branch" };
+      // A stacked change waits for the change whose branch that is, or, with no such change in the
+      // line or the open batch, for the open task whose branch it is, such as one not approved yet.
+      if (left.stacked)
+        return waits(
+          goesBehind(change, owners) ??
+            (change.base === undefined
+              ? undefined
+              : this.host.options.branchTask?.(plan.repo, change.base)),
+        );
+      return left.behind ? waits(goesBehind(change, owners)) : undefined;
     }
-    const entries = snapshotEntries.filter((entry) => !moved.has(entry.taskId));
-    const checked = {
-      ...snapshotOf(open, trial, entries),
+    const told = plan.record.rebuilds?.find((entry) => entry.taskId === taskId);
+    if (left) {
+      if (this.keepsPlace(plan, left)) return waits(goesBehind(change, owners));
+      if (verdict?.answered === "unpublished") return undefined;
+      const ahead = left.ahead ? { ahead: left.ahead } : {};
+      if (plan.trial && !this.toldStands(state, plan, change))
+        return { taskId, head, state: "clashes", ...ahead };
+      return { taskId, head, state: "rebuilding", ...ahead };
+    }
+    if (this.toldStands(state, plan, change)) {
+      const ahead = told?.settles?.[0];
+      return { taskId, head, state: "rebuilding", ...(ahead ? { ahead } : {}) };
+    }
+    return undefined;
+  }
+
+  private show(repo: RepoView, plan: Plan, ground: Ground, state: State): BatchPracticeSnapshot {
+    const known = this.snapshots.get(repo.id) ?? plan.record.checked;
+    const entries: Entry[] = [
+      ...plan.heldBack,
+      ...plan.line.flatMap((change): Entry[] => {
+        const entry = this.entryOf(plan, ground, state, change);
+        if (entry) return [entry];
+        // While the tip is built again, a change keeps its last answer until its own next try.
+        if (state.verdicts.has(change.taskId) && this.verdictOf(state, plan, ground, change))
+          return [];
+        return (known?.entries ?? []).filter(
+          (last) => last.taskId === change.taskId && last.head === change.head,
+        );
+      }),
+    ];
+    const shown = {
+      ...snapshotOf(plan, entries),
       ...(entries.some((entry) => entry.state === "clashes-branch")
-        ? { branch: defaultBranch }
+        ? { branch: ground.defaultBranch }
         : {}),
     };
-    this.keep(repo.id, checked);
-    this.host.save(repo.id, {
-      ...this.host.record(repo.id),
-      checked: { at: this.host.options.now(), ...checked },
+    this.keep(repo.id, shown);
+    return shown;
+  }
+
+  /** Nothing is owed: keep what was read, unless the record moved meanwhile. Whether it ended. */
+  private async finish(
+    repo: RepoView,
+    plan: Plan,
+    ground: Ground,
+    state: State,
+    worked: boolean,
+  ): Promise<boolean> {
+    const tip = state.tip as WaitingTip;
+    await nextTurn();
+    const ended = await this.turn(repo, () => {
+      const now = this.stands(repo, plan, state, tip, plan.line);
+      if (!now) return true;
+      if (!now.stands || now.plan.line.length !== plan.line.length) return false;
+      const shown = this.show(repo, now.plan, ground, state);
+      const { at: _at, ...last } = now.plan.record.checked ?? { at: 0 };
+      if (worked || JSON.stringify(last) !== JSON.stringify(shown))
+        this.host.save(repo.id, {
+          ...now.plan.record,
+          checked: { at: this.host.options.now(), ...shown },
+        });
+      // A stack's disposition waits while the batch is stale; an early run decides nothing.
+      if (!now.plan.trial)
+        this.stacks.set(repo.id, {
+          key: this.key(repo, this.host.record(repo.id)),
+          outcomes: this.outcomes(now.plan, ground, state),
+        });
+      return true;
     });
+    for (const taskId of state.verdicts.keys())
+      if (!plan.record.line.some((change) => change.taskId === taskId))
+        state.verdicts.delete(taskId);
+    if (ended && state.kept !== tip && state.tip === tip) {
+      await keepTip(repo.path, tip);
+      state.kept = tip;
+    }
+    return ended;
+  }
+
+  private outcomes(plan: Plan, ground: Ground, state: State): Map<string, StackDisposition> {
+    const outcomes = this.waitingStacks(plan);
+    for (const { taskId, admission } of plan.line) {
+      if (!admission?.parent) continue;
+      const on = state.tip?.members.find(({ member }) => member.taskId === taskId)?.member;
+      const verdict = state.verdicts.get(taskId);
+      const disposition = (): StackDisposition => {
+        if (on) return on.appliedParent ? "carry" : "recover";
+        if (verdict && !verdict.left) return ground.refsCurrent ? "wait" : "recover";
+        // The rebuild owner alone can supply a usable target for an intervening clash.
+        if (verdict?.left?.stackFrom) return verdict.answered === "told" ? "rebuild" : "wait";
+        return "recover";
+      };
+      outcomes.set(taskId, disposition());
+    }
+    return outcomes;
+  }
+
+  /**
+   * The next batch, formed from the tip inside the project's turn: the changes the tip holds,
+   * each approved now, on the default branch as `input` reads it, with none tried again. One not
+   * tried yet is tried here for `FORMING_TRIES_MS`, and one still untried then waits in line. A
+   * change found clashing is left out as it was read. Undefined when nothing approved waits.
+   */
+  async form(
+    repo: RepoView,
+    input: Omit<CombineInput, "changes" | "at">,
+    changes: readonly BatchChange[],
+    at: number,
+  ): Promise<Combined | undefined> {
+    const started = this.host.options.now();
+    const plan = this.plan(repo);
+    if (!plan || plan.line.length === 0) return undefined;
+    const base = await fetchDefault({
+      repoDir: repo.path,
+      defaultBranch: input.defaultBranch,
+      ref: BASE_REF,
+      ...(input.remote ? { remote: input.remote } : {}),
+    });
+    const ground: Ground = {
+      target: plan.target,
+      defaultBranch: input.defaultBranch,
+      main: base,
+      onto: base,
+      refsCurrent: true,
+      formed: this.state(repo).formed,
+    };
+    // A run beside this turn only moves the tip between its own turns, by dropping what left.
+    let state = await this.stand(repo, plan, ground);
+    while (!state) state = await this.stand(repo, plan, ground);
+    const tip = state.tip as WaitingTip;
+    const on = new Set(tip.members.map(({ member }) => member.taskId));
+    const known: Combined["leftOut"] = [];
+    const owed: BatchChange[] = [];
+    for (const change of changes) {
+      if (on.has(change.taskId) || !plan.waiting.has(change.taskId)) continue;
+      const verdict = this.verdictOf(state, plan, ground, change);
+      if (verdict?.left?.clash) known.push({ ...verdict.left, change });
+      else owed.push(change);
+    }
+    const result = await (this.host.options.combine ?? combineChanges)({
+      ...input,
+      onto: base,
+      defaultTip: base,
+      tip: named(tip, plan.waiting),
+      changes: owed,
+      at,
+      enough: () => this.host.options.now() - started >= FORMING_TRIES_MS,
+    });
+    state.formed += 1;
+    state.tip = {
+      onto: base,
+      members: result.members.map(
+        (member): TipMember => ({
+          key: plan.waiting.get(member.taskId)?.key as string,
+          member,
+        }),
+      ),
+    };
+    return { ...result, leftOut: [...known, ...result.leftOut] };
   }
 
   private keep(repoId: string, next: BatchPracticeSnapshot): void {
@@ -856,10 +1177,12 @@ export class BatchPractice {
         () => {},
       );
     if (deleted.length === 0) return;
-    const now = this.host.record(repo.id);
-    const practiced = (now.practiced ?? []).filter((branch) => !deleted.includes(branch));
-    const { practiced: _practiced, ...rest } = now;
-    this.host.save(repo.id, practiced.length ? { ...rest, practiced } : rest);
+    await this.turn(repo, () => {
+      const now = this.host.record(repo.id);
+      const practiced = (now.practiced ?? []).filter((branch) => !deleted.includes(branch));
+      const { practiced: _practiced, ...rest } = now;
+      this.host.save(repo.id, practiced.length ? { ...rest, practiced } : rest);
+    });
   }
 }
 
@@ -887,8 +1210,7 @@ export function practicedOn(
 }
 
 function snapshotOf(
-  open: BatchRecord["open"],
-  trial: ReturnType<typeof earlyRunOf>,
+  { open, trial }: Pick<Plan, "open" | "trial">,
   entries: BatchPracticeSnapshot["entries"],
 ): BatchPracticeSnapshot {
   return trial
