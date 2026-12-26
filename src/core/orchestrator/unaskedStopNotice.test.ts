@@ -24,8 +24,14 @@ function lastRun() {
   const db = openInMemoryDatabase();
   const inbox = new InboxStore(db, { now: () => 6_000 });
   const tasks = new TaskService({ db });
-  seedTask(tasks, { id: "cut", title: "Serve the preview", status: "active" });
-  seedTask(tasks, { id: "idle", title: "Write the notes", status: "active" });
+  seedTask(tasks, { id: "cut", title: "Serve the preview", status: "running" });
+  seedTask(tasks, { id: "idle", title: "Write the notes", status: "running" });
+  seedTask(tasks, {
+    id: "away",
+    title: "Build it over there",
+    deviceId: "mini",
+    status: "running",
+  });
   const jobs = new JobStore(db);
   const start = (stop = STOP, booted = 1_000) =>
     new UnaskedStopNotice(stop, { inbox, tasks, jobs: jobs.rows(), booted });
@@ -50,6 +56,8 @@ describe("the start after a stop signal nobody asked for", () => {
     const row = inbox.enqueue("cut", "Serve the preview on port 3000.");
     inbox.markDelivered([row]);
     inbox.enqueue("idle", "Write the notes.");
+    // A turn on another computer went on without this one.
+    inbox.markDelivered([inbox.enqueue("away", "Build it on the other computer.")]);
     // This stop killed the first; an earlier stop killed the second.
     jobs.keep({ id: "job-1", ownerId: "cut", command: "pnpm dev", startedAt: 100 });
     jobs.markStopped("job-1", "cut", 5_100);
