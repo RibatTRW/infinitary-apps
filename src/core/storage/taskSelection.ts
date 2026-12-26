@@ -289,8 +289,8 @@ function besideTitle(
  * Closed work the board does not list - dropped work of any age, any work
  * closed before `recentFrom`, and a question, decision or operation closed
  * within the window - at most `limit`, in `selectTasks`' order: a typed key,
- * then every task whose key, title or goal holds the folded text, newest
- * closed first, then the tasks the word index finds. A person reads the
+ * then every task whose key, title, short name or goal holds the folded text,
+ * newest closed first, then the tasks the word index finds. A person reads the
  * answer whole, with no next page, so tasks holding every word fill it up to
  * the limit, and tasks holding only some of them come only until it has
  * TASK_SEARCH_MIN_ROWS. Only ids and matches leave this read: the record

@@ -1381,7 +1381,7 @@ The Tasks search,
 the task board's Find,
 the phone's Tasks search and the `tasks.search` panel read ask `inf:tasks:search`,
 which reads the same index for finished work the board does not list (`selectClosedTasks`).
-Its order is the one above: a typed key, then the finished tasks whose key, title or goal holds the text, newest closed first as before the index, then the ranked ones.
+Its order is the one above: a typed key, then the finished tasks whose key, title, short name or goal holds the text, newest closed first as before the index, then the ranked ones.
 It answers at most 50 rows and has no next page, so tasks holding every word fill it up to that limit, and tasks holding only some of them come only until it has ten (`TASK_SEARCH_MIN_ROWS`).
 The views keep that order.
 Live rows, and work done this week, are the board's: a view narrows them by key and title alone.
