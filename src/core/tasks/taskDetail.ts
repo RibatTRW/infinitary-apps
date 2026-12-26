@@ -13,6 +13,7 @@ import { planOf } from "@shared/taskPlan";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { isUnstartedWork, type TaskDetail, type TaskEventView } from "@shared/tasks";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
+import { openQuestionsOf } from "../orchestrator/lostQuestions";
 import { withoutReaderMarksIn } from "../orchestrator/readerData";
 import { sameFilesOf } from "../orchestrator/reviewCarry";
 import { askReceipt } from "../storage/askStore";
@@ -232,6 +233,12 @@ export function* taskDetailParts(
   // Every pull request on the task, from the changes its record keeps,
   // listed only on the record's read (INF-2490).
   const pullRequests = taskPullRequestsOf(tasks.changesFor(id), finishingChange(options, record));
+  const openQuestions = TaskService.isClosed(record)
+    ? []
+    : openQuestionsOf(options.cards.listOpen(), id, tasks).map((card) => ({
+        id: card.id,
+        title: card.title,
+      }));
   // The record keeps a reader's words marked for the agents that read it; the person reads them bare.
   // The row leaves the goal and most of the delivery to this read (`board-rows-slim`).
   const delivery = deliveryViewOf(record.delivery);
@@ -319,6 +326,7 @@ export function* taskDetailParts(
       ];
     }),
     ...(isUnstartedWork(record) ? { dropEffects: tasks.dropEffects(id) } : {}),
+    ...(openQuestions.length ? { openQuestions } : {}),
     ...(browser ? { browser } : {}),
     ...(options.browserDisabled?.(id) ? { browserDisabled: true as const } : {}),
   };

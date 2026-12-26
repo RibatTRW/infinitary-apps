@@ -115382,6 +115382,24 @@
               "underway"
             ]
           },
+          "openQuestions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ]
+            }
+          },
           "browser": {
             "oneOf": [
               {

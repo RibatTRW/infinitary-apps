@@ -23,6 +23,7 @@ import { afterMergeWords } from "./deliveryWakes";
 import { cardKeepingOpen } from "./keepsOpen";
 import type { KeptApproval } from "./keptApproval";
 import { landClickedByCaptain, localLandFacts } from "./localLandReceipt";
+import { lostQuestionsText, questionsLostBy } from "./lostQuestions";
 import {
   candidateHead,
   closingApprovalOn,
@@ -1480,6 +1481,7 @@ export class SettleService {
   ): Promise<SettleOutcome> {
     const record = this.host.tasks.get(taskId);
     const title = record?.title ?? taskId;
+    const open = record && !TaskService.isClosed(record);
     if (!this.locks.holder(taskId) && record) {
       const waitsForTurn = (mode === "merge-pr" || mode === "land") && this.locks.working(taskId);
       const number = record.delivery?.prNumber;
@@ -1487,7 +1489,7 @@ export class SettleService {
         mode === "merge-pr" && number !== undefined ? changeName(record, number) : undefined;
       this.reports.settleLine(taskId, settlingSaid(mode, change, waitsForTurn));
     }
-    const { result, kept, authorization } = await this.attemptApproved(
+    const attempt = await this.attemptApproved(
       taskId,
       mode,
       confirm,
@@ -1497,6 +1499,11 @@ export class SettleService {
       direction,
       questionHead,
     );
+    const { kept, authorization } = attempt;
+    const lost = mode === "discard" && open ? questionsLostBy(this.host.tasks, taskId) : [];
+    const result = lost.length
+      ? { ...attempt.result, text: `${attempt.result.text} ${lostQuestionsText(lost)}` }
+      : attempt.result;
     // Only the captain's own click leaves them with no card to read (INF-2913).
     const clicked = actor === "captain" && (!authorization || authorization.issuer === "captain");
     this.reports.reportOutcome(

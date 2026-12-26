@@ -302,6 +302,7 @@ export type RecordMove = {
 export function RecordPaneFooter({
   bar,
   effects,
+  questions,
   taskId,
   taskKey,
   doneCloses,
@@ -316,6 +317,8 @@ export function RecordPaneFooter({
 }: {
   bar: RecordBar | null;
   effects: DropEffects | null;
+  /** The cards a drop takes down unanswered. */
+  questions?: TaskDetail["openQuestions"];
   /** Its task: the one key a refusal names that stays text (FI3-1271). */
   taskId: string;
   taskKey: string;
@@ -476,7 +479,7 @@ export function RecordPaneFooter({
   const choosing = !asking && !askingDone && picking !== null;
   let confirmLine = "";
   if (askingDone) confirmLine = closeDoneConfirm(taskKey);
-  else if (asking) confirmLine = dropQuestionOf(taskKey, end, effects);
+  else if (asking) confirmLine = dropQuestionOf(taskKey, end, effects, questions);
 
   let endButton: React.ReactNode = null;
   let nextButton: React.ReactNode = null;
