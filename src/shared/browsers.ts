@@ -168,3 +168,19 @@ export const browserPageFactsSchema = z.strictObject({
   laterChanges: z.array(z.string().min(1).max(64)).max(4096).optional(),
 });
 export type BrowserPageFacts = z.infer<typeof browserPageFactsSchema>;
+
+/** The window's own calls for them, part of `window.infinitary.devices`. */
+export interface PairedBrowsersApi {
+  /** The browsers paired at this home's browser door (docs/browser-door.md). */
+  browsers: {
+    list: () => Promise<BrowsersView>;
+    /** A browser's one-use link at each address the door serves. */
+    invite: () => Promise<BrowserInvite>;
+    stop: (handle: string) => Promise<{ ok: true }>;
+    /** Removes a browser; its tabs are cut at once. */
+    remove: (browserId: string) => Promise<{ ok: true }>;
+    /** Get the certificate: asks the Tailscale app here for the computer's HTTPS certificate. */
+    tailscaleCertificate: () => Promise<BrowsersView>;
+    onBrowsers: (listener: (view: BrowsersView) => void) => () => void;
+  };
+}

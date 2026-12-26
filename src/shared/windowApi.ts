@@ -14,7 +14,6 @@ import type {
   AutomationWatchPreviewOptions,
 } from "./automation";
 import type { BatchAnswer } from "./batches";
-import type { BrowserInvite, BrowsersView } from "./browsers";
 import type { AccountBudget } from "./budget";
 import type { CallAsk, SharedCall } from "./callShare";
 import type { CaptureKinds, CaptureStarted } from "./capture";
@@ -636,7 +635,7 @@ export type FirstmateApi = {
     keep: (draft: import("./overlayDraft").MainDraft) => Promise<{ ok: true }>;
   };
   /** Settings -> Devices (docs/devices.md): the captain's own, on this Mac's window. */
-  devices: {
+  devices: import("./browsers").PairedBrowsersApi & {
     adminStep: (source: AdminSource) => Promise<AdminOffer | null>;
     runAdminStep: (offer: AdminOffer, password: Uint8Array<ArrayBuffer>) => Promise<AdminResult>;
     macPrompt: (taskId?: string) => Promise<MacPrompt | null>;
@@ -774,18 +773,6 @@ export type FirstmateApi = {
       deviceId: string,
       address: string,
     ) => Promise<DeviceView | RemoteLoginRefusedAnswer>;
-    /** The browsers paired at this home's browser door (docs/browser-door.md). */
-    browsers: {
-      list: () => Promise<BrowsersView>;
-      /** A browser's one-use link at each address the door serves. */
-      invite: () => Promise<BrowserInvite>;
-      stop: (handle: string) => Promise<{ ok: true }>;
-      /** Removes a browser; its tabs are cut at once. */
-      remove: (browserId: string) => Promise<{ ok: true }>;
-      /** Get the certificate: asks the Tailscale app here for the computer's HTTPS certificate. */
-      tailscaleCertificate: () => Promise<BrowsersView>;
-      onBrowsers: (listener: (view: BrowsersView) => void) => () => void;
-    };
     /** Your devices, whole, after any change. */
     onDevices: (listener: (devices: DeviceView[]) => void) => () => void;
     onResources: (listener: (resources: ComputerResourcesView) => void) => () => void;
