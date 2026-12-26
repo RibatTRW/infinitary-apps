@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { writePrivate } from "../devices/identity";
+import { pathExists } from "../plainFs";
 import { bringKeptFiles, KEPT_FILES_DIR } from "../tasks/keptFilesFolder";
 import { worktreeAdmin } from "../workspace/worktreeLink";
 import { arriveNeeds } from "./arriving";
@@ -94,7 +95,7 @@ export async function repairHandedOver(
 export async function bringKeptAside(homeData: string, log: (line: string) => void): Promise<void> {
   for (const move of entries(join(homeData, MOVED_AWAY_DIR))) {
     const from = join(homeData, MOVED_AWAY_DIR, move, "work", KEPT_FILES_DIR);
-    if (!existsSync(from)) continue;
+    if (!(await pathExists(from))) continue;
     if ((await joinNeeds(homeData, move)) || (await arriveNeeds(join(homeData, "work"), move)))
       continue;
     try {

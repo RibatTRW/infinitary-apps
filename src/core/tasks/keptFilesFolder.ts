@@ -1,5 +1,4 @@
 import {
-  existsSync,
   lstatSync,
   mkdirSync,
   readdirSync,
@@ -97,6 +96,16 @@ export function writeKeptEntry(dir: string, entry: KeptEntry): void {
   });
 }
 
+/** What `dir` holds, by name: nothing where there is no such folder. */
+function namesIn(dir: string): string[] {
+  try {
+    return readdirSync(dir);
+  } catch (caught) {
+    if ((caught as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw caught;
+  }
+}
+
 /** Every entry the folder lists, or, when its index is missing or cut short, each task folder's own. */
 export function readKeptIndex(dir: string): Map<string, KeptEntry> {
   try {
@@ -108,7 +117,7 @@ export function readKeptIndex(dir: string): Map<string, KeptEntry> {
   const entries = new Map<string, KeptEntry>();
   let names: string[];
   try {
-    names = readdirSync(dir);
+    names = namesIn(dir);
   } catch {
     return entries;
   }
@@ -155,29 +164,34 @@ export function bringKeptFiles(
   spent: string,
   disk: { write: (path: string, text: string) => void; rename: (from: string, to: string) => void },
 ): number {
-  if (!existsSync(from)) return 0;
+  const names = namesIn(from);
+  if (names.length === 0) return 0;
+  const isIndex = (name: string) => name === INDEX_FILE || name === NEXT_INDEX_FILE;
   const listed = readKeptIndex(from);
   const byFolder = new Map([...listed].map(([key, entry]) => [keptFolderName(key), entry]));
   const entries = readKeptIndex(to);
-  const indexes = [INDEX_FILE, NEXT_INDEX_FILE];
-  const names = readdirSync(from).filter((name) => !indexes.includes(name));
-  const coming = names.map((name) => {
-    let into = name;
-    // A new name is none of `from`'s either, so no two of its folders ever name one key.
-    for (let n = 2; existsSync(join(to, into)) || (into !== name && names.includes(into)); n++)
-      into = `${name}-${n}`;
-    const entry = byFolder.get(name);
-    const brought = entry && into !== name ? { ...entry, key: into } : entry;
-    if (brought) entries.set(brought.key, brought);
-    return { name, into, renamed: brought !== entry ? brought : undefined };
-  });
+  // Macs and Windows usually take two names that differ only in case for one.
+  const folded = (name: string) => name.toLowerCase();
+  const held = new Set(namesIn(to).map(folded));
+  // A new name is none of `from`'s either, so no two of its folders ever name one key.
+  const taken = new Set([...held, ...names.map(folded)]);
+  const coming = names
+    .filter((name) => !isIndex(name))
+    .map((name) => {
+      let into = name;
+      if (held.has(folded(name)))
+        for (let n = 2; taken.has(folded(into)); n++) into = `${name}-${n}`;
+      const entry = byFolder.get(name);
+      const brought = entry && into !== name ? { ...entry, key: into } : entry;
+      if (brought) entries.set(brought.key, brought);
+      return { name, into, renamed: brought !== entry ? brought : undefined };
+    });
   if (coming.length > 0) disk.write(join(to, INDEX_FILE), indexText(entries.values()));
   for (const { name, into, renamed } of coming) {
     if (renamed) disk.write(join(from, name, ENTRY_FILE), entryText(renamed));
     disk.rename(join(from, name), join(to, into));
   }
-  for (const name of indexes)
-    if (existsSync(join(from, name))) disk.rename(join(from, name), join(spent, name));
+  for (const name of names.filter(isIndex)) disk.rename(join(from, name), join(spent, name));
   return coming.length;
 }
 

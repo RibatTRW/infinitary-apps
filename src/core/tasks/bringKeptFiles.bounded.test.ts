@@ -33,6 +33,9 @@ for (const name of [...LISTED, OWN]) HOLDS.push(...HOLDS.map((held) => [...held,
 const INDEXES = ["whole", "one half written beside it", "missing"] as const;
 type Index = (typeof INDEXES)[number];
 type Side = "home" | "computer";
+/** Where a side keeps `name`: the person's own folder differs only in case, which a Mac or Windows takes for one. */
+const folderOf = (side: Side, name: string) =>
+  side === "home" && name === OWN ? name.toLowerCase() : name;
 
 /** What one side keeps under `name`: its words name the side, so a mix-up shows, and each side's times are its own. */
 function thing(side: Side, name: string): { words: string; entry?: KeptEntry } {
@@ -50,8 +53,8 @@ function lay(dir: string, side: Side, held: readonly string[], index: Index): vo
   const entries: KeptEntry[] = [];
   for (const name of held) {
     const { words, entry } = thing(side, name);
-    mkdirSync(join(dir, name));
-    writeFileSync(join(dir, name, "report.md"), words);
+    mkdirSync(join(dir, folderOf(side, name)));
+    writeFileSync(join(dir, folderOf(side, name), "report.md"), words);
     if (!entry) continue;
     writeFileSync(join(dir, name, ".kept.json"), JSON.stringify(entry));
     entries.push(entry);
@@ -156,9 +159,11 @@ describe("a computer's kept working files brought to the first mate living there
               expect([says, keptIn(at.home)]).toEqual([says, [...own, ...brought].sort()]);
               // What the first mate already kept is where it was, and nothing stays behind to be set aside.
               for (const name of home)
-                expect(readFileSync(join(at.home, name, "report.md"), "utf8")).toBe(
-                  thing("home", name).words,
-                );
+                expect(
+                  readFileSync(join(at.home, folderOf("home", name), "report.md"), "utf8"),
+                ).toBe(thing("home", name).words);
+              const lower = readdirSync(at.home).map((name) => name.toLowerCase());
+              expect([says, lower.length]).toEqual([says, new Set(lower).size]);
               expect([says, readdirSync(at.computer)]).toEqual([says, []]);
 
               // A Remove pressed before the computer kept its files ends the first mate's and leaves those.

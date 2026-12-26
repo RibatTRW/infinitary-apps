@@ -336,7 +336,7 @@ a Remove that reached only the older files would delete the newer ones with them
 The first mate's index names them before the first folder moves and that computer's goes last,
 so a hand-over cut short is finished under the same names,
 and one taken back puts both folders back as they were.
-`src/core/tasks/bringKeptFiles.bounded.test.ts` runs every pair of small holdings against that, with the two indexes whole, missing or half written, and every step it can be cut at.
+`src/core/tasks/bringKeptFiles.bounded.test.ts` runs every pair of small holdings against that, with the two indexes whole, missing or half written, a folder of the person's own whose name differs only in case, and every step it can be cut at.
 
 A hand-over by an earlier version set these files aside with the rest of the work, in `moved-away/<move>/work/kept-files/`, which no row lists.
 The first mate living there brings them in the same way at its next start,
