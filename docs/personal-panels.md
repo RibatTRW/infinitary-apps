@@ -364,6 +364,8 @@ The process imports the module, keeps its module state between calls, answers ac
 `context.db` is the same slice as before, through the store's one writer (`PersonalStore`), but each call is a message the core answers, so it returns a promise (`ServerStore`, `src/shared/personal/contracts.ts`).
 One ask is in flight per process: the next waits in the panel's process until the core acknowledged the last, so a panel that fires a thousand writes queues them in its own memory, never in the app's.
 Its integration calls (`context.integrations`) wait the same way in a lane of their own, so a slow call to a place never holds a store write behind it; the core answers them through `IntegrationsService.forPanel`, and hands the events the manifest names to `context.integrations.on` as they arrive (`docs/integrations.md`, "How a panel reaches them").
+A background task starts as its module loads, before the core records the panel.
+An integration call or query that arrives during that load waits for it to end and is answered for that panel (`SliceLoads`).
 Every message is JSON and at most `PANEL_MESSAGE_MAX_BYTES` (`src/core/panels/panelProtocol.ts`), refused in words past it.
 A runtime that was stopped or replaced is answered nothing, so a late write never lands; a write the core acknowledged stays, whatever happens to the process after.
 A `server.ts` runs only when its manifest says `"api": 2`.
