@@ -4274,6 +4274,8 @@
     <string name="phoneCallSpoken">通话中所说</string>
     <string name="phoneCallStart">呼叫你的大副</string>
     <string name="phoneCallUnavailable">实时语音模型的登录或密钥已不存在。请在 %1$s 的“设置”→“智能”中检查。</string>
+    <string name="phoneCaptureShutManaged">这台设备的设置关闭了 Infinitary 的摄像头或麦克风权限。</string>
+    <string name="phoneCaptureShutOff">Infinitary 的摄像头或麦克风权限已关闭。请在“设置”中允许，然后在卡片上重新请求。</string>
     <string name="phoneCardBrowser">浏览器</string>
     <string name="phoneCardFileMismatch">收到的文件与这张卡片不符。请重试。</string>
     <string name="phoneCardFileProgress">%1$s / %2$s</string>
@@ -4502,10 +4504,10 @@
     <string name="phonePanelWebCannotAsk">在这部手机上，面板不能请求这个。</string>
     <string name="phonePanelWebCannotDo">在这部手机上，面板无法执行此操作。</string>
     <string name="phonePanelWebTooLarge">这个面板太大了。</string>
-    <string name="phonePromptCamera">Infinitary 会扫描你在电脑上“设备”中打开的二维码，让这台手机加入它，也会拍摄你添加到回复中的照片。</string>
+    <string name="phonePromptCamera">Infinitary 会扫描你在电脑上“设备”中打开的二维码，让这台手机加入它，也会拍摄你添加到回复中的照片。你在卡片上按下“允许”后，这张卡片在打开期间会使用摄像头。</string>
     <string name="phonePromptFaceId">每次使用你允许从这台设备使用的机密之前，Infinitary 都会请求面容 ID。</string>
     <string name="phonePromptLocalNetwork">Infinitary 会在你的网络上找到你的电脑并读取它的卡片和动态；当你通过地址加入时，还会在这里列出接受 SSH 登录的电脑。</string>
-    <string name="phonePromptMicrophone">与你的大副通话期间，Infinitary 会把你说的话发送到你的电脑，再发送到你选择的实时语音模型。</string>
+    <string name="phonePromptMicrophone">与你的大副通话期间，Infinitary 会把你说的话发送到你的电脑，再发送到你选择的实时语音模型。你在卡片上按下“允许”后，这张卡片在打开期间会使用麦克风。</string>
     <string name="phonePromptPhotosAdd">在你选择时，Infinitary 会把卡片文件中的图片或视频存储到你的照片中。</string>
     <string name="phonePushAskLine">每有新卡片或回复，%1$s 都会给这台 %2$s 发一条通知。通知经过端到端加密，只有这台 %2$s 能读取。Infinitary Labs 和 Apple 只能知道有通知送达，永远看不到内容。</string>
     <string name="phonePushAskLineGoogle">每有新卡片或回复，%1$s 都会给这台手机发一条通知。通知经过端到端加密，只有这台手机能读取。Infinitary Labs 和 Google 只能知道有通知送达，永远看不到内容。</string>

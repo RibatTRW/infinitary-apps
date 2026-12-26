@@ -253,14 +253,16 @@ While it runs, the row shows what is on and for how long, with **Stop** and, whe
 When the row is out of sight, the top bar shows it, with a button that stops it.
 
 It turns off when you pick **Stop**, when you close the card, put it aside or move to another one, when you open Settings, when the window is hidden, and when your computer locks or sleeps.
+On your iPhone, iPad or Android phone it also turns off when you leave the app, lock your phone or get a phone call.
 It never turns back on by itself: the next time, the card asks again.
 A call with your first mate, or dictation, takes the microphone from the card, and afterwards the row offers to turn it on again.
 
 Infinitary keeps no pictures or sound from a card.
 Once you have allowed it, the card sends something only when you press something in it.
 
-On Windows and Linux a card can use both, and on a Mac the microphone only.
-A card on your phone, a past card and a card shared as a link can use neither.
+On Windows, Linux, iPhone, iPad and Android a card can use both, and on a Mac the microphone only.
+The first time, your phone also asks whether Infinitary may use them.
+A past card and a card shared as a link can use neither.
 
 ## Sharing a card
 

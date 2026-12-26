@@ -253,14 +253,16 @@ Pendant l'utilisation, la ligne montre ce qui est activé et depuis combien de t
 Quand la ligne n'est pas visible, la barre du haut l'indique, avec un bouton qui arrête tout.
 
 Tout se coupe quand vous choisissez **Arrêter**, quand vous fermez la carte, la mettez de côté ou passez à une autre, quand vous ouvrez les Réglages, quand la fenêtre est masquée, et quand votre ordinateur se verrouille ou se met en veille.
+Sur votre iPhone, iPad ou téléphone Android, tout se coupe aussi quand vous quittez l'app, verrouillez le téléphone ou recevez un appel téléphonique.
 Rien ne se réactive tout seul : la fois suivante, la carte demande à nouveau.
 Un appel avec votre second, ou la dictée, prend le micro à la carte, et ensuite la ligne propose de le réactiver.
 
 Infinitary ne garde ni images ni son d'une carte.
 Une fois que vous avez autorisé l'accès, la carte n'envoie quelque chose que lorsque vous appuyez sur un de ses éléments.
 
-Sous Windows et Linux, une carte peut utiliser les deux, et sur un Mac le micro seulement.
-Une carte sur votre téléphone, une carte passée et une carte partagée sous forme de lien ne peuvent utiliser ni l'un ni l'autre.
+Sous Windows et Linux, sur iPhone, iPad et Android, une carte peut utiliser les deux, et sur un Mac le micro seulement.
+La première fois, votre téléphone demande aussi si Infinitary peut les utiliser.
+Une carte passée et une carte partagée sous forme de lien ne peuvent utiliser ni l'un ni l'autre.
 
 ## Partager une carte {#sharing-a-card}
 

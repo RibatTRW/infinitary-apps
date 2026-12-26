@@ -4274,6 +4274,8 @@
     <string name="phoneCallSpoken">Nói trong cuộc gọi</string>
     <string name="phoneCallStart">Gọi thuyền phó</string>
     <string name="phoneCallUnavailable">Đăng nhập hoặc khóa của mô hình giọng nói trực tiếp không còn nữa. Hãy kiểm tra trên %1$s, trong Cài đặt → Trí tuệ.</string>
+    <string name="phoneCaptureShutManaged">Thiết bị này được đặt để tắt camera hoặc micro cho Infinitary.</string>
+    <string name="phoneCaptureShutOff">Camera hoặc micro đang tắt cho Infinitary. Hãy cho phép trong Cài đặt, rồi yêu cầu lại từ thẻ.</string>
     <string name="phoneCardBrowser">Trình duyệt</string>
     <string name="phoneCardFileMismatch">Tệp vừa nhận không khớp với thẻ này. Hãy thử lại.</string>
     <string name="phoneCardFileProgress">%1$s / %2$s</string>
@@ -4502,10 +4504,10 @@
     <string name="phonePanelWebCannotAsk">Bảng không thể hỏi điều đó trên điện thoại này.</string>
     <string name="phonePanelWebCannotDo">Bảng không thể thực hiện việc đó trên điện thoại này.</string>
     <string name="phonePanelWebTooLarge">Bảng này quá lớn.</string>
-    <string name="phonePromptCamera">Infinitary quét mã bạn mở trong mục Thiết bị trên máy tính để điện thoại này tham gia, và chụp ảnh bạn thêm vào phản hồi.</string>
+    <string name="phonePromptCamera">Infinitary quét mã bạn mở trong mục Thiết bị trên máy tính để điện thoại này tham gia, và chụp ảnh bạn thêm vào phản hồi. Sau khi bạn nhấn Cho phép trên một thẻ, thẻ đó dùng camera khi đang mở.</string>
     <string name="phonePromptFaceId">Infinitary yêu cầu Face ID trước mỗi lần bạn cho phép dùng bí mật từ thiết bị này.</string>
     <string name="phonePromptLocalNetwork">Infinitary tìm máy tính của bạn để đọc các thẻ và Hoạt động trên mạng, đồng thời liệt kê các máy tính chấp nhận đăng nhập qua SSH khi bạn tham gia bằng địa chỉ.</string>
-    <string name="phonePromptMicrophone">Trong cuộc gọi với thuyền phó, Infinitary gửi những gì bạn nói đến máy tính của bạn, rồi đến mô hình giọng nói trực tiếp bạn đã chọn.</string>
+    <string name="phonePromptMicrophone">Trong cuộc gọi với thuyền phó, Infinitary gửi những gì bạn nói đến máy tính của bạn, rồi đến mô hình giọng nói trực tiếp bạn đã chọn. Sau khi bạn nhấn Cho phép trên một thẻ, thẻ đó dùng micro khi đang mở.</string>
     <string name="phonePromptPhotosAdd">Infinitary lưu ảnh hoặc video từ tệp của thẻ vào ảnh của bạn khi bạn chọn lưu.</string>
     <string name="phonePushAskLine">%1$s gửi thông báo đến %2$s này cho mỗi thẻ và phản hồi mới. Thông báo được mã hóa đầu cuối, nên chỉ %2$s này đọc được. Infinitary Labs và Apple chỉ biết có thông báo đến, không bao giờ biết nội dung.</string>
     <string name="phonePushAskLineGoogle">%1$s gửi thông báo đến điện thoại này cho mỗi thẻ và phản hồi mới. Thông báo được mã hóa đầu cuối, nên chỉ điện thoại này đọc được. Infinitary Labs và Google chỉ biết có thông báo đến, không bao giờ biết nội dung.</string>

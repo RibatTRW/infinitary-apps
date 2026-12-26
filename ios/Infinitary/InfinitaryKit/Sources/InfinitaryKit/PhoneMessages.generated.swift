@@ -3990,6 +3990,8 @@ public enum PhoneMessages {
     public static func `phoneCallSpoken`() -> String { PhoneWords.format("phoneCallSpoken", []) }
     public static func `phoneCallStart`() -> String { PhoneWords.format("phoneCallStart", []) }
     public static func `phoneCallUnavailable`(`computer`: String) -> String { PhoneWords.format("phoneCallUnavailable", [`computer`]) }
+    public static func `phoneCaptureShutManaged`() -> String { PhoneWords.format("phoneCaptureShutManaged", []) }
+    public static func `phoneCaptureShutOff`() -> String { PhoneWords.format("phoneCaptureShutOff", []) }
     public static func `phoneCardBrowser`() -> String { PhoneWords.format("phoneCardBrowser", []) }
     public static func `phoneCardFileMismatch`() -> String { PhoneWords.format("phoneCardFileMismatch", []) }
     public static func `phoneCardFileProgress`(`received`: String, `total`: String) -> String { PhoneWords.format("phoneCardFileProgress", [`received`, `total`]) }
@@ -14485,6 +14487,8 @@ extension PhoneWords {
         "phoneCallSpoken": [],
         "phoneCallStart": [],
         "phoneCallUnavailable": ["computer"],
+        "phoneCaptureShutManaged": [],
+        "phoneCaptureShutOff": [],
         "phoneCardBrowser": [],
         "phoneCardFileMismatch": [],
         "phoneCardFileProgress": ["received", "total"],

@@ -3990,6 +3990,8 @@ object PhoneMessages {
     fun `phoneCallSpoken`(): String = PhoneWords.format("phoneCallSpoken", listOf())
     fun `phoneCallStart`(): String = PhoneWords.format("phoneCallStart", listOf())
     fun `phoneCallUnavailable`(`computer`: String): String = PhoneWords.format("phoneCallUnavailable", listOf(`computer`))
+    fun `phoneCaptureShutManaged`(): String = PhoneWords.format("phoneCaptureShutManaged", listOf())
+    fun `phoneCaptureShutOff`(): String = PhoneWords.format("phoneCaptureShutOff", listOf())
     fun `phoneCardBrowser`(): String = PhoneWords.format("phoneCardBrowser", listOf())
     fun `phoneCardFileMismatch`(): String = PhoneWords.format("phoneCardFileMismatch", listOf())
     fun `phoneCardFileProgress`(`received`: String, `total`: String): String = PhoneWords.format("phoneCardFileProgress", listOf(`received`, `total`))

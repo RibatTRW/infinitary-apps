@@ -307034,40 +307034,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function settingsUsageWrappedPicture(input2) {
     const look = input2.look;
-    const numbers = input2.numbers;
+    const numbers2 = input2.numbers;
     switch (currentLanguage()) {
       case "ar":
-        return `صورة Wrapped، ${look}: ${numbers}`;
+        return `صورة Wrapped، ${look}: ${numbers2}`;
       case "cs":
-        return `Obrázek Wrapped, ${look}: ${numbers}`;
+        return `Obrázek Wrapped, ${look}: ${numbers2}`;
       case "de":
-        return `Wrapped-Bild, ${look}: ${numbers}`;
+        return `Wrapped-Bild, ${look}: ${numbers2}`;
       case "es":
-        return `Imagen de Wrapped, ${look}: ${numbers}`;
+        return `Imagen de Wrapped, ${look}: ${numbers2}`;
       case "fr":
-        return `Image Wrapped, ${look} : ${numbers}`;
+        return `Image Wrapped, ${look} : ${numbers2}`;
       case "ja":
-        return `Wrappedの画像、${look}: ${numbers}`;
+        return `Wrappedの画像、${look}: ${numbers2}`;
       case "ko":
-        return `Wrapped 이미지, ${look}: ${numbers}`;
+        return `Wrapped 이미지, ${look}: ${numbers2}`;
       case "pl":
-        return `Obraz Wrapped, ${look}: ${numbers}`;
+        return `Obraz Wrapped, ${look}: ${numbers2}`;
       case "pt-BR":
-        return `Imagem do Wrapped, ${look}: ${numbers}`;
+        return `Imagem do Wrapped, ${look}: ${numbers2}`;
       case "ru":
-        return `Изображение Wrapped, вид ${look}: ${numbers}`;
+        return `Изображение Wrapped, вид ${look}: ${numbers2}`;
       case "vi":
-        return `Ảnh Wrapped, ${look}: ${numbers}`;
+        return `Ảnh Wrapped, ${look}: ${numbers2}`;
       case "zh-Hans":
-        return `Wrapped 图片，${look}：${numbers}`;
+        return `Wrapped 图片，${look}：${numbers2}`;
       case "zh-Hant":
-        return `Wrapped 圖片，${look}：${numbers}`;
+        return `Wrapped 圖片，${look}：${numbers2}`;
       case "en-XA":
-        return `[Ŵŕáþþéð þîçţûŕé, ${look}: ${numbers} ~~~~~~~]`;
+        return `[Ŵŕáþþéð þîçţûŕé, ${look}: ${numbers2} ~~~~~~~]`;
       case "ar-XB":
-        return `‮Wrapped picture, ‬${look}‮: ‬${numbers}`;
+        return `‮Wrapped picture, ‬${look}‮: ‬${numbers2}`;
     }
-    return `Wrapped picture, ${look}: ${numbers}`;
+    return `Wrapped picture, ${look}: ${numbers2}`;
   }
   function settingsUsageWrappedReadFailed() {
     switch (currentLanguage()) {
@@ -356110,7 +356110,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `My ${year}`;
   }
-  const MESSAGES = {
+  const MESSAGES$1 = {
     accountsAntigravityBusy,
     accountsAntigravityEnded,
     accountsAntigravityInstallFirst,
@@ -375035,7 +375035,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return a && Object.keys(a).length ? { m, a } : { m };
   }
   function isMessage(name) {
-    return Object.hasOwn(MESSAGES, name);
+    return Object.hasOwn(MESSAGES$1, name);
   }
   function fillOf(value) {
     if (typeof value === "string" || typeof value === "number") return value;
@@ -375065,7 +375065,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       if (filled === void 0) return void 0;
       input2[blank] = filled;
     }
-    const word = MESSAGES[fact.m];
+    const word = MESSAGES$1[fact.m];
     return word(input2);
   }
   // @__NO_SIDE_EFFECTS__
@@ -376873,6 +376873,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return [...keys];
   }
+  const CAPTURE_KINDS = ["camera", "microphone"];
+  const CAPTURE_MAX = { width: 1280, height: 720, frameRate: 30 };
+  const CAPTURE_DEFAULT = { width: 640, height: 480, frameRate: 30 };
   const ID_MAX = 256;
   const text = string().max(ID_MAX);
   const number = number$1().finite();
@@ -376931,9 +376934,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       op: literal("constrain"),
       track: trackId,
       constraints: captureConstraintsSchema
-    })
+    }),
+    object({ op: literal("sound"), started: literal(true).optional() })
   ]);
-  discriminatedUnion("type", [
+  const CAPTURE_ERRORS = [
+    "NotAllowedError",
+    "NotFoundError",
+    "NotReadableError",
+    "OverconstrainedError",
+    "AbortError"
+  ];
+  const captureReplySchema = discriminatedUnion("type", [
     object({ type: literal("taken"), track: trackId }),
     object({ type: literal("stop"), track: trackId })
   ]);
@@ -377574,7 +377585,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   annotationStyle.textContent = 'body:has([data-inf-target]){padding-block:var(--space-1)}[data-inf-point-lit]{background:var(--accent-dim)!important;border-radius:var(--radius-xs);box-shadow:0 0 0 3px var(--accent-dim),0 0 0 4px var(--line-2)}[data-inf-point-queued]:not(tr),tr[data-inf-point-queued]>:first-child{position:relative}[data-inf-point-queued]:not(tr)::before,tr[data-inf-point-queued]>:first-child::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--space-1));top:2px;bottom:2px;width:2px;background:var(--accent);pointer-events:none}img[data-inf-point-queued]{box-shadow:calc(-2px - var(--radius-s)) 0 0 calc(-1 * var(--radius-s)) var(--accent)}img[data-inf-point-queued]:dir(rtl){box-shadow:calc(2px + var(--radius-s)) 0 0 calc(-1 * var(--radius-s)) var(--accent)}::highlight(inf-point),::highlight(inf-point-reveal){background:var(--accent-dim);text-decoration:underline;text-decoration-color:var(--accent)}::highlight(inf-point-queued){text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}';
   document.head.appendChild(annotationStyle);
 `;
-  const FRAME_CAPTURE_SCRIPT = `  var capture = { tracks: new WeakMap(), asked: [], permissions: { camera: "prompt", microphone: "prompt" } };
+  const FRAME_CAPTURE_SCRIPT = `  var capture = { tracks: new WeakMap(), live: 0, asked: [], permissions: { camera: "prompt", microphone: "prompt" } };
+  capture.told = new Promise(function (resolve) { capture.tell = resolve; });
   var CONSTRAINT_NAMES = ${JSON.stringify(CAPTURE_CONSTRAINT_NAMES)};
   function plainConstraint(value) {
     if (value === null || typeof value !== "object") return value;
@@ -377641,13 +377653,88 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (source.muted === muted) return;
     source.muted = muted;
     clearInterval(source.silence);
-    if (muted && source.kind === "microphone") {
+    // A stream sound is played into stays silent by itself.
+    if (muted && source.writer && source.kind === "microphone") {
       source.silentSince = performance.now();
       source.silence = setInterval(function () { writeSilence(source); }, 50);
     }
   }
+  var sound = { context: null, users: 0, waiting: [], asked: null };
+  // Starts what the engine held back, once the app says sound may start here.
+  function whenSoundMayStart(start) {
+    if (!capture.live) return;
+    sound.waiting.push(start);
+    if (sound.asked) return;
+    sound.asked = askCapture({ op: "sound" }).then(function () {
+      sound.waiting.splice(0).forEach(function (start) { start(); });
+      return askCapture({ op: "sound", started: true });
+    }).catch(function () { sound.waiting = []; }).then(function () {
+      sound.asked = null;
+      // Chromium leaves a muted video paused for good when its first picture came while the rule was lifted.
+      document.querySelectorAll("video[autoplay]").forEach(function (video) {
+        if (video.srcObject && video.muted && video.paused && !video.played.length) video.play().catch(function () {});
+      });
+      var next = sound.waiting.shift();
+      if (next) whenSoundMayStart(next);
+    });
+  }
+  function drawnTrack(track) {
+    var canvas = document.createElement("canvas");
+    canvas.width = track.settings.width || 640;
+    canvas.height = track.settings.height || 480;
+    var pen = canvas.getContext("2d");
+    var pump = canvas.captureStream(0).getVideoTracks()[0];
+    return {
+      track: pump.clone(),
+      take: function (source, data) {
+        var picture = data.picture;
+        if (canvas.width !== picture.width) canvas.width = picture.width;
+        if (canvas.height !== picture.height) canvas.height = picture.height;
+        pen.drawImage(picture, 0, 0);
+        picture.close();
+        CanvasCaptureMediaStreamTrack.prototype.requestFrame.call(pump);
+      },
+      end: function () { pump.stop(); }
+    };
+  }
+  // Far enough ahead that the next piece arrives before this one ends, and never so far that the card hears the past.
+  var SOUND_LEAD_S = 0.04;
+  var SOUND_AHEAD_MAX_S = 0.3;
+  function playedTrack(track) {
+    sound.users += 1;
+    if (!sound.context) sound.context = new AudioContext();
+    var context = sound.context;
+    var heard = context.createMediaStreamDestination();
+    heard.channelCount = track.settings.channelCount || 1;
+    var pump = heard.stream.getAudioTracks()[0];
+    return {
+      track: pump.clone(),
+      take: function (source, data) {
+        var now = context.currentTime;
+        if (context.state !== "running" || source.next > now + SOUND_AHEAD_MAX_S) return;
+        var frames = data.samples.length / data.channels;
+        var buffer = context.createBuffer(data.channels, frames, data.rate);
+        for (var i = 0; i < data.channels; i++) buffer.copyToChannel(data.samples.subarray(i * frames, (i + 1) * frames), i);
+        var player = context.createBufferSource();
+        player.buffer = buffer;
+        player.connect(heard);
+        if (source.next < now) source.next = now + SOUND_LEAD_S;
+        player.start(source.next);
+        source.next += buffer.duration;
+      },
+      end: function () {
+        pump.stop();
+        sound.users -= 1;
+        if (sound.users) return;
+        sound.context = null;
+        context.close();
+      }
+    };
+  }
   function endSource(source) {
     clearInterval(source.silence);
+    capture.live -= 1;
+    if (source.made) source.made.end();
     delete source.stream.sources[source.id];
     if (!Object.keys(source.stream.sources).length) source.stream.port.close();
   }
@@ -377658,7 +377745,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       return;
     }
     var taken = function () { stream.port.postMessage({ type: "taken", track: source.id }); };
-    if (data.type === "picture") {
+    if (source.made && (data.type === "picture" || data.type === "sound")) {
+      source.made.take(source, data);
+      taken();
+    } else if (data.type === "picture") {
       // Chromium drops a picture stamped no later than the one before it, as after a change of camera.
       source.next = Math.max(data.at, source.next + 1);
       var frame = new VideoFrame(data.picture, { timestamp: source.next });
@@ -377677,24 +377767,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       }
     } else if (data.type === "end") {
       endSource(source);
-      // Closing the writer ends the track and fires its own ended event.
-      source.writer.close().catch(function () {});
+      if (source.writer) {
+        // Closing the writer ends the track and fires its own ended event.
+        source.writer.close().catch(function () {});
+        return;
+      }
+      // Its own end is a stop, which fires no event and forgets the copy.
+      source.copies.slice().forEach(function (track) {
+        track.stop();
+        track.dispatchEvent(new Event("ended"));
+      });
     }
   }
   function openedStream(answer, asked) {
     var stream = { port: answer.port, sources: {} };
     var tracks = answer.tracks.map(function (track) {
-      var generator = new MediaStreamTrackGenerator({ kind: track.kind === "camera" ? "video" : "audio" });
+      capture.live += 1;
+      var written = typeof MediaStreamTrackGenerator === "function"
+        ? new MediaStreamTrackGenerator({ kind: track.kind === "camera" ? "video" : "audio" }) : null;
+      var made = written ? null : track.kind === "camera" ? drawnTrack(track) : playedTrack(track);
+      var given = written || made.track;
       var source = {
-        id: track.id, kind: track.kind, stream: stream, writer: generator.writable.getWriter(),
+        id: track.id, kind: track.kind, stream: stream, writer: written && written.writable.getWriter(),
+        made: made,
         facts: { label: track.label, settings: track.settings, capabilities: track.capabilities },
-        constraints: asked[track.kind], copies: [generator], muted: false, silence: 0, silentSince: 0, next: 0, rate: 48000
+        constraints: asked[track.kind], copies: [given], muted: false, silence: 0, silentSince: 0, next: 0, rate: 48000
       };
-      Object.setPrototypeOf(generator, MediaStreamTrack.prototype);
-      capture.tracks.set(generator, source);
+      Object.setPrototypeOf(given, MediaStreamTrack.prototype);
+      capture.tracks.set(given, source);
       stream.sources[track.id] = source;
       setMuted(source, track.muted);
-      return generator;
+      return given;
     });
     answer.port.onmessage = function (event) { heardCapture(stream, event.data); };
     return new MediaStream(tracks);
@@ -377710,7 +377813,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (caps.capture && navigator.mediaDevices) navigator.mediaDevices.dispatchEvent(new Event("devicechange"));
   }
   (function () {
-    if (typeof MediaDevices !== "function" || typeof MediaStreamTrackGenerator !== "function") return;
+    if (typeof MediaDevices !== "function") return;
     var call = Reflect.apply;
     function method(owner, name, make) {
       var own = Object.getOwnPropertyDescriptor(owner, name);
@@ -377750,34 +377853,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         } catch (error) {
           return Promise.reject(error);
         }
-        // The browser's own call answers a frame like this one with a SecurityError, which no website is given.
-        if (!caps.capture) return Promise.reject(new DOMException("Permission denied", "NotAllowedError"));
         if (asked.camera) payload.camera = asked.camera;
         if (asked.microphone) payload.microphone = asked.microphone;
-        return askCapture(payload).then(function (answer) { return openedStream(answer, asked); });
+        return capture.told.then(function () {
+          // The browser's own call answers a frame like this one with a SecurityError, which no website is given.
+          if (!caps.capture) throw new DOMException("Permission denied", "NotAllowedError");
+          return askCapture(payload);
+        }).then(function (answer) { return openedStream(answer, asked); });
       };
     });
     method(MediaDevices.prototype, "enumerateDevices", function (own) {
       return function enumerateDevices() {
-        if (!caps.capture) return call(own, this, arguments);
-        return askCapture({ op: "devices" }).then(function (answer) {
+        var devices = this;
+        return capture.told.then(function () {
+          return caps.capture ? askCapture({ op: "devices" }).then(listed) : call(own, devices, []);
+        });
+        function listed(answer) {
           return answer.devices.map(function (device) {
-            var info = Object.create(InputDeviceInfo.prototype);
+            var info = Object.create((typeof InputDeviceInfo === "function" ? InputDeviceInfo : MediaDeviceInfo).prototype);
             Object.keys(device).forEach(function (name) {
               Object.defineProperty(info, name, { value: device[name], enumerable: true });
             });
             Object.defineProperty(info, "toJSON", { value: function () { return copied(device); } });
             return info;
           });
-        });
+        }
       };
     });
     method(Permissions.prototype, "query", function (own) {
       return function query(descriptor) {
         var name = descriptor && descriptor.name;
         var asked = call(own, this, arguments);
-        if (!caps.capture || (name !== "camera" && name !== "microphone")) return asked;
-        return asked.then(function (status) {
+        if (name !== "camera" && name !== "microphone") return asked;
+        return Promise.all([asked, capture.told]).then(function (both) {
+          var status = both[0];
+          if (!caps.capture) return status;
           Object.defineProperty(status, "state", { get: function () { return capture.permissions[name]; }, enumerable: true });
           capture.asked.push({ name: name, status: status });
           return status;
@@ -377819,6 +377929,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return new MediaStream(tracks.map(function (track) { return track.clone(); }));
       };
     });
+    capture.asksForSound = function () {
+      capture.asksForSound = null;
+      var resume = AudioContext.prototype.resume;
+      function startContext(context) {
+        if (context.state === "suspended") whenSoundMayStart(function () { if (context.state === "suspended") call(resume, context, []); });
+      }
+      method(AudioContext.prototype, "resume", function (own) {
+        return function () {
+          startContext(this);
+          return call(own, this, arguments);
+        };
+      });
+      window.AudioContext = new Proxy(AudioContext, {
+        construct: function (made, args, target) {
+          var context = Reflect.construct(made, args, target);
+          startContext(context);
+          return context;
+        }
+      });
+      method(HTMLMediaElement.prototype, "play", function (own) {
+        return function () {
+          var element = this;
+          var played = call(own, element, arguments);
+          if (!capture.live) return played;
+          return played.catch(function (error) {
+            if (error.name !== "NotAllowedError" || !sound.asked || !element.muted) throw error;
+            return sound.asked.then(function () { return call(own, element, []); });
+          });
+        };
+      });
+    };
   })();
 `;
   const FRAME_COMPARE_SCALE = `function compareScale(before, after, room, maxHeight) {
@@ -381874,6 +382015,8 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
     if (!data || data.fm !== VERSION || typeof data.type !== "string") return;
     if (data.type === "initialize") {
       if (data.document !== documentId) return;
+      // Every host says what this document may use before it initializes it.
+      capture.tell();
       var born = document.readyState === "loading"
         ? new Promise(function (resolve) { document.addEventListener("DOMContentLoaded", resolve, { once: true }); })
         : Promise.resolve();
@@ -381969,6 +382112,7 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
       caps.expand = data.expand === true;
       caps.sound = data.sound === true;
       caps.capture = data.capture === true;
+      if (data.captureSound === true && capture.asksForSound) capture.asksForSound();
       addresses.on = data.addresses === true;
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tagPictures, { once: true });
       else tagPictures();
@@ -382495,7 +382639,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-7fP+oFxj4UmtsTQ4IMHz5wgVIn3juI9GA9FbpXTTsXY=";
+  const FRAME_BRIDGE_SHA256 = "sha256-PqhuH9n1z/r0YqE208FJfH9cyWNvGFdAicu/Rsc/IAo=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -382923,11 +383067,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     const prefix = `${APP_FRAME_SCHEME}://${CARD_PICTURE_HOST}/`;
     return src.startsWith(prefix) && parseCardPictureFileName(src.slice(prefix.length)) !== void 0;
   }
-  function viewablePictures(index, pictures, drawings = true) {
+  function viewablePictures(index, pictures2, drawings = true) {
     const viewable = (src) => isViewablePictureSource(src) && (drawings || !isDrawingSource(src));
-    const clicked = pictures[index];
+    const clicked = pictures2[index];
     if (!clicked || !viewable(clicked.src)) return void 0;
-    const kept = pictures.filter((picture2) => viewable(picture2.src));
+    const kept = pictures2.filter((picture2) => viewable(picture2.src));
     return { index: kept.indexOf(clicked), pictures: kept };
   }
   function isDrawingSource(src) {
@@ -402958,6 +403102,1083 @@ ${startersHtml()}`;
   function sharePreviewPage(preview) {
     return `<div data-share-preview-page data-inf-target="${PREVIEW_PAGE_PART}" style="padding:var(--space-3);display:flow-root"><h1 data-share-preview-title style="font-size:var(--text-md);font-weight:500;margin:0 0 var(--space-3)">${escapeText(preview.title)}</h1>${preview.html}</div>`;
   }
+  const REQUEST_NEEDS = {
+    action: "press",
+    // A read's words and the store's keys go to the first mate's computer.
+    subscribe: "press",
+    store: "press",
+    fetch: "press",
+    unsubscribe: "none",
+    // Each answers only a file the body names.
+    data: "none",
+    bytes: "none",
+    capture: "none"
+  };
+  const MESSAGE_NEEDS = {
+    // The card's unsent answers are kept on the first mate's computer and shown on the person's others.
+    answers: "held",
+    draft: "press",
+    copy: "press",
+    link: "address",
+    // Pictures, words and state another part of this window draws; what leaves from there is the person's own press.
+    annotate: "none",
+    image: "none",
+    expand: "none",
+    // Each names one of the body's own kept files, task keys or knowledge entries, checked against the body.
+    demo: "none",
+    sound: "none",
+    log: "none",
+    task: "none",
+    entry: "none",
+    // A key the main process saw the person press.
+    key: "none",
+    send: "none",
+    // Where the document stands: sizes, places and yes or no.
+    ready: "none",
+    resize: "none",
+    pong: "none",
+    interaction: "none",
+    focused: "none",
+    pressed: "none",
+    typing: "none",
+    asking: "none",
+    escape: "none",
+    "private-shown": "none",
+    "private-hide": "none",
+    "point-exit": "none",
+    "visual-exit": "none",
+    "visual-moved": "none",
+    "selection-cleared": "none",
+    "pointer-down": "none",
+    revealed: "none",
+    questioned: "none",
+    found: "none",
+    // Words the window searches for the person's own find.
+    "find-text": "none"
+  };
+  const requestNeeds = (verb) => REQUEST_NEEDS[verb];
+  const messageNeeds = (type) => MESSAGE_NEEDS[type];
+  function addressOf(value) {
+    try {
+      return new URL(value).href;
+    } catch {
+      return null;
+    }
+  }
+  function sentAddresses(body) {
+    const plain = body.replaceAll("&amp;", "&");
+    const written = [
+      ...[...plain.matchAll(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map(
+        (match) => match[1] ?? match[2] ?? ""
+      ),
+      ...[...plain.matchAll(new RegExp(URL_IN_TEXT, "gi"))].flatMap(([raw]) => [
+        raw,
+        trimTrailingUrlPunctuation(raw).url
+      ])
+    ];
+    return new Set(written.map(addressOf).filter((address) => address !== null));
+  }
+  const wasSent = (body, href) => {
+    const address = addressOf(href);
+    return address !== null && sentAddresses(body).has(address);
+  };
+  const NO_CAPTURE = "this frame has no camera or microphone";
+  const HELD_REQUEST = (
+    // i18n-exempt: not shown (an error for the card's code)
+    "this card has used the camera or microphone, so it sends only on the person's own press in it, once a press"
+  );
+  async function captureAnswer(capture2, ask, stillThere) {
+    if (!capture2) return { refused: NO_CAPTURE };
+    try {
+      const answer = await capture2.ask(ask);
+      const port = "port" in answer ? answer.port : void 0;
+      if (!stillThere()) port?.close();
+      return { answer, transfer: port ? [port] : [] };
+    } catch (caught) {
+      return { refused: caught instanceof Error ? caught.message : String(caught) };
+    }
+  }
+  function heldMessage(spec, message, asked) {
+    if (message.type === "request") return null;
+    const needs = messageNeeds(message.type);
+    if (needs === "none" || asked) return null;
+    return spec.holdSends?.(needs, message.type === "link" ? message.href : void 0) ?? null;
+  }
+  const numbers = (value) => value === void 0 ? {} : typeof value === "number" ? { ideal: value } : { ...value };
+  function capped(value, most) {
+    const said = numbers(value);
+    return { ...said, max: Math.min(said.max ?? most, most) };
+  }
+  function openingConstraints(kind, constraints) {
+    if (kind === "microphone") return constraints;
+    const sized = constraints.width !== void 0 || constraints.height !== void 0 || constraints.aspectRatio !== void 0;
+    const said = sized ? constraints : { ...constraints, width: CAPTURE_DEFAULT.width, height: CAPTURE_DEFAULT.height };
+    return {
+      ...said,
+      width: capped(said.width, CAPTURE_MAX.width),
+      height: capped(said.height, CAPTURE_MAX.height),
+      frameRate: capped(said.frameRate ?? CAPTURE_DEFAULT.frameRate, CAPTURE_MAX.frameRate)
+    };
+  }
+  const OPEN_IDS = /* @__PURE__ */ new Set(["", "default", "communications"]);
+  const NAMED = ["deviceId", "groupId"];
+  class CaptureIds {
+    given = /* @__PURE__ */ new Map();
+    real = /* @__PURE__ */ new Map();
+    give(id2) {
+      if (id2 === void 0 || OPEN_IDS.has(id2)) return id2 ?? "";
+      let given = this.given.get(id2);
+      if (!given) {
+        given = crypto.randomUUID().replaceAll("-", "");
+        this.given.set(id2, given);
+        this.real.set(given, id2);
+      }
+      return given;
+    }
+    /** A card's constraints with the devices' own ids back in them. */
+    read(constraints) {
+      const { advanced, ...set } = constraints;
+      return {
+        ...this.readSet(set),
+        ...advanced ? { advanced: advanced.map((one) => this.readSet(one)) } : {}
+      };
+    }
+    readSet(set) {
+      const one = (id2) => this.real.get(id2) ?? id2;
+      const some = (ids) => Array.isArray(ids) ? ids.map(one) : one(ids);
+      const read = (value) => typeof value === "string" || Array.isArray(value) ? some(value) : {
+        ...value.exact === void 0 ? {} : { exact: some(value.exact) },
+        ...value.ideal === void 0 ? {} : { ideal: some(value.ideal) }
+      };
+      const real = { ...set };
+      for (const name of NAMED) {
+        const value = set[name];
+        if (value !== void 0) real[name] = read(value);
+      }
+      return real;
+    }
+  }
+  const ALLOW_AFTER_MS = 500;
+  const MESSAGES = {
+    NotAllowedError: "Permission denied",
+    // i18n-exempt: read by a card's code
+    NotFoundError: "Requested device not found",
+    // i18n-exempt: read by a card's code
+    NotReadableError: "Could not start the device",
+    // i18n-exempt: read by a card's code
+    OverconstrainedError: "",
+    // The browser's own is empty too; the constraint says it.
+    AbortError: "The capture ended while it was starting"
+    // i18n-exempt: read by a card's code
+  };
+  function refusal(name, constraint) {
+    return {
+      ok: false,
+      name,
+      message: MESSAGES[name],
+      ...constraint === void 0 ? {} : { constraint }
+    };
+  }
+  function refusalOf(error2) {
+    const { name, constraint } = error2 ?? {};
+    const known = CAPTURE_ERRORS.find((one) => one === name);
+    return known === "OverconstrainedError" ? refusal(known, constraint ?? "") : refusal(known ?? "NotReadableError");
+  }
+  const wants = (ask) => ({
+    camera: ask.camera !== void 0,
+    microphone: ask.microphone !== void 0
+  });
+  const inputOf = (kind) => kind === "camera" ? "videoinput" : "audioinput";
+  class CaptureDoor {
+    constructor(cardId, desk, tell) {
+      this.cardId = cardId;
+      this.desk = desk;
+      this.tell = tell;
+      this.told = JSON.stringify(this.permissions());
+    }
+    cardId;
+    desk;
+    tell;
+    /** The person pressed Not now, and the card has not been opened again since. */
+    refused = false;
+    shown = false;
+    waiting = [];
+    /** Counts the frame's documents, so an answer still on its way finds the one that asked gone. */
+    documents = 0;
+    ids = new CaptureIds();
+    told;
+    ask(ask) {
+      return this.desk.ask(this, ask);
+    }
+    /** The card came to the front, which counts as opening it, or left it. */
+    show(shown) {
+      if (shown === this.shown) return;
+      this.shown = shown;
+      if (shown) this.refused = false;
+      else this.desk.leave(this);
+      this.tellPermissions();
+    }
+    /** The frame's document went, by a revision, a reload or the card closing. */
+    documentGone() {
+      this.documents += 1;
+      this.desk.leave(this);
+      this.told = JSON.stringify({ camera: "prompt", microphone: "prompt" });
+      this.tellPermissions();
+    }
+    permissions() {
+      const granted = this.desk.grantedTo(this);
+      const say = (kind) => granted?.[kind] ? "granted" : this.refused ? "denied" : "prompt";
+      return { camera: say("camera"), microphone: say("microphone") };
+    }
+    tellPermissions() {
+      const permissions = this.permissions();
+      const told = JSON.stringify(permissions);
+      if (told === this.told) return;
+      this.told = told;
+      this.tell(permissions);
+    }
+  }
+  class CaptureDesk {
+    constructor(deps) {
+      this.deps = deps;
+      deps.microphone.onFree(() => {
+        const capture2 = this.capture;
+        if (!capture2 || capture2.microphoneState === "on") return;
+        capture2.microphoneState = "offered";
+        this.draw();
+      });
+    }
+    deps;
+    capture = null;
+    asker = null;
+    askedAt = 0;
+    shut = null;
+    nextTrack = 1;
+    captured = /* @__PURE__ */ new Set();
+    /** How loud the microphone is now, 0 to 1. */
+    level = 0;
+    /** Whether this card has had a capture allowed in this window, whatever came of it. */
+    hasCaptured(cardId) {
+      return this.captured.has(cardId);
+    }
+    door(cardId, tell) {
+      return new CaptureDoor(cardId, this, tell);
+    }
+    grantedTo(door) {
+      return this.capture?.door === door ? this.capture.granted : void 0;
+    }
+    async ask(door, ask) {
+      if (ask.op === "devices") return { ok: true, devices: await this.devices(door) };
+      if (ask.op === "constrain") return this.constrain(door, ask.track, ask.constraints);
+      if (ask.op === "sound") {
+        if (!this.grantedTo(door)) return refusal("NotAllowedError");
+        await this.deps.startSound?.(ask.started === true);
+        return { ok: true, sound: true };
+      }
+      const { documents } = door;
+      if (!door.shown || door.refused) return refusal("NotAllowedError");
+      const kinds = wants(ask);
+      const there = await this.present();
+      if (door.documents !== documents || !door.shown || door.refused)
+        return refusal("NotAllowedError");
+      if (CAPTURE_KINDS.some((kind) => kinds[kind] && !there[kind])) return refusal("NotFoundError");
+      const capture2 = this.capture;
+      const allowed = ({ granted }) => CAPTURE_KINDS.every((kind) => !kinds[kind] || granted[kind]);
+      if (capture2?.door === door && allowed(capture2)) {
+        await capture2.started;
+        return !capture2.over && allowed(capture2) ? this.open(capture2, ask) : refusal("NotAllowedError");
+      }
+      return new Promise((settle2) => {
+        const before = this.asking(door);
+        door.waiting.push({ ask, settle: settle2 });
+        if (this.asker && this.asker !== door) this.refuse(this.asker);
+        this.asker = door;
+        const now = this.asking(door);
+        if (CAPTURE_KINDS.some((kind) => now[kind] !== before[kind])) this.askedAt = this.deps.now();
+        this.shut = null;
+        this.draw();
+      });
+    }
+    /** The person pressed Allow in the card's own chrome, or its key. */
+    async allow() {
+      const door = this.asker;
+      if (!door?.shown || !this.deps.shown()) return;
+      if (this.deps.now() - this.askedAt < ALLOW_AFTER_MS) return;
+      if (!this.deps.takePress()) return;
+      const kinds = this.asking(door);
+      const asked = door.waiting;
+      door.waiting = [];
+      this.asker = null;
+      let capture2 = this.capture;
+      const before = this.grantedTo(door) ?? null;
+      if (capture2?.door === door) {
+        capture2.granted = {
+          camera: capture2.granted.camera || kinds.camera,
+          microphone: capture2.granted.microphone || kinds.microphone
+        };
+      } else {
+        this.end();
+        capture2 = {
+          door,
+          granted: kinds,
+          mainId: null,
+          started: Promise.resolve(null),
+          since: null,
+          over: false,
+          opening: 0,
+          tracks: /* @__PURE__ */ new Set(),
+          unhanded: /* @__PURE__ */ new Set(),
+          releaseMicrophone: null,
+          microphoneState: "on",
+          choices: { camera: [], microphone: [] },
+          picked: { camera: "", microphone: "" }
+        };
+        this.capture = capture2;
+      }
+      if (kinds.microphone && !before?.microphone) this.takeMicrophone(capture2);
+      this.captured.add(door.cardId);
+      capture2.opening += 1;
+      this.draw();
+      capture2.started = this.begin(capture2, before);
+      const started = await capture2.started;
+      if (started !== null) {
+        for (const { settle: settle2 } of asked) settle2(refusal("NotAllowedError"));
+        if (started !== "ended") this.shut = { cardId: door.cardId, why: started };
+        this.opened(capture2);
+        this.draw();
+        return;
+      }
+      door.tellPermissions();
+      await Promise.all(asked.map(async ({ ask, settle: settle2 }) => settle2(await this.open(capture2, ask))));
+      this.opened(capture2);
+    }
+    /** The person pressed Not now: the card is refused until it is opened again. */
+    notNow() {
+      const door = this.asker;
+      if (!door) {
+        this.shut = null;
+        this.draw();
+        return;
+      }
+      door.refused = true;
+      this.refuse(door);
+      door.tellPermissions();
+    }
+    /** The person pressed Stop, or the window was hidden, or the computer locked or slept. */
+    end() {
+      const capture2 = this.capture;
+      if (!capture2) return;
+      this.capture = null;
+      capture2.over = true;
+      for (const track of [...capture2.tracks]) this.close(capture2, track);
+      for (const real of capture2.unhanded) real.stop();
+      capture2.unhanded.clear();
+      this.letMicrophoneGo(capture2);
+      if (capture2.mainId !== null) this.deps.main.end(capture2.mainId);
+      this.level = 0;
+      this.draw();
+      capture2.door.tellPermissions();
+    }
+    /** The main process ended a capture of this window: the computer locked or slept, or another window started one. */
+    endedByMain(id2) {
+      if (this.capture?.mainId === id2) this.end();
+    }
+    /** The card is not in front any more, or its document went. */
+    leave(door) {
+      if (this.capture?.door === door) this.end();
+      if (this.shut?.cardId === door.cardId) this.shut = null;
+      this.refuse(door);
+    }
+    /** The person pressed Turn on after a call or dictation let the microphone go. */
+    async resumeMicrophone() {
+      const capture2 = this.capture;
+      if (capture2?.microphoneState !== "offered" || !this.deps.shown()) return;
+      if (!this.deps.takePress()) return;
+      const taken = this.takeMicrophone(capture2);
+      this.draw();
+      if (!taken) return;
+      for (const track of [...capture2.tracks]) {
+        if (track.kind !== "microphone" || track.real) continue;
+        const real = await this.openDevice(capture2, "microphone", track.constraints);
+        if (real === null) return;
+        if (!("ok" in real)) {
+          if (!capture2.tracks.has(track)) {
+            real.stop();
+            continue;
+          }
+          this.attach(capture2, track, real);
+          this.push(track, { type: "unmute", track: track.id, ...this.facts(capture2.door, real) });
+        } else this.trackEnded(capture2, track);
+      }
+      await this.readChoices(capture2);
+    }
+    /** The person picked another camera or microphone in the row. */
+    async pick(kind, deviceId) {
+      const capture2 = this.capture;
+      if (!capture2 || capture2.picked[kind] === deviceId) return;
+      if (!capture2.choices[kind].some((choice) => choice.id === deviceId)) return;
+      if (kind === "microphone" && capture2.microphoneState !== "on") return;
+      for (const track of [...capture2.tracks]) {
+        if (track.kind !== kind) continue;
+        const { deviceId: _asked, groupId: _group, ...rest } = track.constraints;
+        const constraints = { ...rest, deviceId: { exact: deviceId } };
+        const real = await this.openDevice(capture2, kind, constraints);
+        if (real === null) return;
+        if ("ok" in real) return;
+        if (!capture2.tracks.has(track)) {
+          real.stop();
+          continue;
+        }
+        track.constraints = constraints;
+        this.detach(track);
+        this.attach(capture2, track, real);
+        this.push(track, { type: "facts", track: track.id, ...this.facts(capture2.door, real) });
+      }
+      capture2.picked[kind] = deviceId;
+      this.draw();
+    }
+    /** The computer's cameras or microphones changed. */
+    devicesChanged() {
+      if (this.capture) void this.readChoices(this.capture);
+    }
+    // ------------------------------------------------------------------------
+    asking(door) {
+      return {
+        camera: door.waiting.some(({ ask }) => ask.camera !== void 0),
+        microphone: door.waiting.some(({ ask }) => ask.microphone !== void 0)
+      };
+    }
+    refuse(door) {
+      const waiting = door.waiting;
+      door.waiting = [];
+      if (this.asker === door) this.asker = null;
+      for (const { settle: settle2 } of waiting) settle2(refusal("NotAllowedError"));
+      this.draw();
+    }
+    /**
+     * Asks the main process to let the devices open; why not, or null once it
+     * does. A capture that already ran goes on after a refusal with what it was
+     * allowed `before`, as a website's first stream does.
+     */
+    async begin(capture2, before) {
+      const started = await this.deps.main.begin(capture2.granted).catch(() => ({ ok: false, why: "locked" }));
+      if (capture2.over) {
+        if (started.ok) this.deps.main.end(started.id);
+        return "ended";
+      }
+      if (!started.ok) {
+        if (before) {
+          capture2.granted = before;
+          if (!before.microphone) this.letMicrophoneGo(capture2);
+        } else this.end();
+        return started.why;
+      }
+      capture2.mainId = started.id;
+      return null;
+    }
+    letMicrophoneGo(capture2) {
+      capture2.microphoneState = "on";
+      capture2.releaseMicrophone?.();
+      capture2.releaseMicrophone = null;
+    }
+    takeMicrophone(capture2) {
+      if (capture2.releaseMicrophone) return true;
+      const release = this.deps.microphone.claimForCard((to) => {
+        capture2.releaseMicrophone = null;
+        capture2.microphoneState = to;
+        this.level = 0;
+        for (const track of capture2.tracks) {
+          if (track.kind !== "microphone" || !track.real) continue;
+          this.detach(track);
+          this.push(track, { type: "mute", track: track.id });
+        }
+        this.draw();
+      });
+      if (!release) {
+        const { user } = this.deps.microphone;
+        if (user === "call" || user === "dictation") capture2.microphoneState = user;
+        return false;
+      }
+      capture2.releaseMicrophone = release;
+      capture2.microphoneState = "on";
+      return true;
+    }
+    /**
+     * Opens one device: its track, why it could not, or null once the capture
+     * is over or its microphone was taken while it opened. A device that opened
+     * too late is closed here.
+     */
+    async openDevice(capture2, kind, constraints) {
+      const held = capture2.releaseMicrophone;
+      const wanted = openingConstraints(kind, capture2.door.ids.read(constraints));
+      const stale = () => capture2.over || kind === "microphone" && capture2.releaseMicrophone !== held;
+      if (stale()) return null;
+      try {
+        const stream = await this.deps.media.getUserMedia(
+          kind === "camera" ? { video: wanted, audio: false } : { audio: wanted, video: false }
+        );
+        const [track] = stream.getTracks();
+        if (track && !stale()) {
+          if (capture2.since === null) {
+            capture2.since = this.deps.now();
+            this.draw();
+          }
+          return track;
+        }
+        for (const late of stream.getTracks()) late.stop();
+        return stale() ? null : refusal("NotReadableError");
+      } catch (error2) {
+        return stale() ? null : refusalOf(error2);
+      }
+    }
+    /** Opens what one ask names, within a capture the person allowed. */
+    async open(capture2, ask) {
+      capture2.opening += 1;
+      const { port1: port, port2 } = new MessageChannel();
+      const opened = [];
+      let refused = null;
+      for (const kind of CAPTURE_KINDS) {
+        if (!ask[kind] || refused || capture2.over) continue;
+        if (kind === "microphone" && !capture2.releaseMicrophone) {
+          opened.push({ kind, real: null });
+          continue;
+        }
+        const real = await this.openDevice(capture2, kind, ask[kind]);
+        if (real !== null && "ok" in real) refused = real;
+        else opened.push({ kind, real });
+        if (real !== null && !("ok" in real)) capture2.unhanded.add(real);
+      }
+      if (capture2.over) refused ??= refusal("AbortError");
+      if (refused) {
+        for (const { real } of opened) {
+          if (!real) continue;
+          real.stop();
+          capture2.unhanded.delete(real);
+        }
+        port.close();
+        this.opened(capture2);
+        return refused;
+      }
+      const tracks = opened.map(({ kind, real }) => {
+        const track = {
+          id: this.nextTrack++,
+          kind,
+          constraints: ask[kind] ?? {},
+          real: null,
+          feed: null,
+          port
+        };
+        capture2.tracks.add(track);
+        const kept = real && (kind === "camera" || capture2.releaseMicrophone) ? real : null;
+        if (kept) this.attach(capture2, track, kept);
+        else real?.stop();
+        if (real) capture2.unhanded.delete(real);
+        return track;
+      });
+      port.onmessage = (event) => this.heard(capture2, port, event.data);
+      this.opened(capture2);
+      await this.readChoices(capture2);
+      return {
+        ok: true,
+        port: port2,
+        tracks: tracks.map((track) => ({
+          id: track.id,
+          kind: track.kind,
+          muted: track.real === null,
+          ...this.facts(capture2.door, track.real)
+        }))
+      };
+    }
+    /** One opening is done; a capture that got no device ends. */
+    opened(capture2) {
+      capture2.opening -= 1;
+      if (capture2.over) return;
+      if (capture2.opening === 0 && capture2.tracks.size === 0) this.end();
+      else this.draw();
+    }
+    attach(capture2, track, real) {
+      track.real = real;
+      real.addEventListener("ended", () => {
+        if (track.real === real) this.trackEnded(capture2, track);
+      });
+      track.feed = this.deps.feed(
+        track.kind,
+        real,
+        (push, transfer) => {
+          if (track.real === real)
+            this.push(track, { ...push, track: track.id }, transfer);
+        },
+        (level) => {
+          if (track.real === real) this.level = level;
+        }
+      );
+    }
+    /** Closes the track's device; the card's track stays. */
+    detach(track) {
+      track.feed?.stop();
+      track.feed = null;
+      track.real?.stop();
+      track.real = null;
+    }
+    close(capture2, track) {
+      this.detach(track);
+      capture2.tracks.delete(track);
+      this.push(track, { type: "end", track: track.id });
+    }
+    trackEnded(capture2, track) {
+      if (!capture2.tracks.has(track)) return;
+      this.close(capture2, track);
+      if (!this.hasTrack(capture2, "microphone")) this.level = 0;
+      if (capture2.tracks.size === 0 && capture2.opening === 0) this.end();
+      else this.draw();
+    }
+    push(track, push, transfer = []) {
+      track.port.postMessage(push, transfer);
+    }
+    heard(capture2, port, data) {
+      const reply = captureReplySchema.safeParse(data);
+      if (!reply.success) return;
+      const track = [...capture2.tracks].find(
+        (one) => one.id === reply.data.track && one.port === port
+      );
+      if (!track) return;
+      if (reply.data.type === "taken") track.feed?.taken();
+      else this.trackEnded(capture2, track);
+    }
+    hasTrack(capture2, kind) {
+      return [...capture2.tracks].some((track) => track.kind === kind);
+    }
+    async constrain(door, id2, constraints) {
+      const capture2 = this.capture;
+      const track = capture2?.door === door ? [...capture2.tracks].find((one) => one.id === id2) : void 0;
+      if (!track) return refusal("AbortError");
+      const { real } = track;
+      if (real) {
+        try {
+          await real.applyConstraints(openingConstraints(track.kind, door.ids.read(constraints)));
+        } catch (error2) {
+          return refusalOf(error2);
+        }
+      }
+      track.constraints = constraints;
+      return { ok: true, facts: this.facts(door, track.real) };
+    }
+    /** What the card may read of an open device: its answers, with this card's own ids. */
+    facts(door, real) {
+      if (!real) return { label: "", settings: {}, capabilities: {} };
+      const own2 = (said) => {
+        const given = { ...said };
+        for (const name of ["deviceId", "groupId"]) {
+          const id2 = said[name];
+          if (id2 !== void 0) given[name] = door.ids.give(id2);
+        }
+        return given;
+      };
+      const capabilities = own2(real.getCapabilities());
+      for (const name of ["width", "height", "frameRate"]) {
+        const range = capabilities[name];
+        if (range?.max !== void 0)
+          capabilities[name] = { ...range, max: Math.min(range.max, CAPTURE_MAX[name]) };
+      }
+      return {
+        label: real.label,
+        settings: { ...own2(real.getSettings()) },
+        capabilities: { ...capabilities }
+      };
+    }
+    /** Which kinds of device this computer has and offers a card. */
+    async present() {
+      const { camera, microphone } = await this.inputs();
+      return { camera: camera.length > 0, microphone: microphone.length > 0 };
+    }
+    async inputs() {
+      const [offered, devices] = await Promise.all([
+        this.deps.main.camera().catch(() => false),
+        this.deps.media.enumerateDevices().catch(() => [])
+      ]);
+      const of = (kind) => devices.filter((device) => device.kind === inputOf(kind));
+      return { camera: offered ? of("camera") : [], microphone: of("microphone") };
+    }
+    /**
+     * The devices as a browser lists them to a page: a kind the card may use
+     * in full, and otherwise only whether there is one.
+     */
+    async devices(door) {
+      const inputs = await this.inputs();
+      const granted = this.grantedTo(door);
+      return ["microphone", "camera"].flatMap((kind) => {
+        const listed = inputs[kind].map((device) => ({
+          kind: inputOf(kind),
+          deviceId: door.ids.give(device.deviceId),
+          groupId: door.ids.give(device.groupId),
+          label: device.label
+        }));
+        return granted?.[kind] ? listed : listed.slice(0, 1).map((one) => ({ ...one, deviceId: "", groupId: "", label: "" }));
+      });
+    }
+    async readChoices(capture2) {
+      const inputs = await this.inputs();
+      if (capture2.over) return;
+      for (const kind of CAPTURE_KINDS) {
+        capture2.choices[kind] = inputs[kind].map(({ deviceId, label }) => ({
+          id: deviceId,
+          label
+        }));
+        const track = [...capture2.tracks].find((one) => one.kind === kind && one.real);
+        const id2 = track?.real?.getSettings().deviceId;
+        if (id2 !== void 0) capture2.picked[kind] = id2;
+      }
+      this.draw();
+    }
+    draw() {
+      const { asker, capture: capture2 } = this;
+      this.deps.changed({
+        asking: asker ? { cardId: asker.cardId, ...this.asking(asker) } : null,
+        on: capture2 ? {
+          cardId: capture2.door.cardId,
+          opening: capture2.tracks.size === 0,
+          since: capture2.since,
+          camera: this.hasTrack(capture2, "camera"),
+          microphone: this.hasTrack(capture2, "microphone"),
+          microphoneState: this.hasTrack(capture2, "microphone") ? capture2.microphoneState : "on",
+          choices: { ...capture2.choices },
+          picked: { ...capture2.picked }
+        } : null,
+        shut: this.shut
+      });
+    }
+  }
+  function loudness(samples) {
+    if (samples.length === 0) return 0;
+    let sum = 0;
+    for (const sample of samples) sum += sample * sample;
+    return Math.min(1, Math.sqrt(sum / samples.length) * 4);
+  }
+  const SOUND_WAITING_MAX_S$1 = 1;
+  const startFeed = (kind, track, send2, heard2) => {
+    let stopped = false;
+    let took = null;
+    let waiting = 0;
+    const cancels = [];
+    const reading = (buffer, each) => {
+      const reader = new MediaStreamTrackProcessor({
+        track,
+        ...buffer === void 0 ? {} : { maxBufferSize: buffer }
+      }).readable.getReader();
+      cancels.push(() => void reader.cancel().catch(() => {
+      }));
+      void (async () => {
+        while (!stopped) {
+          const { value, done } = await reader.read();
+          if (done || !value) return;
+          try {
+            if (!stopped) await each(value);
+          } finally {
+            value.close();
+          }
+        }
+      })().catch(() => {
+      });
+    };
+    if (kind === "camera")
+      reading(1, async (frame2) => {
+        const picture2 = await createImageBitmap(frame2);
+        if (stopped) {
+          picture2.close();
+          return;
+        }
+        const drawn = new Promise((resolve) => {
+          took = resolve;
+        });
+        send2({ type: "picture", picture: picture2, at: frame2.timestamp }, [picture2]);
+        await drawn;
+      });
+    else
+      reading(void 0, (sound) => {
+        const { numberOfFrames: frames, numberOfChannels: channels, sampleRate: rate } = sound;
+        const samples = new Float32Array(frames * channels);
+        for (let channel = 0; channel < channels; channel++)
+          sound.copyTo(samples.subarray(channel * frames, (channel + 1) * frames), {
+            planeIndex: channel,
+            format: "f32-planar"
+          });
+        heard2(loudness(samples.subarray(0, frames)));
+        if (waiting * frames / rate >= SOUND_WAITING_MAX_S$1) return;
+        waiting += 1;
+        send2({ type: "sound", samples, channels, rate, at: sound.timestamp }, [samples.buffer]);
+      });
+    return {
+      taken: () => {
+        waiting = Math.max(0, waiting - 1);
+        took?.();
+        took = null;
+      },
+      stop: () => {
+        if (stopped) return;
+        stopped = true;
+        took?.();
+        took = null;
+        for (const cancel of cancels) cancel();
+      }
+    };
+  };
+  const SOUND_WAITING_MAX_S = 1;
+  const SOUND_PIECE = 1024;
+  const LISTENER = `registerProcessor("listener", class extends AudioWorkletProcessor {
+  constructor() { super(); this.kept = []; this.filled = 0; }
+  process([input]) {
+    if (!input.length) return true;
+    if (this.kept.length !== input.length) { this.kept = input.map(() => new Float32Array(${SOUND_PIECE})); this.filled = 0; }
+    input.forEach((samples, channel) => this.kept[channel].set(samples, this.filled));
+    this.filled += input[0].length;
+    if (this.filled < ${SOUND_PIECE}) return true;
+    const samples = new Float32Array(${SOUND_PIECE} * input.length);
+    this.kept.forEach((one, channel) => samples.set(one, channel * ${SOUND_PIECE}));
+    this.filled = 0;
+    this.port.postMessage({ samples, channels: input.length, at: currentTime }, [samples.buffer]);
+    return true;
+  }
+});`;
+  const pictures = (track, send2) => {
+    let stopped = false;
+    let took = null;
+    const video = document.createElement("video");
+    video.muted = true;
+    video.playsInline = true;
+    video.srcObject = new MediaStream([track]);
+    const next2 = () => {
+      if (!stopped) video.requestVideoFrameCallback((_now, { mediaTime }) => void draw2(mediaTime));
+    };
+    const draw2 = async (seconds) => {
+      const picture2 = await createImageBitmap(video).catch(() => null);
+      if (picture2 && stopped) picture2.close();
+      else if (picture2) {
+        const drawn = new Promise((resolve) => {
+          took = resolve;
+        });
+        send2({ type: "picture", picture: picture2, at: Math.round(seconds * 1e6) }, [picture2]);
+        await drawn;
+      }
+      next2();
+    };
+    next2();
+    void video.play().catch(() => {
+    });
+    return {
+      taken: () => {
+        took?.();
+        took = null;
+      },
+      stop: () => {
+        stopped = true;
+        took?.();
+        took = null;
+        video.srcObject = null;
+      }
+    };
+  };
+  const sounds = (track, send2, heard2) => {
+    let stopped = false;
+    let waiting = 0;
+    const context = new AudioContext();
+    const listen = async () => {
+      const module = URL.createObjectURL(new Blob([LISTENER], { type: "text/javascript" }));
+      try {
+        await context.audioWorklet.addModule(module);
+      } finally {
+        URL.revokeObjectURL(module);
+      }
+      if (stopped) return;
+      const listener = new AudioWorkletNode(context, "listener");
+      listener.port.onmessage = ({ data }) => {
+        if (stopped) return;
+        heard2(loudness(data.samples.subarray(0, SOUND_PIECE)));
+        if (waiting * SOUND_PIECE / context.sampleRate >= SOUND_WAITING_MAX_S) return;
+        waiting += 1;
+        send2(
+          {
+            type: "sound",
+            samples: data.samples,
+            channels: data.channels,
+            rate: context.sampleRate,
+            at: Math.round(data.at * 1e6)
+          },
+          [data.samples.buffer]
+        );
+      };
+      context.createMediaStreamSource(new MediaStream([track])).connect(listener);
+      listener.connect(context.destination);
+      await context.resume();
+    };
+    void listen().catch(() => {
+    });
+    return {
+      taken: () => {
+        waiting = Math.max(0, waiting - 1);
+      },
+      stop: () => {
+        if (stopped) return;
+        stopped = true;
+        void context.close().catch(() => {
+        });
+      }
+    };
+  };
+  const startDrawnFeed = (kind, track, send2, heard2) => kind === "camera" ? pictures(track, send2) : sounds(track, send2, heard2);
+  class Microphone {
+    /** Every claim not yet let go; all of them the same user's. */
+    claims = /* @__PURE__ */ new Set();
+    listeners = /* @__PURE__ */ new Set();
+    get user() {
+      const [claim2] = this.claims;
+      return claim2?.user ?? null;
+    }
+    /** A call or dictation takes the microphone; null while the other of the two has it. */
+    claim(user) {
+      const has = this.user;
+      if (has !== null && has !== "card" && has !== user) return null;
+      if (has === "card") {
+        const lost = [...this.claims];
+        this.claims.clear();
+        for (const claim2 of lost) claim2.lose?.(user);
+      }
+      return this.hold({ user });
+    }
+    /** A card's capture takes a free microphone; `lose` closes it when a call or dictation takes over. */
+    claimForCard(lose) {
+      return this.user === null ? this.hold({ user: "card", lose }) : null;
+    }
+    /** Hears each time the microphone comes free. */
+    onFree(listener) {
+      this.listeners.add(listener);
+      return () => {
+        this.listeners.delete(listener);
+      };
+    }
+    hold(claim2) {
+      this.claims.add(claim2);
+      return () => {
+        if (!this.claims.delete(claim2) || this.claims.size > 0) return;
+        for (const listener of [...this.listeners]) listener();
+      };
+    }
+  }
+  const CARD = "card";
+  const isChromium = () => "MediaStreamTrackProcessor" in window;
+  const LEVEL_MS = 100;
+  function cardCapture(host) {
+    const microphone = new Microphone();
+    let desk;
+    let door;
+    let offers = false;
+    let used = false;
+    let front = false;
+    let awake = true;
+    let releaseCall;
+    let levels;
+    let running;
+    const say = (message) => void host.native(message).catch(() => {
+    });
+    const changed = (next2) => {
+      const { on } = next2;
+      const said = { ...next2, on: on && { ...on, elapsed: on.since === null ? null : performance.now() - on.since } };
+      say({ type: "capture-view", view: said });
+      const hears = on?.microphone === true && on.microphoneState === "on";
+      if (hears && !levels) levels = setInterval(() => say({ type: "capture-level", level: desk?.level ?? 0 }), LEVEL_MS);
+      else if (!hears) {
+        clearInterval(levels);
+        levels = void 0;
+      }
+    };
+    function open2() {
+      const { mediaDevices } = navigator;
+      if (!mediaDevices || door) return door;
+      desk = new CaptureDesk({
+        media: mediaDevices,
+        main: {
+          camera: () => Promise.resolve(true),
+          begin: async (kinds) => {
+            const started = await host.native({ type: "capture-begin", ...kinds });
+            if (started.ok) {
+              running = started.id;
+              host.capturing(true);
+            }
+            return started;
+          },
+          end: (id2) => {
+            if (id2 === running) host.capturing(false);
+            say({ type: "capture-end", id: id2 });
+          }
+        },
+        microphone,
+        feed: isChromium() ? startFeed : startDrawnFeed,
+        now: () => performance.now(),
+        shown: () => front && awake,
+        // Only native code gives an order, and only on a press of its own row, chip or key.
+        takePress: () => true,
+        startSound: async (started) => {
+          await host.native({ type: "capture-sound", started });
+        },
+        changed
+      });
+      door = desk.door(CARD, (permissions) => host.tell({ permissions }));
+      door.show(front);
+      mediaDevices.addEventListener("devicechange", () => {
+        desk?.devicesChanged();
+        host.tell({ devicesChanged: true });
+      });
+      return door;
+    }
+    const press = (take) => host.native({ type: "press", take }).then((pressed2) => pressed2 === true, () => false);
+    const holdSends = (needs, href) => {
+      if (!used && !desk?.hasCaptured(CARD)) return null;
+      if (needs === "held") return press(false);
+      return press(true).then((pressed2) => pressed2 && (needs !== "address" || href !== void 0 && wasSent(host.body(), href)));
+    };
+    const spec = () => {
+      const at = offers ? door : void 0;
+      return { ...at ? { capture: { ask: (ask) => at.ask(ask), documentGone: () => at.documentGone() } } : {}, holdSends };
+    };
+    return {
+      spec,
+      answer: (ask, stillThere) => captureAnswer(spec().capture, ask, stillThere),
+      held: (message, asked) => heldMessage({ holdSends }, message, asked),
+      drawn: (given) => {
+        door?.documentGone();
+        offers = given.offers && open2() !== void 0;
+        used ||= given.used;
+      },
+      async order(order2) {
+        switch (order2.do) {
+          case "allow":
+            return desk?.allow();
+          case "not-now":
+            return desk?.notNow();
+          case "stop":
+            return desk?.end();
+          case "microphone":
+            return desk?.resumeMicrophone();
+          case "pick":
+            return desk?.pick(order2.kind, order2.id);
+          case "front":
+            front = order2.front;
+            door?.show(front);
+            return;
+          case "awake":
+            awake = order2.awake;
+            if (!awake) desk?.end();
+            return;
+          case "call":
+            if (order2.on) releaseCall ??= microphone.claim("call") ?? void 0;
+            else {
+              releaseCall?.();
+              releaseCall = void 0;
+            }
+            return;
+        }
+      }
+    };
+  }
   function pageScheme(theme) {
     document.documentElement.style.colorScheme = theme;
   }
@@ -403844,6 +405065,17 @@ svg { ${pinned} }
   const send = (message) => frame?.contentWindow?.postMessage({ fm: 2, ...message }, "*");
   const fail = (message) => new Error(message);
   const reads = phoneReads((channel, args) => native({ type: "ask", channel, args }));
+  const capture = cardCapture({
+    native,
+    body: () => input.body,
+    tell: (change) => {
+      if (documentID) send({ type: "capture", document: documentID, ...change });
+    },
+    // Heard by the iPhone's own hold on the body's sound (`CardSoundHold`), ahead of the body; Android asks as each sound starts.
+    capturing: (on) => {
+      if (!isChromium()) frame?.contentWindow?.postMessage(on ? "inf-capturing" : "inf-captured", "*");
+    }
+  });
   let reuseReads = false;
   const subscriptions = new FrameSubscriptions(reads.executor, (message) => frame?.contentWindow?.postMessage(message, "*"), () => reuseReads);
   let declaration = declared({});
@@ -403871,7 +405103,15 @@ svg { ${pinned} }
       void native({ type: "ready" }).catch(() => {
       });
       send({ type: "form", fill: cardAnswersSchema.parse(input.fill ?? []), readOnly: input.readOnly });
-      send({ type: "keys", pictures: true, escape: false, expand: true, addresses: true, ...input.readOnly || input.expanded ? {} : { sound: true } });
+      send({
+        type: "keys",
+        pictures: true,
+        escape: false,
+        expand: true,
+        addresses: true,
+        ...input.readOnly || input.expanded ? {} : { sound: true },
+        ...capture.spec().capture ? { capture: true, ...isChromium() ? { captureSound: true } : {} } : {}
+      });
       send({ type: "width", width: input.width });
       send({ type: "text-scale", scale });
       if (linked.length > 0) send({ type: "tasks", keys: linked });
@@ -403879,6 +405119,18 @@ svg { ${pinned} }
       return;
     }
     if (!documentID || "document" in message && message.document && message.document !== documentID) return;
+    const held = capture.held(message, message.type === "answers" && message.seq !== void 0 && collections.has(message.seq));
+    if (!held) {
+      heard(message);
+      return;
+    }
+    const asked = documentID;
+    void held.then((pressed2) => {
+      if (pressed2 && documentID === asked) heard(message);
+    });
+  });
+  function heard(message) {
+    if (!frame) return;
     switch (message.type) {
       case "answers": {
         if (message.steps !== void 0 && message.steps > message.of) return;
@@ -403922,57 +405174,16 @@ svg { ${pinned} }
         break;
       case "request": {
         const request = frameRequestSchema.safeParse(message);
-        const reply = (ok, value2) => send({
-          type: "response",
-          document: documentID,
-          id: message.id,
-          ...ok ? { ok, result: value2 } : { ok, error: { code: "refused", message: String(value2) } }
+        const needs = request.success ? requestNeeds(request.data.verb) : "none";
+        const held = needs === "none" ? null : capture.spec().holdSends?.(needs) ?? null;
+        if (!held) {
+          answerRequest(message, request);
+          break;
+        }
+        const asked = documentID;
+        void held.then((pressed2) => {
+          if (documentID === asked) answerRequest(message, request, !pressed2);
         });
-        const answerRead = (refusal) => send({
-          type: "response",
-          document: documentID,
-          id: message.id,
-          ...refusal ? { ok: false, error: refusal } : { ok: true }
-        });
-        if (request.success && request.data.verb === "subscribe") {
-          answerRead(subscriptions.subscribe(declaration, request.data));
-          break;
-        }
-        if (request.success && request.data.verb === "unsubscribe") {
-          answerRead(subscriptions.unsubscribe(request.data.sub));
-          break;
-        }
-        if (request.success && request.data.verb === "data") {
-          const name = cardDataName(request.data.src);
-          if (!name || !cardDataNames(input.body).includes(name)) {
-            reply(false, "This card names no such data file.");
-            return;
-          }
-          void native({ type: "data", name }).then((text2) => reply(true, text2), (error2) => reply(false, error2));
-          break;
-        }
-        if (request.success && request.data.verb === "bytes") {
-          const name = cardLibraryName(request.data.src, "bin");
-          if (!name || !cardLibraryNames(input.body).binary.includes(name)) {
-            reply(false, "This card names no such binary file.");
-            return;
-          }
-          const asked = documentID;
-          void library(name).then((bytes2) => {
-            if (documentID === asked) reply(true, bytes2.buffer);
-          }, (error2) => reply(false, error2));
-          break;
-        }
-        if (!request.success || request.data.verb !== "action" || input.readOnly || !input.actions.includes(request.data.action)) {
-          reply(false, "This card cannot do that.");
-          return;
-        }
-        const value = request.data.value;
-        if (value !== void 0 && new TextEncoder().encode(JSON.stringify(value)).length > ACTION_VALUE_MAX_BYTES) {
-          reply(false, "The answer is too large.");
-          return;
-        }
-        void native({ type: "action", id: request.data.action, value: value ?? null }).then((result) => reply(true, result), (error2) => reply(false, error2));
         break;
       }
       case "image": {
@@ -404064,7 +405275,75 @@ svg { ${pinned} }
         break;
       }
     }
-  });
+  }
+  function answerRequest(message, request, held = false) {
+    const reply = (ok, value2) => send({
+      type: "response",
+      document: documentID,
+      id: message.id,
+      ...ok ? { ok, result: value2 } : { ok, error: { code: "refused", message: String(value2) } }
+    });
+    if (held) {
+      reply(false, HELD_REQUEST);
+      return;
+    }
+    if (request.success && request.data.verb === "capture") {
+      const asked = documentID;
+      void capture.answer(request.data.ask, () => documentID === asked).then((given) => {
+        if ("refused" in given) {
+          reply(false, given.refused);
+          return;
+        }
+        if (documentID === asked) frame?.contentWindow?.postMessage({ fm: 2, type: "response", document: asked, id: message.id, ok: true, result: given.answer }, "*", given.transfer);
+      });
+      return;
+    }
+    const answerRead = (refusal2) => send({
+      type: "response",
+      document: documentID,
+      id: message.id,
+      ...refusal2 ? { ok: false, error: refusal2 } : { ok: true }
+    });
+    if (request.success && request.data.verb === "subscribe") {
+      answerRead(subscriptions.subscribe(declaration, request.data));
+      return;
+    }
+    if (request.success && request.data.verb === "unsubscribe") {
+      answerRead(subscriptions.unsubscribe(request.data.sub));
+      return;
+    }
+    if (request.success && request.data.verb === "data") {
+      const name = cardDataName(request.data.src);
+      if (!name || !cardDataNames(input.body).includes(name)) {
+        reply(false, "This card names no such data file.");
+        return;
+      }
+      void native({ type: "data", name }).then((text2) => reply(true, text2), (error2) => reply(false, error2));
+      return;
+    }
+    if (request.success && request.data.verb === "bytes") {
+      const name = cardLibraryName(request.data.src, "bin");
+      if (!name || !cardLibraryNames(input.body).binary.includes(name)) {
+        reply(false, "This card names no such binary file.");
+        return;
+      }
+      const asked = documentID;
+      void library(name).then((bytes2) => {
+        if (documentID === asked) reply(true, bytes2.buffer);
+      }, (error2) => reply(false, error2));
+      return;
+    }
+    if (!request.success || request.data.verb !== "action" || input.readOnly || !input.actions.includes(request.data.action)) {
+      reply(false, "This card cannot do that.");
+      return;
+    }
+    const value = request.data.value;
+    if (value !== void 0 && new TextEncoder().encode(JSON.stringify(value)).length > ACTION_VALUE_MAX_BYTES) {
+      reply(false, "The answer is too large.");
+      return;
+    }
+    void native({ type: "action", id: request.data.action, value: value ?? null }).then((result) => reply(true, result), (error2) => reply(false, error2));
+  }
   function previewHeard(message) {
     if (message.type === "ready") {
       if (documentID || !message.document) return;
@@ -404130,6 +405409,7 @@ svg { ${pinned} }
     frame.style.cssText = value.expanded ? "display:block;width:100%;height:100%;border:0" : "display:block;width:100%;height:48px;border:0";
     if (value.expanded) window.document.documentElement.style.height = window.document.body.style.height = "100%";
     else frame.setAttribute("scrolling", "no");
+    capture.drawn({ offers: value.capture?.offers === true && !value.readOnly && !value.expanded, used: value.capture?.used === true });
     frame.srcdoc = document2;
     window.document.body.replaceChildren(frame);
   }
@@ -404171,6 +405451,14 @@ svg { ${pinned} }
     // The finger on the body moved on the screen as the card's own scroller or swipe takes it: the press does nothing.
     pressMoved() {
       send({ type: "press-moved" });
+    },
+    // Both layouts run inside this call, so nothing is drawn between them.
+    moved() {
+      const { style } = document.body;
+      style.paddingTop = "1px";
+      void document.body.offsetHeight;
+      style.paddingTop = "";
+      void document.body.offsetHeight;
     },
     annotate(state) {
       if (!notes || !documentID) return;
@@ -404259,6 +405547,7 @@ svg { ${pinned} }
       voteInput = parsed.data;
       sendVotes();
     },
+    capture: (order2) => capture.order(order2),
     // The look the computer builds a Share preview with: the card stylesheet the Mac's panel sends, from the same source.
     stylesheet() {
       return cardStylesheet();
@@ -404266,6 +405555,7 @@ svg { ${pinned} }
     async preview(value) {
       setCurrentLanguage(value.language ?? "en");
       previewRevision = value.revision ?? 0;
+      capture.drawn({ offers: false, used: false });
       documentID = void 0;
       voteInput = void 0;
       input = { body: "", theme: value.theme, fill: [], readOnly: true, actions: [], width: "regular" };

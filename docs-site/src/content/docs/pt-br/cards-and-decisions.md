@@ -253,14 +253,16 @@ Durante o uso, a linha mostra o que está ligado e há quanto tempo, com **Parar
 Quando a linha não está à vista, a barra superior mostra isso, com um botão que para tudo.
 
 Tudo é desligado quando você escolhe **Parar**, quando fecha o cartão, o deixa de lado ou passa para outro, quando abre os Ajustes, quando a janela fica oculta e quando seu computador é bloqueado ou entra em repouso.
+No seu iPhone, iPad ou celular Android, tudo também é desligado quando você sai do app, bloqueia o celular ou recebe uma ligação telefônica.
 Nada volta a ligar sozinho: na próxima vez, o cartão pede de novo.
 Uma ligação com seu imediato, ou o ditado, tira o microfone do cartão, e depois a linha oferece ligá-lo de novo.
 
 O Infinitary não guarda imagens nem som de um cartão.
 Depois que você permite, o cartão só envia algo quando você pressiona algo nele.
 
-No Windows e no Linux um cartão pode usar os dois, e no Mac só o microfone.
-Um cartão no seu celular, um cartão anterior e um cartão compartilhado como link não podem usar nenhum dos dois.
+No Windows, no Linux, no iPhone, no iPad e no Android um cartão pode usar os dois, e no Mac só o microfone.
+Na primeira vez, seu celular também pergunta se o Infinitary pode usá-los.
+Um cartão anterior e um cartão compartilhado como link não podem usar nenhum dos dois.
 
 ## Compartilhar um cartão {#sharing-a-card}
 

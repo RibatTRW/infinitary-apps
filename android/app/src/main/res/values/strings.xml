@@ -4417,6 +4417,8 @@
     <string name="phoneCallSpoken">Said on a call</string>
     <string name="phoneCallStart">Call your first mate</string>
     <string name="phoneCallUnavailable">The live voice model’s sign-in or key is gone. Check it on %1$s, in Settings → Intelligence.</string>
+    <string name="phoneCaptureShutManaged">This device is set to keep the camera or microphone off for Infinitary.</string>
+    <string name="phoneCaptureShutOff">The camera or microphone is off for Infinitary. Allow it in Settings, then ask again from the card.</string>
     <string name="phoneCardBrowser">Browser</string>
     <string name="phoneCardFileMismatch">The file that arrived does not match this card. Try again.</string>
     <string name="phoneCardFileProgress">%1$s of %2$s</string>
@@ -4649,10 +4651,10 @@
     <string name="phonePanelWebCannotAsk">A panel cannot ask that on this phone.</string>
     <string name="phonePanelWebCannotDo">A panel cannot do that on this phone.</string>
     <string name="phonePanelWebTooLarge">The panel is too large.</string>
-    <string name="phonePromptCamera">Infinitary scans the code you open in Devices on your computer so this phone can join it, and takes the photos you add to a reply.</string>
+    <string name="phonePromptCamera">Infinitary scans the code you open in Devices on your computer so this phone can join it, and takes the photos you add to a reply. After you press Allow on a card, that card uses the camera while it is open.</string>
     <string name="phonePromptFaceId">Infinitary asks for Face ID before each use of your secrets you allow from this device.</string>
     <string name="phonePromptLocalNetwork">Infinitary finds your computer and reads its cards and Activity on your network, and lists the computers here that accept SSH sign-ins when you join by an address.</string>
-    <string name="phonePromptMicrophone">While you are on a call with your first mate, Infinitary sends what you say to your computer, and on to the live voice model you picked.</string>
+    <string name="phonePromptMicrophone">While you are on a call with your first mate, Infinitary sends what you say to your computer, and on to the live voice model you picked. After you press Allow on a card, that card uses the microphone while it is open.</string>
     <string name="phonePromptPhotosAdd">Infinitary saves a picture or video from a card’s file to your photos when you choose to.</string>
     <string name="phonePushAskLine">%1$s sends this %2$s a notification for each new card and reply. They are end-to-end encrypted, so only this %2$s can read them. Infinitary Labs and Apple can tell a notification arrived, but never what it says.</string>
     <string name="phonePushAskLineGoogle">%1$s sends this phone a notification for each new card and reply. They are end-to-end encrypted, so only this phone can read them. Infinitary Labs and Google can tell a notification arrived, but never what it says.</string>

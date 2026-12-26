@@ -4703,6 +4703,8 @@
     <string name="phoneCallSpoken">Řečeno v hovoru</string>
     <string name="phoneCallStart">Zavolat prvnímu důstojníkovi</string>
     <string name="phoneCallUnavailable">Přihlášení nebo klíč modelu živého hlasu chybí. Zkontrolujte to na počítači %1$s v Nastavení → Inteligence.</string>
+    <string name="phoneCaptureShutManaged">Toto zařízení je nastavené tak, že kamera nebo mikrofon zůstávají pro aplikaci Infinitary vypnuté.</string>
+    <string name="phoneCaptureShutOff">Kamera nebo mikrofon jsou pro aplikaci Infinitary vypnuté. Povolte je v Nastavení a potom o ně na kartě požádejte znovu.</string>
     <string name="phoneCardBrowser">Prohlížeč</string>
     <string name="phoneCardFileMismatch">Soubor, který dorazil, neodpovídá této kartě. Zkuste to znovu.</string>
     <string name="phoneCardFileProgress">%1$s z %2$s</string>
@@ -4943,10 +4945,10 @@
     <string name="phonePanelWebCannotAsk">Panel se na to v tomto telefonu nemůže zeptat.</string>
     <string name="phonePanelWebCannotDo">Panel to v tomto telefonu neumí.</string>
     <string name="phonePanelWebTooLarge">Panel je příliš velký.</string>
-    <string name="phonePromptCamera">Infinitary naskenuje kód, který otevřete v sekci „Zařízení“ na svém počítači, aby se k němu tento telefon mohl připojit, a pořizuje fotky, které přidáte k odpovědi.</string>
+    <string name="phonePromptCamera">Infinitary naskenuje kód, který otevřete v sekci „Zařízení“ na svém počítači, aby se k němu tento telefon mohl připojit, a pořizuje fotky, které přidáte k odpovědi. Když na kartě stisknete „Povolit“, používá tato karta kameru, dokud je otevřená.</string>
     <string name="phonePromptFaceId">Infinitary požádá o Face ID před každým použitím vašich tajných údajů, které z tohoto zařízení povolíte.</string>
     <string name="phonePromptLocalNetwork">Infinitary ve vaší síti najde váš počítač a čte jeho karty a Aktivitu. Při připojení přes adresu zde také vypíše počítače, které přijímají přihlášení přes SSH.</string>
-    <string name="phonePromptMicrophone">Během hovoru s vaším prvním důstojníkem posílá Infinitary to, co říkáte, do vašeho počítače a odtud zvolenému modelu živého hlasu.</string>
+    <string name="phonePromptMicrophone">Během hovoru s vaším prvním důstojníkem posílá Infinitary to, co říkáte, do vašeho počítače a odtud zvolenému modelu živého hlasu. Když na kartě stisknete „Povolit“, používá tato karta mikrofon, dokud je otevřená.</string>
     <string name="phonePromptPhotosAdd">Infinitary uloží obrázek nebo video ze souboru karty do vašich Fotek, když to zvolíte.</string>
     <string name="phonePushAskLine">Počítač %1$s posílá na tento %2$s upozornění na každou novou kartu a odpověď. Jsou koncově šifrovaná, takže je může přečíst jen tento %2$s. Infinitary Labs a Apple poznají, že upozornění přišlo, ale nikdy ne, co obsahuje.</string>
     <string name="phonePushAskLineGoogle">Počítač %1$s posílá na tento telefon upozornění na každou novou kartu a odpověď. Jsou koncově šifrovaná, takže je může přečíst jen tento telefon. Infinitary Labs a Google poznají, že upozornění přišlo, ale nikdy ne, co obsahuje.</string>

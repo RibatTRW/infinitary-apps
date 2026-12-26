@@ -4560,6 +4560,8 @@
     <string name="phoneCallSpoken">Dito em uma ligação</string>
     <string name="phoneCallStart">Ligar para seu imediato</string>
     <string name="phoneCallUnavailable">O login ou a chave do modelo de voz ao vivo não existe mais. Verifique em %1$s, em Ajustes → Inteligência.</string>
+    <string name="phoneCaptureShutManaged">Este dispositivo está configurado para manter a câmera ou o microfone desativado para o Infinitary.</string>
+    <string name="phoneCaptureShutOff">A câmera ou o microfone está desativado para o Infinitary. Permita em Ajustes e peça de novo pelo cartão.</string>
     <string name="phoneCardBrowser">Navegador</string>
     <string name="phoneCardFileMismatch">O arquivo que chegou não corresponde a este cartão. Tente de novo.</string>
     <string name="phoneCardFileProgress">%1$s de %2$s</string>
@@ -4796,10 +4798,10 @@
     <string name="phonePanelWebCannotAsk">Um painel não pode pedir isso neste celular.</string>
     <string name="phonePanelWebCannotDo">Um painel não pode fazer isso neste celular.</string>
     <string name="phonePanelWebTooLarge">O painel é grande demais.</string>
-    <string name="phonePromptCamera">O Infinitary lê o código que você abre em Dispositivos no seu computador para que este celular possa se conectar a ele, e tira as fotos que você adiciona a uma resposta.</string>
+    <string name="phonePromptCamera">O Infinitary lê o código que você abre em Dispositivos no seu computador para que este celular possa se conectar a ele, e tira as fotos que você adiciona a uma resposta. Quando você toca em Permitir em um cartão, esse cartão usa a câmera enquanto está aberto.</string>
     <string name="phonePromptFaceId">O Infinitary pede o Face ID antes de cada uso dos seus segredos que você permitir neste dispositivo.</string>
     <string name="phonePromptLocalNetwork">O Infinitary encontra seu computador e lê os cartões e a Atividade dele na sua rede, e lista aqui os computadores que aceitam login por SSH quando você se conecta por um endereço.</string>
-    <string name="phonePromptMicrophone">Durante uma ligação com seu imediato, o Infinitary envia o que você diz ao seu computador e, dali, ao modelo de voz ao vivo que você escolheu.</string>
+    <string name="phonePromptMicrophone">Durante uma ligação com seu imediato, o Infinitary envia o que você diz ao seu computador e, dali, ao modelo de voz ao vivo que você escolheu. Quando você toca em Permitir em um cartão, esse cartão usa o microfone enquanto está aberto.</string>
     <string name="phonePromptPhotosAdd">O Infinitary salva nas suas fotos uma imagem ou um vídeo do arquivo de um cartão quando você escolhe.</string>
     <string name="phonePushAskLine">%1$s envia a este %2$s uma notificação para cada cartão e resposta novos. Elas são criptografadas de ponta a ponta, então só este %2$s consegue lê-las. A Infinitary Labs e a Apple podem ver que uma notificação chegou, mas nunca o que ela diz.</string>
     <string name="phonePushAskLineGoogle">%1$s envia a este celular uma notificação para cada cartão e resposta novos. Elas são criptografadas de ponta a ponta, então só este celular consegue lê-las. A Infinitary Labs e a Google podem ver que uma notificação chegou, mas nunca o que ela diz.</string>

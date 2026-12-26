@@ -253,14 +253,16 @@ Solange es läuft, zeigt die Zeile, was an ist und wie lange schon, mit **Stoppe
 Ist die Zeile nicht zu sehen, zeigt es die obere Leiste, mit einer Taste zum Stoppen.
 
 Es geht aus, wenn du **Stoppen** wählst, wenn du die Karte schließt, beiseitelegst oder zu einer anderen wechselst, wenn du die Einstellungen öffnest, wenn das Fenster ausgeblendet ist und wenn dein Computer gesperrt wird oder in den Ruhezustand geht.
+Auf deinem iPhone, iPad oder Android-Telefon geht es auch aus, wenn du die App verlässt, das Telefon sperrst oder angerufen wirst.
 Es geht nie von selbst wieder an: Beim nächsten Mal fragt die Karte erneut.
 Ein Anruf mit deinem ersten Offizier oder das Diktat nimmt der Karte das Mikrofon, und danach bietet die Zeile an, es wieder einzuschalten.
 
 Infinitary behält keine Bilder und keinen Ton aus einer Karte.
 Sobald du es erlaubt hast, sendet die Karte nur etwas, wenn du etwas in ihr drückst.
 
-Unter Windows und Linux kann eine Karte beides verwenden, auf einem Mac nur das Mikrofon.
-Eine Karte auf deinem Telefon, eine frühere Karte und eine als Link geteilte Karte können keines von beiden verwenden.
+Unter Windows und Linux sowie auf iPhone, iPad und Android kann eine Karte beides verwenden, auf einem Mac nur das Mikrofon.
+Beim ersten Mal fragt auch dein Telefon, ob Infinitary sie verwenden darf.
+Eine frühere Karte und eine als Link geteilte Karte können keines von beiden verwenden.
 
 ## Eine Karte teilen {#sharing-a-card}
 
