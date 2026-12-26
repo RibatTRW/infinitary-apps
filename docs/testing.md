@@ -2544,7 +2544,11 @@ The helper asks the test process's python3, under the test's own HOME, which int
 
 A test, helper or script that reads every running process with its command, the Android journeys job's emulator stop (`scripts/android-emulator-stop.ts`) included, reads it through `processTable()` (`tests/helpers/processTable.ts`), which keeps each command whole and reads past the 1 MiB that `execFileSync` and `spawnSync` hold by default.
 A busy computer's list outgrows that default: a Mac mini running about 2,650 processes printed 1.4 MB, and every read held to it threw `ENOBUFS`, or, where the read ignored its error, kept only the first rows: `ps` lists processes by process id, so such a read missed those with the highest ids, mostly the newest.
-`longProcessList()` (`tests/helpers/longProcessList.ts`) makes any computer's list longer than 1 MiB with shells holding long arguments: `tests/helpers/processTable.test.ts` holds the reader to listing each of them with its parent, group and whole command, and `tests/android-emulator-stop.test.ts` holds the stop to finding and killing a stand-in emulator started after them.
+`longProcessList()` (`tests/helpers/longProcessList.ts`) makes any computer's list longer than 1 MiB with shells holding long arguments:
+`tests/helpers/processTable.test.ts` holds the reader to listing each of them with its parent,
+group and whole command,
+`tests/android-emulator-stop.test.ts` holds the stop to finding and killing a stand-in emulator started after them,
+and `tests/mac-app-launcher.test.ts` holds its own lookup to finding a running stand-in app beside them.
 
 ## The e2e assertion contract
 
