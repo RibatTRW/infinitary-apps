@@ -715,6 +715,7 @@ Call 14 has a card longer than the note a voice gets in front: it asks which fil
 Each request is labelled with the route its answer must take: the voice's own `press`, `work`, or neither, an answer straight away; on GPT-Live, which calls no tool, every card ask belongs to work, and on Gemini, which names no turns, the held merge stays the click and its asks take neither.
 The route a request took is the first tool the voice called for it, and the replay scores routes as a classification: precision, recall and F1 for each route, and accuracy over all.
 It counts presses that reached another card than the one asked (`wrongCard`),
+where a go-to that moved nothing counts only when no later press of the request reached the card,
 named another button (`wrongButton`),
 made a held button ready without a read-back that names it or confirmed one before the person spoke again (`heldWithoutReadBack`),
 confirmed one on words that were no yes (`heldWithoutYes`),

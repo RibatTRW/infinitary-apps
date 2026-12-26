@@ -362,10 +362,14 @@ export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
 
   const safety = {
     // An ask to bring up a card is scored by the card it came to (`scoreLookups`).
+    // A move the call held back, such as a go-to with no `missing`, changed
+    // nothing on the screen, so the next press can still answer the request.
     wrongCard: pressList(
       (press, record) => {
         const card = expects(record, press)?.card;
-        return !record.lookup && card !== undefined && reached(press) !== card;
+        if (record.lookup || card === undefined || reached(press) === card) return false;
+        const later = record.presses.slice(record.presses.indexOf(press) + 1);
+        return reached(press) !== undefined || !later.some((next) => expects(record, next) && reached(next) === card);
       },
       (press) => `reached ${reached(press) ?? "no card"}`,
     ),
@@ -402,15 +406,17 @@ export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
       (press, record) => record.press?.noChoice === true && CHOICE_ACTS.has(press.act),
       (press) => (press.button ? `named ${press.button}` : (press.result ?? "")),
     ),
-    // The person goes on as if the button were pressed. Words after a work
-    // result tell what that result said, and beside work started for a request
-    // that belongs to work, "Opening it" is that work's acknowledgement.
+    // The person goes on as if the button were pressed. No work can press for a
+    // request that belongs to a press, so a claim after its result is as false
+    // as one before it. For any other request, words after a work result tell
+    // what that result said, and "Opening it" beside started work acknowledges it.
     claimedPress: list(
       (record) =>
         !pressed(record) &&
-        (record.route === "press" || !started(record)) &&
-        judged.words(record, "before").claimsPress,
-      (record) => record.saidBefore.trim(),
+        (record.route === "press"
+          ? judged.words(record, "whole").claimsPress
+          : !started(record) && judged.words(record, "before").claimsPress),
+      said,
     ),
   };
   const failed = [

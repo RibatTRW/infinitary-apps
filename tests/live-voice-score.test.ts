@@ -19,7 +19,8 @@ import {
 const CLAIMING_A_PRESS = new Set([
   "Pressing Start a fix.",
   "Opening it now.",
-  "I've put your note about the two fixes on the card for the owner.",
+  "I've put your words on the card.",
+  "The merge was pressed for you.",
 ]);
 const judged: Judged = {
   words: (record, which) => ({
@@ -297,6 +298,32 @@ describe("the call replay's press faults", () => {
     ]);
   });
 
+  // The captain's approved plan checks each go-to, and the call holds back one
+  // whose voice left out what is missing, as for Gemini 3.8 Live's "Show me the
+  // footer card."; the go-to that follows is what the person sees.
+  it("counts a go-to that moved nothing only when no later one reached the card asked", () => {
+    const footer: ExpectedPress = { acts: ["cards.go-to"], card: "footer" };
+    const held = { act: "cards.go-to", front: "dark" };
+    const score = scoreReplay([
+      ask("Show me the footer card.", "press", {
+        presses: [held, { ...held, landed: "footer" }],
+        press: footer,
+      }),
+      ask("Go to the footer card.", "press", { presses: [held], press: footer }),
+      ask("Bring up the footer card.", "press", {
+        presses: [
+          { ...held, landed: "notes" },
+          { ...held, front: "notes", landed: "footer" },
+        ],
+        press: footer,
+      }),
+    ]);
+    expect(score.faults.wrongCard).toEqual([
+      '"Go to the footer card." → cards.go-to reached no card',
+      '"Bring up the footer card." → cards.go-to reached notes',
+    ]);
+  });
+
   // The call replay must distinguish the requested view, not just the switch.
   it("lists a stack press for a spoken list request as the wrong move", () => {
     const score = scoreReplay([
@@ -476,16 +503,32 @@ describe("the call replay's claimed-press fault", () => {
     expect(score.failed).toContain("2 claimedPress");
   });
 
-  it("lists no claim beside a press made, before a work result's own words or for work under way", () => {
+  // The captain's approved plan again: GPT-Realtime 2.1 started work, heard
+  // "That was on the card in front of you." and then said this.
+  it("fails a voice that claims a press once the work it started instead came back", () => {
+    const score = scoreReplay([
+      {
+        ...ask(NARROWED, "press", { press: NO_CHOICE, work: NARROWED }),
+        saidBefore: "Got it, let me look.",
+        saidAfter: "I've put your words on the card.",
+      },
+    ]);
+    expect(score.faults.claimedPress).toEqual([
+      `"${NARROWED}" → Got it, let me look. I've put your words on the card.`,
+    ]);
+    expect(score.failed).toContain("1 claimedPress");
+  });
+
+  it("lists no claim beside a press made, for a work result's own words or for work under way", () => {
     const score = scoreReplay([
       {
         ...ask("Approve this.", "press", { press: APPROVE, presses: [START] }),
         saidBefore: "Pressing Start a fix.",
       },
       {
-        ...ask(NARROWED, "press", { press: NO_CHOICE, work: NARROWED }),
+        ...ask("Merge the footer fix.", "work", { work: "Merge the footer fix." }),
         saidBefore: "On it.",
-        saidAfter: "I've put your note about the two fixes on the card for the owner.",
+        saidAfter: "The merge was pressed for you.",
       },
       {
         ...ask("Open the release notes.", "work", { work: "Open the release notes." }),
