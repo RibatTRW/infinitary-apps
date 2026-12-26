@@ -1,13 +1,17 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { seedKeptFiles } from "../../../tests/e2e/keptFilesFixtures";
 import { leaveAsBefore, WORK } from "../../../tests/helpers/handedOverCopy";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { handOver, MOVE, world } from "../../../tests/helpers/workTakeoverWorld";
+import { KeptFilesStore } from "../tasks/keptFilesStore";
 import { git } from "../workspace/git";
 import { ARRIVING_FILE } from "./arriving";
-import { repairHandedOver } from "./handOverRepair";
+import { bringKeptAside, repairHandedOver } from "./handOverRepair";
+import { JOINING_FILE } from "./joinHere";
 import { HOME_ARRIVING_DIR } from "./record";
-import { setAsideOnWork } from "./setAside";
+import { SetAsideFolders, setAsideOnWork } from "./setAside";
 
 /**
  * INF-14072: a computer whose work an earlier version handed over, leaving
@@ -16,6 +20,9 @@ import { setAsideOnWork } from "./setAside";
  * INF-17241: the clones go once that is done, also on a computer the first
  * mate left before its own look (the review's finding
  * left-computer-copy-never-freed).
+ * INF-17255: the working files a person chose to keep, which an earlier
+ * version's hand-over set aside with the work, come back to the folder
+ * Settings lists.
  */
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -96,4 +103,53 @@ describe("the repair of an earlier version's hand-over", () => {
     },
     TIMEOUT_MS,
   );
+});
+
+describe("the kept working files an earlier version's hand-over set aside", () => {
+  it("come to the folder Settings lists once that hand-over can no longer be taken back, and leave nothing in its old copy", async () => {
+    const homeData = scratchDir("infinitary-kept-aside-");
+    const kept = (key: string) => ({ key, closedAt: 100, evidenceBytes: 40, keptAt: 110 });
+    const aside = (move: string) => join(homeData, "moved-away", move, "work");
+    seedKeptFiles(aside("joined-1"), [kept("INF-1")]);
+    seedKeptFiles(aside("move-2"), [kept("INF-2")]);
+    seedKeptFiles(aside("move-3"), [kept("INF-3")]);
+    // A join not settled yet and an arrive not answered yet still put back what they set aside.
+    const joining = join(homeData, JOINING_FILE);
+    writeFileSync(joining, JSON.stringify({ id: "joined-1", deviceId: "d", paused: false }));
+    const arriving = join(homeData, "work", HOME_ARRIVING_DIR, "move-2");
+    mkdirSync(arriving, { recursive: true });
+    writeFileSync(join(arriving, ARRIVING_FILE), "{}");
+    const store = new KeptFilesStore(join(homeData, "kept-files"), "", () => {});
+    const listed = () =>
+      store
+        .list()
+        .map((each) => each.key)
+        .sort();
+    const lines: string[] = [];
+    const start = () => bringKeptAside(homeData, (line) => lines.push(line));
+
+    await start();
+    expect(listed()).toEqual(["INF-3"]);
+    expect(existsSync(join(aside("joined-1"), "kept-files", "INF-1", "evidence"))).toBe(true);
+    expect(existsSync(join(aside("move-2"), "kept-files", "INF-2", "evidence"))).toBe(true);
+
+    rmSync(joining);
+    rmSync(arriving, { recursive: true });
+    await start();
+    expect(listed()).toEqual(["INF-1", "INF-2", "INF-3"]);
+    for (const key of listed())
+      expect(existsSync(join(homeData, "kept-files", key, "evidence", "after.png"))).toBe(true);
+    expect(lines).toHaveLength(3);
+
+    // Its old copy, which a Remove kept for these files alone, can go whole now.
+    await new SetAsideFolders({
+      homeData,
+      trashDir: join(homeData, "worktree-trash"),
+      deleteInBackground: (dir) => rmSync(dir, { recursive: true, force: true }),
+      takeOver: () => null,
+      homeKey: () => null,
+    }).remove("move-3");
+    expect(existsSync(join(homeData, "moved-away", "move-3"))).toBe(false);
+    expect(listed()).toEqual(["INF-1", "INF-2", "INF-3"]);
+  });
 });

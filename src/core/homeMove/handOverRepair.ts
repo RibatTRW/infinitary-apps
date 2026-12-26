@@ -1,8 +1,13 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { writePrivate } from "../devices/identity";
+import { bringKeptFiles, KEPT_FILES_DIR } from "../tasks/keptFilesFolder";
 import { worktreeAdmin } from "../workspace/worktreeLink";
+import { arriveNeeds } from "./arriving";
+import { handedOverDir, madeSinceOf } from "./handOver";
+import { HandOverJournal } from "./handOverJournal";
 import { bringObjects, lacking, namedObjects } from "./handOverObjects";
+import { joinNeeds } from "./joinHere";
 import { MOVED_AWAY_DIR } from "./record";
 
 /** In a move's folder of `moved-away/`, once the copies it handed over were looked at. */
@@ -76,6 +81,37 @@ export async function repairHandedOver(
   if (failed) return;
   for (const move of moves)
     writePrivate(join(away, move, COPIES_CHECKED_FILE), `${JSON.stringify({ at: Date.now() })}\n`);
+}
+
+/**
+ * Brings the working files an earlier version's hand-over set aside with the
+ * work into the first mate's own Kept working files folder, where Settings
+ * lists them and the chosen time and a Remove reach them
+ * (docs/task-retention.md, "Keeping working files longer"). Looked at on each
+ * of the first mate's starts, which finds nothing once they came; a
+ * hand-over that may still be taken back keeps its own until it settled.
+ */
+export async function bringKeptAside(homeData: string, log: (line: string) => void): Promise<void> {
+  for (const move of entries(join(homeData, MOVED_AWAY_DIR))) {
+    const from = join(homeData, MOVED_AWAY_DIR, move, "work", KEPT_FILES_DIR);
+    if (!existsSync(from)) continue;
+    if ((await joinNeeds(homeData, move)) || (await arriveNeeds(join(homeData, "work"), move)))
+      continue;
+    try {
+      const came = bringKeptFiles(
+        from,
+        join(homeData, KEPT_FILES_DIR),
+        join(handedOverDir(homeData, move), KEPT_FILES_DIR),
+        // Nothing takes these steps back: the next start finishes what a stop or a failure left.
+        new HandOverJournal([], () => {}, madeSinceOf(homeData, move)),
+      );
+      // i18n-exempt: a line of the log, never shown
+      if (came) log(`brought ${came} kept folder(s) an earlier hand-over set aside`);
+    } catch (caught) {
+      // i18n-exempt: a line of the log, never shown
+      log(`could not bring the kept files a hand-over set aside: ${String(caught)}`);
+    }
+  }
 }
 
 function entries(dir: string): string[] {
