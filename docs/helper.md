@@ -2583,7 +2583,13 @@ Before a move it deletes the hand-over files the `keep` names, the long tool ans
 It keeps `index.json`, each kept task's close, bytes and when the home's clock first kept them, beside each task's `.kept.json`; both writers in its process read and write the index from disk in one step, holding nothing between calls.
 It deletes kept files only on the home's `inf:computer:kept-files` order, never on its own clock: each task's whose close is at or before the order's `closedBy`, and each one kept at or before its `keptBy`, the person's last Remove; a `keep` that names a later Remove than the files kept for that task first takes those away.
 A computer that does not list `kept-files-there` gets no `keep` and keeps nothing apart.
-A removal, or leaving a home that is gone, deletes `kept-files/` with the rest (above, "Removed"), since no home sends its order after that; a hand-over to a first mate living there moves it into that first mate's own (`docs/task-retention.md`, "Kept files a hand-over brings").
+A removal,
+or leaving a home that is gone,
+deletes `kept-files/` with the rest (above,
+"Removed"),
+since no home sends its order after that;
+a hand-over to a first mate living there moves it into that first mate's own (`docs/task-retention.md`,
+"Kept files a hand-over brings").
 
 ## Source on the executing computer
 
