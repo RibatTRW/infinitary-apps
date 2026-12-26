@@ -174,7 +174,11 @@ export class DoorLink {
         cache: "no-store",
         credentials: "omit",
       });
-      if (answer.status === 404) return this.end("not-paired");
+      if (answer.status === 404) {
+        // Chromium leaves a request open until its answer's body is read, a cancelled body's too.
+        void answer.text().catch(() => undefined);
+        return this.end("not-paired");
+      }
       nonce = browserChallengeSchema.parse(await answer.json()).nonce;
     } catch {
       return this.again();

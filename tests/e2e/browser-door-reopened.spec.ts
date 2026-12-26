@@ -49,23 +49,20 @@ test("a removed browser opened again keeps saying it is not paired once the wind
     );
     const scripts = tab.waitForRequest((asked) => /\/assets\/.*\.js$/.test(asked.url()));
     await tab.goto(`http://localhost:${port}/`, { waitUntil: "commit" });
-    await Promise.all([refused, scripts]);
+    const [refusal] = await Promise.all([refused, scripts]);
     const line = tab.getByText(m.devicesBrowserPageNotPaired());
     await expect(line).toBeVisible();
+    // A page that leaves the refusal's body unread keeps that request open in Chromium.
+    expect(await refusal.finished()).toBeNull();
 
-    const ran = tab.evaluate(
-      () =>
-        new Promise<void>((done) => {
-          const entry = document.head.querySelector('script[type="module"][src*="/assets/"]');
-          entry?.addEventListener("load", () => done(), { once: true });
-        }),
-    );
-    // The listener is in place before the scripts are let through.
-    await tab.evaluate(() => document.readyState);
+    // The window's entry stops with this error where its place in the page is gone; were the place
+    // still there, the window would draw its message box instead.
+    const ended = Promise.race([
+      tab.waitForEvent("pageerror", (error) => /root element missing/.test(error.message)),
+      promptInput(tab).waitFor(),
+    ]);
     release();
-    await ran;
-    // The window reads its words from files of their own before it draws.
-    await tab.waitForLoadState("networkidle");
+    await ended;
     await expect(line).toBeVisible();
     await expect(promptInput(tab)).toHaveCount(0);
   } finally {
