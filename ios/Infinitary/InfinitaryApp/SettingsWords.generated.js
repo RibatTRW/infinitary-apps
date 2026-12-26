@@ -27895,6 +27895,12 @@ ${events}` : prompt;
        */
       browserNeedsUpdateThere: literal(true).optional(),
       /**
+       * The first mate there is too old to answer Settings, Community's lists
+       * (the `community-lists` contract change), so they say to update
+       * Infinitary there (docs/personal-panels.md, "In Community").
+       */
+      communityNeedsUpdateThere: literal(true).optional(),
+      /**
        * The first mate there cannot take a sign-in's return from this computer
        * (the `sign-in-return` contract change), so a sign-in whose page comes
        * back to that computer waits for an update there (docs/view.md, "A

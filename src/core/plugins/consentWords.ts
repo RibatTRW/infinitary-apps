@@ -1,15 +1,12 @@
 import { PLACE_SAID } from "@shared/deviceNames";
-import { inLanguage } from "@shared/i18n/current";
-import { formatList } from "@shared/i18n/format";
-import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
-import { said, saidMark } from "@shared/i18n/said";
-import { isPanelChange, type PanelChangeName } from "@shared/panelChanges";
+import { type SaidPart, said, saidMark, saidSentence } from "@shared/i18n/said";
+import { isPanelChange, type PanelChangeName, panelChangeLabel } from "@shared/panelChanges";
 import {
   type ConsentSummary,
   consentSummary,
   type PluginCapabilities,
 } from "@shared/plugins/manifest";
-import { READ_WORDS, viewWords } from "@shared/vocabulary";
+import { readsSaid } from "@shared/vocabulary";
 
 /**
  * The consent cards' bodies (`pluginInstaller.ts`, A2a): a runbook's add
@@ -17,7 +14,7 @@ import { READ_WORDS, viewWords } from "@shared/vocabulary";
  * (`dl.inf-grants`), one quiet line of what holds for every panel, and the
  * exact names, each integration's rule and reason, the moves and settings
  * fine print and what a panel keeps under Full details. Every word is a catalog message
- * placed with `saidMark`, so each reader words it in its own language.
+ * saved as a fact (`saidMark`, `saidSentence`), so each reader words it in its own language.
  */
 
 /** The consent card's title: adding a panel, or a newer version that asks for something different. */
@@ -135,10 +132,7 @@ export function panelConsentBody(input: {
   const rows = [
     fromRow(input.source),
     reads
-      ? row(
-          said("cardConsentReads"),
-          `<dd>${escapeHtml(reads[0]?.toUpperCase() + reads.slice(1))}</dd>`,
-        )
+      ? row(said("cardConsentReads"), saidSentence([reads], "dd"))
       : row(said("cardConsentReads"), saidMark(said("cardConsentNothingOfYours"), "dd")),
     ...(through
       ? [
@@ -223,13 +217,9 @@ function permissionLines(summary: ConsentSummary): string[] {
   ];
 }
 
-/** What a panel reads, in the captain's words, as one English list: the words are the vocabulary's. */
-function readList(summary: ConsentSummary): string | null {
-  const words = [
-    ...summary.reads.map((name) => READ_WORDS[name] ?? name),
-    ...summary.views.map((view) => viewWords(view)),
-  ];
-  return words.length > 0 ? inLanguage(SOURCE_LANGUAGE, () => formatList(words)) : null;
+/** What a panel reads, in the captain's words, as one list. */
+function readList(summary: ConsentSummary): SaidPart | undefined {
+  return readsSaid(summary.reads, summary.views);
 }
 
 function namesOf(use: ConsentSummary["integrations"][number]): string {
@@ -329,14 +319,4 @@ function escapeHtml(text: string): string {
 /** The settings a panel may change, in the order it names them, each one the host allows. */
 function changesOf(summary: ConsentSummary): PanelChangeName[] {
   return summary.actions.filter(isPanelChange);
-}
-
-/**
- * A setting's label message, `panelChange` and its catalog name in
- * PascalCase: `theme` is `panelChangeTheme`. Each is a message with no
- * blanks, like the one its type names; `pluginInstaller.test.ts` holds every
- * allowed name to its message.
- */
-export function panelChangeLabel(name: PanelChangeName): "panelChangeTheme" {
-  return `panelChange${name.replace(/(^|-)([a-z])/g, (_, __, letter: string) => letter.toUpperCase())}` as "panelChangeTheme";
 }

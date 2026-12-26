@@ -90,7 +90,7 @@ import type { PlacedSessions } from "./placed/placedSessions";
 import type { PlacedWork } from "./placed/placedWork";
 import type { ShellGroups } from "./placed/shellGroups";
 import type { WorkDevices } from "./placed/workDevices";
-import type { ListingIndex } from "./plugins/listingIndex";
+import type { CommunityLists } from "./plugins/communityLists";
 import type { MediatedFetch } from "./plugins/mediatedFetch";
 import type { SaidPolicies } from "./policy/computerPolicies";
 import type { LocalYes } from "./policy/localYes";
@@ -269,7 +269,7 @@ export type CoreServices = {
   /** Removes an added runbook through the installer's queue, as the first mate's remove does (`inf:settings:runbooks:remove`). */
   removeRunbook: (id: string) => Promise<string>;
   /** The public list of shared panels and runbooks (docs/personal-panels.md, "Adding a listed one"). */
-  listings: Pick<ListingIndex, "view">;
+  listings: CommunityLists;
   /** Starts, or finds, the task that prepares one of the captain's own panels or runbooks for others (`inf:settings:share`). */
   startShare: (
     item: import("@shared/listingShare").ShareItem,
