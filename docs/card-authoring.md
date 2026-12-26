@@ -147,7 +147,11 @@ In the same transaction the host keeps the put-off on the closed card's row (`ca
 A time is a one-time rule, a task's close is an event rule on the app's own "A task closes" event, and any other event is an event rule on that event; the captain's word saves no rule.
 The rule is turned on at once, since the click that saved it was the captain's, lists in Automation like any rule, and its making and its deletion each write the feed line any rule's do.
 A put-off never closes an answer task and never closes the decision row its click left open.
-The task counts as stopped by the captain until it moves on its own: the whose-turn sort, the idle ladder and the Heartbeat's standing list read the `putOff` witness, so it raises no nudge, wake, stall card or idle row (`docs/report-sort.md`).
+The task counts as stopped by the captain until it moves on its own:
+the whose-turn sort and the idle ladder read the `putOff` witness,
+so it raises no nudge,
+wake or stall card (`docs/report-sort.md`),
+and the Heartbeat counts it as waiting on the captain.
 The witness ends once,
 after the click,
 the task's crewmate reports a check-back,
