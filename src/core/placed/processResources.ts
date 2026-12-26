@@ -335,7 +335,8 @@ async function psPass(): Promise<ProcessReading[] | null> {
       {
         env: hostEnv({ LC_ALL: "C" }),
         encoding: "utf8",
-        timeout: RESOURCE_READ_TIMEOUT_MS,
+        // A unit test counts this limit on its load clock (`requestDeadlinesOnLoadClock`).
+        signal: AbortSignal.timeout(RESOURCE_READ_TIMEOUT_MS),
         // Metadata for large process tables; an oversized table stays unknown.
         maxBuffer: 16 * 1024 * 1024,
       },

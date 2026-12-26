@@ -561,7 +561,29 @@ The home sends the field `appCommandTool` only to a computer that lists the `app
 `channel.test.ts` runs the real launcher with `sh` and the system's curl against the real channel and the bundled command process: only the browser the key names is reached, the key file is 0600 in a 0700 folder and never in the environment, a forged, missing or revoked key reaches nothing, a request naming another host or carrying an origin is refused even with the task's key, the keys' folder is emptied when a channel opens and closes, refusals and malformed asks keep their exit codes, help and `-v` need no task, and a command past its shell's limit, counted from when the shell started while it can still answer, answers `running`, the next command `BUSY`, and the next look the kept answer, the action sent once.
 A click that finishes after that start-counted deadline and before the receipt-counted one answers `running`, a finished kept answer is given even when the later command's deadline has passed, a request that arrives after the limit has run out counts from receipt, and a start after receipt does not extend the limit.
 A command whose app is held up from before the channel's deadline until after Pi's limit still answers `running` through Pi's own shell, not as a background job.
-`captainCommands.test.ts` runs `infinitary-axi` through the real launcher by `sh` with the system's curl, the local door's pinned TLS, the bundled command process and the whole core: the home view, cards, a task and the contract read as the captain, a card's button pressed by `card act` and by `api` and recorded `through: "command"` with the record's line saying so while a window click is not, a thread reply, a card's choice and a message from the command marked while the window's are not, a missing button exiting 2, a closed card closed again answering `already`, `say` reaching the first mate's last turn, `watch` printing a change after its cursor and answering an old one `reloaded`, a malformed ask exiting 2, `setup` writing and checking its skill, only the door's key admitted and a task's shell refused, a crewmate's shell refused at the door with its task's key cleared and nothing pressed while the person's own shell presses the same button, a program a crewmate's job shell left running with `&` or nohup refused after the shell ended until its task closes, the same from a shell started the way the Claude client starts one with the client's settings a Claude crewmate's session gives it, the switch turning it off, and the old name answering with its notice and keeping `note`.
+`captainCommands.test.ts` runs `infinitary-axi` through the real launcher by `sh` with the system's curl,
+the local door's pinned TLS,
+the bundled command process and the whole core:
+the home view,
+cards,
+a task and the contract read as the captain,
+a card's button pressed by `card act` and by `api` and recorded `through: "command"` with the record's line saying so while a window click is not,
+a thread reply,
+a card's choice and a message from the command marked while the window's are not,
+a missing button exiting 2,
+a closed card closed again answering `already`,
+`say` reaching the first mate's last turn,
+`watch` printing a change after its cursor and answering an old one `reloaded`,
+a malformed ask exiting 2,
+`setup` writing and checking its skill,
+only the door's key admitted and a task's shell refused,
+a request whose caller the door could not read in time refused with nothing sent,
+its read limits counted on the test's load clock,
+a crewmate's shell refused at the door with its task's key cleared and nothing pressed while the person's own shell presses the same button,
+a program a crewmate's job shell left running with `&` or nohup refused after the shell ended until its task closes,
+the same from a shell started the way the Claude client starts one with the client's settings a Claude crewmate's session gives it,
+the switch turning it off,
+and the old name answering with its notice and keeping `note`.
 `shellGroups.test.ts` holds a shell's group as the crew's after the shell ended until its task closes, a group number reused after the shell ended as another group's, and a reused group number as its new shell's alone; for a Claude crewmate's shell, a group kept by its leader's birth stamp, still the crew's after the shell ended and not once another program took the number, the group of a shell that started the program as its child, and none kept for a program the app did not start or one that neither it nor its parent leads a group for; on Windows, a heavy run's programs the crew's from the run's own job made inside the shell's while its task is open, and not once it closes or a later job takes the shell's number.
 `crewShellJobs.bounded.test.ts` checks on the real grouping of Windows programs and the real caller check, in every case up to three jobs, each at the top or inside an earlier one, and three programs, each job claimed by no shell, an open task's shell, an open task's shell with another birth or a closed task's shell, that a program reads as the crew's exactly when an open task's shell job lists it and that its group is the innermost job listing it.
 `jobManager.test.ts` holds Pi's shell telling a command its limit, when that shell started, on the wall clock the channel reads, and carrying the task's shell, and a shell whose task command reached the app waiting past the limit for its answer, at most one limit more, `hostEnv.test.ts` that a child does not inherit `INFINITARY_SHELL_CAP_MS`, `INFINITARY_SHELL_STARTED_MS`, `INFINITARY_SHELL_ID` or the older `FM3000_SHELL_CAP_MS` from the process that started the app, and that extra still sets the Infinitary names, `claudeSession.test.ts` the Claude client's, with the crew shell program as its prefix unless the person set their own, `cardActions.browser.test.ts` that a task on this Mac is granted its browser's command and prompt line where its browser binds and none without one, and `crewActions.test.ts` that the record leaves the command out.
