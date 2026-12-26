@@ -35058,7 +35058,10 @@ ${events}` : prompt;
   object({ starred: boolean() });
   const shownReleaseNoteSchema = object({
     version: string(),
-    /** The version as a sentence names it, with its channel: "stable 0.1.27", "alpha 0.1.28-alpha.3". */
+    /**
+     * The version as an English sentence names it, with its channel: "stable 0.1.27".
+     * Settings names it from `version` in the reader's language; this stays for windows built before.
+     */
     name: string(),
     cardId: string(),
     /** It listed changes; false for a note that said nothing was new or that the notes could not be read. */
@@ -35066,7 +35069,7 @@ ${events}` : prompt;
     shownAt: number()
   });
   object({
-    /** The version running now, and its name in a sentence. */
+    /** The version running now, and its English name in a sentence, as `ShownReleaseNote.name`. */
     version: string(),
     name: string(),
     /** Every note the app showed, newest first. */
