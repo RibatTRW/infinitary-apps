@@ -2369,22 +2369,22 @@
     {
       "from": "homeMove",
       "to": "workspace",
-      "why": "bundles and clones each project with git"
+      "why": "bundles and clones each project with git, and deletes the set-aside folders the captain removes"
     },
     {
       "from": "homeMove",
       "to": "placed",
-      "why": "finds and ends the git a stopped app left copying a project"
+      "why": "ends git a stopped app left copying, and lists or removes what moves set aside"
     },
     {
       "from": "dispatcher",
       "to": "homeMove",
-      "why": "serves the Ready list and the captain's click"
+      "why": "serves the Ready list, the captain's click and the folders moves set aside"
     },
     {
       "from": "helper",
       "to": "homeMove",
-      "why": "answers the move's orders, starts the first mate, and takes the sign-ins a first mate that moved away left"
+      "why": "answers the move's orders, starts the first mate, takes the sign-ins a first mate that moved away left, and checks, lists or removes the folders moves set aside there"
     },
     {
       "from": "main",

@@ -308,6 +308,8 @@ Choosing a shorter time that ends some kept files says how many tasks' files go 
 The purge deletes every kept file with the record as Remove does, answering a refusal at its end, and Reset's question names kept files and their size.
 Kept files are not part of the record: the export leaves them out, and nothing reads them as a task's evidence.
 
+Removing what a move set aside leaves any kept files that went aside with a work folder (`docs/devices.md`, "What a move set aside").
+
 ### On a computer that runs work
 
 A task on another computer keeps its files apart there, at the same moments, when that computer lists `kept-files-there` (`src/shared/contract-changes/kept-files-there.md`).
@@ -744,6 +746,10 @@ runs nothing that could remove them.
 It does not reach what an agent wrote in its own words, such as a report, a card, a note or a file it made; those stay until the task is deleted.
 Nor does it reach copies outside the saved conversations: what the AI provider received, a backup, or an export.
 The Antigravity program's own folders in what a move or a join set aside go whole at the next start ("The Antigravity program's own conversations").
+Once a person removes such a folder (`docs/devices.md`,
+"What a move set aside"),
+nothing names the Claude client's own files for its conversations any longer,
+so no later pass reads those.
 
 Where the words went is a ledger, `userData/integrations/outside-reads.json` (`OutsideReads`, 0600): for each conversation, the hours in which it received fenced words, the time of the captain's last delete, and each kind's own last delete, made when a row of that kind was removed, which reaches that kind's words alone.
 `IntegrationsService` writes an hour there whenever it fences an answer or a rule's event summary for a reader.

@@ -8028,6 +8028,20 @@
     <string name="settingsGeneralResetQuestionBoth">要重置 %1$s 和这台电脑上的 Infinitary 吗？</string>
     <string name="settingsGeneralResetUnreached">%1$s 没有回应，所以没有重置任何内容。等它能连上后再试一次。</string>
     <string name="settingsGeneralResetting">正在重置…</string>
+    <string name="settingsGeneralSetAside">搬移留下的旧副本</string>
+    <string name="settingsGeneralSetAsideConfirm">永久删除</string>
+    <string name="settingsGeneralSetAsideDescription">大副搬到另一台电脑，或接手某台电脑上的工作时，那里原有的内容会另外存放，不会删除。搬移完成后，不再有任何地方用到它。</string>
+    <string name="settingsGeneralSetAsideFailed">无法移除旧副本。请再试一次。</string>
+    <string name="settingsGeneralSetAsideKeep">保留它</string>
+    <string name="settingsGeneralSetAsideMeasuring">%1$s，%2$s：正在测量大小</string>
+    <string name="settingsGeneralSetAsideNeeded">搬移仍需要它</string>
+    <string name="settingsGeneralSetAsideNeededError">搬移仍需要这份副本，所以暂时保留。</string>
+    <string name="settingsGeneralSetAsideQuestionRecord">要删除 %1$s 上 %2$s 的旧副本吗？它包含一位大副截至当时的全部记录：任务、对话和文件。只存在于其中的内容将永久消失。</string>
+    <string name="settingsGeneralSetAsideQuestionWork">要删除 %1$s 上 %2$s 的旧副本吗？它包含那之前的项目文件夹和船员的文件。只存在于其中的分支将永久消失。</string>
+    <string name="settingsGeneralSetAsideRemove">移除</string>
+    <string name="settingsGeneralSetAsideRemoveNamed">移除 %1$s 上 %2$s 的旧副本</string>
+    <string name="settingsGeneralSetAsideRemoved">已移除。随着文件删除，空间会逐渐释放。</string>
+    <string name="settingsGeneralSetAsideSize">%1$s，%2$s：最多 %3$s</string>
     <string name="settingsGeneralShowInDock">在程序坞中显示</string>
     <string name="settingsGeneralStartAtLogin">登录时启动</string>
     <plurals name="settingsGeneralTasksPurged">
@@ -9477,7 +9491,7 @@
         <item quantity="other">%1$s 次回复没有价格</item>
     </plurals>
     <string name="settingsSpendNothing">本月暂无记录</string>
-    <string name="settingsSteppedDownKept">这台电脑把那段时间自己的记录另外存放，不会再打开。</string>
+    <string name="settingsSteppedDownKept">这台电脑已把那段时间自己的记录移到一旁，不会再打开。</string>
     <string name="settingsSteppedDownLabel">已交接</string>
     <string name="settingsSteppedDownNothing">没有：%1$s 拥有这台电脑保存的全部内容。</string>
     <string name="settingsSteppedDownSay">在 %1$s 从 %2$s 的副本接手之前，这台电脑一直运行你的大副。此后这台电脑保存的内容从未到达 %1$s：</string>
