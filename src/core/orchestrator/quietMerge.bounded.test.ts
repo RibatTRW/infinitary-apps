@@ -6,7 +6,9 @@
  * as with it on.
  *
  * Every case drives a real CrewSupervisor (tests/helpers/crewHarness.ts) and
- * runs three times, with the switch off, on and never set.
+ * runs three times, with the switch off, on and never set. Each such run
+ * builds a whole crew, so a test holds only a few cases: all of them in one
+ * test passed its time limit on a loaded runner.
  */
 
 import { type Card, onStage } from "@shared/cards";
@@ -211,9 +213,9 @@ describe("a project's merge notes switch, over every way a merge lands (bounded 
     for (const who of WHO) {
       // The person's close is a close: only that way ends in one.
       if (who === "the person's close" && way !== "closes") continue;
-      it(`off, ${way}, by ${who}: only the note of a merge without a click stays away`, async () => {
-        for (const project of PROJECTS)
-          for (const note of NOTES) {
+      for (const note of NOTES)
+        it(`off, ${way}, by ${who}, a note ${note}: only the note of a merge without a click stays away`, async () => {
+          for (const project of PROJECTS) {
             const c: Case = { who, way, note, project };
             const at = JSON.stringify(c);
             const [off, on, unset] = [
@@ -240,7 +242,7 @@ describe("a project's merge notes switch, over every way a merge lands (bounded 
               m.pastEndingQuietMerge(),
             );
           }
-      });
+        });
     }
 
   // The plan's words: the switch is read when the merge lands.
@@ -410,10 +412,10 @@ describe("the first mate's closing note under the switch (bounded check)", () =>
     return { seen, added: cards.filter((card) => !standing.has(card.id)).length, answers, noNote };
   }
 
-  it("stays away for a merge without a click alone, and the message it served still ends", async () => {
-    let kept = 0;
-    for (const outcome of OUTCOMES)
-      for (const actor of ACTORS)
+  for (const outcome of OUTCOMES)
+    for (const actor of ACTORS)
+      it(`${outcome} by ${actor}: stays away for a merge without a click alone, and the message it served still ends`, async () => {
+        let kept = 0;
         for (const asked of ASKED) {
           const at = JSON.stringify({ outcome, actor, asked });
           const off = await close(outcome, actor, asked, false);
@@ -439,7 +441,7 @@ describe("the first mate's closing note under the switch (bounded check)", () =>
           expect(off.answers, at).not.toContain("missing");
           if (after) expect(off.answers.at(-1), at).toBe("waiting");
         }
-    // Other closes do leave notes here, so the comparison above has some to compare.
-    expect(kept).toBeGreaterThan(0);
-  });
+        // Closes without the person's click leave notes here, so the comparison above has some to compare.
+        if (actor !== "captain") expect(kept).toBeGreaterThan(0);
+      });
 });
