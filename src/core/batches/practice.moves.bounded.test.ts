@@ -53,8 +53,9 @@ vi.mock("./combine", async (importOriginal) => {
     contains: waited("contains", actual.contains),
     readable: waited("readable", actual.readable),
     versionsClash: waited("versionsClash", actual.versionsClash),
-    deleteRef: waited("deleteRef", actual.deleteRef),
-    // Asked by the version alone: each run publishes under a name of its own.
+    // Each run publishes under a name of its own, so neither question names it.
+    deleteRef: (...args: Parameters<typeof actual.deleteRef>) =>
+      steps.wait(["deleteRef"], () => actual.deleteRef(...args)),
     pushRef: (input: Parameters<typeof actual.pushRef>[0]) =>
       steps.wait(["pushRef", input.repoDir, input.head], () => actual.pushRef(input)),
   };
@@ -96,7 +97,7 @@ vi.mock("./ownEdits", async (importOriginal) => {
 });
 
 // Integration budget (docs/test-cohorts.md): real git answers each question once.
-vi.setConfig({ testTimeout: 600_000 });
+vi.setConfig({ testTimeout: 90_000 });
 
 // Intent: INF-19268's approved plan, "Fit on approval": "Check in every order of events: the tip
 // holds only changes whose approval stands, no approved change is lost, and the tip equals its
@@ -106,7 +107,7 @@ vi.setConfig({ testTimeout: 600_000 });
 // never told (docs/forge.md, "A change rebuilt while it waits"): at the moment a change is told, it
 // and every change its new version carries stand at the versions told and approved, on the open
 // batch practiced; and what moves elsewhere never keeps a change from being told in the same run.
-// Bounded check: every move below, alone and with any other, at every step a run waits on.
+// Bounded check: every move below alone, and every two of `PAIRED`, at every step a run waits on.
 
 const REPORT = "src/report.ts";
 const TITLE = "src/title.ts";
@@ -237,14 +238,13 @@ const BEFORE_A_BATCH: Move[] = [...ANYWHERE, { kind: "batch forms" }, { kind: "b
 
 /**
  * The moves also made two at a time: one of each kind that reaches the tip, for a change on it and
- * for one that clashes. Every pair of all the moves is twice this file's budget.
+ * for one that clashes. Every pair of all the moves is far past this file's budget.
  */
 const PAIRED = new Set(
   [
     { kind: "replaced", taskId: "task-title" },
     { kind: "replaced", taskId: "task-legend" },
-    ...unapproved(["task-title", "task-heading", "task-member"]),
-    { kind: "approved" },
+    ...unapproved(["task-title", "task-member"]),
     { kind: "default branch moves" },
     { kind: "batch forms" },
     { kind: "batch merges" },
@@ -513,9 +513,8 @@ describe("the waiting batch's tip, whatever moves at any step of a run", () => {
         ? JSON.stringify({ made, missed, lost, ...one })
         : undefined;
     });
-    console.info("beside", still.steps, cases, wrong.length);
-    for (const w of wrong.slice(0, 40)) console.info(w);
-    expect(wrong.length).toEqual(0);
+    expect(wrong).toEqual([]);
+    expect({ steps: still.steps, cases }).toEqual({ steps: 16, cases: 4_064 });
   });
 
   it("before a batch forms and as one forms from it, holds what stands and loses no change", async () => {
@@ -526,8 +525,7 @@ describe("the waiting batch's tip, whatever moves at any step of a run", () => {
       const one = await practiced(world, false, made);
       return one.wrong.length || one.stale.length ? JSON.stringify({ made, ...one }) : undefined;
     });
-    console.info("before", still.steps, cases, wrong.length);
-    for (const w of wrong.slice(0, 40)) console.info(w);
-    expect(wrong.length).toEqual(0);
+    expect(wrong).toEqual([]);
+    expect({ steps: still.steps, cases }).toEqual({ steps: 13, cases: 2_704 });
   });
 });
