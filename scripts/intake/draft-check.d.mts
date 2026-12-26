@@ -38,6 +38,7 @@ export function checkDraft(options: {
   noMark?: boolean;
   prerelease?: boolean;
   thankYou?: boolean;
+  welcomeRelease?: boolean;
   release?: string;
   releaseUrl?: string;
   reproducedOn?: string;

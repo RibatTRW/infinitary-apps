@@ -105,6 +105,19 @@ function templatesFrom(pagePath) {
   };
 }
 
+function fillRelease(template, author, release, releaseUrl) {
+  return template
+    .replace("@author", () => `@${author}`)
+    .replace("[release](release page)", () => `[${release}](${releaseUrl})`);
+}
+
+function readWelcomeReleaseTemplate(pagePath) {
+  const markdown = readFileSync(pagePath, "utf8");
+  const section = markdown.split(/^### An offer still unanswered\r?$/m)[1]?.split(/^#{1,3} /m)[0];
+  return section?.replace(/\r?\n {2}(?=\S)/g, " ")
+    .match(/\bWhen that reply went out [^\r\n]+?word for word, "([^"\r\n]+)"/)?.[1];
+}
+
 /** Renders the expected thank-you body paragraph from the page's template. */
 export function renderThankYouBody({
   templates,
@@ -116,9 +129,7 @@ export function renderThankYouBody({
   prerelease,
 }) {
   const raw = itemKind === "pull" ? templates.pullTemplate : templates.issueTemplate;
-  let body = raw
-    .replace("@author", `@${author}`)
-    .replace("[release](release page)", `[${release}](${releaseUrl})`);
+  let body = fillRelease(raw, author, release, releaseUrl);
 
   if (itemKind === "issue") {
     body = body.replace(
@@ -309,6 +320,7 @@ export function checkDraft({
   noMark = false,
   prerelease,
   thankYou = false,
+  welcomeRelease = false,
   release,
   releaseUrl,
   reproducedOn,
@@ -349,11 +361,11 @@ export function checkDraft({
   // 2. Triage mark
   const markMatches = [...normalized.matchAll(MARK_COMMENT_RE)];
   const disposition = readMark(normalized);
-  if (noMark) {
+  if (noMark || welcomeRelease) {
     if (markMatches.length > 0 || disposition !== null) {
       problems.push({
         check: "triage-mark",
-        message: "Unmarked first reply must not carry a triage mark.",
+        message: "An unmarked reply must not carry a triage mark.",
       });
     }
   } else {
@@ -520,6 +532,27 @@ export function checkDraft({
     }
   }
 
+  if (welcomeRelease) {
+    const refuse = (message) => problems.push({ check: "welcome-release-template", message });
+    if (thankYou || reproducedOn !== undefined || allowAnswerParagraph) {
+      refuse("--welcome-release does not allow --thank-you, --reproduced-on or --allow-answer-paragraph.");
+    } else if (itemKind !== "issue" || !author || !release || !releaseUrl || typeof prerelease !== "boolean") {
+      refuse("--welcome-release requires --item-kind issue, --author, --release, --release-url and --prerelease true or false.");
+    } else {
+      const template = readWelcomeReleaseTemplate(pagePath);
+      const alpha = `[ ${templates.alphaSentence}]`;
+      if (!template?.startsWith("@author, ") || !template.includes("[release](release page)") || !template.includes(alpha)) {
+        refuse("Could not read the unmarked release reply template from An offer still unanswered.");
+      } else {
+        const body = fillRelease(template.replace(alpha, prerelease ? alpha.slice(1, -1) : ""),
+          String(author).replace(/^@/, ""), release, releaseUrl);
+        if (normalized !== `${templates.crewmateLine}\n\n${body}`) {
+          refuse(`The unmarked release reply must match the template word for word. Expected body: ${body}`);
+        }
+      }
+    }
+  }
+
   // 8. A bug's pull-request-welcome reply goes out with no click, so its words are the page's and it goes out once
   if (bug && disposition === PR_WELCOME) {
     const refuse = (message) => problems.push({ check: "bug-welcome", message });
@@ -604,6 +637,7 @@ function main() {
       "no-mark": { type: "boolean", default: false },
       prerelease: { type: "string" },
       "thank-you": { type: "boolean", default: false },
+      "welcome-release": { type: "boolean", default: false },
       release: { type: "string" },
       "release-url": { type: "string" },
       "reproduced-on": { type: "string" },
@@ -627,6 +661,7 @@ function main() {
       [
         "Usage: node scripts/intake/draft-check.mjs [--file PATH] --author LOGIN [--item-kind issue|pull]",
         "       [--no-mark] [--prerelease true|false] [--thank-you --release TAG --release-url URL [--reproduced-on TAG] [--allow-answer-paragraph]]",
+        "       [--welcome-release --item-kind issue --release TAG --release-url URL --prerelease true|false]",
         "       [--bug --labels \"needs triage,bug\" [--reproduced-on VERSION] [--allow-answer-paragraph]] for a reply to a bug",
         "       [--maintainer-named] for an idea's pr-welcome reply the maintainer's own words asked for",
         "       [--stopped] for the declined reply to work the maintainer stopped",
@@ -653,6 +688,7 @@ function main() {
     noMark: values["no-mark"],
     prerelease,
     thankYou: values["thank-you"],
+    welcomeRelease: values["welcome-release"],
     release: values.release,
     releaseUrl: values["release-url"],
     reproducedOn: values["reproduced-on"],
