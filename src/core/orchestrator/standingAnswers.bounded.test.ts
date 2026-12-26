@@ -13,7 +13,8 @@ import { fixture, HOUR, T0 } from "./standingWork.fixture";
  * every beat of 20 hours. The first three times a beat shows a row, the first mate gives nothing, a
  * steer, a card that asks, a card the captain then answers, a wait, a wait with a sooner time or a
  * wait with a later one, in every order. The captain's answer is a real step, so both tasks stand
- * from it on. When each is due is worked out below from the answers given, never from the saved looks.
+ * from it on, unless another card still open has the waiting one behind the captain's cards. When
+ * each is due is worked out below from the answers given, never from the saved looks.
  */
 const ANSWERS = [
   "none",
@@ -28,6 +29,8 @@ type Answer = (typeof ANSWERS)[number];
 const SHOWN = 3;
 const BEAT = 55 * 60_000;
 const SOONER = 1.5 * HOUR;
+/** When the waiting task was filed, its own last step. */
+const OWN = T0 + HOUR;
 
 type Clock = { began: number; turn?: number; settled: boolean; again?: number; seen: boolean };
 
@@ -42,8 +45,9 @@ function play(waiting: boolean, answers: readonly Answer[]): string | undefined 
   if (waiting) {
     f.at(HOUR);
     seedTask(f.tasks, { id: "waiter", title: "Waiter", status: "idle", blockedBy: ["end"] });
-    clocks.push({ began: T0 + HOUR, settled: false, seen: false });
+    clocks.push({ began: OWN, settled: false, seen: false });
   }
+  const [end, waiter] = clocks as [Clock, Clock?];
   let given = 0;
   let asked = false;
   for (let ms = BEAT; ms <= 20 * HOUR; ms += BEAT) {
@@ -70,11 +74,14 @@ function play(waiting: boolean, answers: readonly Answer[]): string | undefined 
     else if (answer === "ask") {
       f.ask("proof", "end");
       asked = true;
+      // The waiter now waits on the captain's cards, which take no step, so it stands from its own.
+      if (waiter)
+        Object.assign(waiter, { began: OWN, turn: turnOf({ ...waiter, began: OWN }, f.now()) });
     } else if (answer === "ask, answered") {
       f.askOnCard(["end"]).answer();
-      for (const clock of clocks)
+      // A task moves with what it waits on, unless an open card on that has it behind the captain's.
+      for (const clock of asked ? [end] : clocks)
         Object.assign(clock, { began: f.now(), turn: undefined, again: undefined, seen: false });
-      continue;
     } else if (answer !== "none")
       f.letWait(
         row,
