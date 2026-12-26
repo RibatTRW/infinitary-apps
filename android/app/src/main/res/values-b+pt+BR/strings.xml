@@ -3464,6 +3464,7 @@
     <string name="keptRestingEnded">Sua alteração aprovada aguarda a mesclagem, então o tripulante parou por enquanto. Ele volta quando for preciso uma correção ou quando você ou seu imediato escreverem para ele.</string>
     <string name="keptRestingNewsBaseEnded">a aprovação da alteração em que ela se baseia terminou</string>
     <string name="keptRestingNewsChecks">as verificações ainda estão em andamento</string>
+    <string name="keptRestingNewsChecksUnread">uma leitura das verificações falhou, e o app as lê de novo por conta própria</string>
     <string name="keptRestingNewsDependencyClosed">%1$s, que ela aguardava, foi encerrada</string>
     <string name="keptRestingNewsJobBound">um trabalho em segundo plano atingiu o limite de tempo</string>
     <string name="keptRestingNewsJobEnded">um trabalho em segundo plano terminou</string>

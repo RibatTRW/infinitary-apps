@@ -3573,6 +3573,7 @@
     <string name="keptRestingEnded">Vaše schválená změna čeká na sloučení, takže se její člen posádky zatím zastavil. Znovu se spustí kvůli opravě, nebo až mu napíšete vy nebo první důstojník.</string>
     <string name="keptRestingNewsBaseEnded">schválení změny, na které staví, skončilo</string>
     <string name="keptRestingNewsChecks">její kontroly stále běží</string>
+    <string name="keptRestingNewsChecksUnread">jedno čtení jejích kontrol selhalo a aplikace je sama přečte znovu</string>
     <string name="keptRestingNewsDependencyClosed">úkol %1$s, na který čekala, se uzavřel</string>
     <string name="keptRestingNewsJobBound">úloha na pozadí dosáhla svého časového limitu</string>
     <string name="keptRestingNewsJobEnded">úloha na pozadí skončila</string>

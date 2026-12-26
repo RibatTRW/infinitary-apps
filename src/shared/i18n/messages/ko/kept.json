@@ -36,6 +36,7 @@
   "keptRestingEnded": "승인한 변경이 병합을 기다리고 있어 선원은 잠시 멈췄어요. 수정이 필요하거나 당신 또는 일등항해사가 말을 걸면 다시 시작해요.",
   "keptRestingNewsBaseEnded": "이 변경의 바탕이 되는 변경의 승인이 끝났어요",
   "keptRestingNewsChecks": "검사가 아직 진행 중이에요",
+  "keptRestingNewsChecksUnread": "검사를 한 번 읽지 못했어요. 앱이 알아서 다시 읽어요",
   "keptRestingNewsDependencyClosed": "기다리던 {task}이(가) 닫혔어요",
   "keptRestingNewsJobBound": "백그라운드 작업이 시간 제한에 도달했어요",
   "keptRestingNewsJobEnded": "백그라운드 작업이 끝났어요",

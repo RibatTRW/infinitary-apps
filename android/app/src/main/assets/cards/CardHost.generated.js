@@ -116037,6 +116037,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its checks are still running`;
   }
+  function keptRestingNewsChecksUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت قراءة واحدة لفحوصاته، وسيقرؤها التطبيق مرة أخرى من تلقاء نفسه`;
+      case "cs":
+        return `jedno čtení jejích kontrol selhalo a aplikace je sama přečte znovu`;
+      case "de":
+        return `eine Abfrage ihrer Überprüfungen ist fehlgeschlagen, und die App fragt sie selbst erneut ab`;
+      case "es":
+        return `una lectura de sus comprobaciones falló, y la app las vuelve a leer por su cuenta`;
+      case "fr":
+        return `une lecture de ses vérifications a échoué, et l’app les relit d’elle-même`;
+      case "ja":
+        return `チェックの読み取りが1回失敗しました。アプリが自動でもう一度読み取ります`;
+      case "ko":
+        return `검사를 한 번 읽지 못했어요. 앱이 알아서 다시 읽어요`;
+      case "pl":
+        return `jeden odczyt jej kontroli się nie udał, a aplikacja sama odczyta je ponownie`;
+      case "pt-BR":
+        return `uma leitura das verificações falhou, e o app as lê de novo por conta própria`;
+      case "ru":
+        return `одно чтение его проверок не удалось, и приложение само прочитает их снова`;
+      case "vi":
+        return `một lần đọc các kiểm tra bị lỗi, và ứng dụng sẽ tự đọc lại`;
+      case "zh-Hans":
+        return `有一次读取它的检查失败了，应用会自动重新读取`;
+      case "zh-Hant":
+        return `有一次讀取它的檢查失敗了，應用程式會自動重新讀取`;
+      case "en-XA":
+        return `[öñé ŕéáðîñĝ öƒ îţš çĥéçķš ƒáîļéð, áñð ţĥé áþþ ŕéáðš ţĥéɱ áĝáîñ öñ îţš öŵñ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮one reading of its checks failed, and the app reads them again on its own‬`;
+    }
+    return `one reading of its checks failed, and the app reads them again on its own`;
+  }
   function keptRestingNewsDependencyClosed(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
@@ -354009,6 +354044,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     keptRestingEnded,
     keptRestingNewsBaseEnded,
     keptRestingNewsChecks,
+    keptRestingNewsChecksUnread,
     keptRestingNewsDependencyClosed,
     keptRestingNewsJobBound,
     keptRestingNewsJobEnded,
@@ -362956,6 +362992,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "keptRestingEnded": [],
     "keptRestingNewsBaseEnded": [],
     "keptRestingNewsChecks": [],
+    "keptRestingNewsChecksUnread": [],
     "keptRestingNewsDependencyClosed": ["task"],
     "keptRestingNewsJobBound": [],
     "keptRestingNewsJobEnded": [],

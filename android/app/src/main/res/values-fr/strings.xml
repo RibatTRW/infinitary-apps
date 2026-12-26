@@ -3464,6 +3464,7 @@
     <string name="keptRestingEnded">Votre modification approuvée attend sa fusion, son équipier s’est donc arrêté pour l’instant. Il reprend pour une correction, ou quand vous ou votre second lui écrivez.</string>
     <string name="keptRestingNewsBaseEnded">l’approbation de la modification sur laquelle elle s’appuie a pris fin</string>
     <string name="keptRestingNewsChecks">ses vérifications sont toujours en cours</string>
+    <string name="keptRestingNewsChecksUnread">une lecture de ses vérifications a échoué, et l’app les relit d’elle-même</string>
     <string name="keptRestingNewsDependencyClosed">%1$s, qu’elle attendait, est terminée</string>
     <string name="keptRestingNewsJobBound">une tâche en arrière-plan a atteint sa limite de temps</string>
     <string name="keptRestingNewsJobEnded">une tâche en arrière-plan s’est terminée</string>

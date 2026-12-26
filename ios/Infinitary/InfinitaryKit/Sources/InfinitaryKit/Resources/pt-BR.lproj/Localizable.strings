@@ -2916,6 +2916,7 @@
 "keptRestingEnded" = "Sua alteração aprovada aguarda a mesclagem, então o tripulante parou por enquanto. Ele volta quando for preciso uma correção ou quando você ou seu imediato escreverem para ele.";
 "keptRestingNewsBaseEnded" = "a aprovação da alteração em que ela se baseia terminou";
 "keptRestingNewsChecks" = "as verificações ainda estão em andamento";
+"keptRestingNewsChecksUnread" = "uma leitura das verificações falhou, e o app as lê de novo por conta própria";
 "keptRestingNewsDependencyClosed" = "%1$@, que ela aguardava, foi encerrada";
 "keptRestingNewsJobBound" = "um trabalho em segundo plano atingiu o limite de tempo";
 "keptRestingNewsJobEnded" = "um trabalho em segundo plano terminou";

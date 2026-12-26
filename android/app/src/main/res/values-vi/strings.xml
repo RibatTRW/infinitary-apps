@@ -3246,6 +3246,7 @@
     <string name="keptRestingEnded">Thay đổi bạn đã duyệt đang chờ gộp, nên thủy thủ tạm dừng. Thủy thủ sẽ tiếp tục khi cần sửa, hoặc khi bạn hay thuyền phó nhắn cho họ.</string>
     <string name="keptRestingNewsBaseEnded">phê duyệt của thay đổi mà nó dựa trên đã kết thúc</string>
     <string name="keptRestingNewsChecks">các kiểm tra vẫn đang chạy</string>
+    <string name="keptRestingNewsChecksUnread">một lần đọc các kiểm tra bị lỗi, và ứng dụng sẽ tự đọc lại</string>
     <string name="keptRestingNewsDependencyClosed">%1$s, việc nó đang chờ, đã đóng</string>
     <string name="keptRestingNewsJobBound">một tác vụ nền đã chạm giới hạn thời gian</string>
     <string name="keptRestingNewsJobEnded">một tác vụ nền đã kết thúc</string>

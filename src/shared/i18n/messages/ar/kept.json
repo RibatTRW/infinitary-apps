@@ -41,6 +41,7 @@
   "keptRestingEnded": "تغييرك الموافق عليه ينتظر الدمج، لذا توقف فرد الطاقم مؤقتًا. يعود للعمل عند الحاجة إلى إصلاح، أو عندما تكتب إليه أنت أو نائب القبطان.",
   "keptRestingNewsBaseEnded": "انتهت الموافقة على التغيير الذي يُبنى عليه",
   "keptRestingNewsChecks": "ما زالت فحوصاته جارية",
+  "keptRestingNewsChecksUnread": "فشلت قراءة واحدة لفحوصاته، وسيقرؤها التطبيق مرة أخرى من تلقاء نفسه",
   "keptRestingNewsDependencyClosed": "أُغلقت {task} التي كان ينتظرها",
   "keptRestingNewsJobBound": "بلغت مهمة في الخلفية حدها الزمني",
   "keptRestingNewsJobEnded": "انتهت مهمة في الخلفية",

@@ -3573,6 +3573,7 @@
     <string name="keptRestingEnded">Twoja zatwierdzona zmiana czeka na scalenie, więc jej członek załogi na razie przerwał pracę. Zacznie ponownie, gdy potrzebna będzie poprawka albo gdy ty lub pierwszy oficer do niego napiszecie.</string>
     <string name="keptRestingNewsBaseEnded">zatwierdzenie zmiany, na której się opiera, przestało obowiązywać</string>
     <string name="keptRestingNewsChecks">jej kontrole nadal trwają</string>
+    <string name="keptRestingNewsChecksUnread">jeden odczyt jej kontroli się nie udał, a aplikacja sama odczyta je ponownie</string>
     <string name="keptRestingNewsDependencyClosed">zadanie %1$s, na które czekała, zostało zamknięte</string>
     <string name="keptRestingNewsJobBound">proces w tle osiągnął swój limit czasu</string>
     <string name="keptRestingNewsJobEnded">proces w tle się zakończył</string>

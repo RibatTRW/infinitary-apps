@@ -2916,6 +2916,7 @@
 "keptRestingEnded" = "Deine bestätigte Änderung wartet aufs Zusammenführen, darum pausiert ihr Crewmitglied vorerst. Es macht weiter, wenn eine Korrektur nötig ist oder wenn du oder dein erster Offizier ihm schreibt.";
 "keptRestingNewsBaseEnded" = "die Bestätigung der Änderung, auf der sie aufbaut, ist beendet";
 "keptRestingNewsChecks" = "ihre Überprüfungen laufen noch";
+"keptRestingNewsChecksUnread" = "eine Abfrage ihrer Überprüfungen ist fehlgeschlagen, und die App fragt sie selbst erneut ab";
 "keptRestingNewsDependencyClosed" = "%1$@, worauf sie gewartet hat, ist abgeschlossen";
 "keptRestingNewsJobBound" = "ein Hintergrundjob hat sein Zeitlimit erreicht";
 "keptRestingNewsJobEnded" = "ein Hintergrundjob ist beendet";

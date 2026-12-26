@@ -3246,6 +3246,7 @@
     <string name="keptRestingEnded">承認済みの変更がマージを待っているため、担当の乗組員はいったん止まりました。修正が必要になったとき、またはあなたか一等航海士が話しかけたときに再開します。</string>
     <string name="keptRestingNewsBaseEnded">土台にしている変更の承認が終了しました</string>
     <string name="keptRestingNewsChecks">チェックはまだ実行中です</string>
+    <string name="keptRestingNewsChecksUnread">チェックの読み取りが1回失敗しました。アプリが自動でもう一度読み取ります</string>
     <string name="keptRestingNewsDependencyClosed">待っていた %1$s が終了しました</string>
     <string name="keptRestingNewsJobBound">バックグラウンドのジョブが時間の上限に達しました</string>
     <string name="keptRestingNewsJobEnded">バックグラウンドのジョブが終了しました</string>

@@ -3106,6 +3106,7 @@
   {"said":{"m":"keptRestingEnded"},"words":"Your approved change waits to merge, so its crewmate stopped for now. It starts again for a fix, or when you or the first mate write to it."},
   {"said":{"m":"keptRestingNewsBaseEnded"},"words":"the approval of the change it builds on ended"},
   {"said":{"m":"keptRestingNewsChecks"},"words":"its checks are still running"},
+  {"said":{"m":"keptRestingNewsChecksUnread"},"words":"one reading of its checks failed, and the app reads them again on its own"},
   {"said":{"m":"keptRestingNewsDependencyClosed","a":{"task":"‹task›"}},"words":"‹task›, which it waited on, closed"},
   {"said":{"m":"keptRestingNewsJobBound"},"words":"a background job reached its time limit"},
   {"said":{"m":"keptRestingNewsJobEnded"},"words":"a background job ended"},

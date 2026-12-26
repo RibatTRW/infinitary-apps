@@ -3573,6 +3573,7 @@
     <string name="keptRestingEnded">Ваше одобренное изменение ждёт слияния, поэтому член экипажа пока остановился. Он продолжит, если понадобится исправление или если вы или старпом ему напишете.</string>
     <string name="keptRestingNewsBaseEnded">одобрение изменения, на котором оно основано, закончилось</string>
     <string name="keptRestingNewsChecks">его проверки ещё идут</string>
+    <string name="keptRestingNewsChecksUnread">одно чтение его проверок не удалось, и приложение само прочитает их снова</string>
     <string name="keptRestingNewsDependencyClosed">%1$s, которую оно ждало, закрыта</string>
     <string name="keptRestingNewsJobBound">фоновое задание достигло предела времени</string>
     <string name="keptRestingNewsJobEnded">фоновое задание завершилось</string>

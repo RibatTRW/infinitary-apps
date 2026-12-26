@@ -3464,6 +3464,7 @@
     <string name="keptRestingEnded">Tu cambio aprobado espera a fusionarse, así que su tripulante se detuvo por ahora. Vuelve a empezar si hace falta una corrección o cuando tú o tu primer oficial le escriban.</string>
     <string name="keptRestingNewsBaseEnded">terminó la aprobación del cambio sobre el que se construye</string>
     <string name="keptRestingNewsChecks">sus comprobaciones siguen en curso</string>
+    <string name="keptRestingNewsChecksUnread">una lectura de sus comprobaciones falló, y la app las vuelve a leer por su cuenta</string>
     <string name="keptRestingNewsDependencyClosed">%1$s, que esperaba, se cerró</string>
     <string name="keptRestingNewsJobBound">un trabajo en segundo plano llegó a su límite de tiempo</string>
     <string name="keptRestingNewsJobEnded">terminó un trabajo en segundo plano</string>

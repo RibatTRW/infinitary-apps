@@ -3030,6 +3030,7 @@ public enum PhoneMessages {
     public static func `keptRestingEnded`() -> String { PhoneWords.format("keptRestingEnded", []) }
     public static func `keptRestingNewsBaseEnded`() -> String { PhoneWords.format("keptRestingNewsBaseEnded", []) }
     public static func `keptRestingNewsChecks`() -> String { PhoneWords.format("keptRestingNewsChecks", []) }
+    public static func `keptRestingNewsChecksUnread`() -> String { PhoneWords.format("keptRestingNewsChecksUnread", []) }
     public static func `keptRestingNewsDependencyClosed`(`task`: String) -> String { PhoneWords.format("keptRestingNewsDependencyClosed", [`task`]) }
     public static func `keptRestingNewsJobBound`() -> String { PhoneWords.format("keptRestingNewsJobBound", []) }
     public static func `keptRestingNewsJobEnded`() -> String { PhoneWords.format("keptRestingNewsJobEnded", []) }
@@ -13392,6 +13393,7 @@ extension PhoneWords {
         "keptRestingEnded": [],
         "keptRestingNewsBaseEnded": [],
         "keptRestingNewsChecks": [],
+        "keptRestingNewsChecksUnread": [],
         "keptRestingNewsDependencyClosed": ["task"],
         "keptRestingNewsJobBound": [],
         "keptRestingNewsJobEnded": [],

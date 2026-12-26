@@ -3791,6 +3791,7 @@
     <string name="keptRestingEnded">تغييرك الموافق عليه ينتظر الدمج، لذا توقف فرد الطاقم مؤقتًا. يعود للعمل عند الحاجة إلى إصلاح، أو عندما تكتب إليه أنت أو نائب القبطان.</string>
     <string name="keptRestingNewsBaseEnded">انتهت الموافقة على التغيير الذي يُبنى عليه</string>
     <string name="keptRestingNewsChecks">ما زالت فحوصاته جارية</string>
+    <string name="keptRestingNewsChecksUnread">فشلت قراءة واحدة لفحوصاته، وسيقرؤها التطبيق مرة أخرى من تلقاء نفسه</string>
     <string name="keptRestingNewsDependencyClosed">أُغلقت %1$s التي كان ينتظرها</string>
     <string name="keptRestingNewsJobBound">بلغت مهمة في الخلفية حدها الزمني</string>
     <string name="keptRestingNewsJobEnded">انتهت مهمة في الخلفية</string>

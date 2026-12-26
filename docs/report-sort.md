@@ -487,7 +487,13 @@ The order is the rule's own:
    While it rests with no conversation open, a host notice that asks nothing of it goes to the timeline once and leaves the lane, opening nothing (`CrewFacts.keepRestingQuiet`, `quietWhileResting`): the merge-line notice, checks still running at a version an approval covers, a refused merge whose approval still waits on one of these, a batch trial that did not start, an ended base approval, a closed dependency, a passed run, a job's bound, and a cancelled batch rebuild.
    Every other host row - a failed check or any other kind - opens a fresh repair conversation at Normal, except a row answering the rested conversation's own work, such as the end of a background job of its own (its exit, or one an app quit, crash or client end cut off), or a priority notice, which reopens it (`OWN_WORK_ROWS`); the captain's words bring back the builder's own and the first mate's the one that worked last (`docs/forge.md`, "A repair of an approved change"), and once the version moves or the approval ends every row goes as before.
    A checks wait is read again on the kept merge's own timer, so the change merges once its checks pass; checks still running when the check watch stops at its bound wake the first mate once for that version instead of the builder (`longChecksWake`).
-   The ladder tells a crewmate whose conversation is still open of a line's wait once, in the nudge's place (`merge-line`, `tellMergeLine`); a resting one hears nothing, and no stalled line goes on its crew entry.
+   The ladder tells a crewmate whose conversation is still open of a line's wait once,
+   in the nudge's place (`merge-line`,
+   `tellMergeLine`),
+   only while the approval does not rest (`keptMergeRestsNow`);
+   while it rests the notice is one line on the task's timeline,
+   a resting one hears nothing,
+   and no stalled line goes on its crew entry.
    An approval waiting on anything else, a failed check included, is not this witness: its crewmate is nudged and the ladder climbs as for any idle crewmate.
    Nor is an approval whose version is no longer the task's current one (`keptMergeRests`,
    `currentVersions`,

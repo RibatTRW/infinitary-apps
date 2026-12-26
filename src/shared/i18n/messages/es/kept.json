@@ -38,6 +38,7 @@
   "keptRestingEnded": "Tu cambio aprobado espera a fusionarse, así que su tripulante se detuvo por ahora. Vuelve a empezar si hace falta una corrección o cuando tú o tu primer oficial le escriban.",
   "keptRestingNewsBaseEnded": "terminó la aprobación del cambio sobre el que se construye",
   "keptRestingNewsChecks": "sus comprobaciones siguen en curso",
+  "keptRestingNewsChecksUnread": "una lectura de sus comprobaciones falló, y la app las vuelve a leer por su cuenta",
   "keptRestingNewsDependencyClosed": "{task}, que esperaba, se cerró",
   "keptRestingNewsJobBound": "un trabajo en segundo plano llegó a su límite de tiempo",
   "keptRestingNewsJobEnded": "terminó un trabajo en segundo plano",

@@ -36,6 +36,7 @@
   "keptRestingEnded": "Thay đổi bạn đã duyệt đang chờ gộp, nên thủy thủ tạm dừng. Thủy thủ sẽ tiếp tục khi cần sửa, hoặc khi bạn hay thuyền phó nhắn cho họ.",
   "keptRestingNewsBaseEnded": "phê duyệt của thay đổi mà nó dựa trên đã kết thúc",
   "keptRestingNewsChecks": "các kiểm tra vẫn đang chạy",
+  "keptRestingNewsChecksUnread": "một lần đọc các kiểm tra bị lỗi, và ứng dụng sẽ tự đọc lại",
   "keptRestingNewsDependencyClosed": "{task}, việc nó đang chờ, đã đóng",
   "keptRestingNewsJobBound": "một tác vụ nền đã chạm giới hạn thời gian",
   "keptRestingNewsJobEnded": "một tác vụ nền đã kết thúc",

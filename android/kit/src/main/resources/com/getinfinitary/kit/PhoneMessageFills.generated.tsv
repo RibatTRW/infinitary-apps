@@ -3024,6 +3024,7 @@ keptRepairOpenedNormal
 keptRestingEnded		
 keptRestingNewsBaseEnded		
 keptRestingNewsChecks		
+keptRestingNewsChecksUnread		
 keptRestingNewsDependencyClosed	task	
 keptRestingNewsJobBound		
 keptRestingNewsJobEnded		

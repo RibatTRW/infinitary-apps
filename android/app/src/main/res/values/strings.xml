@@ -3355,6 +3355,7 @@
     <string name="keptRestingEnded">Your approved change waits to merge, so its crewmate stopped for now. It starts again for a fix, or when you or the first mate write to it.</string>
     <string name="keptRestingNewsBaseEnded">the approval of the change it builds on ended</string>
     <string name="keptRestingNewsChecks">its checks are still running</string>
+    <string name="keptRestingNewsChecksUnread">one reading of its checks failed, and the app reads them again on its own</string>
     <string name="keptRestingNewsDependencyClosed">%1$s, which it waited on, closed</string>
     <string name="keptRestingNewsJobBound">a background job reached its time limit</string>
     <string name="keptRestingNewsJobEnded">a background job ended</string>

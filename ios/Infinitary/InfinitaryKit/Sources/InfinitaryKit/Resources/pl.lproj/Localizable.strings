@@ -2916,6 +2916,7 @@
 "keptRestingEnded" = "Twoja zatwierdzona zmiana czeka na scalenie, więc jej członek załogi na razie przerwał pracę. Zacznie ponownie, gdy potrzebna będzie poprawka albo gdy ty lub pierwszy oficer do niego napiszecie.";
 "keptRestingNewsBaseEnded" = "zatwierdzenie zmiany, na której się opiera, przestało obowiązywać";
 "keptRestingNewsChecks" = "jej kontrole nadal trwają";
+"keptRestingNewsChecksUnread" = "jeden odczyt jej kontroli się nie udał, a aplikacja sama odczyta je ponownie";
 "keptRestingNewsDependencyClosed" = "zadanie %1$@, na które czekała, zostało zamknięte";
 "keptRestingNewsJobBound" = "proces w tle osiągnął swój limit czasu";
 "keptRestingNewsJobEnded" = "proces w tle się zakończył";

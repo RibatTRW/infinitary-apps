@@ -1447,12 +1447,37 @@ A crewmate on a computer that runs work does the same with a branch it checked o
 A kept approval that waits at the task's current version on something that moves without its builder - the batch line, the host's merge queue, the review its host requires, its checks still running with none failed, or the host working out the merge (`keptMergeRests`, `restsOn`, `src/core/orchestrator/mergeAuthorization.ts`) - lets the builder rest (INF-10951).
 A send-back from its batch of a version the approval covers stops the rest until its crewmate answers it, so a passed run, the idle watch and the heartbeat reach the crewmate that owes the send-back's checks ("A change sent back"; `sendBackOwed`, INF-12070).
 At the idle boundary after the turn that left it waiting, once no background job of its own still runs, the builder's conversation ends and the task's timeline says so once; the task stays open and idle, and the board, the task record and the crew scene still show it waiting, with its branch, working copy, saved conversation, approval, story and reviews kept (`CrewSessions.restBuilder`).
-While it rests with no conversation open, the host's notices that ask nothing of it go to the timeline once and are never delivered (`quietWhileResting`, `src/core/orchestrator/restingBuilder.ts`); every other host row opens a repair, except one answering the rested conversation's own work or a priority notice, which reopens it (`OWN_WORK_ROWS`, below), and anyone's words open a conversation of the task's own ("A repair of an approved change" below).
+While it rests with no conversation open, the host's notices that ask nothing of it go to the timeline once and are never delivered (`quietWhileResting`, `src/core/orchestrator/restingBuilder.ts`).
+A failed read of its checks at a version the approval covers is one of them unless the app is not signed in where the project lives:
+the kept merge's own reads go on,
+and a read that finds a red check is its own notice.
+A conversation that stays open while the approval rests,
+such as one an app update or a change in instructions renewed,
+or one with no saved session to end,
+is not told that it waits in line either:
+that notice is one timeline line (`DependencySteers.tellMergeLine`).
+Every other host row opens a repair,
+except one answering the rested conversation's own work or a priority notice,
+which reopens it (`OWN_WORK_ROWS`,
+below),
+and anyone's words open a conversation of the task's own ("A repair of an approved change" below).
 A job's end reaches the conversation the record names even when it comes after the rest: one an app quit or crash cut off, told at the next start, or one a computer that runs work sends after reporting its job count at zero.
 A new version, pushed or not and until its repair is declared, or the approval's end, delivers every row as before.
 A kept approval waiting on `checks` is read again on the kept merge's own timer, 10 minutes apart and growing to 30 (`waits`), as well as at every idle boundary, so a resting change merges once its checks pass with no model turn, even after the check watch stopped at its two-hour bound.
 When that bound ends the watch while the builder rests, the timeline says so and the first mate is woken once for that version (`longChecksWake`, once-named `kept-checks-long`), in case the checks look stuck; the builder is not woken (the captain's choice on this change's review).
-Evidence: `restingBuilder.test.ts` (the bounded check over every wake kind, every kept-merge wait, the checks reading, the version, the open conversation and the task's state, and each kept row's timeline line in every catalog language), `restingBuilder.lane.test.ts` (each delivery path: a host steer, the lane's sweep, and a job's end told at the next start or after a computer that runs work reported its count at zero) and `idleLadder.mergeLine.test.ts` (the rest itself, the one notice to a conversation still open, and a failed check climbing as before).
+Evidence:
+`restingBuilder.test.ts` (the bounded check over every wake kind,
+every kept-merge wait,
+the checks reading,
+the version,
+the open conversation and the task's state,
+and each kept row's timeline line in every catalog language),
+`restingBuilder.lane.test.ts` (each delivery path:
+a host steer,
+the lane's sweep,
+and a job's end told at the next start or after a computer that runs work reported its count at zero) and `idleLadder.mergeLine.test.ts` (the rest itself,
+the one timeline line for a conversation still open,
+and a failed check climbing as before).
 
 ### A repair of an approved change
 

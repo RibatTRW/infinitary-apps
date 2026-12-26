@@ -3355,6 +3355,7 @@
     <string name="keptRestingEnded">Deine bestätigte Änderung wartet aufs Zusammenführen, darum pausiert ihr Crewmitglied vorerst. Es macht weiter, wenn eine Korrektur nötig ist oder wenn du oder dein erster Offizier ihm schreibt.</string>
     <string name="keptRestingNewsBaseEnded">die Bestätigung der Änderung, auf der sie aufbaut, ist beendet</string>
     <string name="keptRestingNewsChecks">ihre Überprüfungen laufen noch</string>
+    <string name="keptRestingNewsChecksUnread">eine Abfrage ihrer Überprüfungen ist fehlgeschlagen, und die App fragt sie selbst erneut ab</string>
     <string name="keptRestingNewsDependencyClosed">%1$s, worauf sie gewartet hat, ist abgeschlossen</string>
     <string name="keptRestingNewsJobBound">ein Hintergrundjob hat sein Zeitlimit erreicht</string>
     <string name="keptRestingNewsJobEnded">ein Hintergrundjob ist beendet</string>

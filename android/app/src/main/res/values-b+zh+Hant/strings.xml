@@ -3246,6 +3246,7 @@
     <string name="keptRestingEnded">你核准的變更正在等待合併，所以船員暫時停下。需要修正時，或你或大副傳訊息給它時，它會重新開始。</string>
     <string name="keptRestingNewsBaseEnded">它所依據的變更的核准已結束</string>
     <string name="keptRestingNewsChecks">它的檢查仍在執行</string>
+    <string name="keptRestingNewsChecksUnread">有一次讀取它的檢查失敗了，應用程式會自動重新讀取</string>
     <string name="keptRestingNewsDependencyClosed">它在等待的 %1$s 已關閉</string>
     <string name="keptRestingNewsJobBound">一個背景工作已達到時間上限</string>
     <string name="keptRestingNewsJobEnded">一個背景工作已結束</string>

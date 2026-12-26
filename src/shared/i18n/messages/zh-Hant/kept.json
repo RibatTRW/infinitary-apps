@@ -36,6 +36,7 @@
   "keptRestingEnded": "你核准的變更正在等待合併，所以船員暫時停下。需要修正時，或你或大副傳訊息給它時，它會重新開始。",
   "keptRestingNewsBaseEnded": "它所依據的變更的核准已結束",
   "keptRestingNewsChecks": "它的檢查仍在執行",
+  "keptRestingNewsChecksUnread": "有一次讀取它的檢查失敗了，應用程式會自動重新讀取",
   "keptRestingNewsDependencyClosed": "它在等待的 {task} 已關閉",
   "keptRestingNewsJobBound": "一個背景工作已達到時間上限",
   "keptRestingNewsJobEnded": "一個背景工作已結束",

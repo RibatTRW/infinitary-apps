@@ -3030,6 +3030,7 @@ object PhoneMessages {
     fun `keptRestingEnded`(): String = PhoneWords.format("keptRestingEnded", listOf())
     fun `keptRestingNewsBaseEnded`(): String = PhoneWords.format("keptRestingNewsBaseEnded", listOf())
     fun `keptRestingNewsChecks`(): String = PhoneWords.format("keptRestingNewsChecks", listOf())
+    fun `keptRestingNewsChecksUnread`(): String = PhoneWords.format("keptRestingNewsChecksUnread", listOf())
     fun `keptRestingNewsDependencyClosed`(`task`: String): String = PhoneWords.format("keptRestingNewsDependencyClosed", listOf(`task`))
     fun `keptRestingNewsJobBound`(): String = PhoneWords.format("keptRestingNewsJobBound", listOf())
     fun `keptRestingNewsJobEnded`(): String = PhoneWords.format("keptRestingNewsJobEnded", listOf())

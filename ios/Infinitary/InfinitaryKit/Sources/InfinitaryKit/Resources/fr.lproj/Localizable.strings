@@ -2916,6 +2916,7 @@
 "keptRestingEnded" = "Votre modification approuvée attend sa fusion, son équipier s’est donc arrêté pour l’instant. Il reprend pour une correction, ou quand vous ou votre second lui écrivez.";
 "keptRestingNewsBaseEnded" = "l’approbation de la modification sur laquelle elle s’appuie a pris fin";
 "keptRestingNewsChecks" = "ses vérifications sont toujours en cours";
+"keptRestingNewsChecksUnread" = "une lecture de ses vérifications a échoué, et l’app les relit d’elle-même";
 "keptRestingNewsDependencyClosed" = "%1$@, qu’elle attendait, est terminée";
 "keptRestingNewsJobBound" = "une tâche en arrière-plan a atteint sa limite de temps";
 "keptRestingNewsJobEnded" = "une tâche en arrière-plan s’est terminée";
