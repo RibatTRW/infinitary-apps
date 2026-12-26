@@ -398,9 +398,10 @@ describe("local direct unit reach", () => {
     "src/core/storage/cardThreadMigrations.test.ts",
     "src/core/storage/settingsMigrations.test.ts",
   ];
-  // The four tests the batch repair for the project filter change re-typed.
+  // The readers re-typed by the project filter batch repair, including the split card suite.
   const cardReplyReaders = [
     "src/core/orchestrator/cardActions.settle.test.ts",
+    "src/core/orchestrator/cardActions.thread.test.ts",
     "src/core/orchestrator/cardAnnotations.test.ts",
     "src/core/orchestrator/idleLadder.test.ts",
     "src/core/orchestrator/starts.queued.test.ts",
@@ -698,6 +699,8 @@ describe("local direct unit reach", () => {
   it("keeps the readers of a card's answers selected through cards.ts", () => {
     const readers = [
       "src/core/orchestrator/answeredQuestion.test.ts",
+      "src/core/orchestrator/cardActions.settle.test.ts",
+      "src/core/orchestrator/cardActions.thread.test.ts",
       "src/core/orchestrator/cardEmit.test.ts",
       "tests/browser/card-drafts.test.tsx",
     ];
