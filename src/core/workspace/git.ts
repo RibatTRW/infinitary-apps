@@ -107,7 +107,12 @@ export async function git(
     );
     return fetch();
   });
-  if (!args.includes("--no-auto-maintenance")) void cleanAfterFetch(repoDir);
+  if (!args.includes("--no-auto-maintenance")) {
+    const cleanup = cleanAfterFetch(repoDir);
+    cleaning.add(cleanup);
+    const settle = () => cleaning.delete(cleanup);
+    cleanup.then(settle, settle);
+  }
   return said;
 }
 
@@ -163,6 +168,19 @@ const cleanups = new GitCleanups({
  * release it answers is called.
  */
 export const holdCleanups = (): (() => void) => cleanups.hold();
+
+/** The cleanups fetches asked for that have not ended, for `cleanupsSettled`. */
+const cleaning = new Set<Promise<void>>();
+
+/**
+ * Resolves once every cleanup a fetch asked for has ended. Whoever removes a
+ * project's folder, such as a test's scratch folder, waits here first: a
+ * cleanup still running there fails and warns after the folder is gone, and
+ * under vitest a warning after the test file ended fails the whole run.
+ */
+export async function cleanupsSettled(): Promise<void> {
+  while (cleaning.size > 0) await Promise.allSettled([...cleaning]);
+}
 
 /** Asks for the cleanup a fetch in `repoDir` would have started, and never fails the fetch. */
 async function cleanAfterFetch(repoDir: string): Promise<void> {
