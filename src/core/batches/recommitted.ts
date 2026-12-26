@@ -73,6 +73,54 @@ export async function wholeVersions(
   return short < 0 ? carried.length : short;
 }
 
+/**
+ * Which of `heads` edited a file that reads otherwise on `onto` than on `from`. Only such a version
+ * can lose a part by being carried from one to the other, so only these need `wholeVersions`,
+ * whose merges take seconds in all where many changes edited the same large files.
+ */
+export async function editedWhereMoved(
+  repoDir: string,
+  from: string,
+  onto: string,
+  heads: readonly string[],
+): Promise<Set<string>> {
+  if (!heads.length) return new Set();
+  const [differing, history] = await Promise.all([
+    git(repoDir, ["diff", "--name-only", "--no-renames", "-z", from, onto], { trim: false }),
+    // A merge names only the files it settled itself: what it took whole is its parents' edit.
+    git(
+      repoDir,
+      [
+        ...["log", "--stdin", "-z", "--format=%x01%H%x20%P%x02", "--name-only", "--no-renames"],
+        ...["--diff-merges=combined", `^${onto}`],
+      ],
+      { input: `${heads.join("\n")}\n`, trim: false },
+    ),
+  ]);
+  const moved = new Set(differing.split("\0").filter(Boolean));
+  const commits = new Map(
+    history
+      .split("\x01")
+      .slice(1)
+      .map((entry) => {
+        const [ids = "", names = ""] = entry.split("\x02");
+        const [id = "", ...parents] = ids.split(" ").filter(Boolean);
+        const edited = names.split("\0").some((path) => moved.has(path.replace(/^\n/, "")));
+        return [id, { parents, edited }] as const;
+      }),
+  );
+  const edits = (head: string) => {
+    const seen = new Set([head]);
+    for (const id of seen) {
+      const commit = commits.get(id);
+      if (commit?.edited) return true;
+      for (const parent of commit?.parents ?? []) seen.add(parent);
+    }
+    return false;
+  };
+  return new Set(heads.filter(edits));
+}
+
 /** The tree of each of `merges` (`merge-tree --stdin` lines) up to the first that clashes. */
 async function cleanTrees(repoDir: string, merges: readonly string[]): Promise<string[]> {
   const output = await git(repoDir, ["merge-tree", "--stdin", "--name-only", "--no-messages"], {

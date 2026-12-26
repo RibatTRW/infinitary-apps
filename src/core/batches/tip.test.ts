@@ -15,6 +15,7 @@ import { RepoRegistry } from "../workspace/repoRegistry";
 import { seedProject } from "../workspace/seedProject";
 import { Batches } from "./batches";
 import { type Combined, type CombineInput, combine, LEFT_OUT_WORDS } from "./combine";
+import { editedWhereMoved } from "./recommitted";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -164,6 +165,37 @@ describe("the waiting batch's tip", () => {
     const batch = await home.form();
     expect(ids(batch?.members)).toEqual(["task-second"]);
     expect(run(at.home, "show", `${batch?.head}:src/report.ts`)).toBe(same.trim());
+  });
+
+  // Intent: the ask that a start after the default branch moved is quick. Reading whether a carried
+  // version kept all of its work merges it again, so only one the move could reach is read.
+  it("reads again only the versions that edited a file the move changed, in a commit or while settling a merge", async () => {
+    const at = host();
+    const report = "src/report.ts";
+    const from = run(at.work, "rev-parse", "origin/main");
+    const plain = page(at, "title", 1_000);
+    const edited = change(at, {
+      taskId: "task-legend",
+      title: "feat(legend): columns",
+      files: { [report]: "export const rows = ['date', 'legend'];\n" },
+      approvedAt: 2_000,
+    });
+    const other = page(at, "rows", 3_000);
+    run(at.work, "checkout", "--quiet", "--detach", plain.head);
+    run(at.work, "merge", "--quiet", "--no-commit", other.head);
+    write(at.work, report, "export const rows = ['date', 'settled'];\n");
+    run(at.work, "add", "-A");
+    run(at.work, "commit", "--quiet", "-m", "feat(title): settle the columns");
+    const settled = run(at.work, "rev-parse", "HEAD");
+    const onto = lands(at, report, "export const rows = ['date', 'total', 'fee'];\n");
+    const elsewhere = lands(at, "src/other.ts", "export const other = 1;\n");
+
+    const heads = [plain.head, edited.head, settled];
+    expect([...(await editedWhereMoved(at.work, from, onto, heads))]).toEqual([
+      edited.head,
+      settled,
+    ]);
+    expect((await editedWhereMoved(at.work, onto, elsewhere, heads)).size).toBe(0);
   });
 
   // Intent: docs/forge.md, "Batches of your own": a change is left out with its reason when its

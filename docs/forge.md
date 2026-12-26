@@ -2485,7 +2485,10 @@ those behind it are carried over the place it had in one git process (`standingT
 `carriedOver`),
 up to the first that no longer goes along.
 That one and those behind it are tried again, one per short turn.
-Each carried change is read once more against its own version (`wholeVersions`), since two changes that made one same edit hold it once, in the first one's commit.
+A carried change that edited a file the move changed (`editedWhereMoved`) is read once more against its own version (`wholeVersions`),
+since two changes that made one same edit hold it once,
+in the first one's commit.
+Only those are read, since that merges each again, which took 8 of 10 seconds for 70 changes of one project.
 One built on another change's version, one whose generated files were left out and an outside pull request are not carried over such a place: their own try reads them.
 When the version beneath moves, `movedOnto` decides:
 

@@ -7,7 +7,13 @@ import {
 import { z } from "zod";
 import { git } from "../workspace/git";
 import { type Combined, contains, readable } from "./combine";
-import { carriedTrees, recommitted, sameFiles, wholeVersions } from "./recommitted";
+import {
+  carriedTrees,
+  editedWhereMoved,
+  recommitted,
+  sameFiles,
+  wholeVersions,
+} from "./recommitted";
 
 /**
  * The waiting batch's tip (docs/forge.md, "The waiting batch's tip"): `onto`, the open batch's
@@ -137,7 +143,7 @@ export async function standingTip(
 }
 
 /**
- * `members`, which stand on `from` one on the other, written again on `onto` in one git process, up
+ * `members`, which stand on `from` one on the other, written again on `onto` with none tried again, up
  * to the first that no longer goes along: one that clashes there, adds nothing or loses a part.
  */
 async function carriedOver(
@@ -172,8 +178,10 @@ async function carriedOver(
     at,
     trees,
   );
+  const heads = written.filter(read).map(({ member }) => member.head);
+  const edited = await editedWhereMoved(repoDir, from, onto, heads);
   const checked = written.flatMap((on, index) =>
-    read(on)
+    read(on) && edited.has(on.member.head)
       ? [{ index, commit: on.member.commit, tree: trees[index] as string, head: on.member.head }]
       : [],
   );

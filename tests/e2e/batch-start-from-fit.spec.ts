@@ -6,7 +6,7 @@ import batchesManifest from "../../resources/runbooks/batches/panel/manifest.jso
 };
 import * as words from "../../resources/runbooks/batches/panel/messages.generated";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
-import { CLASHING, launchChecking } from "./batchPanelChecking";
+import { launchChecking } from "./batchPanelChecking";
 import { batchesPanel, CHANGES, PANEL, REPO, RUNNING } from "./batchPanelFixtures";
 import { panelBody } from "./frames";
 import { regionShot } from "./pictures";
@@ -77,10 +77,12 @@ test("Start now opens a batch from the changes that already fit while two clashi
       CHANGES.export,
       CHANGES.legend,
     ]);
-    // The two being rebuilt keep their approvals and their place in line.
+    // Neither is lost: the batch says it left both out, and each is still being rebuilt
+    // (docs/forge.md, "Batches form on time").
     await expect
-      .poll(() => record()?.line.map(({ title }) => title), { timeout: 20_000 })
-      .toEqual([CLASHING.colors, CLASHING.order]);
+      .poll(() => record()?.leftOut.map(({ taskId }) => taskId), { timeout: 20_000 })
+      .toEqual(["t-colors", "t-order"]);
+    expect(record()?.rebuilds?.map(({ taskId }) => taskId)).toEqual(["t-colors", "t-order"]);
     await expect(body.locator("[data-batches-open]")).toBeVisible();
     if (evidence) await regionShot(panel, join(evidence, "batches-panel-started-after.png"));
   } finally {
