@@ -257047,7 +257047,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ja":
         return `通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、開いているすべてのカードのタイトル・タスク名・タスクのキー、一等航海士の音声での返答が ${provider} の ${model} に送られます。通話の音声がこのコンピューターに保存されることはありません。`;
       case "ko":
-        return `통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목, 내용, 선택지, 일등항해사가 말로 한 답이 ${provider}의 ${model}에 전달돼요. 음성은 이 컴퓨터에 절대 보관하지 않아요.`;
+        return `통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목, 내용, 선택지, 열려 있는 모든 카드의 제목, 작업 제목, 작업 키, 일등항해사가 말로 한 답이 ${provider}의 ${model}에 전달돼요. 통화 음성은 이 컴퓨터에 절대 보관하지 않아요.`;
       case "pl":
         return `Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, tytuł, tytuł zadania i klucz zadania każdej twojej otwartej karty, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do modelu ${model} od ${provider}. Dźwięk połączenia nigdy nie jest przechowywany na tym komputerze.`;
       case "pt-BR":
@@ -257083,7 +257083,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ja":
         return `通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、開いているすべてのカードのタイトル・タスク名・タスクのキー、一等航海士の音声での返答が OpenRouter に送られ、OpenRouter から xAI の ${model} に渡されます。通話の音声がこのコンピューターに保存されることはありません。`;
       case "ko":
-        return `통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목, 내용, 선택지, 일등항해사가 말로 한 답이 OpenRouter에 전달되고, OpenRouter가 xAI의 ${model}에 넘겨요. 음성은 이 컴퓨터에 절대 보관하지 않아요.`;
+        return `통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목, 내용, 선택지, 열려 있는 모든 카드의 제목, 작업 제목, 작업 키, 일등항해사가 말로 한 답이 OpenRouter에 전달되고, OpenRouter가 xAI의 ${model}에 넘겨요. 통화 음성은 이 컴퓨터에 절대 보관하지 않아요.`;
       case "pl":
         return `Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, tytuł, tytuł zadania i klucz zadania każdej twojej otwartej karty, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do OpenRouter, który przekazuje je do modelu ${model} od xAI. Dźwięk połączenia nigdy nie jest przechowywany na tym komputerze.`;
       case "pt-BR":
@@ -334368,37 +334368,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const duration2 = input2.duration;
     switch (currentLanguage()) {
       case "ar":
-        return `الإجابة جاهزة · بالانتظار منذ ${duration2}`;
+        return `الإجابة جاهزة، بالانتظار منذ ${duration2}`;
       case "cs":
-        return `Odpověď připravena · čeká ${duration2}`;
+        return `Odpověď připravena, čeká ${duration2}`;
       case "de":
-        return `Antwort bereit · wartet seit ${duration2}`;
+        return `Antwort bereit, wartet seit ${duration2}`;
       case "es":
-        return `Respuesta lista · esperando desde hace ${duration2}`;
+        return `Respuesta lista, esperando desde hace ${duration2}`;
       case "fr":
-        return `Réponse prête · attend depuis ${duration2}`;
+        return `Réponse prête, attend depuis ${duration2}`;
       case "ja":
-        return `回答の準備完了 · ${duration2}待機中`;
+        return `回答の準備完了、${duration2}待機中`;
       case "ko":
-        return `답변 준비됨 · ${duration2}째 기다리는 중`;
+        return `답변 준비됨, ${duration2}째 기다리는 중`;
       case "pl":
-        return `Odpowiedź gotowa · czeka ${duration2}`;
+        return `Odpowiedź gotowa, czeka ${duration2}`;
       case "pt-BR":
-        return `Resposta pronta · aguardando há ${duration2}`;
+        return `Resposta pronta, aguardando há ${duration2}`;
       case "ru":
-        return `Ответ готов · ждёт ${duration2}`;
+        return `Ответ готов, ждёт ${duration2}`;
       case "vi":
-        return `Đã có câu trả lời · đang chờ ${duration2}`;
+        return `Đã có câu trả lời, đang chờ ${duration2}`;
       case "zh-Hans":
-        return `回答已就绪 · 已等待 ${duration2}`;
+        return `回答已就绪，已等待 ${duration2}`;
       case "zh-Hant":
-        return `答案已準備好 · 已等待 ${duration2}`;
+        return `答案已準備好，已等待 ${duration2}`;
       case "en-XA":
-        return `[Åñšŵéŕ ŕéáðý · ŵáîţîñĝ ${duration2} ~~~~~~~~]`;
+        return `[Åñšŵéŕ ŕéáðý, ŵáîţîñĝ ${duration2} ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Answer ready · waiting ‬${duration2}`;
+        return `‮Answer ready, waiting ‬${duration2}`;
     }
-    return `Answer ready · waiting ${duration2}`;
+    return `Answer ready, waiting ${duration2}`;
   }
   function taskStatusBlocked() {
     switch (currentLanguage()) {
@@ -334997,37 +334997,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function taskStatusStartedInBacklog() {
     switch (currentLanguage()) {
       case "ar":
-        return `بدأت · عملها ينتظر «بدء» منك`;
+        return `بدأت. عملها ينتظر «بدء» منك`;
       case "cs":
-        return `Spuštěn · práce čeká, až stisknete „Spustit“`;
+        return `Spuštěn. Práce čeká, až stisknete „Spustit“`;
       case "de":
-        return `Begonnen · ihre Arbeit wartet auf dein „Starten“`;
+        return `Begonnen. Ihre Arbeit wartet auf dein „Starten“`;
       case "es":
-        return `Iniciada · su trabajo espera tu Iniciar`;
+        return `Iniciada. Su trabajo espera tu Iniciar`;
       case "fr":
-        return `Démarrée · son travail attend votre Démarrer`;
+        return `Démarrée. Son travail attend votre Démarrer`;
       case "ja":
-        return `開始済み · 作業は「開始」を待っています`;
+        return `開始済み。作業は「開始」を待っています`;
       case "ko":
-        return `시작됨 · 작업이 선장님의 시작을 기다려요`;
+        return `시작됨. 작업이 선장님의 시작을 기다려요`;
       case "pl":
-        return `Uruchomione · praca czeka, aż naciśniesz „Uruchom”`;
+        return `Uruchomione. Praca czeka, aż naciśniesz „Uruchom”`;
       case "pt-BR":
-        return `Iniciada · o trabalho dela aguarda o seu Iniciar`;
+        return `Iniciada. O trabalho dela aguarda o seu Iniciar`;
       case "ru":
-        return `Запущена · работа ждёт кнопки «Запустить»`;
+        return `Запущена. Работа ждёт кнопки «Запустить»`;
       case "vi":
-        return `Đã khởi chạy · công việc đang chờ bạn nhấn Bắt đầu`;
+        return `Đã khởi chạy. Công việc đang chờ bạn nhấn Bắt đầu`;
       case "zh-Hans":
-        return `已开始 · 它的工作在等你点击“开始”`;
+        return `已开始。它的工作在等你点击“开始”`;
       case "zh-Hant":
-        return `已開始 · 它的工作在等你按「開始」`;
+        return `已開始。它的工作在等你按「開始」`;
       case "en-XA":
-        return `[Šţáŕţéð · îţš ŵöŕķ ŵáîţš ƒöŕ ýöûŕ Šţáŕţ ~~~~~~~~~~~~~]`;
+        return `[Šţáŕţéð. Îţš ŵöŕķ ŵáîţš ƒöŕ ýöûŕ Šţáŕţ ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Started · its work waits for your Start‬`;
+        return `‮Started. Its work waits for your Start‬`;
     }
-    return `Started · its work waits for your Start`;
+    return `Started. Its work waits for your Start`;
   }
   function taskStatusStartsOnStart() {
     switch (currentLanguage()) {
@@ -375183,7 +375183,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     said: object({ label: saidSchema, restWords: saidSchema }).optional()
   });
   function answerWaitWords(since, now) {
-    return `Answer ready, waiting ${formatDurationShort(Math.max(0, now - since))}`;
+    return taskStatusAnswerReadyWaiting({
+      duration: formatDurationShort(Math.max(0, now - since))
+    });
   }
   const NOTE_LINE_POINTS_MAX = 256;
   const NOTE_PLACE_LINES_MAX = 8;
@@ -382494,7 +382496,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-pDJT+3xVgZ2JOAaS8d9srk9PTYHw5BB/2a5JtUCHHxA=";
+  const FRAME_BRIDGE_SHA256 = "sha256-5lu68yEMI+fEC6YuhvlKns2ZYgKYt6r1FFTFbHdF19M=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -400270,7 +400272,6 @@ ${startersHtml()}`;
     /** Every lane, in `TASK_TIME_LANES` order, empty ones included. */
     lanes: array(taskTimeLaneSchema)
   });
-  const STARTED_BACKLOG_REASON = "Started. Its work waits for your Start";
   const words$1 = {
     backlog: taskStatusWordBacklog,
     queued: taskStatusWordQueued,

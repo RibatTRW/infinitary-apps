@@ -2022,10 +2022,27 @@
     <string name="crewmateMoveCancelAsked">%2$s への移動を取り消しています。%1$s が取り消しを確認すると %1$s に残ります</string>
     <string name="crewmateMoveCancelConfirmed">%1$s が取り消しを確認したため、そちらに残ります</string>
     <string name="crewmateMoveCancelled">%2$s への移動は取り消されました。%1$s に残ります</string>
+    <string name="crewmateMoveCannot">%2$s は移動できません: %1$s</string>
     <string name="crewmateMoveCommandsFinish">開始したコマンドの完了</string>
+    <string name="crewmateMoveCommitChanged">移動を依頼したあとに、このコンピューターにあるコミットが変わりました。もう一度依頼してください</string>
     <string name="crewmateMoveComputerInReach">%1$s との連絡の再開</string>
+    <string name="crewmateMoveForkNeedsUpdate">%1$s があなたのフォーク経由でコントリビューションをプッシュするには、先に更新が必要です。</string>
+    <string name="crewmateMoveHoldsNone">このコンピューターにはこのタスクのコミットが 1 つもありません</string>
+    <string name="crewmateMoveInterrupted">作業の移動中に Infinitary が停止しました</string>
+    <string name="crewmateMoveLeavesWork">%3$s は移動しませんでした: %1$s と連絡がつきません。%2$s それを残して %4$s へ移すのは船長が承認した場合だけです。または %1$s が戻るのを待てば、すべてと一緒に移動します。</string>
+    <string name="crewmateMoveLeftCopyFirst">%1$s に残った作業コピーを先に削除できませんでした: %2$s</string>
+    <string name="crewmateMoveLeftCopyStays">%1$s に残った作業コピーはまだ削除されていません: %2$s</string>
+    <string name="crewmateMoveLeftCopyStaysHere">このコンピューターに残った作業コピーはまだ削除されていません: %1$s</string>
     <string name="crewmateMoveMergeSettles">マージの確定</string>
+    <string name="crewmateMoveMissingPrograms">%1$s には、このタスクに必要な %2$s がありません。</string>
+    <string name="crewmateMoveMissingProgramsHere">このコンピューターには、このタスクに必要な %1$s がありません。</string>
     <string name="crewmateMoveModelSwitchEnds">別のモデルへの切り替えの完了</string>
+    <string name="crewmateMoveNeedsArm">%1$s のチップは Intel または AMD ですが、このタスクは Arm で実行します。</string>
+    <string name="crewmateMoveNeedsArmHere">このコンピューターのチップは Intel または AMD ですが、このタスクは Arm で実行します。</string>
+    <string name="crewmateMoveNeedsIntelAmd">%1$s のチップは Arm ですが、このタスクは Intel または AMD で実行します。</string>
+    <string name="crewmateMoveNeedsIntelAmdHere">このコンピューターのチップは Arm ですが、このタスクは Intel または AMD で実行します。</string>
+    <string name="crewmateMoveNeedsUpdate">%1$s の Infinitary は、開始済みのタスクをまだ受け取れません。先に更新してください。</string>
+    <string name="crewmateMoveNoAccountThere">%1$s には、%2$s を提供するサインイン済みのアカウントがありません。</string>
     <string name="crewmateMoveNoAnswer">%1$s はタスクを受け取れるかどうか応答しませんでした（%2$s）。応答したらもう一度依頼してください。</string>
     <string name="crewmateMoveNoAnswerHere">このコンピューターはタスクを受け取れるかどうか応答しませんでした（%1$s）。応答したらもう一度依頼してください。</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s はタスクを受け取れるかどうか応答しませんでした（%2$s）。移動は待機して、もう一度確認します。</string>
@@ -2040,6 +2057,13 @@
     <string name="crewmateMoveNotSignedIn">%1$s は、%3$s がある %2$s にサインインしていません。</string>
     <string name="crewmateMoveNotSignedInHere">このコンピューターは、%2$s がある %1$s にサインインしていません。</string>
     <string name="crewmateMoveNotStarted">%3$s への移動は始まりませんでした: %2$s %1$s に残ります。</string>
+    <string name="crewmateMoveNotUnderWay">%1$s は進行中ではありません。別のコンピューターへ移動できるのは、開始済みの作業だけです。</string>
+    <string name="crewmateMoveOtherChip">%2$s のチップは %1$s ですが、このタスクは %3$s で実行します。</string>
+    <string name="crewmateMoveOtherChipHere">このコンピューターのチップは %1$s ですが、このタスクは %2$s で実行します。</string>
+    <string name="crewmateMoveOtherSystem">%1$s のシステムは %3$s ですが、このタスクは %2$s で実行します。</string>
+    <string name="crewmateMoveOtherSystemHere">このコンピューターのシステムは %2$s ですが、このタスクは %1$s で実行します。</string>
+    <string name="crewmateMoveOtherSystems">%1$s のシステムは %4$s ですが、このタスクは %2$s または %3$s で実行します。</string>
+    <string name="crewmateMoveOtherSystemsHere">このコンピューターのシステムは %3$s ですが、このタスクは %1$s または %2$s で実行します。</string>
     <string name="crewmateMovePageCloses">ブラウザーの終了</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">ブランチ %1$s は移動先で別の作業コピーにチェックアウトされているため、移動はそのままにしました。移動先のどの作業コピーもチェックアウトしていない状態になったら、タスクはそこへ移動します。</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">移動先のブランチ %1$s にはこのタスクにないコミットがあるため、移動はそのままにしました。そのブランチがなくなるか、タスクにあるコミットだけになったら、タスクはそこへ移動します。</string>
@@ -2059,11 +2083,19 @@
     <string name="crewmateMoveReviewAsksFirstmate">一等航海士による独立レビューへの回答</string>
     <string name="crewmateMoveReviewFinishes">独立レビューの完了</string>
     <string name="crewmateMoveReviewReadsValidation">独立レビューによる実地検証の確認</string>
+    <string name="crewmateMoveSignInUnread">%1$s が %2$s にサインインしているかどうかを読み取れませんでした。</string>
+    <string name="crewmateMoveSignInUnreadHere">このコンピューターが %1$s にサインインしているかどうかを読み取れませんでした。</string>
     <string name="crewmateMoveSourceConfirms">%1$s による移動の確認</string>
     <string name="crewmateMoveSourceSilent">%1$s は接続されていますが応答しないため、そちらでは移動を続けられません</string>
     <string name="crewmateMoveSpentThere">%1$s の %2$s の利用枠を使い切りました。%3$s にリセットされます。</string>
     <string name="crewmateMoveSpentThereUnread">%1$s の %2$s の利用枠を使い切りました。リセットの時刻はわかりません。</string>
+    <string name="crewmateMoveStillFinishing">%1$s は前回の移動の仕上げがまだ終わっていません。終わってからもう一度お試しください。</string>
+    <string name="crewmateMoveTakesNoNewWork">%1$s は新しい作業を引き受けません。「設定 → デバイス」で「作業を引き受けられる」がオフになっています。そこでオンにするのは船長だけです。</string>
+    <string name="crewmateMoveTooLateToCancel">%1$s はすでに %2$s へ移動しているため、移動はもう取り消せません。</string>
     <string name="crewmateMoveTurnEnds">担当の乗組員の今のターンの終了</string>
+    <string name="crewmateMoveUnderWay">%1$s はすでに %2$s へ移動しています。</string>
+    <string name="crewmateMoveUnread">%1$s のシステムとプログラムを読み取れませんでした。</string>
+    <string name="crewmateMoveUnreadHere">このコンピューターのシステムとプログラムを読み取れませんでした。</string>
     <string name="crewmateNoOutput">出力なし</string>
     <string name="crewmateNoResult">結果なし</string>
     <string name="crewmateOpen">開く</string>
@@ -2761,13 +2793,6 @@
     <string name="feedNoChecksEnded">プロジェクト %3$s：プルリクエストのチェックを再び必須にしました：%1$sで%2$sが実行されました。</string>
     <string name="feedNoChecksRecorded">プロジェクト %1$s：%2$sの乗組員が確認したとおり、プルリクエストのチェックを実行しません。変更はチェックを待たずにマージされます。</string>
     <string name="feedNoted">メモ：%1$s</string>
-    <string name="feedNotedMergeEndedChanged">メモ：%1$sは終了しました：%2$s。新しいマージカードで判断するのはあなたです。</string>
-    <string name="feedNotedMergeEndedChangedDirections">メモ：%1$sは終了しました：%2$s。常設の指示のいずれかが該当しない限り、新しいマージカードであなたに確認します。</string>
-    <string name="feedNotedMergeEndedChangedSelf">メモ：%1$sは終了しました：%2$s。このタスクは自動でマージするので、新しいマージカードはチェックに合格した時点でアプリが承認します。</string>
-    <string name="feedNotedMergeKeptEndedApp">メモ：アプリの保留中のマージ承認は終了しました：%1$s。</string>
-    <string name="feedNotedMergeKeptEndedCaptain">メモ：あなたの保留中のマージ承認は終了しました：%1$s。</string>
-    <string name="feedNotedMergeKeptEndedDirection">メモ：方針に基づくアプリの保留中のマージ承認は終了しました：%1$s。</string>
-    <string name="feedNotedMergeQueuedEndedToo">メモ：%1$s の保留中のマージ承認も終了しました：%2$s。</string>
     <string name="feedPersonalized">一等航海士\u2003パーソナライズ：%1$s</string>
     <string name="feedProblem">問題：%1$s</string>
     <string name="feedProblemFirstMateTold">問題が発生しました - 一等航海士に伝えました</string>
@@ -2814,6 +2839,12 @@
     <string name="feedRunsOnHere">%3$s は今後 %1$s で実行されます。次のタスクは%2$s開始します。</string>
     <string name="feedRunsOnThere">%1$s は今後%2$s実行されます。次のタスクはそちらで開始し、実行中のタスクは開始した場所で完了します。</string>
     <string name="feedServerReason">%1$s\u2003サーバーの説明：%2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="other">%1$sで、Infinitary の処理が %2$s 分間まったく動かず、再開もできなかったため、再起動しました。</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="other">%1$sで、システムが Infinitary を %2$s 分間一時停止していました。再開させ、止まったところから続いています。</item>
+    </plurals>
     <string name="feedSignedOff">あなたの返信を受けて、担当の乗組員が回答を締めくくりました</string>
     <string name="feedStarted">開始</string>
     <string name="feedStopped">停止</string>
@@ -9957,6 +9988,7 @@
     <string name="settleBranchOpenElsewhere">マージ先のブランチが別のフォルダで開かれています - 先にそのフォルダを別のブランチに切り替えてください</string>
     <string name="settleCannotMerge">マージできません：%1$s</string>
     <string name="settleCare">慎重さ：%1$s</string>
+    <string name="settleCareAuthorRecordRest">\@%1$s の Infinitary の記録によるもので、あなたのクルーが設定した慎重さではありません。</string>
     <string name="settleChangeDraft">ドラフト、クリックで準備完了にします</string>
     <string name="settleChangeDraftAgain">プルリクエストが再びドラフトになっています</string>
     <string name="settleChangeDraftUnanswered">準備完了にする要求に応答がなく、まだドラフトのままです</string>
@@ -10588,7 +10620,7 @@
     <string name="taskStartWaitsTag">%1$s はまだ開始できません。待っているマージ済みの作業すべてをプロジェクトのいずれかのタグが含んだときに開始します。</string>
     <string name="taskStartWithFirstmate">%1$s はすでに一等航海士が担当しています。自分のツールで作業するので、クルーは開始しません。</string>
     <string name="taskStatusAnswerReady">回答の準備完了</string>
-    <string name="taskStatusAnswerReadyWaiting">回答の準備完了 · %1$s待機中</string>
+    <string name="taskStatusAnswerReadyWaiting">回答の準備完了、%1$s待機中</string>
     <string name="taskStatusBlocked">別のタスク待ち</string>
     <string name="taskStatusClosedAnswered">回答済み</string>
     <string name="taskStatusClosedFailed">失敗</string>
@@ -10605,7 +10637,7 @@
     <plurals name="taskStatusPartsDoWork">
         <item quantity="other">%1$s件のパートが作業を行います</item>
     </plurals>
-    <string name="taskStatusStartedInBacklog">開始済み · 作業は「開始」を待っています</string>
+    <string name="taskStatusStartedInBacklog">開始済み。作業は「開始」を待っています</string>
     <string name="taskStatusStartsOnStart">「開始」を押すと開始</string>
     <string name="taskStatusStartsWhenReady">準備ができると自動で開始</string>
     <string name="taskStatusStepBackOnAnyTag">タグに作業が含まれるとカードが表示されます</string>

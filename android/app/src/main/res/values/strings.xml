@@ -2109,10 +2109,27 @@
     <string name="crewmateMoveCancelAsked">Its move to %2$s is being cancelled; it stays on %1$s once %1$s confirms the cancel</string>
     <string name="crewmateMoveCancelConfirmed">%1$s confirmed the cancel, so it stays there</string>
     <string name="crewmateMoveCancelled">Its move to %2$s was cancelled; it stays on %1$s</string>
+    <string name="crewmateMoveCannot">%2$s cannot move: %1$s</string>
     <string name="crewmateMoveCommandsFinish">the commands it started finish</string>
+    <string name="crewmateMoveCommitChanged">the commit this computer holds changed since the move was asked; ask again</string>
     <string name="crewmateMoveComputerInReach">%1$s is in reach</string>
+    <string name="crewmateMoveForkNeedsUpdate">%1$s must be updated before it can push contributions through your fork.</string>
+    <string name="crewmateMoveHoldsNone">this computer holds none of its commits</string>
+    <string name="crewmateMoveInterrupted">Infinitary stopped while its work moved</string>
+    <string name="crewmateMoveLeavesWork">%3$s did not move: %1$s is out of reach. %2$s Move it to %4$s leaving that behind only on the captain\'s yes, or wait for %1$s to be back and it moves with everything.</string>
+    <string name="crewmateMoveLeftCopyFirst">the working copy it left on %1$s could not be removed first: %2$s</string>
+    <string name="crewmateMoveLeftCopyStays">the working copy it left on %1$s is not removed yet: %2$s</string>
+    <string name="crewmateMoveLeftCopyStaysHere">the working copy it left on this computer is not removed yet: %1$s</string>
     <string name="crewmateMoveMergeSettles">its merge is settled</string>
+    <string name="crewmateMoveMissingPrograms">%1$s does not have %2$s, which this task needs.</string>
+    <string name="crewmateMoveMissingProgramsHere">this computer does not have %1$s, which this task needs.</string>
     <string name="crewmateMoveModelSwitchEnds">its switch to another model ends</string>
+    <string name="crewmateMoveNeedsArm">%1$s has Intel or AMD, and this task runs on Arm.</string>
+    <string name="crewmateMoveNeedsArmHere">this computer has Intel or AMD, and this task runs on Arm.</string>
+    <string name="crewmateMoveNeedsIntelAmd">%1$s has Arm, and this task runs on Intel or AMD.</string>
+    <string name="crewmateMoveNeedsIntelAmdHere">this computer has Arm, and this task runs on Intel or AMD.</string>
+    <string name="crewmateMoveNeedsUpdate">Infinitary on %1$s cannot take a started task yet. Update it first.</string>
+    <string name="crewmateMoveNoAccountThere">%1$s has no signed-in account that serves %2$s.</string>
     <string name="crewmateMoveNoAnswer">%1$s did not answer whether it can take the task (%2$s). Ask again once it answers.</string>
     <string name="crewmateMoveNoAnswerHere">this computer did not answer whether it can take the task (%1$s). Ask again once it answers.</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s did not answer whether it can take the task (%2$s). The move waits and asks again.</string>
@@ -2127,6 +2144,13 @@
     <string name="crewmateMoveNotSignedIn">%1$s is not signed in to %2$s, where %3$s lives.</string>
     <string name="crewmateMoveNotSignedInHere">this computer is not signed in to %1$s, where %2$s lives.</string>
     <string name="crewmateMoveNotStarted">Its move to %3$s did not start: %2$s It stays on %1$s.</string>
+    <string name="crewmateMoveNotUnderWay">%1$s is not under way; only started work moves to another computer.</string>
+    <string name="crewmateMoveOtherChip">%2$s has %1$s, and this task runs on %3$s.</string>
+    <string name="crewmateMoveOtherChipHere">this computer has %1$s, and this task runs on %2$s.</string>
+    <string name="crewmateMoveOtherSystem">%1$s runs %3$s, and this task runs on %2$s.</string>
+    <string name="crewmateMoveOtherSystemHere">this computer runs %2$s, and this task runs on %1$s.</string>
+    <string name="crewmateMoveOtherSystems">%1$s runs %4$s, and this task runs on %2$s or %3$s.</string>
+    <string name="crewmateMoveOtherSystemsHere">this computer runs %3$s, and this task runs on %1$s or %2$s.</string>
     <string name="crewmateMovePageCloses">its browser is closed</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">The branch %1$s is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">The branch %1$s where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has.</string>
@@ -2152,7 +2176,13 @@
     <string name="crewmateMoveSourceSilent">%1$s is connected but does not answer, so the move cannot go on there</string>
     <string name="crewmateMoveSpentThere">The allowance for %2$s on %1$s is used up; it resets at %3$s.</string>
     <string name="crewmateMoveSpentThereUnread">The allowance for %2$s on %1$s is used up, and no reading says when it resets.</string>
+    <string name="crewmateMoveStillFinishing">%1$s is still finishing its last move; try again once it has.</string>
+    <string name="crewmateMoveTakesNoNewWork">%1$s takes no new work: its Can take work is off in Settings → Devices. Only the captain turns it on there.</string>
+    <string name="crewmateMoveTooLateToCancel">%1$s is already moving to %2$s, so the move can no longer be cancelled.</string>
     <string name="crewmateMoveTurnEnds">its crewmate\'s current turn ends</string>
+    <string name="crewmateMoveUnderWay">%1$s is already moving to %2$s.</string>
+    <string name="crewmateMoveUnread">Infinitary could not read what %1$s runs.</string>
+    <string name="crewmateMoveUnreadHere">Infinitary could not read what this computer runs.</string>
     <string name="crewmateNoOutput">no output</string>
     <string name="crewmateNoResult">no result</string>
     <string name="crewmateOpen">open</string>
@@ -2861,13 +2891,6 @@
     <string name="feedNoChecksEnded">Project %3$s: requires pull request checks again: %2$s ran on %1$s.</string>
     <string name="feedNoChecksRecorded">Project %1$s: runs no pull request checks, as the crewmate of %2$s found. Its changes merge without waiting for checks.</string>
     <string name="feedNoted">Noted: %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Noted: %1$s ended: %2$s. You decide on its new merge card.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Noted: %1$s ended: %2$s. Its new merge card asks you unless one of your standing directions covers it.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Noted: %1$s ended: %2$s. The task merges on its own, so the app approves its new merge card once its checks pass.</string>
-    <string name="feedNotedMergeKeptEndedApp">Noted: The app\'s kept merge approval ended: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Noted: The captain\'s kept merge approval ended: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Noted: The app under a standing direction\'s kept merge approval ended: %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Noted: The kept merge approvals of %1$s ended too: %2$s.</string>
     <string name="feedPersonalized">First mate\u2003personalized: %1$s</string>
     <string name="feedProblem">Problem: %1$s</string>
     <string name="feedProblemFirstMateTold">something went wrong - your first mate is told</string>
@@ -2915,6 +2938,14 @@
     <string name="feedRunsOnHere">%3$s runs on %1$s now. Its next task starts %2$s.</string>
     <string name="feedRunsOnThere">%1$s runs %2$s now. Its next task starts there; one already running finishes where it started.</string>
     <string name="feedServerReason">%1$s\u2003The server said: %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="one">Nothing in Infinitary ran on %1$s for %2$s minute, and waking it did not help, so it was restarted.</item>
+        <item quantity="other">Nothing in Infinitary ran on %1$s for %2$s minutes, and waking it did not help, so it was restarted.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="one">The system paused Infinitary on %1$s for %2$s minute. It was woken and carried on where it stopped.</item>
+        <item quantity="other">The system paused Infinitary on %1$s for %2$s minutes. It was woken and carried on where it stopped.</item>
+    </plurals>
     <string name="feedSignedOff">Its crewmate signed the answer off under your reply</string>
     <string name="feedStarted">Started</string>
     <string name="feedStopped">Stopped</string>
@@ -10276,6 +10307,7 @@
     <string name="settleBranchOpenElsewhere">the branch it merges into is open in another folder - switch that folder to another branch first</string>
     <string name="settleCannotMerge">Cannot merge: %1$s</string>
     <string name="settleCare">%1$s rigor</string>
+    <string name="settleCareAuthorRecordRest">From @%1$s\'s Infinitary record; your crew did not set this care.</string>
     <string name="settleChangeDraft">draft, your click marks it ready</string>
     <string name="settleChangeDraftAgain">its pull request is a draft again</string>
     <string name="settleChangeDraftUnanswered">the ready request got no answer, and it still reads as a draft</string>
@@ -10933,7 +10965,7 @@
     <string name="taskStartWaitsTag">Cannot start %1$s yet: it starts once one of its project\'s tags holds all the merged work it waits on.</string>
     <string name="taskStartWithFirstmate">%1$s is with your first mate already: it does the work with its own tools, so no crewmate starts it.</string>
     <string name="taskStatusAnswerReady">Answer ready</string>
-    <string name="taskStatusAnswerReadyWaiting">Answer ready · waiting %1$s</string>
+    <string name="taskStatusAnswerReadyWaiting">Answer ready, waiting %1$s</string>
     <string name="taskStatusBlocked">Blocked by another task</string>
     <string name="taskStatusClosedAnswered">Answered</string>
     <string name="taskStatusClosedFailed">Failed</string>
@@ -10951,7 +10983,7 @@
         <item quantity="one">Its %1$s part does the work</item>
         <item quantity="other">Its %1$s parts do the work</item>
     </plurals>
-    <string name="taskStatusStartedInBacklog">Started · its work waits for your Start</string>
+    <string name="taskStatusStartedInBacklog">Started. Its work waits for your Start</string>
     <string name="taskStatusStartsOnStart">Starts when you press Start</string>
     <string name="taskStatusStartsWhenReady">Starts by itself when ready</string>
     <string name="taskStatusStepBackOnAnyTag">Its card comes up once a tag holds its work</string>

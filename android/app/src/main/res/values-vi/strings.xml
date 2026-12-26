@@ -2022,10 +2022,27 @@
     <string name="crewmateMoveCancelAsked">Đang hủy việc chuyển sang %2$s; tác vụ sẽ ở lại trên %1$s khi %1$s xác nhận hủy</string>
     <string name="crewmateMoveCancelConfirmed">%1$s đã xác nhận hủy, nên tác vụ ở lại đó</string>
     <string name="crewmateMoveCancelled">Việc chuyển sang %2$s đã bị hủy; tác vụ ở lại trên %1$s</string>
+    <string name="crewmateMoveCannot">Không thể chuyển %2$s: %1$s</string>
     <string name="crewmateMoveCommandsFinish">các lệnh nó đã chạy hoàn tất</string>
+    <string name="crewmateMoveCommitChanged">commit mà máy tính này giữ đã thay đổi từ khi yêu cầu chuyển; hãy yêu cầu lại</string>
     <string name="crewmateMoveComputerInReach">%1$s ở trong tầm với</string>
+    <string name="crewmateMoveForkNeedsUpdate">%1$s cần được cập nhật trước khi có thể đẩy đóng góp qua bản fork của bạn.</string>
+    <string name="crewmateMoveHoldsNone">máy tính này không giữ commit nào của nó</string>
+    <string name="crewmateMoveInterrupted">Infinitary đã dừng trong khi công việc của nó đang chuyển</string>
+    <string name="crewmateMoveLeavesWork">%3$s chưa chuyển: %1$s đang ngoài tầm với. %2$s Chỉ chuyển sang %4$s và để lại những thứ đó khi thuyền trưởng đồng ý, hoặc chờ %1$s trở lại để tác vụ chuyển cùng mọi thứ.</string>
+    <string name="crewmateMoveLeftCopyFirst">không gỡ trước được bản sao làm việc nó để lại trên %1$s: %2$s</string>
+    <string name="crewmateMoveLeftCopyStays">bản sao làm việc nó để lại trên %1$s chưa được gỡ: %2$s</string>
+    <string name="crewmateMoveLeftCopyStaysHere">bản sao làm việc nó để lại trên máy tính này chưa được gỡ: %1$s</string>
     <string name="crewmateMoveMergeSettles">việc gộp của nó hoàn tất</string>
+    <string name="crewmateMoveMissingPrograms">%1$s không có những chương trình tác vụ này cần: %2$s.</string>
+    <string name="crewmateMoveMissingProgramsHere">Máy tính này không có những chương trình tác vụ này cần: %1$s.</string>
     <string name="crewmateMoveModelSwitchEnds">việc chuyển sang mô hình khác hoàn tất</string>
+    <string name="crewmateMoveNeedsArm">%1$s dùng chip Intel hoặc AMD, còn tác vụ này chạy trên Arm.</string>
+    <string name="crewmateMoveNeedsArmHere">Máy tính này dùng chip Intel hoặc AMD, còn tác vụ này chạy trên Arm.</string>
+    <string name="crewmateMoveNeedsIntelAmd">%1$s dùng chip Arm, còn tác vụ này chạy trên Intel hoặc AMD.</string>
+    <string name="crewmateMoveNeedsIntelAmdHere">Máy tính này dùng chip Arm, còn tác vụ này chạy trên Intel hoặc AMD.</string>
+    <string name="crewmateMoveNeedsUpdate">Infinitary trên %1$s chưa nhận được tác vụ đã bắt đầu. Hãy cập nhật nó trước.</string>
+    <string name="crewmateMoveNoAccountThere">%1$s không có tài khoản đã đăng nhập nào cung cấp %2$s.</string>
     <string name="crewmateMoveNoAnswer">%1$s chưa trả lời liệu có nhận được tác vụ không (%2$s). Hãy yêu cầu lại khi máy trả lời.</string>
     <string name="crewmateMoveNoAnswerHere">Máy tính này chưa trả lời liệu có nhận được tác vụ không (%1$s). Hãy yêu cầu lại khi máy trả lời.</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s chưa trả lời liệu có nhận được tác vụ không (%2$s). Việc chuyển sẽ chờ và hỏi lại.</string>
@@ -2040,6 +2057,13 @@
     <string name="crewmateMoveNotSignedIn">%1$s chưa đăng nhập vào %2$s, nơi lưu trữ %3$s.</string>
     <string name="crewmateMoveNotSignedInHere">Máy tính này chưa đăng nhập vào %1$s, nơi lưu trữ %2$s.</string>
     <string name="crewmateMoveNotStarted">Việc chuyển sang %3$s chưa bắt đầu: %2$s Tác vụ ở lại trên %1$s.</string>
+    <string name="crewmateMoveNotUnderWay">%1$s hiện không được thực hiện; chỉ công việc đã bắt đầu mới chuyển sang máy tính khác.</string>
+    <string name="crewmateMoveOtherChip">%2$s dùng chip %1$s, còn tác vụ này chạy trên %3$s.</string>
+    <string name="crewmateMoveOtherChipHere">Máy tính này dùng chip %1$s, còn tác vụ này chạy trên %2$s.</string>
+    <string name="crewmateMoveOtherSystem">%1$s chạy %3$s, còn tác vụ này chạy trên %2$s.</string>
+    <string name="crewmateMoveOtherSystemHere">Máy tính này chạy %2$s, còn tác vụ này chạy trên %1$s.</string>
+    <string name="crewmateMoveOtherSystems">%1$s chạy %4$s, còn tác vụ này chạy trên %2$s hoặc %3$s.</string>
+    <string name="crewmateMoveOtherSystemsHere">Máy tính này chạy %3$s, còn tác vụ này chạy trên %1$s hoặc %2$s.</string>
     <string name="crewmateMovePageCloses">trình duyệt của nó được đóng</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">Nhánh %1$s đang được checkout trong một bản sao làm việc khác ở nơi tác vụ chuyển đến, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi không còn bản sao làm việc nào ở đó checkout nhánh này.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">Nhánh %1$s ở nơi tác vụ chuyển đến có commit mà tác vụ này không có, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn hoặc chỉ chứa commit mà tác vụ có.</string>
@@ -2059,11 +2083,19 @@
     <string name="crewmateMoveReviewAsksFirstmate">thuyền phó của bạn trả lời đợt rà soát độc lập của nó</string>
     <string name="crewmateMoveReviewFinishes">đợt rà soát độc lập của nó hoàn tất</string>
     <string name="crewmateMoveReviewReadsValidation">đợt rà soát độc lập của nó đọc xong phần kiểm chứng trực tiếp</string>
+    <string name="crewmateMoveSignInUnread">Infinitary không đọc được %1$s đã đăng nhập vào %2$s hay chưa.</string>
+    <string name="crewmateMoveSignInUnreadHere">Infinitary không đọc được máy tính này đã đăng nhập vào %1$s hay chưa.</string>
     <string name="crewmateMoveSourceConfirms">%1$s xác nhận việc di chuyển</string>
     <string name="crewmateMoveSourceSilent">%1$s đang kết nối nhưng không phản hồi, nên việc di chuyển không thể tiếp tục ở đó</string>
     <string name="crewmateMoveSpentThere">Hạn mức cho %2$s trên %1$s đã dùng hết; hạn mức đặt lại lúc %3$s.</string>
     <string name="crewmateMoveSpentThereUnread">Hạn mức cho %2$s trên %1$s đã dùng hết, và chưa có lần đọc hạn mức nào cho biết khi nào đặt lại.</string>
+    <string name="crewmateMoveStillFinishing">%1$s vẫn đang hoàn tất lần chuyển trước; hãy thử lại khi việc đó xong.</string>
+    <string name="crewmateMoveTakesNoNewWork">%1$s không nhận công việc mới: “Có thể nhận công việc” đang tắt cho máy này trong Cài đặt → Thiết bị. Chỉ thuyền trưởng mới bật mục này ở đó.</string>
+    <string name="crewmateMoveTooLateToCancel">%1$s đang chuyển sang %2$s rồi, nên không thể hủy việc chuyển nữa.</string>
     <string name="crewmateMoveTurnEnds">lượt hiện tại của thủy thủ kết thúc</string>
+    <string name="crewmateMoveUnderWay">%1$s đang chuyển sang %2$s rồi.</string>
+    <string name="crewmateMoveUnread">Infinitary không đọc được hệ thống và các chương trình của %1$s.</string>
+    <string name="crewmateMoveUnreadHere">Infinitary không đọc được hệ thống và các chương trình của máy tính này.</string>
     <string name="crewmateNoOutput">không có đầu ra</string>
     <string name="crewmateNoResult">không có kết quả</string>
     <string name="crewmateOpen">mở</string>
@@ -2761,13 +2793,6 @@
     <string name="feedNoChecksEnded">Dự án %3$s: lại yêu cầu các kiểm tra cho pull request: %2$s đã chạy trên %1$s.</string>
     <string name="feedNoChecksRecorded">Dự án %1$s: không chạy các kiểm tra cho pull request, như thủy thủ của %2$s đã ghi nhận. Các thay đổi của dự án sẽ được gộp mà không chờ kiểm tra.</string>
     <string name="feedNoted">Đã ghi nhận: %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Đã ghi nhận: %1$s đã kết thúc: %2$s. Bạn quyết định trên thẻ gộp mới.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Đã ghi nhận: %1$s đã kết thúc: %2$s. Thẻ gộp mới sẽ hỏi bạn, trừ khi một chỉ dẫn thường trực của bạn áp dụng cho nó.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Đã ghi nhận: %1$s đã kết thúc: %2$s. Tác vụ này tự động gộp, nên ứng dụng phê duyệt thẻ gộp mới khi các kiểm tra đạt.</string>
-    <string name="feedNotedMergeKeptEndedApp">Đã ghi nhận: Phê duyệt gộp được giữ lại của ứng dụng đã kết thúc: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Đã ghi nhận: Phê duyệt gộp được giữ lại của thuyền trưởng đã kết thúc: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Đã ghi nhận: Phê duyệt gộp được giữ lại mà ứng dụng cấp theo một chỉ dẫn cố định đã kết thúc: %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Đã ghi nhận: Các phê duyệt gộp được giữ lại của %1$s cũng đã kết thúc: %2$s.</string>
     <string name="feedPersonalized">Thuyền phó\u2003đã cá nhân hóa: %1$s</string>
     <string name="feedProblem">Sự cố: %1$s</string>
     <string name="feedProblemFirstMateTold">đã có lỗi xảy ra - thuyền phó của bạn đã được báo</string>
@@ -2814,6 +2839,12 @@
     <string name="feedRunsOnHere">%3$s hiện chạy trên %1$s. Tác vụ tiếp theo sẽ bắt đầu %2$s.</string>
     <string name="feedRunsOnThere">%1$s hiện chạy %2$s. Tác vụ tiếp theo sẽ bắt đầu ở đó; tác vụ đang chạy sẽ hoàn tất ở nơi nó bắt đầu.</string>
     <string name="feedServerReason">%1$s\u2003Máy chủ cho biết: %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="other">Infinitary hoàn toàn không chạy trên %1$s trong %2$s phút, và đánh thức cũng không có tác dụng, nên đã được khởi động lại.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="other">Hệ thống đã tạm dừng Infinitary trên %1$s trong %2$s phút. Infinitary đã được đánh thức và tiếp tục từ chỗ đã dừng.</item>
+    </plurals>
     <string name="feedSignedOff">Thủy thủ đã khép lại câu trả lời sau khi bạn trả lời bên dưới</string>
     <string name="feedStarted">Đã khởi chạy</string>
     <string name="feedStopped">Đã dừng</string>
@@ -9957,6 +9988,7 @@
     <string name="settleBranchOpenElsewhere">nhánh đích đang mở ở một thư mục khác - hãy chuyển thư mục đó sang nhánh khác trước</string>
     <string name="settleCannotMerge">Không thể gộp: %1$s</string>
     <string name="settleCare">Độ kỹ lưỡng %1$s</string>
+    <string name="settleCareAuthorRecordRest">Lấy từ bản ghi Infinitary của @%1$s; đội của bạn không đặt mức cẩn thận này.</string>
     <string name="settleChangeDraft">nháp, nhấn sẽ đánh dấu sẵn sàng</string>
     <string name="settleChangeDraftAgain">pull request lại đang ở trạng thái nháp</string>
     <string name="settleChangeDraftUnanswered">yêu cầu đánh dấu sẵn sàng không nhận được phản hồi và pull request vẫn đang ở trạng thái nháp</string>
@@ -10588,7 +10620,7 @@
     <string name="taskStartWaitsTag">Chưa thể khởi chạy %1$s: tác vụ sẽ khởi chạy khi một tag của dự án chứa tất cả công việc đã gộp mà nó đang chờ.</string>
     <string name="taskStartWithFirstmate">%1$s đã ở chỗ thuyền phó của bạn: thuyền phó tự thực hiện bằng các công cụ của mình, nên không có thủy thủ nào khởi chạy nó.</string>
     <string name="taskStatusAnswerReady">Đã có câu trả lời</string>
-    <string name="taskStatusAnswerReadyWaiting">Đã có câu trả lời · đang chờ %1$s</string>
+    <string name="taskStatusAnswerReadyWaiting">Đã có câu trả lời, đang chờ %1$s</string>
     <string name="taskStatusBlocked">Đang bị chặn bởi tác vụ khác</string>
     <string name="taskStatusClosedAnswered">Đã trả lời</string>
     <string name="taskStatusClosedFailed">Thất bại</string>
@@ -10605,7 +10637,7 @@
     <plurals name="taskStatusPartsDoWork">
         <item quantity="other">%1$s phần của tác vụ này thực hiện công việc</item>
     </plurals>
-    <string name="taskStatusStartedInBacklog">Đã khởi chạy · công việc đang chờ bạn nhấn Bắt đầu</string>
+    <string name="taskStatusStartedInBacklog">Đã khởi chạy. Công việc đang chờ bạn nhấn Bắt đầu</string>
     <string name="taskStatusStartsOnStart">Khởi chạy khi bạn nhấn Bắt đầu</string>
     <string name="taskStatusStartsWhenReady">Tự khởi chạy khi sẵn sàng</string>
     <string name="taskStatusStepBackOnAnyTag">Thẻ hiện ra khi một tag chứa công việc của nó</string>

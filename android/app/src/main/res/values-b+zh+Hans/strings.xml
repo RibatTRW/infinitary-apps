@@ -2022,10 +2022,27 @@
     <string name="crewmateMoveCancelAsked">正在取消它到 %2$s 的移动；%1$s 确认取消后，它留在 %1$s</string>
     <string name="crewmateMoveCancelConfirmed">%1$s 已确认取消，因此它留在那里</string>
     <string name="crewmateMoveCancelled">它到 %2$s 的移动已取消；它留在 %1$s</string>
+    <string name="crewmateMoveCannot">无法移动 %2$s：%1$s</string>
     <string name="crewmateMoveCommandsFinish">它启动的命令运行完</string>
+    <string name="crewmateMoveCommitChanged">请求移动之后，这台电脑持有的提交发生了变化；请再请求一次</string>
     <string name="crewmateMoveComputerInReach">%1$s 恢复联系</string>
+    <string name="crewmateMoveForkNeedsUpdate">%1$s 需要先更新，才能通过你的复刻推送贡献。</string>
+    <string name="crewmateMoveHoldsNone">这台电脑没有它的任何提交</string>
+    <string name="crewmateMoveInterrupted">移动它的工作时 Infinitary 停止了</string>
+    <string name="crewmateMoveLeavesWork">%3$s 没有移动：%1$s 无法联系。%2$s 只有在船长同意后，才把它移到 %4$s 并留下这些内容；或者等 %1$s 恢复联系，它会带着全部内容移动。</string>
+    <string name="crewmateMoveLeftCopyFirst">无法先移除它留在 %1$s 上的工作副本：%2$s</string>
+    <string name="crewmateMoveLeftCopyStays">它留在 %1$s 上的工作副本还没有移除：%2$s</string>
+    <string name="crewmateMoveLeftCopyStaysHere">它留在这台电脑上的工作副本还没有移除：%1$s</string>
     <string name="crewmateMoveMergeSettles">它的合并处理完</string>
+    <string name="crewmateMoveMissingPrograms">%1$s 上没有这个任务需要的程序：%2$s。</string>
+    <string name="crewmateMoveMissingProgramsHere">这台电脑上没有这个任务需要的程序：%1$s。</string>
     <string name="crewmateMoveModelSwitchEnds">它的模型切换完成</string>
+    <string name="crewmateMoveNeedsArm">%1$s 的芯片是 Intel 或 AMD，而这个任务要在 Arm 上运行。</string>
+    <string name="crewmateMoveNeedsArmHere">这台电脑的芯片是 Intel 或 AMD，而这个任务要在 Arm 上运行。</string>
+    <string name="crewmateMoveNeedsIntelAmd">%1$s 的芯片是 Arm，而这个任务要在 Intel 或 AMD 上运行。</string>
+    <string name="crewmateMoveNeedsIntelAmdHere">这台电脑的芯片是 Arm，而这个任务要在 Intel 或 AMD 上运行。</string>
+    <string name="crewmateMoveNeedsUpdate">%1$s 上的 Infinitary 还不能接收已开始的任务。请先更新它。</string>
+    <string name="crewmateMoveNoAccountThere">%1$s 上没有已登录且提供 %2$s 的账户。</string>
     <string name="crewmateMoveNoAnswer">%1$s 没有回答能否接收这个任务（%2$s）。等它回答后再请求一次。</string>
     <string name="crewmateMoveNoAnswerHere">这台电脑没有回答能否接收这个任务（%1$s）。等它回答后再请求一次。</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s 没有回答能否接收这个任务（%2$s）。移动会等待并再次询问。</string>
@@ -2040,6 +2057,13 @@
     <string name="crewmateMoveNotSignedIn">%1$s 没有登录 %3$s 所在的 %2$s。</string>
     <string name="crewmateMoveNotSignedInHere">这台电脑没有登录 %2$s 所在的 %1$s。</string>
     <string name="crewmateMoveNotStarted">它到 %3$s 的移动没有开始：%2$s 它留在 %1$s。</string>
+    <string name="crewmateMoveNotUnderWay">%1$s 不在进行中；只有已开始的工作才能移到另一台电脑。</string>
+    <string name="crewmateMoveOtherChip">%2$s 的芯片是 %1$s，而这个任务要在 %3$s 上运行。</string>
+    <string name="crewmateMoveOtherChipHere">这台电脑的芯片是 %1$s，而这个任务要在 %2$s 上运行。</string>
+    <string name="crewmateMoveOtherSystem">%1$s 运行的是 %3$s，而这个任务要在 %2$s 上运行。</string>
+    <string name="crewmateMoveOtherSystemHere">这台电脑运行的是 %2$s，而这个任务要在 %1$s 上运行。</string>
+    <string name="crewmateMoveOtherSystems">%1$s 运行的是 %4$s，而这个任务要在 %2$s 或 %3$s 上运行。</string>
+    <string name="crewmateMoveOtherSystemsHere">这台电脑运行的是 %3$s，而这个任务要在 %1$s 或 %2$s 上运行。</string>
     <string name="crewmateMovePageCloses">它的浏览器关闭</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">分支 %1$s 在这个任务要移到的地方已被另一个工作副本检出，所以移动保持原样。等那里没有工作副本检出它后，任务就会移过去。</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">这个任务要移到的地方的分支 %1$s 含有这个任务没有的提交，所以移动保持原样。等这个分支不在了，或只含任务已有的提交后，任务就会移过去。</string>
@@ -2059,11 +2083,19 @@
     <string name="crewmateMoveReviewAsksFirstmate">你的大副答复独立审查</string>
     <string name="crewmateMoveReviewFinishes">它的独立审查完成</string>
     <string name="crewmateMoveReviewReadsValidation">独立审查读完实测验证</string>
+    <string name="crewmateMoveSignInUnread">Infinitary 无法读取 %1$s 是否已登录 %2$s。</string>
+    <string name="crewmateMoveSignInUnreadHere">Infinitary 无法读取这台电脑是否已登录 %1$s。</string>
     <string name="crewmateMoveSourceConfirms">%1$s 确认这次移动</string>
     <string name="crewmateMoveSourceSilent">%1$s 已连接但没有响应，因此这次移动无法在那里继续</string>
     <string name="crewmateMoveSpentThere">%1$s 上 %2$s 的额度已用完；额度将在 %3$s 重置。</string>
     <string name="crewmateMoveSpentThereUnread">%1$s 上 %2$s 的额度已用完，也没有读数说明额度何时重置。</string>
+    <string name="crewmateMoveStillFinishing">%1$s 还在完成上一次移动；等它完成后再试。</string>
+    <string name="crewmateMoveTakesNoNewWork">%1$s 不接新工作：在设置 → 设备中，它的“可以接工作”已关闭。只有船长能在那里打开。</string>
+    <string name="crewmateMoveTooLateToCancel">%1$s 已经在移到 %2$s，所以无法再取消移动。</string>
     <string name="crewmateMoveTurnEnds">船员的这一轮结束</string>
+    <string name="crewmateMoveUnderWay">%1$s 已经在移到 %2$s。</string>
+    <string name="crewmateMoveUnread">Infinitary 无法读取 %1$s 的系统和程序。</string>
+    <string name="crewmateMoveUnreadHere">Infinitary 无法读取这台电脑的系统和程序。</string>
     <string name="crewmateNoOutput">没有输出</string>
     <string name="crewmateNoResult">没有结果</string>
     <string name="crewmateOpen">展开</string>
@@ -2761,13 +2793,6 @@
     <string name="feedNoChecksEnded">项目 %3$s：重新要求拉取请求检查：%2$s 在 %1$s 上运行了。</string>
     <string name="feedNoChecksRecorded">项目 %1$s：不运行拉取请求检查，这是 %2$s 的船员发现的。它的改动不等检查就会合并。</string>
     <string name="feedNoted">已记下：%1$s</string>
-    <string name="feedNotedMergeEndedChanged">已记下：%1$s已结束：%2$s。新的合并卡片由你决定。</string>
-    <string name="feedNotedMergeEndedChangedDirections">已记下：%1$s已结束：%2$s。除非你的某条长期指示适用，新的合并卡片会询问你。</string>
-    <string name="feedNotedMergeEndedChangedSelf">已记下：%1$s已结束：%2$s。这个任务会自动合并，所以新的合并卡片在检查通过后由应用批准。</string>
-    <string name="feedNotedMergeKeptEndedApp">已记下：应用保留的合并批准已结束：%1$s。</string>
-    <string name="feedNotedMergeKeptEndedCaptain">已记下：船长保留的合并批准已结束：%1$s。</string>
-    <string name="feedNotedMergeKeptEndedDirection">已记下：应用依据长期指引保留的合并批准已结束：%1$s。</string>
-    <string name="feedNotedMergeQueuedEndedToo">已记下：%1$s 保留的合并批准也已结束：%2$s。</string>
     <string name="feedPersonalized">大副\u2003已个性化：%1$s</string>
     <string name="feedProblem">问题：%1$s</string>
     <string name="feedProblemFirstMateTold">出了点问题——已告知你的大副</string>
@@ -2814,6 +2839,12 @@
     <string name="feedRunsOnHere">%3$s 现在运行于 %1$s。它的下一个任务会%2$s开始。</string>
     <string name="feedRunsOnThere">%1$s 现在改为%2$s运行。它的下一个任务会在那里开始；已在运行的任务会在开始的地方完成。</string>
     <string name="feedServerReason">%1$s\u2003服务器说明：%2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="other">Infinitary 在%1$s上有 %2$s 分钟完全没有运行，唤醒也不起作用，因此已重新启动。</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="other">系统在%1$s上把 Infinitary 暂停了 %2$s 分钟。它已被唤醒，并从停下的地方继续。</item>
+    </plurals>
     <string name="feedSignedOff">船员在你的回复下结束了这份回答</string>
     <string name="feedStarted">已开始</string>
     <string name="feedStopped">已停止</string>
@@ -9957,6 +9988,7 @@
     <string name="settleBranchOpenElsewhere">要合并进的分支在另一个文件夹中打开着——请先把那个文件夹切换到其他分支</string>
     <string name="settleCannotMerge">无法合并：%1$s</string>
     <string name="settleCare">%1$s把关</string>
+    <string name="settleCareAuthorRecordRest">来自 @%1$s 的 Infinitary 记录；不是你的船员设定的谨慎程度。</string>
     <string name="settleChangeDraft">草稿，你点击后会标为就绪</string>
     <string name="settleChangeDraftAgain">它的拉取请求又变回了草稿</string>
     <string name="settleChangeDraftUnanswered">标为就绪的请求没有得到回应，它仍显示为草稿</string>
@@ -10588,7 +10620,7 @@
     <string name="taskStartWaitsTag">暂时无法开始 %1$s：当其项目的某个标签包含它所等待的全部已合并工作时，它才会开始。</string>
     <string name="taskStartWithFirstmate">%1$s 已交给你的大副：它用自己的工具完成这项工作，所以不会有船员开始它。</string>
     <string name="taskStatusAnswerReady">回答已就绪</string>
-    <string name="taskStatusAnswerReadyWaiting">回答已就绪 · 已等待 %1$s</string>
+    <string name="taskStatusAnswerReadyWaiting">回答已就绪，已等待 %1$s</string>
     <string name="taskStatusBlocked">被另一个任务阻挡</string>
     <string name="taskStatusClosedAnswered">已回答</string>
     <string name="taskStatusClosedFailed">失败</string>
@@ -10605,7 +10637,7 @@
     <plurals name="taskStatusPartsDoWork">
         <item quantity="other">由它的 %1$s 个部分完成工作</item>
     </plurals>
-    <string name="taskStatusStartedInBacklog">已开始 · 它的工作在等你点击“开始”</string>
+    <string name="taskStatusStartedInBacklog">已开始。它的工作在等你点击“开始”</string>
     <string name="taskStatusStartsOnStart">在你点击“开始”时开始</string>
     <string name="taskStatusStartsWhenReady">准备就绪时自动开始</string>
     <string name="taskStatusStepBackOnAnyTag">有标签包含它的工作后会显示它的卡片</string>

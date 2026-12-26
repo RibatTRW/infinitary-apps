@@ -2196,10 +2196,27 @@
     <string name="crewmateMoveCancelAsked">Son déplacement vers %2$s est en cours d\'annulation ; elle reste sur %1$s dès que %1$s confirme l\'annulation</string>
     <string name="crewmateMoveCancelConfirmed">%1$s a confirmé l\'annulation, donc elle reste là-bas</string>
     <string name="crewmateMoveCancelled">Son déplacement vers %2$s a été annulé ; elle reste sur %1$s</string>
+    <string name="crewmateMoveCannot">%2$s ne peut pas être déplacée : %1$s</string>
     <string name="crewmateMoveCommandsFinish">les commandes qu’elle a lancées sont terminées</string>
+    <string name="crewmateMoveCommitChanged">le commit que détient cet ordinateur a changé depuis la demande de déplacement ; redemandez</string>
     <string name="crewmateMoveComputerInReach">%1$s est à portée</string>
+    <string name="crewmateMoveForkNeedsUpdate">%1$s doit être mis à jour avant de pouvoir envoyer des contributions par votre fork.</string>
+    <string name="crewmateMoveHoldsNone">cet ordinateur ne détient aucun de ses commits</string>
+    <string name="crewmateMoveInterrupted">Infinitary s’est arrêté pendant le déplacement de son travail</string>
+    <string name="crewmateMoveLeavesWork">%3$s n’a pas été déplacée : %1$s est hors de portée. %2$s Déplacez-la vers %4$s en laissant cela derrière elle seulement avec le oui du capitaine, ou attendez le retour de %1$s et elle se déplacera avec tout.</string>
+    <string name="crewmateMoveLeftCopyFirst">la copie de travail laissée sur %1$s n’a pas pu être supprimée d’abord : %2$s</string>
+    <string name="crewmateMoveLeftCopyStays">la copie de travail laissée sur %1$s n’est pas encore supprimée : %2$s</string>
+    <string name="crewmateMoveLeftCopyStaysHere">la copie de travail laissée sur cet ordinateur n’est pas encore supprimée : %1$s</string>
     <string name="crewmateMoveMergeSettles">sa fusion est conclue</string>
+    <string name="crewmateMoveMissingPrograms">Il manque sur %1$s ce dont cette tâche a besoin : %2$s.</string>
+    <string name="crewmateMoveMissingProgramsHere">Il manque sur cet ordinateur ce dont cette tâche a besoin : %1$s.</string>
     <string name="crewmateMoveModelSwitchEnds">son passage à un autre modèle est terminé</string>
+    <string name="crewmateMoveNeedsArm">%1$s a une puce Intel ou AMD, et cette tâche s’exécute sur Arm.</string>
+    <string name="crewmateMoveNeedsArmHere">Cet ordinateur a une puce Intel ou AMD, et cette tâche s’exécute sur Arm.</string>
+    <string name="crewmateMoveNeedsIntelAmd">%1$s a une puce Arm, et cette tâche s’exécute sur Intel ou AMD.</string>
+    <string name="crewmateMoveNeedsIntelAmdHere">Cet ordinateur a une puce Arm, et cette tâche s’exécute sur Intel ou AMD.</string>
+    <string name="crewmateMoveNeedsUpdate">Infinitary sur %1$s ne peut pas encore prendre une tâche commencée. Mettez-le d’abord à jour.</string>
+    <string name="crewmateMoveNoAccountThere">%1$s n’a aucun compte connecté qui fournit %2$s.</string>
     <string name="crewmateMoveNoAnswer">%1$s n’a pas répondu s’il peut prendre la tâche (%2$s). Redemande quand il répond.</string>
     <string name="crewmateMoveNoAnswerHere">Cet ordinateur n’a pas répondu s’il peut prendre la tâche (%1$s). Redemandez quand il répond.</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s n’a pas répondu s’il peut prendre la tâche (%2$s). Le déplacement attend et redemande.</string>
@@ -2214,6 +2231,13 @@
     <string name="crewmateMoveNotSignedIn">%1$s n’est pas connecté à %2$s, où se trouve %3$s.</string>
     <string name="crewmateMoveNotSignedInHere">Cet ordinateur n’est pas connecté à %1$s, où se trouve %2$s.</string>
     <string name="crewmateMoveNotStarted">Son déplacement vers %3$s n’a pas commencé : %2$s Elle reste sur %1$s.</string>
+    <string name="crewmateMoveNotUnderWay">%1$s n’est pas en cours ; seul un travail commencé se déplace vers un autre ordinateur.</string>
+    <string name="crewmateMoveOtherChip">%2$s a une puce %1$s, et cette tâche s’exécute sur %3$s.</string>
+    <string name="crewmateMoveOtherChipHere">Cet ordinateur a une puce %1$s, et cette tâche s’exécute sur %2$s.</string>
+    <string name="crewmateMoveOtherSystem">%1$s utilise %3$s, et cette tâche s’exécute sur %2$s.</string>
+    <string name="crewmateMoveOtherSystemHere">Cet ordinateur utilise %2$s, et cette tâche s’exécute sur %1$s.</string>
+    <string name="crewmateMoveOtherSystems">%1$s utilise %4$s, et cette tâche s’exécute sur %2$s ou %3$s.</string>
+    <string name="crewmateMoveOtherSystemsHere">Cet ordinateur utilise %3$s, et cette tâche s’exécute sur %1$s ou %2$s.</string>
     <string name="crewmateMovePageCloses">son navigateur est fermé</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">La branche %1$s est extraite dans une autre copie de travail là où cette tâche se déplace, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès qu’aucune copie de travail là-bas ne l’a extraite.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">La branche %1$s là où cette tâche se déplace contient des commits que cette tâche n’a pas, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu ou ne contient que des commits de la tâche.</string>
@@ -2239,7 +2263,13 @@
     <string name="crewmateMoveSourceSilent">%1$s est connecté mais ne répond pas, donc le déplacement ne peut pas continuer là-bas</string>
     <string name="crewmateMoveSpentThere">L’allocation pour %2$s sur %1$s est épuisée ; elle se réinitialise à %3$s.</string>
     <string name="crewmateMoveSpentThereUnread">L’allocation pour %2$s sur %1$s est épuisée, et aucune mesure n’indique quand elle se réinitialise.</string>
+    <string name="crewmateMoveStillFinishing">%1$s termine encore son dernier déplacement ; réessayez quand il sera fini.</string>
+    <string name="crewmateMoveTakesNoNewWork">%1$s ne prend pas de nouveau travail : « Peut prendre du travail » est désactivé pour lui dans Réglages → Appareils. Seul le capitaine l’active à cet endroit.</string>
+    <string name="crewmateMoveTooLateToCancel">%1$s se déplace déjà vers %2$s, donc le déplacement ne peut plus être annulé.</string>
     <string name="crewmateMoveTurnEnds">le tour en cours de son équipier se termine</string>
+    <string name="crewmateMoveUnderWay">%1$s se déplace déjà vers %2$s.</string>
+    <string name="crewmateMoveUnread">Infinitary n’a pas pu lire le système ni les programmes de %1$s.</string>
+    <string name="crewmateMoveUnreadHere">Infinitary n’a pas pu lire le système ni les programmes de cet ordinateur.</string>
     <string name="crewmateNoOutput">aucune sortie</string>
     <string name="crewmateNoResult">aucun résultat</string>
     <string name="crewmateOpen">ouvrir</string>
@@ -2959,13 +2989,6 @@
     <string name="feedNoChecksEnded">Projet %3$s : exige de nouveau les vérifications : %2$s s’est exécutée sur %1$s.</string>
     <string name="feedNoChecksRecorded">Projet %1$s : n’exécute aucune vérification de demande de tirage, comme l’a constaté l’équipier de %2$s. Ses modifications sont fusionnées sans attendre de vérifications.</string>
     <string name="feedNoted">Noté : %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Noté : %1$s a pris fin : %2$s. C’est vous qui décidez sur sa nouvelle carte de fusion.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Noté : %1$s a pris fin : %2$s. Sa nouvelle carte de fusion vous demande, sauf si l’une de vos directives permanentes la couvre.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Noté : %1$s a pris fin : %2$s. La tâche fusionne seule, donc l’app approuve sa nouvelle carte de fusion une fois ses vérifications réussies.</string>
-    <string name="feedNotedMergeKeptEndedApp">Noté : L’approbation de fusion conservée de l’app a pris fin : %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Noté : L’approbation de fusion conservée du capitaine a pris fin : %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Noté : L’approbation de fusion conservée de l’app, en vertu d’une consigne, a pris fin : %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Noté : Les approbations de fusion conservées de %1$s ont aussi pris fin : %2$s.</string>
     <string name="feedPersonalized">Second\u2003personnalisé : %1$s</string>
     <string name="feedProblem">Problème : %1$s</string>
     <string name="feedProblemFirstMateTold">un problème est survenu – votre second est prévenu</string>
@@ -3014,6 +3037,16 @@
     <string name="feedRunsOnHere">%3$s s’exécute désormais sur %1$s. Sa prochaine tâche démarre %2$s.</string>
     <string name="feedRunsOnThere">%1$s s’exécute désormais %2$s. Sa prochaine tâche y démarre ; une tâche déjà en cours se termine là où elle a commencé.</string>
     <string name="feedServerReason">%1$s\u2003Le serveur a répondu : %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="one">Rien dans Infinitary n’a tourné sur %1$s pendant %2$s minute, et le réveiller n’a rien changé. Il a donc été redémarré.</item>
+        <item quantity="many">Rien dans Infinitary n’a tourné sur %1$s pendant %2$s minutes, et le réveiller n’a rien changé. Il a donc été redémarré.</item>
+        <item quantity="other">Rien dans Infinitary n’a tourné sur %1$s pendant %2$s minutes, et le réveiller n’a rien changé. Il a donc été redémarré.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="one">Le système a mis Infinitary en pause sur %1$s pendant %2$s minute. Il a été réveillé et a repris là où il s’était arrêté.</item>
+        <item quantity="many">Le système a mis Infinitary en pause sur %1$s pendant %2$s minutes. Il a été réveillé et a repris là où il s’était arrêté.</item>
+        <item quantity="other">Le système a mis Infinitary en pause sur %1$s pendant %2$s minutes. Il a été réveillé et a repris là où il s’était arrêté.</item>
+    </plurals>
     <string name="feedSignedOff">Son équipier a clos la réponse quand vous y avez répondu</string>
     <string name="feedStarted">Démarrée</string>
     <string name="feedStopped">Arrêtée</string>
@@ -10593,6 +10626,7 @@
     <string name="settleBranchOpenElsewhere">la branche dans laquelle il fusionne est ouverte dans un autre dossier – passez d\'abord ce dossier sur une autre branche</string>
     <string name="settleCannotMerge">Fusion impossible : %1$s</string>
     <string name="settleCare">Soin : %1$s</string>
+    <string name="settleCareAuthorRecordRest">D\'après le relevé Infinitary de @%1$s ; votre équipage n\'a pas fixé ce soin.</string>
     <string name="settleChangeDraft">brouillon, votre clic la marque comme prête</string>
     <string name="settleChangeDraftAgain">sa demande de tirage est de nouveau un brouillon</string>
     <string name="settleChangeDraftUnanswered">la demande pour la marquer comme prête est restée sans réponse, et elle est toujours en brouillon</string>
@@ -11276,7 +11310,7 @@
     <string name="taskStartWaitsTag">Impossible de démarrer %1$s pour l’instant : elle démarre dès qu’un des tags de son projet contient tout le travail fusionné qu’elle attend.</string>
     <string name="taskStartWithFirstmate">%1$s est déjà chez votre second : il fait le travail avec ses propres outils, donc aucun membre d’équipage ne la démarre.</string>
     <string name="taskStatusAnswerReady">Réponse prête</string>
-    <string name="taskStatusAnswerReadyWaiting">Réponse prête · attend depuis %1$s</string>
+    <string name="taskStatusAnswerReadyWaiting">Réponse prête, attend depuis %1$s</string>
     <string name="taskStatusBlocked">Bloquée par une autre tâche</string>
     <string name="taskStatusClosedAnswered">Réponse donnée</string>
     <string name="taskStatusClosedFailed">Échouée</string>
@@ -11295,7 +11329,7 @@
         <item quantity="many">%1$s parties font le travail</item>
         <item quantity="other">%1$s parties font le travail</item>
     </plurals>
-    <string name="taskStatusStartedInBacklog">Démarrée · son travail attend votre Démarrer</string>
+    <string name="taskStatusStartedInBacklog">Démarrée. Son travail attend votre Démarrer</string>
     <string name="taskStatusStartsOnStart">Démarre quand vous appuyez sur Démarrer</string>
     <string name="taskStatusStartsWhenReady">Démarre d’elle-même quand elle est prête</string>
     <string name="taskStatusStepBackOnAnyTag">Sa carte apparaît quand un tag contient son travail</string>
