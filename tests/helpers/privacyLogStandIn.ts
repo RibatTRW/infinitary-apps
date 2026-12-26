@@ -173,8 +173,7 @@ export function standInFolderLog(): {
       `exec 3<> ${shellWord(asked)} 4<> ${shellWord(answered)}`,
       "read dir <&3",
       'cd "$dir" || exit 1',
-      // Its starter ends at once: the app counts an unregistered program below itself as its own (`onlyShown`).
-      `( ( /bin/sleep 600 > /dev/null 2>&1 & echo "$!" > ${shellWord(started)}; wait "$!"; printf %s "$?" > ${shellWord(status)} ) 3>&- 4>&- & )`,
+      `( /bin/sleep 600 > /dev/null 2>&1 & echo "$!" > ${shellWord(started)}; wait "$!"; printf %s "$?" > ${shellWord(status)} ) 3>&- 4>&- &`,
       `read program < ${shellWord(started)}`,
       `/usr/bin/sed -e "s/@app@/$PPID/g" -e "s/@program@/$program/g" ${shellWord(held)}`,
       "read value <&4",

@@ -132,7 +132,8 @@ it("never ends Infinitary itself, whose own read macOS may hold", async () => {
  * thing that forbids the end holds from the start or comes only while the
  * last look at the program runs, right before the kill. And "a read by the
  * app itself is never ended": a program the app runs for itself is named as
- * the task's only by the working copy it works in.
+ * the task's only by the working copy it works in, as a crewmate's command
+ * the app starts without naming its task is.
  */
 const FOLDERS = readFileSync(
   join(__dirname, "../../../tests/fixtures/privacy-log/folder-questions.ndjson"),
@@ -161,6 +162,7 @@ const row = (pid: number, parent: number, group: number) =>
 const SHELL = 59297;
 const CLIENT = 40010;
 const GIT = 40100;
+const SECRET_RUN = 40200;
 type Program = {
   ends: boolean;
   table: (pid: number) => string[];
@@ -198,12 +200,30 @@ const PROGRAMS: Record<string, Program> = {
     table: (pid) => [row(pid, APP_PID, APP_PID)],
     roots: (roots, pid) => roots.add(pid, TASK, "session"),
   },
-  "the app's own git": { ends: false, table: (pid) => [row(pid, APP_PID, APP_PID)] },
+  "a search tool the app starts for the crewmate": {
+    ends: true,
+    table: (pid) => [row(GIT, APP_PID, APP_PID), row(pid, APP_PID, APP_PID)],
+    roots: (roots) => roots.addOwnWork(GIT),
+  },
+  "a command run with a protected secret": {
+    ends: true,
+    table: (pid) => [row(SECRET_RUN, APP_PID, APP_PID), row(pid, SECRET_RUN, APP_PID)],
+  },
+  "the app's own git": {
+    ends: false,
+    table: (pid) => [row(pid, APP_PID, APP_PID)],
+    roots: (roots, pid) => roots.addOwnWork(pid),
+  },
   "a program the app's own git runs": {
     ends: false,
     table: (pid) => [row(GIT, APP_PID, APP_PID), row(pid, GIT, APP_PID)],
+    roots: (roots) => roots.addOwnWork(GIT),
   },
-  "a program whose parents cannot be read": { ends: false, table: (pid) => [row(pid, GIT, pid)] },
+  "a program whose parents cannot be read while the app's git runs": {
+    ends: false,
+    table: (pid) => [row(GIT, APP_PID, APP_PID), row(pid, SHELL, pid)],
+    roots: (roots) => roots.addOwnWork(GIT),
+  },
 };
 
 it("ends by itself only a held command of its task, two minutes unanswered, while nobody uses the Mac", {
@@ -246,7 +266,7 @@ it("ends by itself only a held command of its task, two minutes unanswered, whil
                   if (there === "fails") throw new Error("No presence here");
                   return there as boolean | undefined;
                 },
-                onlyShown: async (pid) => onlyShown(pid, rows, APP_PID, roots, shells),
+                onlyShown: async (pid) => onlyShown(pid, rows, roots),
                 end: (pid) => ended.push({ pid, after: Date.now() - from }),
               });
               let from = Date.now();
@@ -289,5 +309,5 @@ it("ends by itself only a held command of its task, two minutes unanswered, whil
               }
               watch.stop();
             }
-  expect(reached).toBe(5 * 3 * 2 * (3 + 1));
+  expect(reached).toBe(7 * 3 * 2 * (3 + 1));
 });
