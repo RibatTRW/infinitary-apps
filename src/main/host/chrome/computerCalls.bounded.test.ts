@@ -11,10 +11,11 @@ import { ComputerCalls } from "./computerCalls";
  * call on once nobody is left to ask.
  *
  * The rule, for every call Chrome's browser pauses: it goes on when the page
- * that made it was asked about and let on that very call, and otherwise only
- * where the core lets the site Chrome names as its sender go. A service
- * worker's own script and an organization's extension are no page's, and go
- * on to the connection guard. No mark ever leaves the browser.
+ * that made it was asked about and let on that very call, or a service
+ * worker's that very address, and otherwise only where the core lets the
+ * site Chrome names as its sender go. A service worker's own script and an
+ * organization's extension are no page's, and go on to the connection guard.
+ * No mark ever leaves the browser.
  *
  * The calls are Chrome 159's own, cut to the fields the host reads.
  */
@@ -24,6 +25,7 @@ const OTHER = "https://ads.example.net";
 const OPEN_FRAME = "7CA46007D8BF0326ABD7FADB869F32BD";
 const CLOSED_FRAME = "4889A9D4D43BE54CBBF0F1FA886684F1";
 const EXTENSION_FRAME = "288669E1B0F14D0C8A9F27C4D5E6A7B8";
+const SERVICE_WORKER = "E27C75524B79CCCB6E95D7E12FB11917";
 const UNKNOWN_FRAME = "41D5FC0932AB4E6F8C1D2E3F4A5B6C7D";
 
 /** Each address a page calls, and which senders the core lets there. */
@@ -47,6 +49,7 @@ const FRAMES = [
   { id: CLOSED_FRAME, page: true },
   { id: UNKNOWN_FRAME, page: false },
   { id: EXTENSION_FRAME, page: false },
+  { id: SERVICE_WORKER, page: false },
 ] as const;
 
 type Answer = { method: string; headers?: { name: string; value: string }[] };
@@ -72,12 +75,12 @@ function calls() {
   const made = new ComputerCalls({ send }, (frame) => (frame === OPEN_FRAME ? open : undefined));
   made.closed(open, { hasFrame: (frame) => frame === CLOSED_FRAME });
   made.extensions.add(EXTENSION_FRAME);
-  /** The mark a page's session puts on a call to `url` that the core let on. */
-  const mark = (url: string) => {
-    const [header] = made.marking(open).headers?.(url) ?? [];
-    if (!header) throw new Error(`no mark for ${url}`);
-    return header;
-  };
+  made.serviceWorkers.add(SERVICE_WORKER);
+  /** What a page's session puts on a call to `url` that the core let on. */
+  const mark = (url: string, frameId = OPEN_FRAME): Record<string, string> =>
+    Object.fromEntries(
+      made.mark({ frameId, request: { url } }).map(({ name, value }) => [name, value]),
+    );
   const paused = (
     url: string,
     headers: Record<string, string>,
@@ -108,23 +111,28 @@ describe("a call to a program on this computer, at Chrome's browser", () => {
             for (const frame of [false, true]) {
               for (const script of [false, true]) {
                 const { mark, paused } = calls();
-                const { name, value } = mark(marked === "another address's" ? `${url}?other` : url);
-                if (marked === "one used before") paused(url, { [name]: value });
+                const [name = ""] = Object.keys(mark(`${ADDRESSES[0].url}?first`));
+                const put =
+                  marked === "none"
+                    ? {}
+                    : marked === "a made-up one"
+                      ? { [name]: "0".repeat(32) }
+                      : mark(marked === "another address's" ? `${url}?other` : url, id);
+                if (marked === "one used before") paused(url, put, id);
                 const answer = paused(
                   url,
                   {
                     Accept: "*/*",
                     ...(origin ? { Origin: origin } : {}),
                     ...(script ? { "Service-Worker": "script" } : {}),
-                    ...(marked === "none"
-                      ? {}
-                      : { [name]: marked === "a made-up one" ? "0".repeat(32) : value }),
+                    ...put,
                   },
                   id,
                   frame ? "Document" : "XHR",
                 );
                 const goes =
                   marked === "its own" ||
+                  (id === SERVICE_WORKER && marked === "one used before") ||
                   id === EXTENSION_FRAME ||
                   (script && !origin) ||
                   (page && lets(origin, frame));
@@ -145,19 +153,18 @@ describe("a call to a program on this computer, at Chrome's browser", () => {
       }
     }
     expect(wrong).toEqual([]);
-    expect(ran).toBe(2_000);
+    expect(ran).toBe(2_500);
   });
 
   it("sends a marked call on with every header the page's session gave it but the mark, leaving its referrer to Chrome", () => {
     const { mark, paused } = calls();
     const url = "http://127.0.0.1:8769/probe";
-    const { name, value } = mark(url);
     expect(
       paused(url, {
         Accept: "*/*",
         Referer: `${ALLOWED}/signin?state=9f2c`,
         "Content-Type": "application/json",
-        [name]: value,
+        ...mark(url),
       }),
     ).toEqual({
       method: "Fetch.continueRequest",
@@ -165,6 +172,21 @@ describe("a call to a program on this computer, at Chrome's browser", () => {
         { name: "Accept", value: "*/*" },
         { name: "Content-Type", value: "application/json" },
       ],
+    });
+  });
+
+  /**
+   * Found in the fix's own check in real Chrome: a header set on the request
+   * for a service worker's script made every move to a dev server's page
+   * install the worker again and wait a second.
+   */
+  it("changes no header of a service worker's call", () => {
+    const { mark, paused } = calls();
+    const url = "http://localhost:5173/imported.js";
+    expect(mark(url, SERVICE_WORKER)).toEqual({});
+    expect(paused(url, { Accept: "*/*" }, SERVICE_WORKER, "Script")).toEqual({
+      method: "Fetch.continueRequest",
+      headers: undefined,
     });
   });
 

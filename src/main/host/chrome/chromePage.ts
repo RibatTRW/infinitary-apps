@@ -128,6 +128,8 @@ export type ChromePageInput = {
   events: HostPageEvents;
   /** The browser's policy, proxy and refusals: its first page's open. */
   open: HostBrowserOpen;
+  /** What Chrome's browser session knows a paused call the core let on by (`computerCalls.ts`). */
+  mark?: (params: Record<string, unknown>) => { name: string; value: string }[];
   viewport: HostBrowserViewport;
   cookies: HostBrowserCookies;
   clipboard: PageClipboard;
@@ -304,12 +306,13 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
     }
     if (top) documentMethod = request.method;
     const added = open.headers?.(request.url) ?? [];
+    const set = [...added, ...(input.mark?.(params) ?? [])];
     void pipe
       .send(
         "Fetch.continueRequest",
-        added.length === 0
+        set.length === 0
           ? { requestId }
-          : { requestId, headers: withHeaders(request.headers ?? {}, added) },
+          : { requestId, headers: withHeaders(request.headers ?? {}, set) },
         from,
       )
       .catch(() => undefined);

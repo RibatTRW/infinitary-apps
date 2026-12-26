@@ -353,6 +353,9 @@ the browser's fact carries it as `reach` (`browser-reach` in `src/shared/contrac
   A call goes on there with a mark its page's session put on it when the core let it on,
   good for that one call and taken off there,
   so no program and no site hears it.
+  A service worker's call takes no mark and is known there by its worker and address:
+  with a header set on the request for one of its scripts,
+  Chrome installs the worker again at each move to its site and holds the move for a second.
   A call without a mark,
   such as one a page sends as it closes,
   is asked of the core there by the site Chrome says sent it,
