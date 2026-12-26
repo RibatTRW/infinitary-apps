@@ -218,6 +218,8 @@ window.addEventListener("message", (event: MessageEvent) => {
   const message = parsed.data;
   if (previewRevision !== undefined) { previewHeard(message); return; }
   if (message.type === "ready") {
+    // A body that loads its frame again ends its capture, as on the desktop. An iPhone refuses that load.
+    if (documentID && message.document && message.document !== documentID) capture.documentGone();
     if (documentID || !message.document) return;
     documentID = message.document;
     reuseReads = message.reuseReads === true;

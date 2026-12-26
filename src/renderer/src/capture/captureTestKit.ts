@@ -23,6 +23,9 @@ export class StandInTrack extends EventTarget {
     super();
   }
   readonly label = "Built-in";
+  get readyState() {
+    return this.live ? "live" : "ended";
+  }
   stop() {
     this.live = false;
   }
@@ -64,6 +67,7 @@ export class CaptureStage {
   /** Captures the main process has not answered yet. */
   asked: { settle: (started: CaptureStarted) => void; wanted: () => boolean }[] = [];
   running: number | null = null;
+  cameras = ["camera-1"];
   /** What each of a card's tracks was told, by its number. */
   told = new Map<number, string[]>();
   readonly microphone = new Microphone();
@@ -112,7 +116,12 @@ export class CaptureStage {
           }),
         enumerateDevices: () =>
           Promise.resolve([
-            { kind: "videoinput", deviceId: "camera-1", groupId: "built-in", label: "Built-in" },
+            ...this.cameras.map((deviceId) => ({
+              kind: "videoinput",
+              deviceId,
+              groupId: "built-in",
+              label: "Built-in",
+            })),
             {
               kind: "audioinput",
               deviceId: "microphone-1",
