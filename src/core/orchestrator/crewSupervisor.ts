@@ -447,6 +447,7 @@ export class CrewSupervisor {
       mergeBehind: (card) => this.cardActions.merges.mergeBehind(card),
       mergeFellBehind: (cardId, behind) => this.cardActions.merges.mergeFellBehind(cardId, behind),
       holdsUntilMerge: (card) => this.storyNotes.holdsUntilMerge(card),
+      closesUnshown: (card) => this.storyNotes.closesUnshown(card),
       reworkHold: (card) =>
         reworkHold(card, {
           now: this.now,
@@ -521,6 +522,12 @@ export class CrewSupervisor {
       },
       (cardId) => options.cardStore.newestCaptainMessage(cardId)?.id,
       (askId) => this.hooks.commandOpen?.(askId) ?? false,
+      (taskId) => {
+        const at = this.storyNotes.quietMergeAt(taskId);
+        if (at === undefined) return undefined;
+        const cardId = this.cards.quietNote(taskId);
+        return { at, ...(cardId ? { cardId } : {}) };
+      },
     );
     this.placement = new TaskPlacement(options, {
       now: this.now,
