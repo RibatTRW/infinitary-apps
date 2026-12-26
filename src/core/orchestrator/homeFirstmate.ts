@@ -34,6 +34,7 @@ import { readSelfSourceAsync, type SelfSourceFacts, selfSourceStamp } from "../s
 import type { SessionFactories } from "../session/session";
 import type { SharingService } from "../sharing/sharingService";
 import type { AgentSql } from "../sql/agentSql";
+import type { StandIns } from "../standIns";
 import type { DecisionStore } from "../storage/decisionStore";
 import type { HomeUsage } from "../storage/homeUsage";
 import type { InboxStore } from "../storage/inboxStore";
@@ -53,6 +54,7 @@ import { readFirstmateEffort } from "./firstmateEffort";
 import { firstmateUsage } from "./firstmateUsage";
 import type { Flagship } from "./flagship";
 import { HoldsBehind } from "./holdsBehind";
+import { reportHoldOf } from "./routineWakes";
 import type { Scheduler } from "./scheduler";
 import type { SettingPressCards } from "./settingPressCards";
 import type { Ticker } from "./ticker";
@@ -73,6 +75,7 @@ export function startHomeFirstmate({
   ownKeyAt,
   homeComputerName,
   host,
+  standIns,
   runbooks,
   paths,
   inbox,
@@ -132,6 +135,7 @@ export function startHomeFirstmate({
   /** This computer as every place names it: the name the person chose, or its own. */
   homeComputerName: () => string;
   host: HostCapabilities;
+  standIns: Pick<StandIns, "reportHoldMs">;
   runbooks: Runbooks;
   paths: AppPaths;
   inbox: InboxStore;
@@ -218,6 +222,9 @@ export function startHomeFirstmate({
     ...(host.installedKeys ? { installedKeys: host.installedKeys } : {}),
     inbox,
     now: ticker.now,
+    ...(standIns.reportHoldMs !== undefined
+      ? { reportHold: reportHoldOf(standIns.reportHoldMs) }
+      : {}),
     settings,
     onCaptainTurnAccepted: () => onCaptainTurnAccepted(),
     sayOnCall: (askId, words) => sayOnCall(askId, words),

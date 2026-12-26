@@ -53,8 +53,8 @@ In order; the order IS the rule.
 | 0 | An open card currently waits for its author's answer (`cards.awaiting = answer`) | the crewmate's | no wake | `rule:thread-unanswered` |
 | 0a | The report declared `needs_firstmate`: a captain decision only the first mate can carry out (FI3-710) | the first mate's | wake, with what it must do | `rule:needs-firstmate` |
 | 0s | The task has started and went back to the backlog (INF-2062, `docs/task-board.md` "A started task in the backlog"), and the report declares neither finished work nor follow-ups it filed | nobody's: it waits for a Start | no wake | `rule:in-backlog` |
-| 0b | Started work waits on this task through a `blocks` link from it, whoever recorded it (INF-735, INF-3167), unless the report is a turn's closing text while a row 3 witness moves (INF-4667) | the first mate's, which passes on what that work waits for | wake, naming that work | `rule:waited-on` |
-| 0c | The task's open review last returned findings or blocked, and this report made no host handoff, unless it declared a wait on the captain with a card about the task on the stack or put aside (INF-5004), or it names a check-back or is a turn's closing text while a row 3 witness moves (INF-8303) | the first mate reads it for a blocker or decision, not to repeat a handoff | wake, naming the review and what it read | `rule:review-reread` |
+| 0b | Started work waits on this task through a `blocks` link from it, whoever recorded it (INF-735, INF-3167), unless the report is a turn's closing text while a row 3 witness moves (INF-4667) | the first mate's, which passes on what that work waits for | wake, naming that work; it may ride the next turn | `rule:waited-on` |
+| 0c | The task's open review last returned findings or blocked, and this report made no host handoff, unless it declared a wait on the captain with a card about the task on the stack or put aside (INF-5004), or it names a check-back or is a turn's closing text while a row 3 witness moves (INF-8303) | the first mate reads it for a blocker or decision, not to repeat a handoff | wake, naming the review and what it read; it may ride the next turn | `rule:review-reread` |
 | 0d | The task's latest live validation run waits for an independent reader at the version it last recorded validation for (`proofAwaitingReader`: acceptance names the reviewer as what is missing), and no review of the task is open to read it (INF-6536 finding 3) | the first mate's, which starts that review | wake, naming the run and its version (`proofUnreadText`) | `rule:proof-unread` |
 | 0e | The task's rigor is Careful and no review of the task is open, and either its branch holds commits of its own at the version its latest report call read and no passed review covers that version (`reviewCoversHead`, INF-7116 fix 3), or an exact effect asked at that version, or at the version it last recorded validation for when the branch holds no commits of its own, waits for a review there to clear it (`effectsAwaitingClearance`, INF-15068), as does a validation write approved at an earlier version that is to start there (INF-16179), unless the report names a check-back or is a turn's closing text while a row 3 witness moves (`workStillRuns`, INF-11936) | the first mate's, which starts that review | wake, naming the committed version, or the effects and their version (`carefulUnreviewedText`) | `rule:careful-unreviewed` |
 | 1f | No decision card or declared wait on the captain holds the task, and its saved answer waits for the captain's Done (`answerReady`) or its crewmate declared its work finished while a card of its own is on the stack or put aside by the captain (`finishedCardUp`), unless this wake already went out for the task (`answerHeard`, read from the inbox once-name `answer-up`; INF-8358) | the captain's to end; the first mate reads what it found | wake, saying where the answer waits | `rule:answer-up` |
@@ -71,8 +71,8 @@ In order; the order IS the rule.
 | 4a | A typed cut-off holds its account, or the computer that runs work it runs on is out of reach or not yet caught up (`docs/helper.md`, "The home's side") | the crewmate's, when the account serves again or that computer is back | no wake | `rule:still-moving` |
 | 4r | None of the above, and the turn left a typed work stall or read-only recovery findings (INF-1550; "Self-resolving work waits" below) | the first mate's, which takes the next consent-free way | wake, with the stall and findings | `rule:recovery` |
 | 4b | None of the above, and the first mate declared the task an internal step (`shape.internal_step`) | the first mate's, which decides the next step | wake on any backend | `rule:step-answered` |
-| 5 | None of the above, and the host can see all of this backend's work | nobody's | **wake now**, with the report's own words | `rule:stopped` |
-| 6 | None of the above, and it cannot | nobody's, as far as the host can see | **wake now**, with the report's own words (INF-11) | `rule:cannot-tell` |
+| 5 | None of the above, and the host can see all of this backend's work | nobody's | **wake**, with the report's own words; it may ride the next turn | `rule:stopped` |
+| 6 | None of the above, and it cannot | nobody's, as far as the host can see | **wake**, with the report's own words (INF-11); it may ride the next turn | `rule:cannot-tell` |
 
 What the table turns on.
 
@@ -262,7 +262,13 @@ Pi says `host` - its crewmate's bash is the host's own tool, so a background job
 Claude says `client`: the client keeps its own work, so the host sees activity but never a provable stop.
 So does a crewmate on a computer that runs work, whatever its backend, and a task whose transport is gone.
 Such a backend's own count of its background work stands in for the job list where it gives one (`background_work_changed`: a Claude client's list, a computer's Pi job count), so a running background task is still a moving witness at row 3.
-What is left at row 6 is a crewmate that stopped as far as the host can see, and that report wakes the first mate as row 5's does (INF-11): a blocker only the captain can clear, reported with no card up, reaches the first mate at once on every backend, since the host never reads the words that say so.
+What is left at row 6 is a crewmate that stopped as far as the host can see,
+and that report wakes the first mate as row 5's does (INF-11):
+a blocker only the captain can clear,
+reported with no card up,
+reaches the first mate on every backend,
+by the limits of "When a wake may wait" below at the latest,
+since the host never reads the words that say so.
 Not knowing is kept on the record, as the rule's name, and never makes a report quiet.
 
 A review task's events go through the review owner, which delivers routine findings and pass handoffs directly and wakes the first mate for decisions, blocked verdicts and failed handoffs: they are never sorted, so they record nothing here either.
@@ -307,6 +313,14 @@ The crewmate's runtime keeps that reading (`workRuns`): set when a report call c
 Unread proof keeps the plain line, as its wake keeps the plain words.
 Row 0e sits below row 0d, which asks for the same review with the proof named, and above an open card, as row 0d does.
 An independent repair assessment's report is not sorted at all: it is the host's own verdict on a kept merge (FI3-663, `docs/delivery-rigor.md`), and the host reads it and closes the assessment.
+
+## When a wake may wait
+
+A wake starts a turn at once, or, for a report that asks nothing of the first mate, rides its next turn while it is busy (`docs/inbox.md`, "Routine reports ride along").
+The sort decides whether a report wakes;
+the wake's own facts decide whether it may wait,
+never the rule that answered,
+so a rule above marked "may ride" still goes at once when the report carries something to act on.
 
 ## Reports that woke nobody
 
@@ -922,7 +936,22 @@ Its ledger rows live in `decisions`; Observe does not open the retired session, 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - The whose-turn rule (S7c, captain call C7 A "heuristics only", 2026-09-20; `docs/report-sort.md` is the one home; `src/core/orchestrator/reportSort.ts` + `CrewTurns.sortReport` and `CrewWatch.reconcileIdle`).
-  A crewmate's report is sorted in CODE from typed state at its call site, never by reading its prose: (0) the captain wrote the newest message in one of the task's card threads - the crewmate's turn, above the card branch because the captain has spoken since that card went up - no wake; (1) an open DECISION card for the task is the captain's turn - a note never holds it, since `cardWord` derives the word from the actions alone - no wake; (2) filings this turn wake; (3) a running job, rows pending on the task's lane or a `pendingSettle` is the crewmate's turn - no wake; (4) none of those and the host can see ALL of this backend's work: nobody's turn, wake NOW with the report's own words; (5) it cannot: wake now too (INF-11), the rule's name keeping that the host could not tell.
+  A crewmate's report is sorted in CODE from typed state at its call site,
+  never by reading its prose:
+  (0) the captain wrote the newest message in one of the task's card threads - the crewmate's turn,
+  above the card branch because the captain has spoken since that card went up - no wake;
+  (1) an open DECISION card for the task is the captain's turn - a note never holds it,
+  since `cardWord` derives the word from the actions alone - no wake;
+  (2) filings this turn wake;
+  (3) a running job,
+  rows pending on the task's lane or a `pendingSettle` is the crewmate's turn - no wake;
+  (4) none of those and the host can see ALL of this backend's work:
+  nobody's turn,
+  wake with the report's own words,
+  which may wait for the next turn while the first mate is busy ("When a wake may wait" above);
+  (5) it cannot:
+  wake the same way (INF-11),
+  the rule's name keeping that the host could not tell.
   Observability is DECLARED, not guessed - `ControlProfile.backgroundWork` is `host` for Pi (its crewmate's bash is the host's own tool, so a job is in the registry and its exit is a lane row) and `client` for Claude, as it is for a task whose transport is gone.
   The stall check it once armed was replaced by the idle ladder (2026-09-26, "The idle ladder" above): one reconciler over every idle record, on a durable clock.
   Every sort is one `supervision_outcomes` row through the `recordSort` seam with `model = "rule:<id>"` where the retired model's name sat - verdicts stay `routine | captain`, so C3, C2, G1 and the replay scorer keep reading one ledger - and the wake rides the store's transaction.

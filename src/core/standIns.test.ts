@@ -14,6 +14,7 @@ import { readStandIns } from "./standIns";
 const NAMED = {
   INFINITARY_EARLY_LAUNCH_MS: "2500",
   INFINITARY_INBOX_GRACE_MS: "40",
+  INFINITARY_REPORT_HOLD_MS: "3000",
   INFINITARY_DISK_FREE_GIB: "200",
   INFINITARY_QUOTA_FIXTURE_DIR: " /fixtures/quota ",
   INFINITARY_AWS_CLI: " /fixtures/aws ",
@@ -56,6 +57,7 @@ describe("readStandIns", () => {
     expect(readStandIns(false, NAMED)).toEqual({
       earlyLaunchMs: 2500,
       inboxGraceMs: 40,
+      reportHoldMs: 3000,
       diskFreeBytes: 214_748_364_800,
       quotaFixtureDir: "/fixtures/quota",
       awsCli: "/fixtures/aws",
@@ -108,6 +110,7 @@ describe("readStandIns", () => {
     const read = readStandIns(false, {
       INFINITARY_EARLY_LAUNCH_MS: "0",
       INFINITARY_INBOX_GRACE_MS: "soon",
+      INFINITARY_REPORT_HOLD_MS: "0",
       INFINITARY_DISK_FREE_GIB: "0",
       INFINITARY_CONNECTION_LOOPBACK_PORT: "65536",
       INFINITARY_STAND_IN_ADDRESSES: " , ",
@@ -117,6 +120,7 @@ describe("readStandIns", () => {
     });
     expect(read).not.toHaveProperty("earlyLaunchMs");
     expect(read).not.toHaveProperty("inboxGraceMs");
+    expect(read).not.toHaveProperty("reportHoldMs");
     expect(read).not.toHaveProperty("diskFreeBytes");
     expect(read).not.toHaveProperty("loopbackPort");
     expect(read).not.toHaveProperty("addresses");

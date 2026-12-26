@@ -354,6 +354,60 @@ Nothing routes on the kept copy: it wakes nobody, closes nothing and is not the 
   The host never treats the kept report as the turn's result and never repeats an effect the failed turn may have had; the crewmate checks, then reports.
   A task the Claude client's own exit closes as failed keeps the copy on its record and is closed as before.
 
+## Routine reports ride along
+
+While the first mate is busy, a report that asks nothing of it starts no turn of its own and goes, whole, with its next turn (#1748).
+Every turn reads the whole conversation again, so a turn for each routine report is the largest cost of a big crew.
+The rule is `src/core/orchestrator/routineWakes.ts`; `FirstmateLane` reads it for its own turns and for a captain's live message.
+
+- **Busy.**
+  A turn of any kind ended in the last two minutes (`REPORT_HOLD.afterTurnMs`).
+  A first mate that has been quiet longer is woken by any report as soon as the three-second window closes.
+- **What may wait** (`mayWait`).
+  A report on a task that other started work waits on,
+  a report made while the task's review stands at findings,
+  a report no row of the sort but its last two answered (`stopped`),
+  and a reviewer's note after its verdict on the version it was given (`afterVerdict`).
+- **What never waits.**
+  Everything else.
+  A report that may wait goes at once when it also carries filed follow-ups,
+  finished work,
+  a step's result,
+  an ask for the first mate,
+  a wait on the captain with no card,
+  an unstarted wait,
+  an unread proof or Careful version,
+  a stall,
+  or the captain's own words.
+  So do a blocked review, a missing verdict and an answer the first mate asked for.
+  A wake kind or a report fact the rule does not know goes at once, so one added later never waits by accident.
+- **Read from facts, never the rule's name.**
+  The sort's rule names only the first row that answered: a report filed under "other work waits on this task" can also hold a follow-up or a step's result.
+- **When it goes.**
+  With the next turn of any kind, once three wait, two minutes after the last turn ended, or five minutes after it arrived (`atMostMs`), whichever is first.
+  The five-minute limit starts no turn over a running one: a report that passes it then goes as that turn ends.
+- **A card click keeps its turn alone.**
+  A closing choice on a card is its own captain turn, so no report borrows its authority; the reports it left go by their own times.
+  So is an answer a captain's message still waits on (`docs/task-capture.md`, "Waiting for an answer"): it goes at once and alone.
+- **A close takes its waiting report with it.**
+  Closing a task deletes the rows still waiting for it (`InboxStore.purgeTask`), as it always has, so a report whose task closes before its turn is never read.
+- **At once means at once.**
+  Each row is due on its own and the earliest wins (`laneDue`), so a waiting report never moves another row's time.
+  The lane reads every pending row, and a turn takes at most twenty: when more wait, both sorts have a share (`turnRows`), so neither keeps the other out.
+- **Restarts and retries.**
+  The wait is kept nowhere but in the row's age and this process's own last turn.
+  A row recorded before the app opened, or one a turn took and gave back, has had its wait and goes at once.
+  A clock set back ends the wait too.
+
+A development or end-to-end run may change the wait with `INFINITARY_REPORT_HOLD_MS`,
+which sets the time after a turn and moves the longest wait in proportion;
+a packaged build always uses `REPORT_HOLD`.
+
+`routineWakes.test.ts` holds every kind measured in 22 hours of a large crew against the rule,
+`routineWakes.crew.test.ts` drives real reports into it,
+`routineWakes.everyOrder.test.ts` runs every order of four events against the real lane and store,
+and `tests/e2e/routine-reports.spec.ts` drives the app at its shipped limits.
+
 ## A lane of a started task in the backlog
 
 A started task that went back to the backlog (INF-2062; `docs/task-board.md`, "A started task in the backlog") keeps its lane until Start (`CrewFacts.inBacklog`).
@@ -805,6 +859,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   A wake repeating its lane's last one (same recipient and ref: the newest row, or the newest ack inside `INBOX_DEDUPE_WINDOW_MS`) is not recorded (WI-3, `InboxStore.enqueueWake`, migration 22) - only wake paths use it; steers, briefs, and job results always `enqueue`, a job's end once by its job's id (`InboxStore.enqueueOnce`), and delivery attempts are never deduped.
   The wake diet (P3, WI-13, `WAKE_COALESCE_MS`): the first mate's drain holds the first pending wake 3s for its siblings, then drains pending operational rows as ONE turn (reports, crew failures/stalls, script-fired card choices, queued-task changes, host settles - the five families, `routeCrewEvent` the one router for everything but a report, which `sortReport` answers first); a captain turn is never delayed and carries the pending rows before its `[user]` line, except a Chrome click on a first mate card: that closing choice is its own captain turn with the card id/title and task id, separate from pending operational wakes.
   The `project-setup` wake, which tells how the captain's explicit Start, Add project or Not now choice came out, a held `captain-start {move: "start"}` and a `firstmate-task-handed` from the captain's Start bypass that window: the captain is waiting on them.
+  A routine report waits longer while the first mate is busy ("Routine reports ride along" above).
   The window is read from the clock, not a wall-timer, so a replay coalesces from its own frozen clock; `coalesceMs` injects it (0 = immediate) in tests.
   A job's end reaches its owner once, on whichever computer it ran and across any restart of either (`JobEnds`, `src/core/session/conversationRules.ts`): its row stays until its owner's lane kept the end, and the lane keeps each job's end once by its id.
   A crewmate's job a stop or crash cut off is its `job-exit` wake, once, saying it never exited (`quit` or `crash`); the first mate's own is a feed line, not a wake (WI-13, `bootRecovery.ts`), and so is one whose task ended first.

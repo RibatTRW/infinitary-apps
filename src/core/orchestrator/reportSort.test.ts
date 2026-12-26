@@ -358,7 +358,7 @@ describe("sortReport", () => {
       wake: true,
     },
     {
-      name: "5. provably stopped: nobody's turn, wake now",
+      name: "5. provably stopped: nobody's turn, wake",
       facts: facts({ workObservable: true }),
       rule: "stopped",
       verdict: "captain",
@@ -366,7 +366,7 @@ describe("sortReport", () => {
     },
     {
       // INF-11: a report nothing holds is never routine, on any backend.
-      name: "6. the host cannot tell: nothing it sees holds the turn, so wake now",
+      name: "6. the host cannot tell: nothing it sees holds the turn, so wake",
       facts: NOTHING,
       rule: "cannot-tell",
       verdict: "captain",

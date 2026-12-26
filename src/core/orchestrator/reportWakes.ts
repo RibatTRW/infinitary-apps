@@ -189,6 +189,12 @@ export type ReportFacts =
       /** The review of it whose start was refused, beside either of the two above. */
       unstartedReview?: UnstartedReview;
       repairWithoutRoutineReview?: string;
+      /** Its task is an internal step: the report is the answer the first mate commissioned. */
+      step?: true;
+      /** Its task is held for the captain with no card up to answer: the first mate owes one. */
+      cardOwed?: true;
+      /** No row of the sort but its last answered: the crewmate stopped with nothing to act on. */
+      stopped?: true;
     }
   | {
       /** A reviewer reported, and the task it reviewed is no longer on record. */
@@ -204,6 +210,8 @@ export type ReportFacts =
       builder: WakeTask;
       crewmate: string;
       excerpt: string;
+      /** Its verdict on the version assigned to it is already kept, so it owes none. */
+      afterVerdict?: true;
     }
   | ReviewVerdictFacts;
 
@@ -548,7 +556,7 @@ export const HELD_WORK_WORDS = "Started work waits on this task through your lin
 function waitingText(waiting: WakeKeyedTask[] | undefined): string {
   if (!waiting?.length) return "";
   const named = waiting.map((task) => `${task.key} "${task.title}"`).join(", ");
-  return ` ${HELD_WORK_WORDS} ${named}. Every wait holds that work until this task closes, except that on batched pull requests work built on this task stops waiting once this task is approved to merge, and merges after it. If this report carries what such work needs, such as a finding or an answer, pass it on now with ${seatTool("steer_crewmate")}; then, when this task is a step whose report was all that work needed, close it with ${seatTool("settle_task")} done, why answered, which ends the wait, and when only this finding was needed of a task that goes on, remove the wait with ${seatTool("link_tasks")} remove. Any other wait ends when this task closes.`;
+  return ` ${HELD_WORK_WORDS} ${named}. Every wait holds that work until this task closes, except that on batched pull requests work built on this task stops waiting once this task is approved to merge, and merges after it. The app itself tells work built on this task's approved version when a newer version is approved, so pass no version move on to that work. If this report carries what such work needs, such as a finding or an answer, pass it on now with ${seatTool("steer_crewmate")}; then, when this task is a step whose report was all that work needed, close it with ${seatTool("settle_task")} done, why answered, which ends the wait, and when only this finding was needed of a task that goes on, remove the wait with ${seatTool("link_tasks")} remove. Any other wait ends when this task closes.`;
 }
 
 /**

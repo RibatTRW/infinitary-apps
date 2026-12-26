@@ -30,6 +30,7 @@ import type { RunningComputerVersion } from "./computerFacts";
 import type { CrewSupervisor } from "./crewSupervisor";
 import type { Flagship } from "./flagship";
 import type { LocalOrchestratorSeat } from "./localOrchestrator";
+import type { ReportHold } from "./routineWakes";
 
 export type FirstmateAgentOptions = {
   paths: AppPaths;
@@ -327,6 +328,11 @@ export type FirstmateAgentOptions = {
    * without a real-time wait.
    */
   coalesceMs?: number;
+  /**
+   * How long routine reports wait while the first mate is busy
+   * (`routineWakes.ts`); defaults to `REPORT_HOLD`. Null holds none.
+   */
+  reportHold?: ReportHold | null;
 };
 
 export type FirstmateTurnOutcome =

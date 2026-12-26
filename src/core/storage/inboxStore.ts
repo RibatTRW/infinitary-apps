@@ -153,7 +153,13 @@ export function wakeIdentity(body: WakeBody, origin: ServedOrigin | null): strin
  */
 function newsOf(facts: TypedWake["facts"]): object {
   if (facts.kind !== "report") return facts;
-  const { reportCall: _call, unheard: _unheard, endedHold: _hold, ...news } = facts;
+  const {
+    reportCall: _call,
+    unheard: _unheard,
+    endedHold: _hold,
+    stopped: _stopped,
+    ...news
+  } = facts;
   return news;
 }
 

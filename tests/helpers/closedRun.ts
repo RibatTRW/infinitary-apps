@@ -116,6 +116,7 @@ export const CLOSED_STAND_INS: { [K in keyof StandIns]-?: Closed } = {
   fseventsdFixturePrompt: { open: "a switch on that fixture" },
   earlyLaunchMs: { open: "a period; reaches nothing" },
   inboxGraceMs: { open: "a period; reaches nothing" },
+  reportHoldMs: { open: "a period; reaches nothing" },
   homeMoveOfferMs: { open: "a period; reaches nothing" },
   quotaFixtureDir: { open: "fixture files a journey names, read instead of the endpoints above" },
   placedClaudePolicy: {

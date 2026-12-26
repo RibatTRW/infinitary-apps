@@ -840,8 +840,8 @@ export class FirstmateAgent {
     // The one retry, and an answer a captain's message waits on, are served
     // alone (drainInbox), never carried on a captain turn.
     const served = this.pictures.serve(
-      this.options.inbox
-        .pending(FIRSTMATE_RECIPIENT, this.now(), { limit: 20 })
+      this.lane
+        .rowsForTurn()
         .filter(
           (row) =>
             row.facts?.kind !== "answer-missing" && this.delivery.waitingOn(row).length === 0,
@@ -1637,6 +1637,7 @@ export class FirstmateAgent {
         : { trigger, failed: false },
     );
     this.running = false;
+    this.lane.turnEnded();
     const tookIn = this.steers.redeliverUndeliveredSteers(session);
     if (recoverContext) this.seat.detach();
     this.quiet.clear();

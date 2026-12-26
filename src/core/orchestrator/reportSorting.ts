@@ -63,6 +63,11 @@ export function relayRecovery(declared: ReportDeclaration | undefined): string |
  */
 export const ANSWER_UP_ONCE = "answer-up";
 
+/** The report wake of a crewmate that stopped with nothing for the sort to act on. */
+function stoppedWake(wake: TypedWake): TypedWake {
+  return wake.facts.kind === "report" ? { ...wake, facts: { ...wake.facts, stopped: true } } : wake;
+}
+
 /** The idle ladder's rule ids: its wakes are the host's own, never a report's. */
 const IDLE_RULES: ReadonlySet<string> = new Set<IdleRule>([
   "idle-nudge",
@@ -362,6 +367,8 @@ export class ReportSorting {
         ...(witnesses.proofUnread ? { proofUnread: witnesses.proofUnread } : {}),
         ...(carefulUnreviewed ? { carefulUnreviewed } : {}),
         ...(witnesses.unstartedReview ? { unstartedReview: witnesses.unstartedReview } : {}),
+        ...(record?.shape?.internal_step === true ? { step: true } : {}),
+        ...(witnesses.captainGateOwed ? { cardOwed: true } : {}),
       },
     };
     return { wake, record, witnesses, stall, recoveryWays, waiting, review };
@@ -475,14 +482,14 @@ export class ReportSorting {
     )
       return;
     const parts = this.reportWake(task, report, turn, declared, false, returned);
-    const { wake } = parts;
     const facts = this.sortFacts(task, turn, declared, parts, returned);
     const { programPart } = facts;
     if (this.core.bypassesSupervision(task.id) && !programPart) {
-      this.core.hooks().notifyOp(wake, "crewmate-report", task.id);
+      this.core.hooks().notifyOp(parts.wake, "crewmate-report", task.id);
       return;
     }
     const sort = sortReport(facts);
+    const wake = sort.nothingElse ? stoppedWake(parts.wake) : parts.wake;
     this.recordSort(task.id, task.title, wake, sort.verdict, sort.reason, sort.rule, () => {
       if (sort.rule === "answer-up") this.core.options.inbox.recordOnce(task.id, ANSWER_UP_ONCE);
       if (sort.wake) this.core.hooks().notifyOp(wake, "crewmate-report", task.id);
