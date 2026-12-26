@@ -10,6 +10,7 @@ import {
   LIVE_VOICE_APPROVAL_VERSION,
 } from "@shared/liveVoice";
 import { cardHandle, resultOf, seedGrokVoicePicked } from "./liveVoiceHome";
+import { MARKER_ROWS, PLAN_CARD } from "./planCard";
 
 /** The changes a computer from before calls leaves out of its welcome, with the choice attachments that came before them. */
 export const BEFORE_CALLS = [
@@ -28,11 +29,11 @@ export async function startPhoneCall(userData: string) {
   seedGrokVoicePicked(userData);
   const voice = new VoiceStandIn();
   process.env.INFINITARY_LIVE_VOICE_GROK_URL = await voice.start();
-  // Each request gets controls of its own, so the voice's newest go-to is kept here for a later one to read its result.
-  const goTo = { press: "" };
+  // Each request gets controls of its own, so the voice's newest move is kept here for a later one to read its result.
+  const newest = { press: "" };
   return {
     command: (core: Core, command: string, body: () => Promise<string>) =>
-      phoneCallControls(core, voice, goTo)(command, body),
+      phoneCallControls(core, voice, newest)(command, body),
     stop: () => {
       delete process.env.INFINITARY_LIVE_VOICE_GROK_URL;
       return voice.stop();
@@ -47,7 +48,7 @@ const loud = (pcm: Buffer) => {
   return false;
 };
 
-function phoneCallControls(core: Core, voice: VoiceStandIn, goTo: { press: string }) {
+function phoneCallControls(core: Core, voice: VoiceStandIn, newest: { press: string }) {
   const pick = (picked: boolean) => {
     core.services.settings.setLiveVoice({
       ...DEFAULT_LIVE_VOICE,
@@ -66,7 +67,7 @@ function phoneCallControls(core: Core, voice: VoiceStandIn, goTo: { press: strin
       instructions: voice.instructions() ?? "",
       pieces: speech.length,
       loud: speech.filter(loud).length,
-      pressed: resultOf(voice, goTo.press) ?? "",
+      pressed: resultOf(voice, newest.press) ?? "",
     };
   };
   /** Answers one of this part's commands; undefined for any other. */
@@ -92,7 +93,26 @@ function phoneCallControls(core: Core, voice: VoiceStandIn, goTo: { press: strin
         const title = await body();
         const handle = cardHandle(voice, title);
         if (!handle) throw new Error(`The cards list names no card titled "${title}"`);
-        goTo.press = voice.press("cards.go-to", handle);
+        newest.press = voice.press("cards.go-to", handle);
+        return state();
+      }
+      // A long card whose storage format sits in a fold inside a fold (docs/live-voice/sections.md).
+      case "POST call-plan-card": {
+        const { id, title, body: plan, actions } = PLAN_CARD;
+        core.services.supervisor.addFirstmateCard({ id, title, body: plan, actions });
+        return { title };
+      }
+      // The voice shows the section with this name in the card in front, by its handle, and names words to light in it.
+      case "POST call-show-section": {
+        const name = await body();
+        const section = new RegExp(`(s\\d+) [a-z ]+ "${name}"`).exec(
+          voice.instructions() ?? "",
+        )?.[1];
+        if (!section) throw new Error(`The card note names no section "${name}"`);
+        newest.press = voice.press("cards.show-section", undefined, {
+          section,
+          words: MARKER_ROWS,
+        });
         return state();
       }
       case "POST call-hang-up":
