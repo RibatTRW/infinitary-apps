@@ -2148,6 +2148,8 @@
     <string name="communityAdd">Dodaj</string>
     <string name="communityAddNamed">Dodaj %1$s</string>
     <string name="communityAdded">Dodano</string>
+    <string name="communityAwayAdd">Komputer %1$s jest poza zasięgiem, więc teraz nie można niczego dodać.</string>
+    <string name="communityAwayRead">Komputer %1$s jest poza zasięgiem. To, co udostępniają inni, pojawi się, gdy wróci.</string>
     <string name="communityBy">od %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panele udostępniane przez innych</string>
     <string name="communityDoorPanelsLine">Znajdź panel, który ktoś przygotował, i dodaj go.</string>
@@ -2173,6 +2175,7 @@
     <string name="communityRepository">Repozytorium</string>
     <string name="communityRunbooks">Procedury</string>
     <string name="communityRunbooksPlace">Udostępnione procedury</string>
+    <string name="communityShared">Procedury i panele udostępniane przez innych</string>
     <string name="communityShowMore">Pokaż więcej</string>
     <string name="communityTryAgain">Spróbuj ponownie</string>
     <string name="communityUnreadable">Ta wersja Infinitary nie może odczytać najnowszej listy. Zaktualizuj Infinitary, aby ją zobaczyć.</string>

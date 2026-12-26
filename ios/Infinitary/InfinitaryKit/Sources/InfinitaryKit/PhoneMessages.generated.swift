@@ -1735,6 +1735,8 @@ public enum PhoneMessages {
     public static func `communityAdd`() -> String { PhoneWords.format("communityAdd", []) }
     public static func `communityAddNamed`(`name`: String) -> String { PhoneWords.format("communityAddNamed", [`name`]) }
     public static func `communityAdded`() -> String { PhoneWords.format("communityAdded", []) }
+    public static func `communityAwayAdd`(`computer`: String) -> String { PhoneWords.format("communityAwayAdd", [`computer`]) }
+    public static func `communityAwayRead`(`computer`: String) -> String { PhoneWords.format("communityAwayRead", [`computer`]) }
     public static func `communityBy`(`author`: String, `version`: String) -> String { PhoneWords.format("communityBy", [`author`, `version`]) }
     public static func `communityDoorPanels`() -> String { PhoneWords.format("communityDoorPanels", []) }
     public static func `communityDoorPanelsLine`() -> String { PhoneWords.format("communityDoorPanelsLine", []) }
@@ -1760,6 +1762,7 @@ public enum PhoneMessages {
     public static func `communityRepository`() -> String { PhoneWords.format("communityRepository", []) }
     public static func `communityRunbooks`() -> String { PhoneWords.format("communityRunbooks", []) }
     public static func `communityRunbooksPlace`() -> String { PhoneWords.format("communityRunbooksPlace", []) }
+    public static func `communityShared`() -> String { PhoneWords.format("communityShared", []) }
     public static func `communityShowMore`() -> String { PhoneWords.format("communityShowMore", []) }
     public static func `communityTryAgain`() -> String { PhoneWords.format("communityTryAgain", []) }
     public static func `communityUnreadable`() -> String { PhoneWords.format("communityUnreadable", []) }
@@ -12288,6 +12291,8 @@ extension PhoneWords {
         "communityAdd": [],
         "communityAddNamed": ["name"],
         "communityAdded": [],
+        "communityAwayAdd": ["computer"],
+        "communityAwayRead": ["computer"],
         "communityBy": ["author", "version"],
         "communityDoorPanels": [],
         "communityDoorPanelsLine": [],
@@ -12313,6 +12318,7 @@ extension PhoneWords {
         "communityRepository": [],
         "communityRunbooks": [],
         "communityRunbooksPlace": [],
+        "communityShared": [],
         "communityShowMore": [],
         "communityTryAgain": [],
         "communityUnreadable": [],

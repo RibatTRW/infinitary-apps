@@ -1647,6 +1647,8 @@
 "communityAdd" = "Přidat";
 "communityAddNamed" = "Přidat %1$@";
 "communityAdded" = "Přidáno";
+"communityAwayAdd" = "Počítač %1$@ je mimo dosah, takže teď nelze nic přidat.";
+"communityAwayRead" = "Počítač %1$@ je mimo dosah. Co lidé sdílejí, se zobrazí, až bude zpět.";
 "communityBy" = "od %1$@ · v%2$@";
 "communityDoorPanels" = "Panely, které lidé sdílejí";
 "communityDoorPanelsLine" = "Najděte panel, který někdo vytvořil, a přidejte si ho.";
@@ -1672,6 +1674,7 @@
 "communityRepository" = "Repozitář";
 "communityRunbooks" = "Postupy";
 "communityRunbooksPlace" = "Sdílené postupy";
+"communityShared" = "Postupy a panely, které lidé sdílejí";
 "communityShowMore" = "Zobrazit více";
 "communityTryAgain" = "Zkusit znovu";
 "communityUnreadable" = "Tato verze Infinitary neumí načíst nejnovější seznam. Aktualizujte Infinitary, abyste ho viděli.";

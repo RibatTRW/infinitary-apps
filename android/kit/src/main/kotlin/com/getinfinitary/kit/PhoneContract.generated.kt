@@ -61,6 +61,7 @@ object PhoneContract {
     const val crewGroupingNone = "crew-grouping-none"
     const val automationSeveralTimes = "automation-several-times"
     const val automationPreviewRule = "automation-preview-rule"
+    const val communityLists = "community-lists"
     const val projectFileRules = "project-file-rules"
     const val integrationUseOn = "integration-use-on"
     const val sentPictures = "sent-pictures"
@@ -182,6 +183,9 @@ enum class PhoneRequest(val raw: String) {
     `runbooks`("inf:settings:runbooks:get"),
     `runbookSet`("inf:settings:runbooks:set"),
     `runbookApply`("inf:settings:runbooks:apply"),
+    `listings`("inf:settings:listings:get"),
+    `listingAdd`("inf:settings:listings:add"),
+    `star`("inf:star:get"),
     `homeUpdate`("inf:home-update:status"),
     `homeUpdateInstall`("inf:home-update:install"),
     `homeUpdateLater`("inf:home-update:later"),
@@ -219,7 +223,7 @@ enum class PhoneRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `callOutput`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `listingAdd`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `callOutput`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
             else -> false
         }
 

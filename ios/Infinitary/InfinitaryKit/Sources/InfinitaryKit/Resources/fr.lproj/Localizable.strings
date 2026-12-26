@@ -1647,6 +1647,8 @@
 "communityAdd" = "Ajouter";
 "communityAddNamed" = "Ajouter %1$@";
 "communityAdded" = "Ajouté";
+"communityAwayAdd" = "%1$@ est hors de portée : rien ne peut être ajouté pour le moment.";
+"communityAwayRead" = "%1$@ est hors de portée. Ce que les autres partagent s’affichera dès son retour.";
 "communityBy" = "par %1$@ · v%2$@";
 "communityDoorPanels" = "Panneaux partagés par d’autres";
 "communityDoorPanelsLine" = "Trouvez un panneau créé par quelqu’un et ajoutez-le.";
@@ -1672,6 +1674,7 @@
 "communityRepository" = "Dépôt";
 "communityRunbooks" = "Procédures";
 "communityRunbooksPlace" = "Procédures partagées";
+"communityShared" = "Procédures et panneaux partagés par d’autres";
 "communityShowMore" = "Afficher plus";
 "communityTryAgain" = "Réessayer";
 "communityUnreadable" = "Cette version d’Infinitary ne peut pas lire la liste la plus récente. Mettez Infinitary à jour pour la voir.";

@@ -1647,6 +1647,8 @@
 "communityAdd" = "Thêm";
 "communityAddNamed" = "Thêm %1$@";
 "communityAdded" = "Đã thêm";
+"communityAwayAdd" = "%1$@ đang ngoài tầm với nên hiện chưa thể thêm gì.";
+"communityAwayRead" = "%1$@ đang ngoài tầm với. Những gì mọi người chia sẻ sẽ hiện khi máy trở lại.";
 "communityBy" = "của %1$@ · v%2$@";
 "communityDoorPanels" = "Bảng mọi người chia sẻ";
 "communityDoorPanelsLine" = "Tìm một bảng người khác đã tạo và thêm vào.";
@@ -1672,6 +1674,7 @@
 "communityRepository" = "Kho lưu trữ";
 "communityRunbooks" = "Quy trình";
 "communityRunbooksPlace" = "Quy trình được chia sẻ";
+"communityShared" = "Quy trình và bảng mọi người chia sẻ";
 "communityShowMore" = "Xem thêm";
 "communityTryAgain" = "Thử lại";
 "communityUnreadable" = "Phiên bản Infinitary này không đọc được danh sách mới nhất. Hãy cập nhật Infinitary để xem.";

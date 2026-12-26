@@ -1647,6 +1647,8 @@
 "communityAdd" = "Dodaj";
 "communityAddNamed" = "Dodaj %1$@";
 "communityAdded" = "Dodano";
+"communityAwayAdd" = "Komputer %1$@ jest poza zasięgiem, więc teraz nie można niczego dodać.";
+"communityAwayRead" = "Komputer %1$@ jest poza zasięgiem. To, co udostępniają inni, pojawi się, gdy wróci.";
 "communityBy" = "od %1$@ · v%2$@";
 "communityDoorPanels" = "Panele udostępniane przez innych";
 "communityDoorPanelsLine" = "Znajdź panel, który ktoś przygotował, i dodaj go.";
@@ -1672,6 +1674,7 @@
 "communityRepository" = "Repozytorium";
 "communityRunbooks" = "Procedury";
 "communityRunbooksPlace" = "Udostępnione procedury";
+"communityShared" = "Procedury i panele udostępniane przez innych";
 "communityShowMore" = "Pokaż więcej";
 "communityTryAgain" = "Spróbuj ponownie";
 "communityUnreadable" = "Ta wersja Infinitary nie może odczytać najnowszej listy. Zaktualizuj Infinitary, aby ją zobaczyć.";

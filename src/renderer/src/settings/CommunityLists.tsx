@@ -1,18 +1,15 @@
 import { fileSizeWords } from "@shared/attachments";
-import { currentLanguage } from "@shared/i18n/current";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { said, wordSaid, wordSentence } from "@shared/i18n/said";
 import {
   type ListedLook,
-  type ListedRefusal,
   type Listing,
   type ListingsView,
   listedFilesPage,
-  newestListed,
 } from "@shared/listings";
+import { newestListed } from "@shared/newestListed";
 import { isPanelChange, panelChangeLabel } from "@shared/panelChanges";
-import { agoShown } from "@shared/recordBar";
 import { listingReportPage } from "@shared/releaseTracking";
 import { readsSaid } from "@shared/vocabulary";
 import type React from "react";
@@ -24,6 +21,17 @@ import { Button } from "../design/core/Button";
 import { Input } from "../design/core/Input";
 import { focusWithRing } from "../design/focus";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
+import {
+  FIRST_ROWS,
+  MORE_ROWS,
+  noSharedItems,
+  refusalWords,
+  type SharedKind,
+  sharedItems,
+  sharedKindName,
+  staleListWords,
+  wordsAsked,
+} from "./communityWords";
 import { PolicyLockedValue } from "./policyLock";
 import { FileButtons } from "./RunbookFiles";
 import {
@@ -42,12 +50,6 @@ import "./communityLists.css";
  * searched here, with each item's details and its Add. Add raises the consent
  * card asking the first mate raises, so nothing here adds anything itself.
  */
-
-type Kind = Listing["kind"];
-
-/** Rows a list draws first, and how many Show more adds. */
-const FIRST_ROWS = 6;
-const MORE_ROWS = 20;
 
 /** The last answer this window read, drawn while the tab opened again asks for a newer one. */
 let lastView: ListingsView | null = null;
@@ -91,16 +93,13 @@ export function CommunityLists() {
     };
   }, [older, read]);
 
-  const asked = words.toLowerCase().split(/\s+/).filter(Boolean);
-  const rows = (kind: Kind) =>
-    (view?.listings ?? [])
-      .filter((one) => one.kind === kind && !one.withdrawn && matches(one, asked))
-      .sort((a, b) => a.name.localeCompare(b.name, currentLanguage()));
-  const runbooks = rows("runbook");
-  const panels = rows("panel");
+  const asked = wordsAsked(words);
+  const listings = view?.listings ?? [];
+  const runbooks = sharedItems(listings, "runbook", asked);
+  const panels = sharedItems(listings, "panel", asked);
   const nothing = asked.length > 0 && runbooks.length + panels.length === 0;
   const never = !view || view.readAt === null;
-  const list = (kind: Kind, found: Listing[]) => (
+  const list = (kind: SharedKind, found: Listing[]) => (
     <SharedList
       kind={kind}
       rows={found}
@@ -108,15 +107,7 @@ export function CommunityLists() {
       open={open}
       onOpen={setOpen}
       onChanged={() => void read(false)}
-      empty={
-        never
-          ? asking
-            ? m.communityReading()
-            : m.communityNotRead()
-          : kind === "runbook"
-            ? m.communityNoRunbooks()
-            : m.communityNoPanels()
-      }
+      empty={noSharedItems(kind, never, asking)}
     />
   );
   return (
@@ -185,12 +176,6 @@ const LINE: React.CSSProperties = {
   fontSize: "var(--text-sm)",
 };
 
-/** Every word typed is somewhere in the item's name, line, maker or id. */
-function matches({ id, name, description, author }: Listing, words: readonly string[]): boolean {
-  const own = `${id} ${name} ${description} ${author}`.toLowerCase();
-  return words.every((word) => own.includes(word));
-}
-
 /** Why the list may not be the newest, with the way to ask again; nothing while it is. */
 function Notice({
   view,
@@ -213,21 +198,15 @@ function Notice({
       </p>
     );
   const state = failed ? "out-of-reach" : view?.state;
-  if (state !== "out-of-reach" && state !== "unreadable") return null;
-  const readAt = view?.readAt ?? null;
+  const words = staleListWords(state, view?.readAt ?? null, Date.now());
+  if (words === null) return null;
   return (
     <div
       role="status"
       data-community-notice={state}
       style={{ ...LINE, display: "flex", flexWrap: "wrap", alignItems: "center", gap: ROW_GAP }}
     >
-      <span style={{ flex: "1 1 240px" }}>
-        {state === "unreadable"
-          ? m.communityUnreadable()
-          : readAt === null
-            ? m.communityOutOfReachNever()
-            : m.communityOutOfReach({ ago: agoShown(readAt, Date.now()) })}
-      </span>
+      <span style={{ flex: "1 1 240px" }}>{words}</span>
       <Button size="sm" variant="secondary" pending={asking} disabled={asking} onClick={onRetry}>
         {m.communityTryAgain()}
       </Button>
@@ -244,7 +223,7 @@ function SharedList({
   onChanged,
   empty,
 }: {
-  kind: Kind;
+  kind: SharedKind;
   rows: Listing[];
   view: ListingsView | null;
   open: string | null;
@@ -264,7 +243,7 @@ function SharedList({
     next.current = null;
     if (row) focusWithRing(row);
   });
-  const name = kind === "runbook" ? m.communityRunbooks() : m.communityPanels();
+  const name = sharedKindName(kind);
   return (
     <section ref={box} aria-label={name}>
       <SectionLabel>{name}</SectionLabel>
@@ -444,29 +423,6 @@ async function bringForward(cardId: string): Promise<void> {
   if (shell().focusCard(cardId)) return;
   await readCardsAgain(shell);
   shell().focusCard(cardId);
-}
-
-/** Why an item is not shown or added, in the window's words. */
-function refusalWords(why: ListedRefusal): string {
-  switch (why) {
-    case "out-of-reach":
-      return m.communityOutOfReachNever();
-    case "unreadable":
-      return m.communityUnreadable();
-    case "unlisted":
-    case "withdrawn":
-      return m.communityWhyGone();
-    case "moved":
-      return m.communityWhyMoved();
-    case "blocked":
-      return m.settingsPolicyBlocked();
-    case "unfetched":
-      return m.communityWhyUnfetched();
-    case "taken":
-      return m.communityWhyTaken();
-    case "unusable":
-      return m.communityWhyUnusable();
-  }
 }
 
 function Details({

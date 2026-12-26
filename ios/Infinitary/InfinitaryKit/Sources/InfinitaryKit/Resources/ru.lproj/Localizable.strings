@@ -1647,6 +1647,8 @@
 "communityAdd" = "Добавить";
 "communityAddNamed" = "Добавить %1$@";
 "communityAdded" = "Добавлено";
+"communityAwayAdd" = "Компьютер %1$@ вне досягаемости, поэтому сейчас ничего нельзя добавить.";
+"communityAwayRead" = "Компьютер %1$@ вне досягаемости. То, чем делятся люди, появится, когда он снова будет на связи.";
 "communityBy" = "автор %1$@ · v%2$@";
 "communityDoorPanels" = "Панели, которыми делятся люди";
 "communityDoorPanelsLine" = "Найдите панель, которую кто-то сделал, и добавьте её.";
@@ -1672,6 +1674,7 @@
 "communityRepository" = "Репозиторий";
 "communityRunbooks" = "Руководства";
 "communityRunbooksPlace" = "Общие руководства";
+"communityShared" = "Руководства и панели, которыми делятся люди";
 "communityShowMore" = "Показать больше";
 "communityTryAgain" = "Повторить";
 "communityUnreadable" = "Эта версия Infinitary не может прочитать новейший список. Обновите Infinitary, чтобы увидеть его.";

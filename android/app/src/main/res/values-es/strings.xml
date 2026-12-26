@@ -2065,6 +2065,8 @@
     <string name="communityAdd">Agregar</string>
     <string name="communityAddNamed">Agregar %1$s</string>
     <string name="communityAdded">Agregado</string>
+    <string name="communityAwayAdd">%1$s está fuera de alcance, así que ahora no se puede agregar nada.</string>
+    <string name="communityAwayRead">%1$s está fuera de alcance. Lo que comparte la gente aparecerá cuando vuelva.</string>
     <string name="communityBy">por %1$s · v%2$s</string>
     <string name="communityDoorPanels">Paneles que comparte la gente</string>
     <string name="communityDoorPanelsLine">Encuentra un panel que alguien hizo y agrégalo.</string>
@@ -2090,6 +2092,7 @@
     <string name="communityRepository">Repositorio</string>
     <string name="communityRunbooks">Manuales</string>
     <string name="communityRunbooksPlace">Manuales compartidos</string>
+    <string name="communityShared">Manuales y paneles que comparte la gente</string>
     <string name="communityShowMore">Mostrar más</string>
     <string name="communityTryAgain">Volver a intentar</string>
     <string name="communityUnreadable">Esta versión de Infinitary no puede leer la lista más reciente. Actualiza Infinitary para verla.</string>

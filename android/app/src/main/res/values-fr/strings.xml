@@ -2065,6 +2065,8 @@
     <string name="communityAdd">Ajouter</string>
     <string name="communityAddNamed">Ajouter %1$s</string>
     <string name="communityAdded">Ajouté</string>
+    <string name="communityAwayAdd">%1$s est hors de portée : rien ne peut être ajouté pour le moment.</string>
+    <string name="communityAwayRead">%1$s est hors de portée. Ce que les autres partagent s’affichera dès son retour.</string>
     <string name="communityBy">par %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panneaux partagés par d’autres</string>
     <string name="communityDoorPanelsLine">Trouvez un panneau créé par quelqu’un et ajoutez-le.</string>
@@ -2090,6 +2092,7 @@
     <string name="communityRepository">Dépôt</string>
     <string name="communityRunbooks">Procédures</string>
     <string name="communityRunbooksPlace">Procédures partagées</string>
+    <string name="communityShared">Procédures et panneaux partagés par d’autres</string>
     <string name="communityShowMore">Afficher plus</string>
     <string name="communityTryAgain">Réessayer</string>
     <string name="communityUnreadable">Cette version d’Infinitary ne peut pas lire la liste la plus récente. Mettez Infinitary à jour pour la voir.</string>

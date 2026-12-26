@@ -1647,6 +1647,8 @@
 "communityAdd" = "추가";
 "communityAddNamed" = "%1$@ 추가";
 "communityAdded" = "추가됨";
+"communityAwayAdd" = "%1$@에 연결할 수 없어서 지금은 아무것도 추가할 수 없어요.";
+"communityAwayRead" = "%1$@에 연결할 수 없어요. 다시 연결되면 사람들이 공유한 항목이 표시돼요.";
 "communityBy" = "%1$@ 제작 · v%2$@";
 "communityDoorPanels" = "사람들이 공유한 패널";
 "communityDoorPanelsLine" = "누군가 만든 패널을 찾아 추가하세요.";
@@ -1672,6 +1674,7 @@
 "communityRepository" = "저장소";
 "communityRunbooks" = "런북";
 "communityRunbooksPlace" = "공유 런북";
+"communityShared" = "사람들이 공유한 런북과 패널";
 "communityShowMore" = "더 보기";
 "communityTryAgain" = "다시 시도";
 "communityUnreadable" = "이 버전의 Infinitary는 최신 목록을 읽을 수 없어요. 보려면 Infinitary를 업데이트하세요.";

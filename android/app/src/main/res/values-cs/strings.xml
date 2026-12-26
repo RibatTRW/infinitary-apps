@@ -2148,6 +2148,8 @@
     <string name="communityAdd">Přidat</string>
     <string name="communityAddNamed">Přidat %1$s</string>
     <string name="communityAdded">Přidáno</string>
+    <string name="communityAwayAdd">Počítač %1$s je mimo dosah, takže teď nelze nic přidat.</string>
+    <string name="communityAwayRead">Počítač %1$s je mimo dosah. Co lidé sdílejí, se zobrazí, až bude zpět.</string>
     <string name="communityBy">od %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panely, které lidé sdílejí</string>
     <string name="communityDoorPanelsLine">Najděte panel, který někdo vytvořil, a přidejte si ho.</string>
@@ -2173,6 +2175,7 @@
     <string name="communityRepository">Repozitář</string>
     <string name="communityRunbooks">Postupy</string>
     <string name="communityRunbooksPlace">Sdílené postupy</string>
+    <string name="communityShared">Postupy a panely, které lidé sdílejí</string>
     <string name="communityShowMore">Zobrazit více</string>
     <string name="communityTryAgain">Zkusit znovu</string>
     <string name="communityUnreadable">Tato verze Infinitary neumí načíst nejnovější seznam. Aktualizujte Infinitary, abyste ho viděli.</string>

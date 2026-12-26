@@ -1899,6 +1899,8 @@
     <string name="communityAdd">추가</string>
     <string name="communityAddNamed">%1$s 추가</string>
     <string name="communityAdded">추가됨</string>
+    <string name="communityAwayAdd">%1$s에 연결할 수 없어서 지금은 아무것도 추가할 수 없어요.</string>
+    <string name="communityAwayRead">%1$s에 연결할 수 없어요. 다시 연결되면 사람들이 공유한 항목이 표시돼요.</string>
     <string name="communityBy">%1$s 제작 · v%2$s</string>
     <string name="communityDoorPanels">사람들이 공유한 패널</string>
     <string name="communityDoorPanelsLine">누군가 만든 패널을 찾아 추가하세요.</string>
@@ -1924,6 +1926,7 @@
     <string name="communityRepository">저장소</string>
     <string name="communityRunbooks">런북</string>
     <string name="communityRunbooksPlace">공유 런북</string>
+    <string name="communityShared">사람들이 공유한 런북과 패널</string>
     <string name="communityShowMore">더 보기</string>
     <string name="communityTryAgain">다시 시도</string>
     <string name="communityUnreadable">이 버전의 Infinitary는 최신 목록을 읽을 수 없어요. 보려면 Infinitary를 업데이트하세요.</string>

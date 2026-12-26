@@ -1647,6 +1647,8 @@
 "communityAdd" = "Hinzufügen";
 "communityAddNamed" = "%1$@ hinzufügen";
 "communityAdded" = "Hinzugefügt";
+"communityAwayAdd" = "%1$@ ist außer Reichweite, daher kann gerade nichts hinzugefügt werden.";
+"communityAwayRead" = "%1$@ ist außer Reichweite. Was andere teilen, erscheint, sobald er wieder erreichbar ist.";
 "communityBy" = "von %1$@ · v%2$@";
 "communityDoorPanels" = "Panels, die andere teilen";
 "communityDoorPanelsLine" = "Finde ein Panel, das jemand erstellt hat, und füge es hinzu.";
@@ -1672,6 +1674,7 @@
 "communityRepository" = "Repository";
 "communityRunbooks" = "Leitfäden";
 "communityRunbooksPlace" = "Geteilte Leitfäden";
+"communityShared" = "Leitfäden und Panels, die andere teilen";
 "communityShowMore" = "Mehr anzeigen";
 "communityTryAgain" = "Erneut versuchen";
 "communityUnreadable" = "Diese Version von Infinitary kann die neueste Liste nicht lesen. Aktualisiere Infinitary, um sie zu sehen.";

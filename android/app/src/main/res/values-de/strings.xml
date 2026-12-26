@@ -1982,6 +1982,8 @@
     <string name="communityAdd">Hinzufügen</string>
     <string name="communityAddNamed">%1$s hinzufügen</string>
     <string name="communityAdded">Hinzugefügt</string>
+    <string name="communityAwayAdd">%1$s ist außer Reichweite, daher kann gerade nichts hinzugefügt werden.</string>
+    <string name="communityAwayRead">%1$s ist außer Reichweite. Was andere teilen, erscheint, sobald er wieder erreichbar ist.</string>
     <string name="communityBy">von %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panels, die andere teilen</string>
     <string name="communityDoorPanelsLine">Finde ein Panel, das jemand erstellt hat, und füge es hinzu.</string>
@@ -2007,6 +2009,7 @@
     <string name="communityRepository">Repository</string>
     <string name="communityRunbooks">Leitfäden</string>
     <string name="communityRunbooksPlace">Geteilte Leitfäden</string>
+    <string name="communityShared">Leitfäden und Panels, die andere teilen</string>
     <string name="communityShowMore">Mehr anzeigen</string>
     <string name="communityTryAgain">Erneut versuchen</string>
     <string name="communityUnreadable">Diese Version von Infinitary kann die neueste Liste nicht lesen. Aktualisiere Infinitary, um sie zu sehen.</string>

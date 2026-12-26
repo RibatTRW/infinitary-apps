@@ -126,11 +126,6 @@ export function readListingIndex(value: unknown): Listing[] | null {
   return read.filter(({ id }) => claims.get(id) === 1);
 }
 
-/** The version an add takes: the registry only ever adds one after the last (scripts/registry/rules.mjs). */
-export function newestListed(listing: Listing): Listing["versions"][number] {
-  return listing.versions[listing.versions.length - 1] as Listing["versions"][number];
-}
-
 /**
  * How the last ask of the public index went: `ready`; `out-of-reach`, no answer; `unreadable`, an
  * answer this version of the app cannot read. Either of the last two keeps the listings read before.

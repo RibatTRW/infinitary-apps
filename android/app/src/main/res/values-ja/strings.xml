@@ -1899,6 +1899,8 @@
     <string name="communityAdd">追加</string>
     <string name="communityAddNamed">%1$s を追加</string>
     <string name="communityAdded">追加済み</string>
+    <string name="communityAwayAdd">%1$s と連絡がつかないため、今は何も追加できません。</string>
+    <string name="communityAwayRead">%1$s と連絡がつきません。連絡がついたら、みんなが共有しているものが表示されます。</string>
     <string name="communityBy">作者 %1$s · v%2$s</string>
     <string name="communityDoorPanels">みんなが共有しているパネル</string>
     <string name="communityDoorPanelsLine">誰かが作ったパネルを探して追加できます。</string>
@@ -1924,6 +1926,7 @@
     <string name="communityRepository">リポジトリ</string>
     <string name="communityRunbooks">ランブック</string>
     <string name="communityRunbooksPlace">共有ランブック</string>
+    <string name="communityShared">みんなが共有しているランブックとパネル</string>
     <string name="communityShowMore">さらに表示</string>
     <string name="communityTryAgain">再試行</string>
     <string name="communityUnreadable">このバージョンの Infinitary では最新の一覧を読み取れません。表示するには Infinitary をアップデートしてください。</string>

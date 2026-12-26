@@ -1647,6 +1647,8 @@
 "communityAdd" = "Add";
 "communityAddNamed" = "Add %1$@";
 "communityAdded" = "Added";
+"communityAwayAdd" = "%1$@ is out of reach, so nothing can be added now.";
+"communityAwayRead" = "%1$@ is out of reach. What people share shows once it is back.";
 "communityBy" = "by %1$@ · v%2$@";
 "communityDoorPanels" = "Panels people share";
 "communityDoorPanelsLine" = "Find a panel someone made and add it.";
@@ -1672,6 +1674,7 @@
 "communityRepository" = "Repository";
 "communityRunbooks" = "Runbooks";
 "communityRunbooksPlace" = "Shared runbooks";
+"communityShared" = "Runbooks and panels people share";
 "communityShowMore" = "Show more";
 "communityTryAgain" = "Try again";
 "communityUnreadable" = "This version of Infinitary cannot read the newest list. Update Infinitary to see it.";

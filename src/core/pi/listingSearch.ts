@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { type Listing, type ListingsView, newestListed } from "@shared/listings";
+import type { Listing, ListingsView } from "@shared/listings";
+import { newestListed } from "@shared/newestListed";
 import { fencedAnswer } from "@shared/outsideData";
 import { z } from "zod";
 

@@ -2314,6 +2314,8 @@
     <string name="communityAdd">إضافة</string>
     <string name="communityAddNamed">إضافة %1$s</string>
     <string name="communityAdded">مضاف</string>
+    <string name="communityAwayAdd">%1$s خارج المتناول، لذا لا يمكن إضافة أي شيء الآن.</string>
+    <string name="communityAwayRead">%1$s خارج المتناول. سيظهر ما يشاركه الآخرون عند عودته.</string>
     <string name="communityBy">من %1$s · v%2$s</string>
     <string name="communityDoorPanels">لوحات يشاركها الآخرون</string>
     <string name="communityDoorPanelsLine">ابحث عن لوحة صنعها شخص آخر وأضفها.</string>
@@ -2339,6 +2341,7 @@
     <string name="communityRepository">المستودع</string>
     <string name="communityRunbooks">أدلة التشغيل</string>
     <string name="communityRunbooksPlace">أدلة التشغيل المشتركة</string>
+    <string name="communityShared">أدلة تشغيل ولوحات يشاركها الآخرون</string>
     <string name="communityShowMore">عرض المزيد</string>
     <string name="communityTryAgain">المحاولة مجددًا</string>
     <string name="communityUnreadable">لا تستطيع هذه النسخة من Infinitary قراءة أحدث قائمة. حدّث Infinitary لرؤيتها.</string>

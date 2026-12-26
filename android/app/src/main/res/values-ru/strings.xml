@@ -2148,6 +2148,8 @@
     <string name="communityAdd">Добавить</string>
     <string name="communityAddNamed">Добавить %1$s</string>
     <string name="communityAdded">Добавлено</string>
+    <string name="communityAwayAdd">Компьютер %1$s вне досягаемости, поэтому сейчас ничего нельзя добавить.</string>
+    <string name="communityAwayRead">Компьютер %1$s вне досягаемости. То, чем делятся люди, появится, когда он снова будет на связи.</string>
     <string name="communityBy">автор %1$s · v%2$s</string>
     <string name="communityDoorPanels">Панели, которыми делятся люди</string>
     <string name="communityDoorPanelsLine">Найдите панель, которую кто-то сделал, и добавьте её.</string>
@@ -2173,6 +2175,7 @@
     <string name="communityRepository">Репозиторий</string>
     <string name="communityRunbooks">Руководства</string>
     <string name="communityRunbooksPlace">Общие руководства</string>
+    <string name="communityShared">Руководства и панели, которыми делятся люди</string>
     <string name="communityShowMore">Показать больше</string>
     <string name="communityTryAgain">Повторить</string>
     <string name="communityUnreadable">Эта версия Infinitary не может прочитать новейший список. Обновите Infinitary, чтобы увидеть его.</string>

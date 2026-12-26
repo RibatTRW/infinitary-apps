@@ -1899,6 +1899,8 @@
     <string name="communityAdd">Thêm</string>
     <string name="communityAddNamed">Thêm %1$s</string>
     <string name="communityAdded">Đã thêm</string>
+    <string name="communityAwayAdd">%1$s đang ngoài tầm với nên hiện chưa thể thêm gì.</string>
+    <string name="communityAwayRead">%1$s đang ngoài tầm với. Những gì mọi người chia sẻ sẽ hiện khi máy trở lại.</string>
     <string name="communityBy">của %1$s · v%2$s</string>
     <string name="communityDoorPanels">Bảng mọi người chia sẻ</string>
     <string name="communityDoorPanelsLine">Tìm một bảng người khác đã tạo và thêm vào.</string>
@@ -1924,6 +1926,7 @@
     <string name="communityRepository">Kho lưu trữ</string>
     <string name="communityRunbooks">Quy trình</string>
     <string name="communityRunbooksPlace">Quy trình được chia sẻ</string>
+    <string name="communityShared">Quy trình và bảng mọi người chia sẻ</string>
     <string name="communityShowMore">Xem thêm</string>
     <string name="communityTryAgain">Thử lại</string>
     <string name="communityUnreadable">Phiên bản Infinitary này không đọc được danh sách mới nhất. Hãy cập nhật Infinitary để xem.</string>
