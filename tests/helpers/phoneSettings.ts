@@ -304,8 +304,23 @@ function seedWork(userData: string, now: number): void {
 
 const allowanceDir = (root: string) => join(root, "allowance");
 
-/** Before the computer starts: its accounts, their readings, its projects and its recorded usage. */
-export function seedPhoneSettings(root: string, userData: string): void {
+/**
+ * Before the computer starts: everything its Settings pages read. `close`,
+ * once the computer has stopped, takes back what this process was given.
+ */
+export async function startPhoneSettings(root: string, userData: string) {
+  seedPhoneSettings(root, userData);
+  const sharedList = await startPhoneSharedList(root);
+  return {
+    close: async () => {
+      delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+      await sharedList.close();
+    },
+  };
+}
+
+/** Its accounts, their readings, its projects and its recorded usage. */
+function seedPhoneSettings(root: string, userData: string): void {
   const now = Date.now();
   mkdirSync(userData, { recursive: true });
   seedAccounts(userData, now);
@@ -323,15 +338,15 @@ export const PHONE_SHARED = {
   lost: "lost-clock",
 } as const;
 
-/** The variables `startPhoneSharedList` sets for the computer it is started before. */
+/** The variables `startPhoneSharedList` sets. */
 const SHARED_LIST_ENV = ["INFINITARY_LISTINGS_URL", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM"];
 
 /**
- * Before the computer starts: the public list and its author's GitHub
+ * The public list and its author's GitHub
  * repository, both on this computer (tests/e2e/listedItems.ts), so Add on the
  * phone's Community page fetches the listed files and nothing reaches GitHub.
  */
-export async function startPhoneSharedList(root: string) {
+async function startPhoneSharedList(root: string) {
   const repo = authorRepository();
   const at = (commit: string) => [{ version: "1.0.0", commit, listedOn: "2026-12-24" }];
   const index = await standInIndex([
