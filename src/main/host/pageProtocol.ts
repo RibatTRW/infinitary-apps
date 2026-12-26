@@ -908,8 +908,6 @@ export async function streamCapture(
       await pageDrawn(send);
       return answer(await streamPicture(send, state, signal));
     }
-    // A whole page waits for no drawing: it is scrolled before it takes the
-    // picture's size, and only a frame at that size is taken.
     return answer(await wholePage(send, state, signal));
   } finally {
     if (state.watcher) screencast(send, state);
@@ -938,6 +936,11 @@ async function wholePage(
     }
     state.size = whole;
     await layOut(send, state);
+    // Chrome can send a frame at the new size before it draws the page into
+    // it: the old screen's drawing at the top and white below. The page is
+    // scrolled before it takes the picture's size, so once it has drawn at
+    // that size the stream's first frame there is the whole page.
+    await pageDrawn(send);
     return await streamPicture(send, state, signal);
   } finally {
     // A resize the core asked for meanwhile is the page's size now.

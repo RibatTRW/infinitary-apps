@@ -1436,7 +1436,13 @@ It uses its installed browser identity and does not suppress its automation indi
 - The page is sized, never the installed browser's window, whose own bars take room of their own.
   On Linux, Chrome never answers its own screenshot of a minimized window, and on Windows it leaves a fresh page's first screenshot unanswered and then every other one (#540), so on both a picture comes from the page's picture stream instead and the window stays minimized (`streamCapture` in `src/main/host/pageProtocol.ts`); a Mac's Chrome answers its own screenshot.
   A picture of the visible page is one PNG frame of the stream, drawn after the page's last change, and a picture of an element is cut from one (`src/main/host/pngCrop.ts`).
-  A whole-page picture scrolls the page to its top, lays it out at the picture's size through the protocol for one frame, then puts the page back at its own size and scroll position; a page scrolled down sees a scroll to its top and back.
+  A whole-page picture scrolls the page to its top,
+  lays it out at the picture's size through the protocol,
+  waits for the page to draw at that size,
+  takes one frame,
+  then puts the page back at its own size and scroll position;
+  a page scrolled down sees a scroll to its top and back.
+  Without the wait, Chrome sometimes sends a first frame at the new size that holds only the old screen's drawing, white below it.
   Every frame belongs to the picture until its stream has stopped, and a watched page's stream starts again once the page is back at its own size, so the view never gets a picture's frame.
   A screenshot that the browser does not answer fails within a bound instead of holding the command queue.
   When an installed browser stops, its temporary download folder goes too.
@@ -1579,7 +1585,13 @@ It also holds a ref from before a move refused for every action and a full read,
 `chromeEngine.integration.test.ts` also holds a page's move to another app in each of the eleven ways a page makes one - a link, a script's move, a form, a refresh tag, a timed move, a frame a script adds, the server's redirect of the page and of a frame, a frame written in the page, a new window and a link to a new tab - refused, told to the core, and leaving the page where it was and taking input; the blank page and back running once until new input and never in a loop, never when no app claims the address but on Linux, where Chrome asks anyway, and never from a form's answer, which is sent once.
 `chromePictures.windows.integration.test.ts` (`src/main/host/chrome/`, in the Windows check's tests job, `docs/windows.md`) takes six pictures in a row of a fresh page, the third of the whole page, in the machine's own Edge and in Chrome where it is installed, and each comes back at the page's size, the first showing the page's own colour.
 It first reads both browsers' program files once, since a hosted Windows machine reads them slowly the first time and a browser's first start there could pass the engine's 20 s bound.
-`pageProtocol.picture.test.ts` holds the picture stream's pictures against a stand-in engine: the first PNG frame at the page's size is the picture, a watcher gets only JPEG frames at the page's own size, a whole page scrolls to its top before it takes its picture's size, and a size the core asked for meanwhile is kept; `pngCrop.test.ts` holds the cut against a real Chrome frame and a picture whose rows use every PNG filter.
+`pageProtocol.picture.test.ts` holds the picture stream's pictures against a stand-in engine:
+the first PNG frame at the page's size is the picture,
+a watcher gets only JPEG frames at the page's own size,
+a whole page scrolls to its top before it takes its picture's size and is a frame drawn at that size,
+never one still holding the old screen,
+and a size the core asked for meanwhile is kept;
+`pngCrop.test.ts` holds the cut against a real Chrome frame and a picture whose rows use every PNG filter.
 `chromeEngine.integration.test.ts` also holds the requests of a frame inside a frame from another site, and of its worker, refused by the core, and websockets reaching only the port on this computer the browser opened, from a page there and from one off it.
 `chromeEngine.profiles.integration.test.ts` also holds the three reasons the built-in engine opens instead, with stand-ins for a Chrome too old and one that does not start, and Chrome stopped after an open that failed.
 `pageFrameIds.test.ts` holds the frames a Chrome page owns for its downloads: every tree of up to three frames under the page, each in the page's process or its own, in every order Chrome tells of them, and each frame's removal.
