@@ -3014,6 +3014,8 @@ public enum PhoneMessages {
     public static func `keptChecks`() -> String { PhoneWords.format("keptChecks", []) }
     public static func `keptChecksFailed`() -> String { PhoneWords.format("keptChecksFailed", []) }
     public static func `keptConflict`() -> String { PhoneWords.format("keptConflict", []) }
+    public static func `keptDecisionQuestion`(`title`: String) -> String { PhoneWords.format("keptDecisionQuestion", [`title`]) }
+    public static func `keptDecisionWait`() -> String { PhoneWords.format("keptDecisionWait", []) }
     public static func `keptDraft`() -> String { PhoneWords.format("keptDraft", []) }
     public static func `keptEndedApprovalApp`() -> String { PhoneWords.format("keptEndedApprovalApp", []) }
     public static func `keptEndedApprovalYours`() -> String { PhoneWords.format("keptEndedApprovalYours", []) }
@@ -13425,6 +13427,8 @@ extension PhoneWords {
         "keptChecks": [],
         "keptChecksFailed": [],
         "keptConflict": [],
+        "keptDecisionQuestion": ["title"],
+        "keptDecisionWait": [],
         "keptDraft": [],
         "keptEndedApprovalApp": [],
         "keptEndedApprovalYours": [],

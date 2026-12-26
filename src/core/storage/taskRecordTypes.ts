@@ -276,7 +276,9 @@ export type MergeWait =
   /** The host removed this version from its own merge queue without merging it. */
   | "host-removed"
   /** The review's questions about the task wait on the captain's answers. */
-  | "questions";
+  | "questions"
+  /** The captain's answer holds it at the last look: an open question about the task, or a recorded wait or gate on him. */
+  | "decisions";
 
 /**
  * The captain's merge approval (FI3-304), version 1: minted by his click on

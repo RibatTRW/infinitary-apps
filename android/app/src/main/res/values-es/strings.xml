@@ -3444,6 +3444,8 @@
     <string name="keptChecks">Tu fusión espera: no se superaron todas las comprobaciones. Tu aprobación se mantiene. Si una corrección cambia el trabajo, su tripulante te vuelve a preguntar, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, la fusión se hace cuando se superen sus comprobaciones.</string>
     <string name="keptChecksFailed">Tu fusión espera una corrección: sus comprobaciones fallaron. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, tu fusión se hace cuando se superen.</string>
     <string name="keptConflict">Todavía no se puede fusionar: choca con trabajo más reciente del proyecto. Tu fusión queda pendiente y se hace cuando su tripulante lo haya puesto al día y se superen sus comprobaciones.</string>
+    <string name="keptDecisionQuestion">Todavía no se puede fusionar: la pregunta «%1$s» espera tu respuesta. Tu fusión queda pendiente y se hace cuando respondas.</string>
+    <string name="keptDecisionWait">Todavía no se puede fusionar: su tripulante espera tu respuesta. Tu fusión queda pendiente y se hace cuando respondas.</string>
     <string name="keptDraft">Todavía no se puede fusionar: su solicitud de incorporación de cambios es un borrador. Tu fusión queda pendiente y se hace cuando esté lista para revisión.</string>
     <string name="keptEndedApprovalApp">La aprobación de fusión pendiente de la app</string>
     <string name="keptEndedApprovalYours">Tu aprobación de fusión pendiente</string>

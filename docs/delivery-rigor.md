@@ -1023,10 +1023,20 @@ A failed batch still needs a repair.
   The check watch's quiet read that finds the pull request clean at the version waiting on the branch rules runs the approval then ([the forge seam](forge.md), "The check watch").
   At the last look, an at-time gate whose end matches the task's reported check-back is only a reminder and does not hold an app-approved merge; a scheduled continuation, allowance gate, captain gate, open question or recorded captain wait still holds it.
   The refusal names the actual hold.
+  An open question about the task,
+  a recorded wait on the captain or a gate parking it on the captain holds it on `decisions`,
+  never as a refusal from GitHub:
+  the Activity line names the open question by its title,
+  or says its crewmate waits for the captain's answer,
+  and the first mate's wake says the approved change needs no fix.
+  The crewmate's idle boundary runs the merge again once it ends its turn, and the tick reads it again from ten minutes, backing off.
   A task's own close rules - a task it waits on, or its own open parts - hold it on `open-work` at either look, never as a refusal from GitHub (issue #2082): the timeline line names the open tasks by key, and the first mate's wake carries the refusal with them.
   The settle reads the task's checks at that version at the same time and records the reading, so the line and the wake name a failed or unfinished check too, rather than only once the work closes; a reading that fails leaves the one recorded before.
   Nothing announces a wait removed or a part closed, so the tick reads the close rules again from ten minutes, backing off; the crewmate's idle boundary runs the merge as soon as it ends its turn.
-  Another last-look refusal while the same approval and generation still stand records the existing refused wait, with one timeline line and first mate wake per head and a backed-off retry.
+  Another last-look refusal,
+  such as a scheduled continuation,
+  while the same approval and generation still stand records the existing refused wait,
+  with one timeline line and first mate wake per head and a backed-off retry.
   An ended or replaced approval leaves no new wait.
 - **Batches of your own (INF-3759).**
   On a batched project, the attempt that passed every gate above and the last look below puts the approved version in line for the person's next batch instead of merging, and waits on `queue`.

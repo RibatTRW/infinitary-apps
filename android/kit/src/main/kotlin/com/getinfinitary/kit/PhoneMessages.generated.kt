@@ -3014,6 +3014,8 @@ object PhoneMessages {
     fun `keptChecks`(): String = PhoneWords.format("keptChecks", listOf())
     fun `keptChecksFailed`(): String = PhoneWords.format("keptChecksFailed", listOf())
     fun `keptConflict`(): String = PhoneWords.format("keptConflict", listOf())
+    fun `keptDecisionQuestion`(`title`: String): String = PhoneWords.format("keptDecisionQuestion", listOf(`title`))
+    fun `keptDecisionWait`(): String = PhoneWords.format("keptDecisionWait", listOf())
     fun `keptDraft`(): String = PhoneWords.format("keptDraft", listOf())
     fun `keptEndedApprovalApp`(): String = PhoneWords.format("keptEndedApprovalApp", listOf())
     fun `keptEndedApprovalYours`(): String = PhoneWords.format("keptEndedApprovalYours", listOf())

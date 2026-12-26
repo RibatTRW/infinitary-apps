@@ -115382,6 +115382,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cannot merge yet: it conflicts with newer work in the project. Your merge is kept and runs once its crewmate has brought it up to date and its checks pass.`;
   }
+  function keptDecisionQuestion(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الدمج حاليًا: السؤال «${title}» ينتظر إجابتك. قرار الدمج محفوظ، ويُنفَّذ بعد أن تجيب.`;
+      case "cs":
+        return `Zatím nelze sloučit: otázka „${title}“ čeká na vaši odpověď. Vaše sloučení zůstává naplánované a proběhne, jakmile odpovíte.`;
+      case "de":
+        return `Noch kein Zusammenführen möglich: Die Frage „${title}“ wartet auf deine Antwort. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald du sie beantwortet hast.`;
+      case "es":
+        return `Todavía no se puede fusionar: la pregunta «${title}» espera tu respuesta. Tu fusión queda pendiente y se hace cuando respondas.`;
+      case "fr":
+        return `Fusion impossible pour l’instant : la question « ${title} » attend votre réponse. Votre fusion est conservée et s’exécutera dès que vous aurez répondu.`;
+      case "ja":
+        return `まだマージできません：質問「${title}」があなたの返答を待っています。マージの承認はそのまま残り、回答すると実行されます。`;
+      case "ko":
+        return `아직 병합할 수 없어요: 질문 “${title}”이 선장님의 답을 기다리고 있어요. 병합 승인은 유지되며, 답하면 병합해요.`;
+      case "pl":
+        return `Nie można jeszcze scalić: pytanie „${title}” czeka na twoją odpowiedź. Twoje scalenie jest zachowane i zostanie wykonane, gdy na nie odpowiesz.`;
+      case "pt-BR":
+        return `Ainda não é possível mesclar: a pergunta “${title}” espera sua resposta. Sua mesclagem está guardada e acontece assim que você responder.`;
+      case "ru":
+        return `Пока нельзя слить: вопрос «${title}» ждёт вашего ответа. Ваше слияние сохранено и выполнится, как только вы ответите.`;
+      case "vi":
+        return `Chưa thể gộp: câu hỏi “${title}” đang chờ bạn trả lời. Lệnh gộp của bạn được giữ lại và sẽ chạy ngay khi bạn trả lời.`;
+      case "zh-Hans":
+        return `暂时无法合并：问题“${title}”在等你回答。你的合并已保留，你回答后就会执行。`;
+      case "zh-Hant":
+        return `還不能合併：問題「${title}」在等你回答。你的合併會保留，你回答後就會執行。`;
+      case "en-XA":
+        return `[Çáññöţ ɱéŕĝé ýéţ: ţĥé ǫûéšţîöñ “${title}” îš ŵáîţîñĝ ƒöŕ ýöûŕ áñšŵéŕ. Ýöûŕ ɱéŕĝé îš ķéþţ áñð ŕûñš öñçé ýöû áñšŵéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cannot merge yet: the question “‬${title}‮” is waiting for your answer. Your merge is kept and runs once you answer it.‬`;
+    }
+    return `Cannot merge yet: the question “${title}” is waiting for your answer. Your merge is kept and runs once you answer it.`;
+  }
+  function keptDecisionWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الدمج حاليًا: فرد الطاقم الخاص بها ينتظر إجابتك. قرار الدمج محفوظ، ويُنفَّذ بعد أن تجيب.`;
+      case "cs":
+        return `Zatím nelze sloučit: její člen posádky čeká na vaši odpověď. Vaše sloučení zůstává naplánované a proběhne, jakmile odpovíte.`;
+      case "de":
+        return `Noch kein Zusammenführen möglich: Ihr Crewmitglied wartet auf deine Antwort. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald du geantwortet hast.`;
+      case "es":
+        return `Todavía no se puede fusionar: su tripulante espera tu respuesta. Tu fusión queda pendiente y se hace cuando respondas.`;
+      case "fr":
+        return `Fusion impossible pour l’instant : son équipier attend votre réponse. Votre fusion est conservée et s’exécutera dès que vous aurez répondu.`;
+      case "ja":
+        return `まだマージできません：担当の乗組員があなたの返答を待っています。マージの承認はそのまま残り、回答すると実行されます。`;
+      case "ko":
+        return `아직 병합할 수 없어요: 선원이 선장님의 답을 기다리고 있어요. 병합 승인은 유지되며, 답하면 병합해요.`;
+      case "pl":
+        return `Nie można jeszcze scalić: jej członek załogi czeka na twoją odpowiedź. Twoje scalenie jest zachowane i zostanie wykonane, gdy odpowiesz.`;
+      case "pt-BR":
+        return `Ainda não é possível mesclar: o tripulante dela espera sua resposta. Sua mesclagem está guardada e acontece assim que você responder.`;
+      case "ru":
+        return `Пока нельзя слить: её член экипажа ждёт вашего ответа. Ваше слияние сохранено и выполнится, как только вы ответите.`;
+      case "vi":
+        return `Chưa thể gộp: thủy thủ của tác vụ đang chờ bạn trả lời. Lệnh gộp của bạn được giữ lại và sẽ chạy ngay khi bạn trả lời.`;
+      case "zh-Hans":
+        return `暂时无法合并：它的船员在等你回答。你的合并已保留，你回答后就会执行。`;
+      case "zh-Hant":
+        return `還不能合併：負責的船員在等你回答。你的合併會保留，你回答後就會執行。`;
+      case "en-XA":
+        return `[Çáññöţ ɱéŕĝé ýéţ: îţš çŕéŵɱáţé îš ŵáîţîñĝ ƒöŕ ýöûŕ áñšŵéŕ. Ýöûŕ ɱéŕĝé îš ķéþţ áñð ŕûñš öñçé ýöû áñšŵéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cannot merge yet: its crewmate is waiting for your answer. Your merge is kept and runs once you answer it.‬`;
+    }
+    return `Cannot merge yet: its crewmate is waiting for your answer. Your merge is kept and runs once you answer it.`;
+  }
   function keptDraft() {
     switch (currentLanguage()) {
       case "ar":
@@ -355874,6 +355945,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     keptChecks,
     keptChecksFailed,
     keptConflict,
+    keptDecisionQuestion,
+    keptDecisionWait,
     keptDraft,
     keptEndedApprovalApp,
     keptEndedApprovalYours,
@@ -364874,6 +364947,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "keptChecks": [],
     "keptChecksFailed": [],
     "keptConflict": [],
+    "keptDecisionQuestion": ["title"],
+    "keptDecisionWait": [],
     "keptDraft": [],
     "keptEndedApprovalApp": [],
     "keptEndedApprovalYours": [],

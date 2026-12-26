@@ -170,6 +170,7 @@ export class SettleReports {
           currentCheckStatus(record?.delivery),
           record?.delivery?.pullReview,
           result.refusal,
+          result.asked,
         ),
       );
     // Contention settled nothing: the attempt that owns the task says what became of it.

@@ -54,6 +54,7 @@ const EVERY_WAIT: Record<MergeWait, true> = {
   "host-queue": true,
   "host-removed": true,
   questions: true,
+  decisions: true,
 };
 
 /** The waits the plan names as resting; checks only while none failed. */
