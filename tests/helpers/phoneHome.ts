@@ -106,6 +106,7 @@ import {
   readPhoneAllowanceAgain,
   seedPhoneSettings,
   seedRunningPhoneSettings,
+  startPhoneSharedList,
 } from "./phoneSettings";
 import { phoneShareControls, startPhoneShare } from "./phoneShareCard";
 import { phoneSshControls } from "./phoneSsh";
@@ -173,6 +174,7 @@ export async function startPhoneHome(
     JSON.stringify(options.launch ? prepareLaunchHome(models) : models),
   );
   if (options.settings) seedPhoneSettings(root, userData);
+  const sharedList = options.settings ? await startPhoneSharedList(root) : undefined;
   const call = options.call ? await startPhoneCall(userData) : undefined;
   let secretConfirms = 0;
   /** INF-5265: the cards `homes-card` made on this home. */
@@ -3245,6 +3247,7 @@ export async function startPhoneHome(
       google.close();
       if (options.settings) delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
       await core.dispose();
+      await sharedList?.close();
       await provider.close();
       await googleStandIn.close();
       await pushRelay.close();

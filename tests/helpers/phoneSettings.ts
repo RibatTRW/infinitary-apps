@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Core } from "@core/index";
 import { PROJECT_RUNBOOK_CONSENT } from "@core/projectFiles/projectRunbooks";
+import { runbookConsentTitle } from "@core/runbooks/words";
 import { openDatabase } from "@core/storage/db";
 import { repoProjectId } from "@core/storage/projectStore";
 import { UsageStore } from "@core/storage/usageStore";
@@ -19,6 +20,8 @@ import {
   seedAccountRoot,
   seedAccountStore,
 } from "../e2e/accountFixtures";
+import { redirectGitClones } from "../e2e/homeFixtures";
+import { authorRepository, listing, standInIndex } from "../e2e/listedItems";
 import { seedHostedOrigins, seedProject } from "../e2e/projectSeed";
 import { seedQuotaFixture } from "../e2e/quotaFixtures";
 import { starterFor } from "../e2e/starters";
@@ -312,6 +315,59 @@ export function seedPhoneSettings(root: string, userData: string): void {
   seedOtherComputer(userData, now);
 }
 
+/** What the list people share offers this computer, by the id each item is listed under. */
+export const PHONE_SHARED = {
+  notes: "standup-notes",
+  clock: "tokyo-clock",
+  /** Listed at a commit its author's repository does not hold, so its Add is refused. */
+  lost: "lost-clock",
+} as const;
+
+/** The variables `startPhoneSharedList` sets for the computer it is started before. */
+const SHARED_LIST_ENV = ["INFINITARY_LISTINGS_URL", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM"];
+
+/**
+ * Before the computer starts: the public list and its author's GitHub
+ * repository, both on this computer (tests/e2e/listedItems.ts), so Add on the
+ * phone's Community page fetches the listed files and nothing reaches GitHub.
+ */
+export async function startPhoneSharedList(root: string) {
+  const repo = authorRepository();
+  const at = (commit: string) => [{ version: "1.0.0", commit, listedOn: "2026-12-24" }];
+  const index = await standInIndex([
+    listing({ id: PHONE_SHARED.clock, kind: "panel", versions: at(repo.listed) }),
+    listing({
+      id: PHONE_SHARED.lost,
+      kind: "panel",
+      name: "World clocks",
+      description: "Four cities in one row.",
+      versions: at("0".repeat(40)),
+    }),
+    listing({
+      id: PHONE_SHARED.notes,
+      kind: "runbook",
+      name: "Standup notes",
+      description: "Gathers what each task did yesterday into one morning note.",
+      versions: at(repo.listed),
+    }),
+  ]);
+  const gitHome = join(root, "shared-list");
+  mkdirSync(gitHome, { recursive: true });
+  redirectGitClones(gitHome, [{ origin: repo.address, local: repo.local }]);
+  const before = SHARED_LIST_ENV.map((name) => [name, process.env[name]] as const);
+  process.env.INFINITARY_LISTINGS_URL = index.url;
+  process.env.GIT_CONFIG_GLOBAL = join(gitHome, ".gitconfig");
+  process.env.GIT_CONFIG_NOSYSTEM = "1";
+  return {
+    close: async () => {
+      for (const [name, value] of before)
+        if (value === undefined) delete process.env[name];
+        else process.env[name] = value;
+      await index.close();
+    },
+  };
+}
+
 /** The computer that runs work beside the phone check's computer, by its id and name. */
 export const PHONE_SETTINGS_COMPUTER = { id: "dev_phone_builder", name: "Builder Mac" } as const;
 
@@ -515,6 +571,8 @@ export async function phoneSettingsState(core: Core, rules: Record<string, strin
   const list = await core.dispatch("inf:automation:list", []);
   const repos = await core.dispatch("inf:repos:list", []);
   const books = await core.dispatch("inf:settings:runbooks:get", []);
+  const cards = await core.dispatch("inf:cards:list", []);
+  const shared = await core.dispatch("inf:settings:listings:get", [false]);
   return {
     rules: Object.fromEntries(
       Object.entries(rules).map(([name, id]) => [
@@ -542,5 +600,12 @@ export async function phoneSettingsState(core: Core, rules: Record<string, strin
         project ? [[project.folder, project.waiting ? "waiting" : "none"]] : [],
       ),
     ),
+    shared: {
+      added: Object.fromEntries(
+        Object.values(PHONE_SHARED).map((id) => [id, shared.added?.includes(id) ?? false]),
+      ),
+      /** How many cards ask to add Standup notes, the runbook a journey presses Add on. */
+      asks: cards.filter((card) => card.title === runbookConsentTitle("Standup notes")).length,
+    },
   };
 }
