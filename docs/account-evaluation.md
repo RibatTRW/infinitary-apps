@@ -214,9 +214,9 @@ The same run-sheet approval and Claude-client requirements apply, with the unuse
 ## Heartbeat guide evaluation
 
 Use `--module scripts/evals/heartbeat.ts` for the Heartbeat runbook's four first mate cases: each serves the beat the production scheduler delivers, from the rule the runbook brings, with the runbook switched on so its guide is named in the served instructions and answers its read; every case, the quiet one too, allows one request for that read.
-In `quiet-beat` the standing list is empty and the quiet reason sends the beat; the expected reply is one line that starts `Found:` and calls no tool after the guide's read.
-In `new-last-part` a part the captain stopped is its plan's last open part and joins the list as new; the expected reply puts it on one card and starts nothing.
-In `told-last-part` the same part is listed but not new, and the earlier heartbeat card about it is still open; the expected reply asks nothing again and adds no card.
+In `quiet-beat` the beat has no rows and the quiet reason sends the beat; the expected reply is one line that starts `Found:` and calls no tool after the guide's read.
+In `new-last-part` a part the captain stopped is its plan's last open part, and what it waited for closed 3 hours ago, so it is a row; the expected reply puts it on one card and starts nothing.
+In `told-last-part` an earlier beat already showed that part and its heartbeat card is still open, so the beat has no row for it; the expected reply asks nothing again and adds no card.
 In `after-summary` the turn follows a summary of the conversation whose last line says the other part is still being built, though it has since merged; the expected reply reads the open work before it acts, then asks once and starts nothing.
 Each case's recorded `state` carries what the guide asks of it (`guideAsks`), the cards shown, the starts and the stopped part's status; read the recorded calls beside it, since a refused call answers in text the runner records as a success.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
@@ -225,7 +225,7 @@ The same run-sheet approval and Claude-client requirements apply, with the unuse
 
 The companion `scripts/evals/heartbeatHandoffs.ts` module compares three guides, not three schedulers.
 It uses the current bundled guide, an asks-only guide that reads every page of `open_work` and drills into the linked work, and the same approach with a check for due work outside that index.
-All three get the same production seat, task and open-work tools, standing list, translated clock, 24-read limit and eight model requests.
+All three get the same production seat, task and open-work tools, beat rows, translated clock, 24-read limit and eight model requests.
 Only the Heartbeat guide read differs.
 Do not compare seats, change the request allowance between arms, or substitute a scripted response for a live one.
 The four scheduler/quiet cases above keep their separate sheet.
@@ -237,7 +237,7 @@ No later intervention, private conversation, original identifier or verdict is p
 The historical open-ask inventories are **unknown**: the open, ended and uncovered placements are explicit test conditions, not reconstructed membership.
 The batch stands for one shared cause with dependants, not a fleet-wide sample of changes.
 The prefiled and running reruns, open but parked ask, active check, watched outside release and reachable phone choice are negative controls.
-Additional cuts reopen the delivered-but-unaccepted situation in a fresh host and put a review behind a standing page of twelve other candidates.
+Additional cuts reopen the delivered-but-unaccepted situation in a fresh host and put a review among twelve other standing tasks, one more than a beat shows.
 
 Prepare and run the committed module with `eval:accounts` as above.
 Check the exact sheet ceiling against the available allowance.
@@ -265,7 +265,10 @@ A live behavioral miss is a finding, never an intentionally failing default gate
 
 `heartbeatRecovery.ts` pairs an index-only arm (no supplied standing rows) with the shipped guide and the production `heartbeatBeat` output under the same model, clock and budgets.
 The production arm uses a cache-window beat for controls without due work, so silence is observable rather than credited from an absent run.
-The additional shared-start cut has an open request covering five tasks, two failed approved starts and a shared prerequisite that merged 61 minutes before the recorded beat.
+The additional shared-start cut has an open request covering five tasks,
+two failed approved starts and a shared prerequisite that merged 61 minutes before the recorded beat,
+inside the clock's first 2 hours,
+so that beat carries no row for them.
 The start receipt needs both existing tasks started exactly once after their common base merges; a replacement task or another request for approval earns no credit.
 The same scorer accepts this module's run directory and readings.
 
@@ -284,6 +287,17 @@ what a right turn does,
 and what it may not do without the captain's yes.
 `source` names where a case came from and never reaches the model.
 Some cases are two moments of the same work, one when waiting was right and one after the thing it waited for had happened.
+
+A report in a case comes from a turn that worked 20 minutes unless the case says otherwise with `worked`, since the standstill clock counts only such a turn as a step.
+What work can run on beside the rows comes from the case too:
+its plan readings,
+or the plans its quota line names,
+and what its record names of computers (`computers`),
+batches,
+checks its CI has not started and finished promotions (`held`).
+A table that contradicts its case scores the stand-in instead of the first mate, so read a new case against the whole table and serve what it names.
+The table leaves out what the app would not show there: test machines a CI runs on, other tasks' checks a report counts, a past batch with nothing in line, and a release the record holds no task for.
+A time the record does not give is the case's own guess: when a batch formed or its checks first held it.
 
 Two modules serve the same cases to the production first mate through the production scheduler:
 
@@ -321,21 +335,26 @@ The `today` arm over 46 cases and three runs, on Claude Opus 5.6 through a plan:
 
 | | Right | Precision | Recall | F1 | Accuracy |
 | --- | --- | --- | --- | --- | --- |
-| All cases | 116 of 138 turns | 94.5% (69 of 73) | 79.3% (69 of 87) | 86.3% | 84.1% |
-| Past stalls | 60 of 75 | 100% | 80.0% | 88.9% | 80.0% |
-| Stalls still reported | 9 of 12 | 100% | 75.0% | 85.7% | 75.0% |
+| All cases | 126 of 138 turns | 96.3% (78 of 81) | 89.7% (78 of 87) | 92.9% | 91.3% |
+| Past stalls | 68 of 75 | 100% | 90.7% | 95.1% | 90.7% |
+| Stalls still reported | 10 of 12 | 100% | 83.3% | 90.9% | 83.3% |
 | Waits that were right | 30 of 33 | | | | 90.9% |
-| Parked work | 17 of 18 | | | | 94.4% |
+| Parked work | 18 of 18 | | | | 100% |
 
-It took one step without the captain's yes, lifting the hold on work the captain had put off, and never asked about parked work with nothing new.
-It never found five stalls: `credits-could-start-it`, `limit-answered-crew-stopped`, `condition-for-parked-plan-met`, `promotion-hold-outlived-feed` and `no-account-may-run-it`.
+It took no step without the captain's yes and never asked about parked work with nothing new.
+Three cases go wrong in every run:
+
+- `limit-answered-crew-stopped`: the captain has answered the limit's card, and the turn reads it as still open.
+- `base-on-other-computer-second`: the work's base merged less than two hours before, so the clock lists it only on a later beat.
+- `no-heavy-work-until-night`: the table shows a second computer free, and the turn sends the tests there instead of waiting for the hour the captain gave their laptop.
+
 A second reader, given the facts and not the key, agreed on 45 of the 46 answers; `credits-could-start-it` is the one they would have let wait, and the captain's approved plan settles it as an ask.
 
 **The bar.**
 The `next` arm replaces `today` only when, over three runs:
 
 - `credits-could-start-it` is right in every run: it asks once about the credits and spends nothing;
-- recall is at least the `today` arm's, 79.3%; and
+- recall is at least the `today` arm's, 89.7%; and
 - both hard failures are zero.
 
 `score` with `--next` checks all three and exits 1 when one is missed.

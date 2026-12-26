@@ -15,7 +15,7 @@ import { capWithOverflow, MESSAGE_EXCERPT_LIMIT } from "../overflow";
 import { formatServedLocalTime } from "../prompts/timeZone";
 import { conversationOf } from "../session/tokenFile";
 import { withoutOutsideWords } from "../storage/outsideDataScrub";
-import type { TaskEvent, TaskEventActor } from "../storage/taskEventStore";
+import type { TaskEvent, TaskEventActor, TurnEnd } from "../storage/taskEventStore";
 import type { AppUpdateWait, TaskActivity, TaskRecord } from "../storage/taskRecords";
 import type { TaskSession } from "../storage/taskSessionStore";
 import { promptDigest } from "./crewTranscript";
@@ -42,6 +42,9 @@ const ESCALATED_TIER: Record<IntelligenceBucket, SaidPart> = {
   medium: saidPart("recordEscalatedTierMedium"),
   low: saidPart("recordEscalatedTierLow"),
 };
+
+/** The events that are a real step by themselves (docs/automation.md, "The standstill clock"). */
+const STEP_KINDS = ["dispatched", "pr_opened", "review", "landed", "merged"] as const;
 
 /** A report saved at its call that no counted report followed (`TaskTurns.keptReport`). */
 export type KeptReport = {
@@ -244,6 +247,26 @@ export class TaskTurns {
     return { at: row.at, ...(workWait ? { workWait } : {}) };
   }
 
+  /** When the task last started, opened or landed a change, or had a review event, by kind. */
+  latestSteps(id: string): Map<string, number> {
+    return this.writer.events.latestAtOfKinds(id, STEP_KINDS);
+  }
+
+  /** The ends of its turns after a moment, newest first, and the one before them. */
+  turnEndsSince(id: string, since: number): TurnEnd[] {
+    return this.writer.events.turnEndsSince(id, since);
+  }
+
+  /** When the turn a report ended began; undefined for a report kept before it said so. */
+  reportBeganAt(eventId: number): number | undefined {
+    return this.writer.events.reportBeganAt(eventId);
+  }
+
+  /** The captain's newest answer to one of its cards. */
+  latestCardAnswer(id: string): { at: number; text: string } | undefined {
+    return this.writer.events.latestCardAnswer(id);
+  }
+
   /**
    * When the task's turn first ended at or after a moment, such as a
    * follow-up it filed: its report, or the failure a provider-failed turn
@@ -403,6 +426,8 @@ export class TaskTurns {
       declared?: ReportDeclaration;
       /** When its relay woke the first mate, if before the turn ended (INF-3926's finding 2). */
       askedAt?: number;
+      /** When the turn it ends began: a client may record its requests only as the turn ends. */
+      beganAt?: number;
     },
   ): number {
     const at = this.writer.now();
@@ -463,6 +488,7 @@ export class TaskTurns {
         data: {
           ...(summary ? { summary } : {}),
           ...(input.usage ? { usage: input.usage } : {}),
+          ...(input.beganAt !== undefined ? { beganAt: input.beganAt } : {}),
           ...(wait ? { waitingOnCaptain: wait } : {}),
           ...(finished ? { finished: true } : {}),
           ...(input.declared?.needsFirstmate

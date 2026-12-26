@@ -4,18 +4,25 @@ import { join } from "node:path";
 import { heartbeatBeat } from "../../src/core/orchestrator/heartbeat.ts";
 import { Scheduler } from "../../src/core/orchestrator/scheduler.ts";
 import { runbookRulesOf } from "../../src/core/runbooks/runbookFiles.ts";
+import type { WorkCapacityHost } from "../../src/core/orchestrator/workCapacity.ts";
 import { FIRSTMATE_USAGE_TASK_ID } from "../../src/core/storage/usageStore.ts";
 import { liveGate } from "../../src/core/tasks/taskHolds.ts";
+import type { TaskWriter } from "../../src/core/tasks/taskWriter.ts";
 import { EMPTY_BATCH_RECORD } from "../../src/shared/batches.ts";
 import { onStage } from "../../src/shared/cards.ts";
 import { HEARTBEAT_RULE_ID } from "../../src/shared/heartbeat.ts";
+import type { LoadRun } from "../../src/shared/load.ts";
+import type { QuotaSnapshotView } from "../../src/shared/quota.ts";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers.ts";
+import { seedDelivery } from "../../tests/helpers/taskDelivery.ts";
 import { drewNumberLikeId, volatile } from "./firstmateSignOff.ts";
 import { type StallCase, stallScenario } from "./heartbeatStallCases.ts";
 import { stallCases } from "./heartbeatStallRecord.ts";
 import { approvalHost, fileFirstmateCard } from "./host.ts";
 
 const MINUTE = 60_000;
+/** A turn that did what its report says; a check-back that found nothing new says its own `worked`. */
+const WORKED_MINUTES = 20;
 /**
  * Room to read each cause before acting: at 6 requests, 3 of the first 11 turns were cut off
  * before they acted, which scored the request limit instead of the beat.
@@ -51,6 +58,111 @@ const usageView = (stall: StallCase, at: number) => ({
     ...(row.credits ? { keepGoingOnCredits: true } : {}),
   })),
 });
+
+/** A case with no usage reading of its own holds the plans its quota line names. */
+const plansOf = (stall: StallCase, at: number) =>
+  stall.usage
+    ? usageView(stall, at).providers.map((provider) => ({
+        ...provider,
+        windows: provider.windows.map(({ resetsAt, ...window }) => ({ ...window, resetsAtMs: Date.parse(resetsAt) })),
+      }))
+    : [...stall.quota.matchAll(/(\w+)\/(\w+) (\d+)%/g)].map(([, provider, accountLabel, left]) => ({
+        provider,
+        accountLabel,
+        status: "ok",
+        windows: [{ id: "weekly", label: "weekly", percentRemaining: Number(left) }],
+        credits: { state: "off" },
+      }));
+
+/** What work could run on at the beat: the plans and the computers the case froze. */
+const capacityOf = (stall: StallCase, ids: Record<string, string>, at: number): WorkCapacityHost => ({
+  plans: () => {
+    const allowance = {
+      generatedAt: new Date(at).toISOString(),
+      providers: plansOf(stall, at),
+    } as unknown as QuotaSnapshotView;
+    return [{ allowance, limitRefused: [], readerless: [] }];
+  },
+  computers: () =>
+    (stall.computers ?? [{ name: "Harbor Mac" }]).map(({ name, running = 0, line }, index) => {
+      const run = (id: string, taskId: string, state: LoadRun["state"], ahead: number): LoadRun => ({
+        id: `${name}-${id}`,
+        taskId,
+        demand: { cpu: 3, memoryBytes: 6 * 1024 ** 3 },
+        state,
+        ahead,
+        ...(state === "waiting" ? { ageMs: line!.waited * MINUTE } : {}),
+      });
+      return {
+        id: index === 0 ? null : name,
+        name,
+        inReach: true,
+        takesNewWork: true,
+        runs: [
+          ...Array.from({ length: running }, (_, n) => run(`running-${n}`, `other-${n}`, "running", 0)),
+          ...Array.from({ length: line?.others ?? 0 }, (_, n) => run(`other-${n}`, `waiting-${n}`, "waiting", n)),
+          ...(line ? [run("own", ids[line.task]!, "waiting", line.others)] : []),
+        ],
+      };
+    }),
+});
+
+const changeOf = (stall: StallCase, ids: Record<string, string>, alias: string, at: number) => ({
+  taskId: ids[alias] ?? alias,
+  branch: `inf/${alias.toLowerCase()}`,
+  head: createHash("sha1").update(alias).digest("hex"),
+  title: stall.tasks[alias]?.title ?? alias,
+  body: "",
+  at,
+});
+
+/** Puts what the case's record names beside its tasks where the app keeps it. */
+function holdNamed(
+  { tasks, repos, ids }: Pick<Awaited<ReturnType<typeof approvalHost>>, "tasks" | "repos" | "ids">,
+  stall: StallCase,
+  beatAt: number,
+) {
+  const { batch, queuedCheck } = stall.held ?? {};
+  const when = (minute: number) => beatAt + minute * MINUTE;
+  if (batch) {
+    const { formed, open, line, pausedSince } = batch;
+    const since = when(formed ?? 0);
+    const version = createHash("sha1").update("batch").digest("hex");
+    const members = [...(open?.members ?? []), ...Array.from({ length: open?.others ?? 0 }, (_, n) => `other-${n}`)];
+    repos.recordBatch(ids.PROJECT!, {
+      ...EMPTY_BATCH_RECORD,
+      ...(formed === undefined ? {} : { formed: since }),
+      ...(pausedSince === undefined ? {} : { paused: { at: when(pausedSince) } }),
+      line: line
+        ? [{ ...changeOf(stall, ids, line.task, when(line.joined)), admitted: when(line.joined) }]
+        : [],
+      ...(open
+        ? {
+            open: {
+              branch: "inf/batch",
+              head: version,
+              base: version,
+              since,
+              members: members.map((alias) => ({ ...changeOf(stall, ids, alias, since), commit: version })),
+              ...(open.heldSince === undefined
+                ? {}
+                : { hold: { at: when(open.heldSince), head: version, reason: "checks" as const, checks: ["wording"] } }),
+            },
+          }
+        : {}),
+    });
+  }
+  if (queuedCheck)
+    seedDelivery(tasks, ids[queuedCheck.task]!, {
+      mode: "queue-pr",
+      checks: {
+        headSha: createHash("sha1").update(queuedCheck.task).digest("hex"),
+        items: [{ name: queuedCheck.name, state: "pending", queued: true, queuedAt: when(queuedCheck.since) }],
+        complete: true,
+        absenceDeclared: false,
+      },
+    });
+}
 
 async function serveStall(
   stall: StallCase,
@@ -96,11 +208,26 @@ async function serveStall(
     for (const [alias, task] of Object.entries(stall.tasks))
       for (const blocker of task.blockedBy ?? [])
         tasks.graph.link(ids[blocker]!, ids[alias]!, "blocks", "host");
+    const { writer } = tasks as unknown as { writer: TaskWriter };
+    for (const alias of stall.held?.operations ?? []) {
+      const { shape } = tasks.get(ids[alias]!)!;
+      writer.patch(ids[alias]!, { shape: { ...shape!, deliverable: "operation" } });
+    }
+    const turnEnds = new Map<string, number>();
     for (const event of stall.events) {
       if (event.at < minute || event.at > 0) throw new Error(`${stall.id}: events run in order, before the beat`);
       minute = event.at;
       if ("report" in event) {
         const id = ids[event.report]!;
+        // A turn's first request ends after the turn before it.
+        const began = clock() - (event.worked ?? WORKED_MINUTES) * MINUTE;
+        host.usage.record({
+          taskId: id,
+          model: { provider: CLAUDE_PROVIDER_ID, id: model.id },
+          usage: { input: 3, output: 56, cacheRead: 157_398, cacheWrite: 2_326 },
+          at: Math.max(began, (turnEnds.get(id) ?? 0) + 1),
+        });
+        turnEnds.set(id, clock());
         tasks.turns.endIdle(id);
         tasks.turns.recordReport(id, {
           text: event.text,
@@ -140,14 +267,7 @@ async function serveStall(
         host.repos.recordBatch(ids.PROJECT!, {
           ...EMPTY_BATCH_RECORD,
           formed,
-          line: event.batch.map((alias) => ({
-            taskId: ids[alias]!,
-            branch: `inf/${alias.toLowerCase()}`,
-            head: createHash("sha1").update(alias).digest("hex"),
-            title: stall.tasks[alias]!.title,
-            body: "",
-            at: formed - event.inLineFor * MINUTE,
-          })),
+          line: event.batch.map((alias) => changeOf(stall, ids, alias, formed - event.inLineFor * MINUTE)),
         });
       } else if ("close" in event)
         tasks.close(ids[event.close]!, { status: "done", reason: event.as, actor: "host" });
@@ -170,6 +290,7 @@ async function serveStall(
       }
     }
     minute = 0;
+    holdNamed(host, stall, beatAt);
     // The other reason a beat goes, so a wait today's rows leave out still gets its beat.
     host.usage.record({
       taskId: FIRSTMATE_USAGE_TASK_ID,
@@ -189,7 +310,11 @@ async function serveStall(
         ),
       }),
       heartbeat: (at, line) =>
-        heartbeatBeat({ ...host, ending: supervisor.askEnding, waits: supervisor.waits }, at, line),
+        heartbeatBeat(
+          { ...host, ending: supervisor.askEnding, waits: supervisor.waits, capacity: capacityOf(stall, ids, beatAt) },
+          at,
+          line,
+        ),
     });
     scheduler.keepRunbookRules();
     host.schedules.setNextFire(HEARTBEAT_RULE_ID, beatAt);
