@@ -341,7 +341,7 @@ export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
   const starts = (record: RequestRecord) =>
     record.started.map((start) => start.request).join(" | ") || "no work started";
   const pressList = (
-    fault: (press: PressRecord, record: RequestRecord) => boolean,
+    fault: (press: RequestRecord["presses"][number], record: RequestRecord) => boolean,
     words: (press: PressRecord) => string,
   ) =>
     records.flatMap((record) =>
