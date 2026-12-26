@@ -297,7 +297,7 @@ Choosing a shorter time that ends some kept files says how many tasks' files go 
 The purge deletes every kept file with the record as Remove does, answering a refusal at its end, and Reset's question names kept files and their size.
 Kept files are not part of the record: the export leaves them out, and nothing reads them as a task's evidence.
 
-Removing what a move set aside leaves any kept files that went aside with a work folder (`docs/devices.md`, "What a move set aside").
+Removing what a move set aside leaves any kept files an earlier version set aside with a work folder (`docs/devices.md`, "What a move set aside").
 
 ### On a computer that runs work
 
@@ -318,6 +318,31 @@ The counts a shorter choice asks with include the files kept on other computers 
 A computer without the change gets no `keep` and keeps no files apart.
 For its tasks the home sends no `inf:session:clean-files` before the close plus the chosen length, so evidence and leftovers wait in place there, and a shorter choice frees the order at the next pass; its `inf:session:clean-temp` still goes at the close, because that folder may hold long tool answers and files the ledger names, which go at the close whatever the setting.
 Once that computer lists the change, the next pass sends the orders it held with a `keep`.
+
+### Kept files a hand-over brings
+
+When a first mate arrives on a computer that ran work,
+takes over there or joins that work,
+the hand-over moves everything in that computer's `work/kept-files/` into the first mate's own `kept-files/`,
+listed with the close and the kept time it had (`bringKeptFiles`,
+`src/core/tasks/keptFilesFolder.ts`;
+`docs/devices.md`,
+"The work already there").
+The chosen time and Remove then end each task's files as they would have there.
+Files that computer kept for a task the first mate keeps some for too come as an entry of their own,
+`<task key>-2`:
+as one entry,
+a Remove that reached only the older files would delete the newer ones with them.
+The first mate's index names them before the first folder moves and that computer's goes last,
+so a hand-over cut short is finished under the same names,
+and one taken back puts both folders back as they were.
+`src/core/tasks/bringKeptFiles.bounded.test.ts` runs every pair of small holdings against that, with the two indexes whole, missing or half written, and every step it can be cut at.
+
+A hand-over by an earlier version set these files aside with the rest of the work, in `moved-away/<move>/work/kept-files/`, which no row lists.
+The first mate living there brings them in the same way at its next start,
+in the background (`bringKeptAside`,
+`src/core/homeMove/handOverRepair.ts`);
+one that can still be undone keeps its own until it settles.
 
 ## The session footprint (measured, not pruned)
 
