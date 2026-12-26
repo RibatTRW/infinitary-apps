@@ -20,8 +20,8 @@ import {
 import { matchRewritten } from "../workspace/landedRange";
 import type { BatchBranchVersion } from "./branchVersions";
 import { droppedWork } from "./droppedWork";
-import { LEFT_OUT_WORDS } from "./leftOutWords";
 import { clashAhead } from "./halved";
+import { LEFT_OUT_WORDS } from "./leftOutWords";
 import { type OwnWork, ownWork } from "./ownEarlier";
 import { ownLanding } from "./ownLanding";
 import {
