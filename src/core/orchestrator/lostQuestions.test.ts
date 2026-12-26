@@ -189,7 +189,7 @@ describe("a close that takes an unanswered question down", () => {
     for (let nth = 1; nth <= WRITE_ASK_CAP; nth++) ask("notes", "reads", nth);
     ask("notes", "sends", WRITE_ASK_CAP + 1);
     ask("calendar", "reads", 1);
-    const up = h.cards().filter((card) => card.author === "host");
+    const up = h.supervisor.cards.snapshot().filter((card) => card.author === "host");
     expect(up.map((card) => card.id).sort()).toEqual([
       "integration-ask-ia-calendar-1",
       "integration-ask-ia-notes-1",
