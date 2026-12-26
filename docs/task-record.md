@@ -881,6 +881,7 @@ A task's cards leave with it, so a close can take down a question nobody answere
 
 - **What counts.**
   A crewmate's or the first mate's card with choices, a reviewer's question about the task, and an approval card that still holds something to send.
+  An approval card also counts while such an ask waits its turn behind it, past the eight it lists, since that ask's own card is not up yet.
   A card the captain put off counts like one still up, since the close lets it go (`docs/card-authoring.md`, "Not until").
   A merge card counts when the task stops without merging, never after a merge.
   A reviewer's open question stays up when its review ends as done, so that close names nothing.

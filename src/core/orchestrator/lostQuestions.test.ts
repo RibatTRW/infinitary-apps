@@ -10,6 +10,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import type { Card, CardAction } from "@shared/cards";
 import { dropReviewKeys } from "@shared/recordDrop";
+import { type IntegrationAsk, WRITE_ASK_CAP } from "@shared/writeAsk";
 import { describe, expect, it } from "vitest";
 import {
   fakeCrewmate,
@@ -160,6 +161,46 @@ describe("a close that takes an unanswered question down", () => {
     expect(outcome.text).toBe(`${discardedText()} ${told(h.cardId)}`);
     expect(activity(h.tasks, h.taskId)).toEqual([LINE]);
     expect(h.supervisor.cards.putOffs.kept(h.cardId)).toBeUndefined();
+  });
+
+  // An approval card lists eight asks at most; the ninth waits for a card that is not up.
+  it("names the approval card a send waits behind, and not another connection's card of reads", async () => {
+    const h = await asking();
+    h.supervisor.cards.takeDown(h.cardId, "withdrawn");
+    const ask = (connection: string, effect: "reads" | "sends", nth: number) => {
+      const kept = {
+        id: `ia-${connection}-${nth}`,
+        kind: "integration",
+        integration: connection,
+        connection: `${connection}#1`,
+        place: connection,
+        action: "note",
+        label: "Use a note",
+        description: "Uses a note.",
+        effect,
+        reason: "The charts need it.",
+        signature: `${connection}-${nth}`,
+        input: JSON.stringify({ text: `Chart ${nth}` }),
+        at: nth,
+      } as IntegrationAsk;
+      h.tasks.delivery.keepWriteAsk(h.taskId, kept);
+      h.supervisor.integrationAsks.askIntegration(h.taskId, kept);
+    };
+    for (let nth = 1; nth <= WRITE_ASK_CAP; nth++) ask("notes", "reads", nth);
+    ask("notes", "sends", WRITE_ASK_CAP + 1);
+    ask("calendar", "reads", 1);
+    const up = h.cards().filter((card) => card.author === "host");
+    expect(up.map((card) => card.id).sort()).toEqual([
+      "integration-ask-ia-calendar-1",
+      "integration-ask-ia-notes-1",
+    ]);
+
+    const outcome = await h.supervisor.settling.settle.reportCardSettle(h.taskId, "discard");
+
+    expect(outcome.text).toContain("a question the captain had not answered");
+    expect(outcome.text).toContain("(card integration-ask-ia-notes-1;");
+    expect(outcome.text).not.toContain("integration-ask-ia-calendar-1");
+    expect(activity(h.tasks, h.taskId)).toHaveLength(1);
   });
 
   it("hands a put-off question to the crewmate a stronger model starts", async () => {

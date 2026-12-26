@@ -35,11 +35,11 @@ export type OpenQuestion = { card: Card; putOff: boolean };
 /**
  * The questions that ask about a task and would go with it, oldest first: a
  * crewmate's or the first mate's card with choices, its reviewer's question
- * about it, and an approval card that still holds something to send. A
- * put-off card still waits for its answer, and its task's close lets it go
- * (`PutOffs.letGo`), so it counts as an open one does. A note asks nothing,
- * and a record of a step only the captain can do keeps its own way back
- * (docs/required-actions.md).
+ * about it, and an approval card that still holds something to send, on it
+ * or waiting behind it (`asksForAction`). A put-off card still waits for its
+ * answer, and its task's close lets it go (`PutOffs.letGo`), so it counts as
+ * an open one does. A note asks nothing, and a record of a step only the
+ * captain can do keeps its own way back (docs/required-actions.md).
  */
 export function openQuestionsOf(cards: AskingCards, taskId: string, tasks: Tasks): OpenQuestion[] {
   const record = tasks.get(taskId);
@@ -47,7 +47,7 @@ export function openQuestionsOf(cards: AskingCards, taskId: string, tasks: Tasks
   const asks = (card: Card, on = card.taskId) =>
     (on === taskId || reviewedTaskOf(card, tasks) === taskId) &&
     card.actions.length > 0 &&
-    (card.author !== "host" || asksForAction(record.delivery?.writeAsks, card.id));
+    (card.author !== "host" || asksForAction(record, card.id));
   return [
     ...[...cards.listOpen()].filter((card) => asks(card)).map((card) => ({ card, putOff: false })),
     ...[...(cards.listPutOff?.() ?? [])]

@@ -5,16 +5,18 @@
  * nobody had answered, once, and names nothing else. A merge card is such a
  * question unless the close was a merge. A note, and an approval that only
  * reads, ask for nothing that is lost. A question the captain put off still
- * waits for its answer, so it counts the same."
+ * waits for its answer, so it counts the same. A send waiting its turn behind
+ * a full approval card goes with that card, so that card counts."
  *
- * Every set of the seven kinds of open card a task can hold at its close, and
- * every set of the three put off, alone and beside all seven, under
+ * Every set of the eight kinds of open card a task can hold at its close, and
+ * every set of the three put off, alone and beside all eight, under
  * every reason a task closes with, runs on the real close (`closeAndPurge`),
  * card stack and task record. The expected names come from `ASKS`, typed
  * from the rule.
  */
 import type { Card, CardAction } from "@shared/cards";
 import { type TaskClosedReason, taskClosedReasonSchema } from "@shared/tasks";
+import { WRITE_ASK_CAP } from "@shared/writeAsk";
 import { expect, it } from "vitest";
 import {
   fakeCrewmate,
@@ -43,6 +45,7 @@ const ASKS = {
   "an approval to send": "always",
   "a merge card": "unless merged",
   "an approval to read": "never",
+  "an approval to read, a send waiting behind it": "always",
   "a note": "never",
   "a decision put off": "always",
   "its reviewer's question put off": "always",
@@ -88,18 +91,28 @@ const cardOf = (kind: Kind, taskId: string, at: number): Card => ({
   createdAt: at,
 });
 
-const askOn = (card: Card) =>
+const askOn = (card: Card, reads: boolean, nth = 1) =>
   ({
-    id: `ask-${card.id}`,
+    id: `ask-${card.id}-${nth}`,
     at: card.createdAt,
     kind: "integration",
     integration: "notes",
+    connection: card.id,
     place: "Notes",
-    action: card.title === "an approval to read" ? "find" : "publish",
-    effect: card.title === "an approval to read" ? "reads" : "sends",
+    action: reads ? "find" : "publish",
+    effect: reads ? "reads" : "sends",
     input: {},
-    card: card.id,
+    card: nth > WRITE_ASK_CAP ? `${card.id}-next` : card.id,
   }) as unknown as NonNullable<TaskDelivery["writeAsks"]>[number];
+
+/** The asks an approval card lists, and the one past its cap, whose card is not up yet. */
+const asksOn = (card: Card) => {
+  if (card.title !== "an approval to read, a send waiting behind it")
+    return [askOn(card, card.title === "an approval to read")];
+  return Array.from({ length: WRITE_ASK_CAP + 1 }, (_, at) =>
+    askOn(card, at < WRITE_ASK_CAP, at + 1),
+  );
+};
 
 it.each(taskClosedReasonSchema.options)(
   "names each unanswered question once, and nothing else, for every set of cards closed as %s",
@@ -112,7 +125,7 @@ it.each(taskClosedReasonSchema.options)(
       const cards = held.map((kind, at) => cardOf(kind, id, 1_000 + at));
       if (held.some(reviewers))
         seedTask(tasks, { id: `${id}r`, title: "Review it", status: "idle", parentId: id });
-      const asks = cards.filter((card) => card.author === "host").map(askOn);
+      const asks = cards.filter((card) => card.author === "host").flatMap(asksOn);
       if (asks.length) seedDelivery(tasks, id, { writeAsks: asks });
       for (const card of cards) {
         supervisor.cards.put(card);
@@ -140,6 +153,6 @@ it.each(taskClosedReasonSchema.options)(
       ).toEqual(expected);
       supervisor.cards.retireTaskCards(id, reason);
     }
-    expect(closes).toBe(2 ** 7 + 2 * (2 ** 3 - 1));
+    expect(closes).toBe(2 ** 8 + 2 * (2 ** 3 - 1));
   },
 );
