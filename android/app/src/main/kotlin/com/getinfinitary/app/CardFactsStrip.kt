@@ -31,9 +31,9 @@ import kotlinx.serialization.json.JsonElement
  * live and shows nothing until it has drawn, so a strip that fails leaves the card as it was without it.
  */
 /**
- * The status line the card's body split off, kept by the card's page for its foot. The page keeps it in this holder, and
- * leaves the reading and the strip to [CardFactsStrip], because R8 compiled `CardPage` into a method Android's verifier
- * rejected once the page read the line itself, and the release app crashed at start.
+ * The status line the card's body split off, kept by the card's page for its foot. The page keeps it in this holder and
+ * leaves the strip's state and view to [CardFactsStrip], because R8 compiled `CardPage` into a method Android's verifier
+ * rejected once the page held them itself, and the release app crashed at start.
  */
 class CardFactsSlot {
     var html by mutableStateOf<String?>(null)
