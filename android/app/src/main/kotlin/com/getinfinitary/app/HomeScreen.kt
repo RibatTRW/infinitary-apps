@@ -1444,7 +1444,10 @@ internal fun CardPage(
                     if (!card.isPast && CardSound.clip?.cardId == card.id) CardSoundStrip()
                     // A card's files, open or past, each with Open, from its latest version (INF-9315 part 1).
                     PhoneCardFile.list(card.value["files"]).takeIf { it.isNotEmpty() }?.let { CardFileRows(session, card.id, it) }
-                    CardFactsStrip(card, facts, drawsBody, session, front, faceUp)
+                    // A card with no status line composes no strip at all: the call alone, drawing nothing, crashed the card
+                    // pager when a focused body left it (Compose's "pending composition has not been applied", in the
+                    // cards-form and cards-run journeys).
+                    if (facts.html != null) CardFactsStrip(card, facts, drawsBody, session, front, faceUp)
                     if (messages.isNotEmpty()) ThreadCue(messages, working, unread) { turnOver(true) }
                     else if (workingBefore) WorkingCue {
                         card.workTaskId?.let { id -> RecordVoiceTabs.asked.value = id to "crewmate"; openers?.task?.invoke(id) }
