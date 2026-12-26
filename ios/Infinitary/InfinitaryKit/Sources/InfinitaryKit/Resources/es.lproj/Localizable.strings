@@ -6101,6 +6101,12 @@
 "settingsAppearanceThemeDark" = "Oscuro";
 "settingsAppearanceThemeFewer" = "Mostrar menos temas";
 "settingsAppearanceThemeLight" = "Claro";
+"settingsAppearanceThemeLook" = "Este tema también define: %1$@.";
+"settingsAppearanceThemeLookCorners" = "esquinas";
+"settingsAppearanceThemeLookGlow" = "resplandor";
+"settingsAppearanceThemeLookLines" = "líneas";
+"settingsAppearanceThemeLookQuietText" = "texto secundario";
+"settingsAppearanceThemeLookScrollBar" = "barra de desplazamiento";
 "settingsAppearanceThemeOwnDescribe" = "Describe el tuyo";
 "settingsAppearanceThemeOwnDraft" = "Haz mi propio tema de colores: ";
 "settingsAppearanceThemeOwnRemove" = "Quitar";

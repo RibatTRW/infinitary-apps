@@ -6101,6 +6101,12 @@
 "settingsAppearanceThemeDark" = "Dark";
 "settingsAppearanceThemeFewer" = "Show fewer themes";
 "settingsAppearanceThemeLight" = "Light";
+"settingsAppearanceThemeLook" = "This theme also sets: %1$@.";
+"settingsAppearanceThemeLookCorners" = "corners";
+"settingsAppearanceThemeLookGlow" = "glow";
+"settingsAppearanceThemeLookLines" = "lines";
+"settingsAppearanceThemeLookQuietText" = "quiet text";
+"settingsAppearanceThemeLookScrollBar" = "scroll bar";
 "settingsAppearanceThemeOwnDescribe" = "Describe your own";
 "settingsAppearanceThemeOwnDraft" = "Make my own color theme: ";
 "settingsAppearanceThemeOwnRemove" = "Remove";

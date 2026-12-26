@@ -6352,6 +6352,12 @@ public enum PhoneMessages {
     public static func `settingsAppearanceThemeDark`() -> String { PhoneWords.format("settingsAppearanceThemeDark", []) }
     public static func `settingsAppearanceThemeFewer`() -> String { PhoneWords.format("settingsAppearanceThemeFewer", []) }
     public static func `settingsAppearanceThemeLight`() -> String { PhoneWords.format("settingsAppearanceThemeLight", []) }
+    public static func `settingsAppearanceThemeLook`(`values`: String) -> String { PhoneWords.format("settingsAppearanceThemeLook", [`values`]) }
+    public static func `settingsAppearanceThemeLookCorners`() -> String { PhoneWords.format("settingsAppearanceThemeLookCorners", []) }
+    public static func `settingsAppearanceThemeLookGlow`() -> String { PhoneWords.format("settingsAppearanceThemeLookGlow", []) }
+    public static func `settingsAppearanceThemeLookLines`() -> String { PhoneWords.format("settingsAppearanceThemeLookLines", []) }
+    public static func `settingsAppearanceThemeLookQuietText`() -> String { PhoneWords.format("settingsAppearanceThemeLookQuietText", []) }
+    public static func `settingsAppearanceThemeLookScrollBar`() -> String { PhoneWords.format("settingsAppearanceThemeLookScrollBar", []) }
     public static func `settingsAppearanceThemeOwnDescribe`() -> String { PhoneWords.format("settingsAppearanceThemeOwnDescribe", []) }
     public static func `settingsAppearanceThemeOwnDraft`() -> String { PhoneWords.format("settingsAppearanceThemeOwnDraft", []) }
     public static func `settingsAppearanceThemeOwnRemove`() -> String { PhoneWords.format("settingsAppearanceThemeOwnRemove", []) }
@@ -16847,6 +16853,12 @@ extension PhoneWords {
         "settingsAppearanceThemeDark": [],
         "settingsAppearanceThemeFewer": [],
         "settingsAppearanceThemeLight": [],
+        "settingsAppearanceThemeLook": ["values"],
+        "settingsAppearanceThemeLookCorners": [],
+        "settingsAppearanceThemeLookGlow": [],
+        "settingsAppearanceThemeLookLines": [],
+        "settingsAppearanceThemeLookQuietText": [],
+        "settingsAppearanceThemeLookScrollBar": [],
         "settingsAppearanceThemeOwnDescribe": [],
         "settingsAppearanceThemeOwnDraft": [],
         "settingsAppearanceThemeOwnRemove": [],

@@ -6101,6 +6101,12 @@
 "settingsAppearanceThemeDark" = "Тёмная";
 "settingsAppearanceThemeFewer" = "Показать меньше тем";
 "settingsAppearanceThemeLight" = "Светлая";
+"settingsAppearanceThemeLook" = "Эта тема также задаёт: %1$@.";
+"settingsAppearanceThemeLookCorners" = "углы";
+"settingsAppearanceThemeLookGlow" = "свечение";
+"settingsAppearanceThemeLookLines" = "линии";
+"settingsAppearanceThemeLookQuietText" = "второстепенный текст";
+"settingsAppearanceThemeLookScrollBar" = "полоса прокрутки";
 "settingsAppearanceThemeOwnDescribe" = "Описать свою";
 "settingsAppearanceThemeOwnDraft" = "Хочу свою цветовую тему: ";
 "settingsAppearanceThemeOwnRemove" = "Удалить";

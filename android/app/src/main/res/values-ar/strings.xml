@@ -8072,6 +8072,12 @@
     <string name="settingsAppearanceThemeDark">داكنة</string>
     <string name="settingsAppearanceThemeFewer">عرض سمات أقل</string>
     <string name="settingsAppearanceThemeLight">فاتحة</string>
+    <string name="settingsAppearanceThemeLook">تضبط هذه السمة أيضًا: %1$s.</string>
+    <string name="settingsAppearanceThemeLookCorners">الزوايا</string>
+    <string name="settingsAppearanceThemeLookGlow">التوهج</string>
+    <string name="settingsAppearanceThemeLookLines">الخطوط</string>
+    <string name="settingsAppearanceThemeLookQuietText">النص الثانوي</string>
+    <string name="settingsAppearanceThemeLookScrollBar">شريط التمرير</string>
     <string name="settingsAppearanceThemeOwnDescribe">صف سمتك</string>
     <string name="settingsAppearanceThemeOwnDraft">اصنع سمة ألوان خاصة بي:\u0020</string>
     <string name="settingsAppearanceThemeOwnRemove">إزالة</string>

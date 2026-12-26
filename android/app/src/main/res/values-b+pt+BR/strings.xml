@@ -7334,6 +7334,12 @@
     <string name="settingsAppearanceThemeDark">Escuro</string>
     <string name="settingsAppearanceThemeFewer">Mostrar menos temas</string>
     <string name="settingsAppearanceThemeLight">Claro</string>
+    <string name="settingsAppearanceThemeLook">Este tema também define: %1$s.</string>
+    <string name="settingsAppearanceThemeLookCorners">cantos</string>
+    <string name="settingsAppearanceThemeLookGlow">brilho</string>
+    <string name="settingsAppearanceThemeLookLines">linhas</string>
+    <string name="settingsAppearanceThemeLookQuietText">texto secundário</string>
+    <string name="settingsAppearanceThemeLookScrollBar">barra de rolagem</string>
     <string name="settingsAppearanceThemeOwnDescribe">Descrever o seu</string>
     <string name="settingsAppearanceThemeOwnDraft">Crie meu próprio tema de cores:\u0020</string>
     <string name="settingsAppearanceThemeOwnRemove">Remover</string>

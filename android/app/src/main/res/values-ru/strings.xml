@@ -7580,6 +7580,12 @@
     <string name="settingsAppearanceThemeDark">Тёмная</string>
     <string name="settingsAppearanceThemeFewer">Показать меньше тем</string>
     <string name="settingsAppearanceThemeLight">Светлая</string>
+    <string name="settingsAppearanceThemeLook">Эта тема также задаёт: %1$s.</string>
+    <string name="settingsAppearanceThemeLookCorners">углы</string>
+    <string name="settingsAppearanceThemeLookGlow">свечение</string>
+    <string name="settingsAppearanceThemeLookLines">линии</string>
+    <string name="settingsAppearanceThemeLookQuietText">второстепенный текст</string>
+    <string name="settingsAppearanceThemeLookScrollBar">полоса прокрутки</string>
     <string name="settingsAppearanceThemeOwnDescribe">Описать свою</string>
     <string name="settingsAppearanceThemeOwnDraft">Хочу свою цветовую тему:\u0020</string>
     <string name="settingsAppearanceThemeOwnRemove">Удалить</string>

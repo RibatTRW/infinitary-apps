@@ -6842,6 +6842,12 @@
     <string name="settingsAppearanceThemeDark">Tối</string>
     <string name="settingsAppearanceThemeFewer">Hiện ít chủ đề hơn</string>
     <string name="settingsAppearanceThemeLight">Sáng</string>
+    <string name="settingsAppearanceThemeLook">Chủ đề này còn đặt: %1$s.</string>
+    <string name="settingsAppearanceThemeLookCorners">góc</string>
+    <string name="settingsAppearanceThemeLookGlow">ánh sáng</string>
+    <string name="settingsAppearanceThemeLookLines">đường kẻ</string>
+    <string name="settingsAppearanceThemeLookQuietText">chữ phụ</string>
+    <string name="settingsAppearanceThemeLookScrollBar">thanh cuộn</string>
     <string name="settingsAppearanceThemeOwnDescribe">Tự mô tả chủ đề riêng</string>
     <string name="settingsAppearanceThemeOwnDraft">Tạo chủ đề màu riêng cho tôi:\u0020</string>
     <string name="settingsAppearanceThemeOwnRemove">Gỡ bỏ</string>

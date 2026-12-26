@@ -7580,6 +7580,12 @@
     <string name="settingsAppearanceThemeDark">Ciemny</string>
     <string name="settingsAppearanceThemeFewer">Pokaż mniej motywów</string>
     <string name="settingsAppearanceThemeLight">Jasny</string>
+    <string name="settingsAppearanceThemeLook">Ten motyw ustawia też: %1$s.</string>
+    <string name="settingsAppearanceThemeLookCorners">rogi</string>
+    <string name="settingsAppearanceThemeLookGlow">poświata</string>
+    <string name="settingsAppearanceThemeLookLines">linie</string>
+    <string name="settingsAppearanceThemeLookQuietText">tekst drugorzędny</string>
+    <string name="settingsAppearanceThemeLookScrollBar">pasek przewijania</string>
     <string name="settingsAppearanceThemeOwnDescribe">Opisz własny</string>
     <string name="settingsAppearanceThemeOwnDraft">Stwórz mój własny motyw kolorów:\u0020</string>
     <string name="settingsAppearanceThemeOwnRemove">Usuń</string>

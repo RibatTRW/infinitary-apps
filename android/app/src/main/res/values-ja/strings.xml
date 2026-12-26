@@ -6842,6 +6842,12 @@
     <string name="settingsAppearanceThemeDark">ダーク</string>
     <string name="settingsAppearanceThemeFewer">テーマの表示を減らす</string>
     <string name="settingsAppearanceThemeLight">ライト</string>
+    <string name="settingsAppearanceThemeLook">このテーマで設定されているもの：%1$s。</string>
+    <string name="settingsAppearanceThemeLookCorners">角</string>
+    <string name="settingsAppearanceThemeLookGlow">光</string>
+    <string name="settingsAppearanceThemeLookLines">線</string>
+    <string name="settingsAppearanceThemeLookQuietText">控えめな文字</string>
+    <string name="settingsAppearanceThemeLookScrollBar">スクロールバー</string>
     <string name="settingsAppearanceThemeOwnDescribe">自分で説明する</string>
     <string name="settingsAppearanceThemeOwnDraft">自分だけのカラーテーマを作ってください：</string>
     <string name="settingsAppearanceThemeOwnRemove">削除</string>

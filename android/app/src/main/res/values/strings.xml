@@ -7088,6 +7088,12 @@
     <string name="settingsAppearanceThemeDark">Dark</string>
     <string name="settingsAppearanceThemeFewer">Show fewer themes</string>
     <string name="settingsAppearanceThemeLight">Light</string>
+    <string name="settingsAppearanceThemeLook">This theme also sets: %1$s.</string>
+    <string name="settingsAppearanceThemeLookCorners">corners</string>
+    <string name="settingsAppearanceThemeLookGlow">glow</string>
+    <string name="settingsAppearanceThemeLookLines">lines</string>
+    <string name="settingsAppearanceThemeLookQuietText">quiet text</string>
+    <string name="settingsAppearanceThemeLookScrollBar">scroll bar</string>
     <string name="settingsAppearanceThemeOwnDescribe">Describe your own</string>
     <string name="settingsAppearanceThemeOwnDraft">Make my own color theme:\u0020</string>
     <string name="settingsAppearanceThemeOwnRemove">Remove</string>

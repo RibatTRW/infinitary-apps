@@ -198285,6 +198285,217 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Light`;
   }
+  function settingsAppearanceThemeLook(input2) {
+    const values = input2.values;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تضبط هذه السمة أيضًا: ${values}.`;
+      case "cs":
+        return `Tento motiv nastavuje také: ${values}.`;
+      case "de":
+        return `Dieses Design legt auch fest: ${values}.`;
+      case "es":
+        return `Este tema también define: ${values}.`;
+      case "fr":
+        return `Ce thème règle aussi : ${values}.`;
+      case "ja":
+        return `このテーマで設定されているもの：${values}。`;
+      case "ko":
+        return `이 테마가 함께 정하는 것: ${values}.`;
+      case "pl":
+        return `Ten motyw ustawia też: ${values}.`;
+      case "pt-BR":
+        return `Este tema também define: ${values}.`;
+      case "ru":
+        return `Эта тема также задаёт: ${values}.`;
+      case "vi":
+        return `Chủ đề này còn đặt: ${values}.`;
+      case "zh-Hans":
+        return `此主题还设置了：${values}。`;
+      case "zh-Hant":
+        return `此主題還設定了：${values}。`;
+      case "en-XA":
+        return `[Ţĥîš ţĥéɱé áļšö šéţš: ${values}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This theme also sets: ‬${values}‮.‬`;
+    }
+    return `This theme also sets: ${values}.`;
+  }
+  function settingsAppearanceThemeLookCorners() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الزوايا`;
+      case "cs":
+        return `rohy`;
+      case "de":
+        return `Ecken`;
+      case "es":
+        return `esquinas`;
+      case "fr":
+        return `coins`;
+      case "ja":
+        return `角`;
+      case "ko":
+        return `모서리`;
+      case "pl":
+        return `rogi`;
+      case "pt-BR":
+        return `cantos`;
+      case "ru":
+        return `углы`;
+      case "vi":
+        return `góc`;
+      case "zh-Hans":
+        return `圆角`;
+      case "zh-Hant":
+        return `圓角`;
+      case "en-XA":
+        return `[çöŕñéŕš ~~~]`;
+      case "ar-XB":
+        return `‮corners‬`;
+    }
+    return `corners`;
+  }
+  function settingsAppearanceThemeLookGlow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التوهج`;
+      case "cs":
+        return `záře`;
+      case "de":
+        return `Leuchten`;
+      case "es":
+        return `resplandor`;
+      case "fr":
+        return `lueur`;
+      case "ja":
+        return `光`;
+      case "ko":
+        return `빛`;
+      case "pl":
+        return `poświata`;
+      case "pt-BR":
+        return `brilho`;
+      case "ru":
+        return `свечение`;
+      case "vi":
+        return `ánh sáng`;
+      case "zh-Hans":
+        return `光晕`;
+      case "zh-Hant":
+        return `光暈`;
+      case "en-XA":
+        return `[ĝļöŵ ~~]`;
+      case "ar-XB":
+        return `‮glow‬`;
+    }
+    return `glow`;
+  }
+  function settingsAppearanceThemeLookLines() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوط`;
+      case "cs":
+        return `čáry`;
+      case "de":
+        return `Linien`;
+      case "es":
+        return `líneas`;
+      case "fr":
+        return `lignes`;
+      case "ja":
+        return `線`;
+      case "ko":
+        return `선`;
+      case "pl":
+        return `linie`;
+      case "pt-BR":
+        return `linhas`;
+      case "ru":
+        return `линии`;
+      case "vi":
+        return `đường kẻ`;
+      case "zh-Hans":
+        return `线条`;
+      case "zh-Hant":
+        return `線條`;
+      case "en-XA":
+        return `[ļîñéš ~~]`;
+      case "ar-XB":
+        return `‮lines‬`;
+    }
+    return `lines`;
+  }
+  function settingsAppearanceThemeLookQuietText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النص الثانوي`;
+      case "cs":
+        return `tlumený text`;
+      case "de":
+        return `leiser Text`;
+      case "es":
+        return `texto secundario`;
+      case "fr":
+        return `texte discret`;
+      case "ja":
+        return `控えめな文字`;
+      case "ko":
+        return `보조 텍스트`;
+      case "pl":
+        return `tekst drugorzędny`;
+      case "pt-BR":
+        return `texto secundário`;
+      case "ru":
+        return `второстепенный текст`;
+      case "vi":
+        return `chữ phụ`;
+      case "zh-Hans":
+        return `次要文字`;
+      case "zh-Hant":
+        return `次要文字`;
+      case "en-XA":
+        return `[ǫûîéţ ţéẋţ ~~~~]`;
+      case "ar-XB":
+        return `‮quiet text‬`;
+    }
+    return `quiet text`;
+  }
+  function settingsAppearanceThemeLookScrollBar() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شريط التمرير`;
+      case "cs":
+        return `posuvník`;
+      case "de":
+        return `Scrollleiste`;
+      case "es":
+        return `barra de desplazamiento`;
+      case "fr":
+        return `barre de défilement`;
+      case "ja":
+        return `スクロールバー`;
+      case "ko":
+        return `스크롤 막대`;
+      case "pl":
+        return `pasek przewijania`;
+      case "pt-BR":
+        return `barra de rolagem`;
+      case "ru":
+        return `полоса прокрутки`;
+      case "vi":
+        return `thanh cuộn`;
+      case "zh-Hans":
+        return `滚动条`;
+      case "zh-Hant":
+        return `捲軸`;
+      case "en-XA":
+        return `[šçŕöļļ ƀáŕ ~~~~]`;
+      case "ar-XB":
+        return `‮scroll bar‬`;
+    }
+    return `scroll bar`;
+  }
   function settingsAppearanceThemeOwnDescribe() {
     switch (currentLanguage()) {
       case "ar":
@@ -361051,6 +361262,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceThemeDark,
     settingsAppearanceThemeFewer,
     settingsAppearanceThemeLight,
+    settingsAppearanceThemeLook,
+    settingsAppearanceThemeLookCorners,
+    settingsAppearanceThemeLookGlow,
+    settingsAppearanceThemeLookLines,
+    settingsAppearanceThemeLookQuietText,
+    settingsAppearanceThemeLookScrollBar,
     settingsAppearanceThemeOwnDescribe,
     settingsAppearanceThemeOwnDraft,
     settingsAppearanceThemeOwnRemove,
@@ -370135,6 +370352,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceThemeDark": [],
     "settingsAppearanceThemeFewer": [],
     "settingsAppearanceThemeLight": [],
+    "settingsAppearanceThemeLook": ["values"],
+    "settingsAppearanceThemeLookCorners": [],
+    "settingsAppearanceThemeLookGlow": [],
+    "settingsAppearanceThemeLookLines": [],
+    "settingsAppearanceThemeLookQuietText": [],
+    "settingsAppearanceThemeLookScrollBar": [],
     "settingsAppearanceThemeOwnDescribe": [],
     "settingsAppearanceThemeOwnDraft": [],
     "settingsAppearanceThemeOwnRemove": [],
@@ -389169,7 +389392,10 @@ details[open]::details-content {
   --wire-hot: #ffa257;
   --wire-dim: #2e6a8c; /* far side — same cyan family, darker */
   --wire-boost: 1; /* @kind other */ /* alpha multiplier — raised in light theme where thin lines wash out */
-  --halo-boost: 1.2; /* @kind other */ /* the Firstmate's halo, lifted so it reads over the material */
+  --halo-boost: var(
+    --halo,
+    1.2
+  ); /* @kind other */ /* the Firstmate's halo, lifted so it reads over the material */
   color-scheme: dark;
 }
 [data-theme="light"] {
@@ -389213,7 +389439,7 @@ details[open]::details-content {
   --wire-hot: #e8760a;
   --wire-dim: #82b4cf; /* far side — same cyan family, lighter/desaturated */
   --wire-boost: 1.4; /* @kind other */
-  --halo-boost: 1.2; /* @kind other */
+  --halo-boost: var(--halo, 1.2); /* @kind other */
   color-scheme: light;
 }
 /* Semantic aliases — declared on BOTH theme scopes so var() re-resolves inside [data-theme="light"] (aliases declared only on :root would freeze to dark values). */
@@ -389224,15 +389450,16 @@ details[open]::details-content {
   --text-body: var(--fg-1);
   --text-muted: var(--fg-2);
   --text-faint: var(--fg-3);
-  --focus-ring: 0 0 0 1px var(--line-2), 0 0 24px -6px var(--accent-glow);
+  --focus-ring: 0 0 0 1px var(--focus-line, var(--line-2)), 0 0 24px -6px var(--accent-glow);
   /* The same ring, drawn inside an edge that cuts it. */
-  --focus-ring-inset: inset 0 0 0 1px var(--line-2), inset 0 0 24px -6px var(--accent-glow);
+  --focus-ring-inset:
+    inset 0 0 0 1px var(--focus-line, var(--line-2)), inset 0 0 24px -6px var(--accent-glow);
 }
 `;
-  const effectsCss = '/* Infinitary — radii, shadows, glow, blur, motion. */\n:root {\n  --radius-xs: 3px; /* small controls: a 14-16px box that must read square, not round */\n  --radius-s: 6px; /* badges, keycaps */\n  --radius-m: 10px; /* buttons, inputs */\n  --radius-l: 16px; /* cards, panels */\n  --radius-pill: 999px; /* voice input shell, pills */\n  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);\n  --shadow-2: 0 8px 30px -12px rgba(0, 0, 0, 0.6);\n  --shadow-card: 0 12px 40px -16px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(150, 180, 255, 0.06) inset;\n  --glow-accent: 0 0 32px -8px var(--accent-glow);\n  /* solid card material (legacy acrylic token names) */\n  --acrylic-bg: var(--bg-2);\n  --acrylic-blur: none; /* @kind other */\n  --acrylic-border: var(--line-1);\n  --acrylic-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 48px -24px rgba(0, 0, 0, 0.6);\n  --blur-overlay: blur(16px); /* @kind other */\n  /* motion — 160 in place, 360 for a surface, 700 for a dissolve; the card\n     stack, popovers, summaries and button labels have their own moves below */\n  --ease-drift: cubic-bezier(0.25, 0.1, 0.25, 1); /* @kind other */\n  --ease-out: cubic-bezier(0.32, 0.72, 0, 1); /* @kind other — the glide */\n  --dur-fast: 160ms; /* @kind other */\n  --dur-med: 360ms; /* @kind other */\n  --dur-slow: 700ms; /* @kind other */\n  --dur-fade: 160ms; /* @kind other — opacity-only opt-in, also under reduced motion */\n  --dur-quick: 200ms; /* @kind other — a popover grows, a summary slides or moves, a closed card drops away */\n  --dur-page: 300ms; /* @kind other — a card pages in, or comes forward after a close */\n  --dur-arrive: 420ms; /* @kind other — a card arrives on an empty stage */\n  --dur-popover-out: 120ms; /* @kind other */\n  --dur-summary-out: 100ms; /* @kind other */\n  --delay-label: 500ms; /* @kind other — the first icon-button label waits this long */\n  --hold-key-reminder: 5000ms; /* @kind other — the key reminder shows this long after a click */\n  --move-page: 32px; /* @kind other — paging slides this far, with the arrow */\n  --move-arrive: 12px; /* @kind other */\n  --move-drop: 10px; /* @kind other — a closed card drops this far */\n  --move-stack: 8px; /* @kind other — the next card comes forward from this far up */\n  --move-summary: 8px; /* @kind other — a summary slides this far from what it describes */\n  --scale-arrive: 0.98; /* @kind other */\n  --scale-stack: 0.97; /* @kind other — a card behind the shown one */\n  --scale-pop: 0.94; /* @kind other — a popover grows from this size */\n}\n[data-theme="light"] {\n  --shadow-1: 0 1px 2px rgba(20, 30, 60, 0.1);\n  --shadow-2: 0 8px 30px -12px rgba(20, 30, 60, 0.18);\n  --shadow-card: 0 12px 40px -16px rgba(20, 30, 60, 0.22);\n  --acrylic-bg: var(--bg-2);\n  --acrylic-blur: none; /* @kind other */\n  --acrylic-border: var(--line-1);\n  --acrylic-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px -12px rgba(20, 30, 60, 0.28),\n    0 2px 8px -2px rgba(20, 30, 60, 0.1);\n}\n\n/* Shared by the shell and every frame. Character motion has its own guard.\n   Only short, explicitly opted-in opacity fades survive. */\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --dur-fast: 0ms;\n    --dur-med: 0ms;\n    --dur-slow: 0ms;\n    --dur-quick: 0ms;\n    --dur-page: 0ms;\n    --dur-arrive: 0ms;\n    --dur-popover-out: 0ms;\n    --dur-summary-out: 0ms;\n  }\n}\n';
+  const effectsCss = '/* Infinitary — radii, shadows, glow, blur, motion. */\n:root {\n  --radius-xs: calc(\n    3px *\n    var(--corners, 1)\n  ); /* small controls: a 14-16px box that must read square, not round */\n  --radius-s: calc(6px * var(--corners, 1)); /* badges, keycaps */\n  --radius-m: calc(10px * var(--corners, 1)); /* buttons, inputs */\n  --radius-l: calc(16px * var(--corners, 1)); /* cards, panels */\n  --radius-pill: var(--corners-pill, 999px); /* voice input shell, pills */\n  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);\n  --shadow-2: 0 8px 30px -12px rgba(0, 0, 0, 0.6);\n  --shadow-card:\n    0 12px 40px -16px rgba(0, 0, 0, 0.65),\n    0 1px 0 rgba(150, 180, 255, calc(0.06 * var(--edge-light, 1))) inset;\n  --glow-accent: 0 0 32px -8px var(--accent-glow);\n  /* solid card material (legacy acrylic token names) */\n  --acrylic-bg: var(--bg-2);\n  --acrylic-blur: none; /* @kind other */\n  --acrylic-border: var(--line-1);\n  --acrylic-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, calc(0.1 * var(--edge-light, 1))),\n    0 24px 48px -24px rgba(0, 0, 0, 0.6);\n  --blur-overlay: blur(16px); /* @kind other */\n  /* motion — 160 in place, 360 for a surface, 700 for a dissolve; the card\n     stack, popovers, summaries and button labels have their own moves below */\n  --ease-drift: cubic-bezier(0.25, 0.1, 0.25, 1); /* @kind other */\n  --ease-out: cubic-bezier(0.32, 0.72, 0, 1); /* @kind other — the glide */\n  --dur-fast: 160ms; /* @kind other */\n  --dur-med: 360ms; /* @kind other */\n  --dur-slow: 700ms; /* @kind other */\n  --dur-fade: 160ms; /* @kind other — opacity-only opt-in, also under reduced motion */\n  --dur-quick: 200ms; /* @kind other — a popover grows, a summary slides or moves, a closed card drops away */\n  --dur-page: 300ms; /* @kind other — a card pages in, or comes forward after a close */\n  --dur-arrive: 420ms; /* @kind other — a card arrives on an empty stage */\n  --dur-popover-out: 120ms; /* @kind other */\n  --dur-summary-out: 100ms; /* @kind other */\n  --delay-label: 500ms; /* @kind other — the first icon-button label waits this long */\n  --hold-key-reminder: 5000ms; /* @kind other — the key reminder shows this long after a click */\n  --move-page: 32px; /* @kind other — paging slides this far, with the arrow */\n  --move-arrive: 12px; /* @kind other */\n  --move-drop: 10px; /* @kind other — a closed card drops this far */\n  --move-stack: 8px; /* @kind other — the next card comes forward from this far up */\n  --move-summary: 8px; /* @kind other — a summary slides this far from what it describes */\n  --scale-arrive: 0.98; /* @kind other */\n  --scale-stack: 0.97; /* @kind other — a card behind the shown one */\n  --scale-pop: 0.94; /* @kind other — a popover grows from this size */\n}\n[data-theme="light"] {\n  --shadow-1: 0 1px 2px rgba(20, 30, 60, 0.1);\n  --shadow-2: 0 8px 30px -12px rgba(20, 30, 60, 0.18);\n  --shadow-card: 0 12px 40px -16px rgba(20, 30, 60, 0.22);\n  --acrylic-bg: var(--bg-2);\n  --acrylic-blur: none; /* @kind other */\n  --acrylic-border: var(--line-1);\n  --acrylic-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, calc(0.9 * var(--edge-light, 1))),\n    0 12px 32px -12px rgba(20, 30, 60, 0.28), 0 2px 8px -2px rgba(20, 30, 60, 0.1);\n}\n\n/* Shared by the shell and every frame. Character motion has its own guard.\n   Only short, explicitly opted-in opacity fades survive. */\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --dur-fast: 0ms;\n    --dur-med: 0ms;\n    --dur-slow: 0ms;\n    --dur-quick: 0ms;\n    --dur-page: 0ms;\n    --dur-arrive: 0ms;\n    --dur-popover-out: 0ms;\n    --dur-summary-out: 0ms;\n  }\n}\n';
   const fontsCss = '/* Infinitary webfonts - Space Grotesk (UI/display) + JetBrains Mono (data/code).\n   Vendored locally from Google Fonts (SIL Open Font License 1.1) so the package is offline-complete.\n   Binaries live in assets/fonts/; regenerate by re-fetching the css2 URL below with a woff2-capable UA.\n   https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&display=swap */\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-cyrillic-ext.woff2) format("woff2");\n  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-cyrillic.woff2) format("woff2");\n  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-greek.woff2) format("woff2");\n  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-cyrillic-ext.woff2) format("woff2");\n  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-cyrillic.woff2) format("woff2");\n  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-greek.woff2) format("woff2");\n  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n';
-  const scrollbarsCss = "/* The one scroll bar (design skill readme, \"Scroll bars\"): every scroller in\n   the window, a card's page and a panel's page draws it, and no other sheet\n   styles a scroll bar (scripts/scroll-bars.ts). A constant bar on a Mac whose\n   own bars hide would add something to look at, so the root carries\n   `data-bars-take-room` only while the system's bars take room\n   (src/shared/scrollBars.ts). */\n:root {\n  /* The strip a bar takes from its scroller, for a view that gives it room\n     inside padding it already has; 0px while the system draws its own bars. */\n  --bar-room: 0px;\n}\n/* High contrast keeps the system's bars. */\n@media not (forced-colors: active) {\n  :root[data-bars-take-room] {\n    --bar-room: 12px;\n  }\n}\n/* In a layer, so any bar a person's own panel or card styles wins whatever\n   its selector. The drawn bar is the thumb's background, which that person's\n   own `background` replaces whole. The `:where` is needed: Chromium\n   never draws the pointer state of a plain `*::-webkit-scrollbar-thumb:hover`. */\n@layer scroll-bars {\n  @media not (forced-colors: active) {\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar {\n      width: 12px;\n      height: 12px;\n    }\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-track,\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-corner {\n      background: transparent;\n    }\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-button {\n      display: none;\n      width: 0;\n      height: 0;\n    }\n    /* The background fills the thumb inside its border: the rest of the strip\n       is that clear border, still taking the press (Chromium gives a thumb no\n       padding). The inline end is the bar's outer side in either direction,\n       since a bar stands at its scroller's inline end. */\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-thumb {\n      min-width: 32px;\n      min-height: 32px;\n      border: 0 solid transparent;\n      border-inline-start-width: 9px;\n      background: linear-gradient(var(--fg-3), var(--fg-3)) no-repeat;\n    }\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:horizontal {\n      border-inline-start-width: 0;\n      border-block-start-width: 9px;\n    }\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-thumb:hover,\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:active {\n      border-inline-start-width: 4px;\n      background-image: linear-gradient(var(--fg-2), var(--fg-2));\n    }\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:horizontal:hover,\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:horizontal:active {\n      border-inline-start-width: 0;\n      border-block-start-width: 4px;\n    }\n    /* A panel's page that scrolls its own list says so (data-inf-scrolls):\n       while it does, that list's bar is the one to see, and the panel around\n       it keeps the strip but draws nothing in it. */\n    :root[data-bars-take-room]\n      [data-side-panel-body]:has(iframe[data-frame-scrolls])::-webkit-scrollbar-thumb {\n      background: none;\n    }\n  }\n}\n";
-  const spacingCss = "/* Infinitary — spacing scale (4px base). Generous whitespace is the default; density is the exception. */\n:root {\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --space-7: 48px;\n  --space-8: 64px;\n  --space-9: 96px;\n  /* layout - dock rails are at least one fifth of the window, not resizable */\n  --rail-width: max(300px, 20vw);\n  /* layout - the voice input: one line is the pill, and the radius stays half of it at every height */\n  --prompt-height: calc(var(--space-7) + var(--space-1));\n  --prompt-radius: calc(var(--prompt-height) / 2);\n  /* layout - a card's reply field: one line of --text-sm is the pill (2px is its hairline), and the radius stays half of it at every height */\n  --reply-height: calc(var(--text-sm) * var(--leading-body) + 2 * var(--space-2) + 2px);\n  --reply-radius: calc(var(--reply-height) / 2);\n}\n";
+  const scrollbarsCss = "/* The one scroll bar (design skill readme, \"Scroll bars\"): every scroller in\n   the window, a card's page and a panel's page draws it, and no other sheet\n   styles a scroll bar (scripts/scroll-bars.ts). A constant bar on a Mac whose\n   own bars hide would add something to look at, so the root carries\n   `data-bars-take-room` only while the system's bars take room\n   (src/shared/scrollBars.ts). */\n:root {\n  /* The strip a bar takes from its scroller, for a view that gives it room\n     inside padding it already has; 0px while the system draws its own bars. */\n  --bar-room: 0px;\n}\n/* High contrast keeps the system's bars. */\n@media not (forced-colors: active) {\n  :root[data-bars-take-room] {\n    --bar-room: 12px;\n  }\n}\n/* In a layer, so any bar a person's own panel or card styles wins whatever\n   its selector. The drawn bar is the thumb's background, which that person's\n   own `background` replaces whole. The `:where` is needed: Chromium\n   never draws the pointer state of a plain `*::-webkit-scrollbar-thumb:hover`. */\n@layer scroll-bars {\n  @media not (forced-colors: active) {\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar {\n      width: 12px;\n      height: 12px;\n    }\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-track,\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-corner {\n      background: transparent;\n    }\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-button {\n      display: none;\n      width: 0;\n      height: 0;\n    }\n    /* The background fills the thumb inside its border: the rest of the strip\n       is that clear border, still taking the press (Chromium gives a thumb no\n       padding). The inline end is the bar's outer side in either direction,\n       since a bar stands at its scroller's inline end. */\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-thumb {\n      min-width: 32px;\n      min-height: 32px;\n      border: 0 solid transparent;\n      border-inline-start-width: calc(12px - var(--bar-width, 3px));\n      background: linear-gradient(var(--bar-color, var(--fg-3)), var(--bar-color, var(--fg-3)))\n        no-repeat;\n    }\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:horizontal {\n      border-inline-start-width: 0;\n      border-block-start-width: calc(12px - var(--bar-width, 3px));\n    }\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-thumb:hover,\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:active {\n      border-inline-start-width: calc(12px - max(8px, var(--bar-width, 3px)));\n      background-image: linear-gradient(\n        var(--bar-color-hover, var(--fg-2)),\n        var(--bar-color-hover, var(--fg-2))\n      );\n    }\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:horizontal:hover,\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:horizontal:active {\n      border-inline-start-width: 0;\n      border-block-start-width: calc(12px - max(8px, var(--bar-width, 3px)));\n    }\n    /* A panel's page that scrolls its own list says so (data-inf-scrolls):\n       while it does, that list's bar is the one to see, and the panel around\n       it keeps the strip but draws nothing in it. */\n    :root[data-bars-take-room]\n      [data-side-panel-body]:has(iframe[data-frame-scrolls])::-webkit-scrollbar-thumb {\n      background: none;\n    }\n  }\n}\n";
+  const spacingCss = "/* Infinitary — spacing scale (4px base). Generous whitespace is the default; density is the exception. */\n:root {\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --space-7: 48px;\n  --space-8: 64px;\n  --space-9: 96px;\n  /* layout - dock rails are at least one fifth of the window, not resizable */\n  --rail-width: max(300px, 20vw);\n  /* layout - the voice input: one line is the pill, and the radius stays half of it at every height */\n  --prompt-height: calc(var(--space-7) + var(--space-1));\n  --prompt-radius: calc(var(--prompt-height) / 2 * min(1, var(--corners, 1)));\n  /* layout - a card's reply field: one line of --text-sm is the pill (2px is its hairline), and the radius stays half of it at every height */\n  --reply-height: calc(var(--text-sm) * var(--leading-body) + 2 * var(--space-2) + 2px);\n  --reply-radius: calc(var(--reply-height) / 2 * min(1, var(--corners, 1)));\n}\n";
   const typographyCss = `/* Infinitary — typography. Space Grotesk for UI and display, JetBrains Mono for data, keybinds, code. */
 /* Each stack is the chosen face, then the faces for other scripts, then the
    computer's own. The faces are Infinitary's until the captain chooses a font
@@ -389845,10 +390072,10 @@ a:hover {
   th { color: var(--fg-1); font-weight: 500; }
   input, select, textarea {
     font-family: var(--font-ui); font-size: var(--text-base); color: var(--fg-1);
-    background: var(--surface-input); border: 1px solid var(--line-1);
+    background: var(--surface-input); border: 1px solid var(--field-line, var(--line-1));
     border-radius: var(--radius-m); padding: var(--space-2) var(--space-3); outline: none;
   }
-  input:focus, select:focus, textarea:focus { border-color: var(--line-2); box-shadow: var(--focus-ring); }
+  input:focus, select:focus, textarea:focus { border-color: var(--field-line, var(--line-2)); box-shadow: var(--focus-ring); }
   /* Questions in the body (inline decisions, contract 4.22): a fieldset is
      one question, its legend the ask and each option a row of its own. The
      author may present a question however it reads best; these rules only
@@ -389896,7 +390123,7 @@ a:hover {
     appearance: none; box-sizing: border-box; width: 13px; height: 13px;
     border: 1.5px solid var(--accent); border-radius: 50%; background: transparent;
   }
-  input[data-inf-default-ring][type="checkbox"] { border-radius: 3px; }
+  input[data-inf-default-ring][type="checkbox"] { border-radius: calc(3px * var(--corners, 1)); }
   /* What the code does now (data-inf-current, INF-3598): the same pill in
      outline only, leading the option's words, while Recommended follows them;
      each pill stays whole on its line. */
@@ -389933,10 +390160,10 @@ a:hover {
   }
   [data-inf-tradeoff-ring] {
     display: inline-block; box-sizing: border-box; width: 11px; height: 11px; margin-inline-end: var(--space-1);
-    border: 1.5px solid var(--line-2); border-radius: 50%; vertical-align: -1px;
+    border: 1.5px solid var(--field-line, var(--line-2)); border-radius: 50%; vertical-align: -1px;
   }
   [data-inf-tradeoff-picked] [data-inf-tradeoff-ring] { border: 3.5px solid var(--accent); }
-  [data-inf-tradeoff-ring="box"] { position: relative; border-radius: 3px; }
+  [data-inf-tradeoff-ring="box"] { position: relative; border-radius: calc(3px * var(--corners, 1)); }
   [data-inf-tradeoff-picked] [data-inf-tradeoff-ring="box"] { border: 1.5px solid var(--accent); background: var(--accent); }
   [data-inf-tradeoff-picked] [data-inf-tradeoff-ring="box"]::after {
     content: ""; position: absolute; inset-inline-start: 2.5px; inset-block-start: 0.5px; width: 3px; height: 5.5px;
@@ -390337,7 +390564,7 @@ ${CARD_MAXIMIZED_STYLE}`;
   const PICTURE = { width: 520, height: 212 };
   const FIRSTMATE = { x: 263, y: 88, size: 176 };
   const CREWMATE = { x: 374, y: 20, size: 30 };
-  const over = (place) => {
+  const over$1 = (place) => {
     const share = (value, of) => `${round(value / of * 1e4) / 100}%`;
     return `left:${share(place.x - place.size / 2, PICTURE.width)};top:${share(place.y - place.size / 2, PICTURE.height)};width:${share(place.size, PICTURE.width)};aspect-ratio:1`;
   };
@@ -390357,8 +390584,8 @@ ${words$3(12, 88, 112, 98, said.activity)}
 <g style="fill:var(--line-2)"><rect data-look="task" x="404" y="40.5" width="96" height="3" rx="1.5"/><rect x="404" y="56.5" width="72" height="3" rx="1.5"/><rect x="404" y="72.5" width="84" height="3" rx="1.5"/></g>
 ${words$3(402, 88, 112, 98, said.tasks)}</g>
 </svg>
-<div data-part="firstmate" data-inf-stage="firstmate" aria-hidden="true" style="position:absolute;z-index:0;visibility:hidden;${over(FIRSTMATE)}"></div>
-<div data-part="crewmate" data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;z-index:2;${over(CREWMATE)}"></div>
+<div data-part="firstmate" data-inf-stage="firstmate" aria-hidden="true" style="position:absolute;z-index:0;visibility:hidden;${over$1(FIRSTMATE)}"></div>
+<div data-part="crewmate" data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;z-index:2;${over$1(CREWMATE)}"></div>
 </div>`;
   const steps = () => `<div data-welcome-steps hidden><div style="display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-2);max-width:520px">
 <span data-dots style="display:inline-flex;gap:6px" aria-hidden="true">${'<span style="width:7px;height:7px;border-radius:50%;border:1px solid var(--line-2)"></span>'.repeat(WELCOME_CHAPTERS)}</span>
@@ -403414,6 +403641,31 @@ svg { ${pinned} }
     { name: "--wire-hot", dark: "#ffa257", light: "#e8760a" },
     { name: "--wire-dim", dark: "#2e6a8c", light: "#82b4cf" }
   ];
+  const hexColor = string().regex(/^#[0-9a-fA-F]{6}$/);
+  const CARD_CORNER = 16;
+  const LINES_TODAY = 40;
+  const themeLookSchema = strictObject({
+    corners: number().min(0).max(24).optional().describe("px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual"),
+    lines: number().min(0).max(100).optional().describe("strength of borders and dividers, 0 none to 100 strongest; 40 is usual"),
+    glow: number().min(0).max(100).optional().describe("light around the message box and the first mate, 0 none to 100, the usual"),
+    quietText: union([literal("text"), hexColor]).optional().describe('card paragraphs and other secondary words: #rrggbb, or "text", as bright as text'),
+    scrollBar: strictObject({
+      width: number().min(2).max(12).optional().describe("px, 3 is usual"),
+      color: hexColor.optional().describe("#rrggbb")
+    }).optional().describe("the scroll bar's width and color, where the system shows scroll bars")
+  });
+  const LOOK_INPUTS = [
+    "--corners",
+    "--corners-pill",
+    "--edge-light",
+    "--halo",
+    "--field-line",
+    "--focus-line",
+    "--bar-width",
+    "--bar-color",
+    "--bar-color-hover"
+  ];
+  record(string(), themeLookSchema);
   const BUILT_IN_THEMES = {
     "rose-pine": {
       name: "Rosé Pine",
@@ -403582,7 +403834,9 @@ svg { ${pinned} }
     faintText: 3,
     /** Accent, hot, danger and captain, on the card surface. */
     state: 3,
-    onAccent: 4.5
+    onAccent: 4.5,
+    /** What a look may not hide: field outlines, the focus ring and the scroll bar, on every surface. */
+    outline: 3
   };
   const APART = { accentHot: 0.12, accentDanger: 0.12, hotDanger: 0.06 };
   const SHIPPED_ON_ACCENT = "#05070d";
@@ -403653,8 +403907,18 @@ svg { ${pinned} }
     const [r, g, b] = hexToRgb(hex2).map((v) => Math.round(v * 255));
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   };
+  function leastContrast(color, grounds) {
+    return Math.min(...grounds.map((ground) => contrast(color, ground)));
+  }
+  function over(color, alpha, ground) {
+    const under = hexToRgb(ground);
+    return rgbToHex(
+      hexToRgb(color).map((v, i) => v * alpha + under[i] * (1 - alpha))
+    );
+  }
   function lift(color, ground, floor, dark) {
-    if (contrast(color, ground) >= floor) return { color, moved: 0 };
+    const grounds = typeof ground === "string" ? [ground] : ground;
+    if (leastContrast(color, grounds) >= floor) return { color, moved: 0 };
     const c = toLch(color);
     let lo = c.L;
     let hi = dark ? 1 : 0;
@@ -403662,14 +403926,18 @@ svg { ${pinned} }
     for (let i = 0; i < 24; i++) {
       const mid = (lo + hi) / 2;
       const tried = fromLch({ ...c, L: mid });
-      if (contrast(tried, ground) >= floor) {
+      if (leastContrast(tried, grounds) >= floor) {
         hi = mid;
         out = tried;
       } else lo = mid;
     }
     return { color: out, moved: Math.abs(toLch(out).L - c.L) };
   }
-  function workOutTheme(seed) {
+  const rounded = (value) => Math.round(value * 1e3) / 1e3;
+  function lineAlpha(today, lines) {
+    return lines <= LINES_TODAY ? rounded(today * lines / LINES_TODAY) : rounded(today + (0.75 - today) * (lines - LINES_TODAY) / (100 - LINES_TODAY));
+  }
+  function workOutTheme(seed, asked) {
     const moved = [];
     const faults = [];
     const bg = toLch(seed.background);
@@ -403755,14 +404023,15 @@ svg { ${pinned} }
         `text cannot reach ${FLOORS.text}:1 on background ${seed.background}: make the background darker or lighter.`
       );
     const dim = dark ? 0.14 : 0.1;
+    const alphas = dark ? { line1: 0.2, line2: 0.24, accentGlow: 0.35, hotGlow: 0.35 } : { line1: 0.18, line2: 0.26, accentGlow: 0.25, hotGlow: 0.28 };
     const tokens = {
       "--bg-0": bg0,
       "--material-tint": rgba(bg0, 1),
       "--bg-1": bg1,
       "--bg-2": bg2,
       "--bg-3": bg3,
-      "--line-1": rgba(line2, dark ? 0.2 : 0.18),
-      "--line-2": rgba(line2, dark ? 0.24 : 0.26),
+      "--line-1": rgba(line2, alphas.line1),
+      "--line-2": rgba(line2, alphas.line2),
       "--fg-1": fg1,
       "--fg-2": fg2,
       "--fg-3": fg3,
@@ -403770,12 +404039,12 @@ svg { ${pinned} }
       "--accent-strong": accentStrong,
       "--accent-hover": accentHover,
       "--accent-dim": rgba(accent, dim),
-      "--accent-glow": rgba(accent, dark ? 0.35 : 0.25),
+      "--accent-glow": rgba(accent, alphas.accentGlow),
       "--ok": accent,
       "--ok-dim": rgba(accent, dim),
       "--hot": hot,
       "--hot-dim": rgba(hot, dark ? 0.14 : 0.12),
-      "--hot-glow": rgba(hot, dark ? 0.35 : 0.28),
+      "--hot-glow": rgba(hot, alphas.hotGlow),
       "--warn": hot,
       "--warn-dim": rgba(hot, dark ? 0.14 : 0.12),
       "--danger": danger,
@@ -403792,7 +404061,56 @@ svg { ${pinned} }
       "--wire-dim": wireDim,
       "--on-accent": onAccent
     };
-    return { base: dark ? "dark" : "light", tokens, moved, faults };
+    const look = {};
+    const surfaces = [bg0, bg1, bg2, bg3];
+    const holdOnEvery = (name, color, floor) => {
+      const r = lift(color, surfaces, floor, dark);
+      if (r.moved > 4e-3) moved.push(`${name} ${color} → ${r.color} to reach ${floor}:1`);
+      return r.color;
+    };
+    const { corners, lines, glow, quietText, scrollBar } = asked ?? {};
+    if (corners !== void 0) {
+      look["--corners"] = `${rounded(corners / CARD_CORNER)}`;
+      look["--corners-pill"] = corners >= CARD_CORNER ? "999px" : `${rounded(13 * corners / CARD_CORNER)}px`;
+    }
+    const line1 = lines === void 0 ? alphas.line1 : lineAlpha(alphas.line1, lines);
+    if (lines !== void 0) {
+      look["--line-1"] = rgba(line2, line1);
+      look["--line-2"] = rgba(line2, lineAlpha(alphas.line2, lines));
+      look["--edge-light"] = `${rounded(Math.min(1, lines / LINES_TODAY))}`;
+    }
+    if (glow !== void 0) {
+      look["--accent-glow"] = rgba(accent, rounded(alphas.accentGlow * glow / 100));
+      look["--hot-glow"] = rgba(hot, rounded(alphas.hotGlow * glow / 100));
+      look["--halo"] = `${rounded(1.2 * glow / 100)}`;
+    }
+    if ((lines !== void 0 || glow !== void 0 && glow < 100) && surfaces.some((ground) => contrast(over(line2, line1, ground), ground) < FLOORS.outline)) {
+      const outline = lift(line2, surfaces, FLOORS.outline, dark).color;
+      look["--field-line"] = outline;
+      look["--focus-line"] = outline;
+      moved.push(
+        `field outlines and the focus ring drawn in ${outline} to reach ${FLOORS.outline}:1`
+      );
+    }
+    if (quietText !== void 0)
+      look["--fg-2"] = holdOnEvery(
+        "quiet text",
+        quietText === "text" ? fg1 : quietText,
+        FLOORS.quietText
+      );
+    if (scrollBar?.width !== void 0) look["--bar-width"] = `${scrollBar.width}px`;
+    if (scrollBar?.color !== void 0) {
+      const bar = holdOnEvery("scroll bar", scrollBar.color, FLOORS.outline);
+      const at = toLch(bar);
+      look["--bar-color"] = bar;
+      look["--bar-color-hover"] = lift(
+        fromLch({ ...at, L: at.L + (dark ? 0.12 : -0.12) }),
+        surfaces,
+        FLOORS.outline,
+        dark
+      ).color;
+    }
+    return { base: dark ? "dark" : "light", tokens, look, moved, faults };
   }
   const worked = /* @__PURE__ */ new Map();
   function builtInTheme(id2) {
@@ -403808,23 +404126,23 @@ svg { ${pinned} }
     if (isBuiltInTheme(saved)) return builtInTheme(saved);
     const mine = own2.find((theme2) => theme2.id === saved);
     if (!mine) return null;
-    let theme = ownWorked.get(mine.colors);
-    if (!theme) {
-      theme = workOutTheme(mine.colors);
-      ownWorked.set(mine.colors, theme);
-    }
+    const held = ownWorked.get(mine.colors);
+    if (held && held.look === mine.look) return held.theme;
+    const theme = workOutTheme(mine.colors, mine.look);
+    ownWorked.set(mine.colors, { look: mine.look, theme });
     return theme;
   }
   function shippedTokens(base) {
     return Object.fromEntries(COLOR_TOKENS.map((token) => [token.name, token[base]]));
   }
-  function themeRule(tokens) {
-    const declarations = Object.entries(tokens).map(([name, value]) => `${name}: ${value};`).join(" ");
+  function themeRule(tokens, look = {}) {
+    const cleared = Object.fromEntries(LOOK_INPUTS.map((name) => [name, "initial"]));
+    const declarations = Object.entries({ ...cleared, ...tokens, ...look }).map(([name, value]) => `${name}: ${value};`).join(" ");
     return `:root, [data-theme="light"], [data-theme="dark"] { ${declarations} }`;
   }
   function frameThemeRule(base, saved, own2 = []) {
     const theme = themeOf(saved, own2);
-    return themeRule(theme?.base === base ? theme.tokens : shippedTokens(base));
+    return theme?.base === base ? themeRule(theme.tokens, theme.look) : themeRule(shippedTokens(base));
   }
   function phoneThemeRule(base, theme) {
     return theme && typeof theme === "object" ? themeRule(theme) : frameThemeRule(base, theme);

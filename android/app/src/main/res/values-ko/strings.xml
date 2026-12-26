@@ -6842,6 +6842,12 @@
     <string name="settingsAppearanceThemeDark">다크</string>
     <string name="settingsAppearanceThemeFewer">테마 적게 보기</string>
     <string name="settingsAppearanceThemeLight">라이트</string>
+    <string name="settingsAppearanceThemeLook">이 테마가 함께 정하는 것: %1$s.</string>
+    <string name="settingsAppearanceThemeLookCorners">모서리</string>
+    <string name="settingsAppearanceThemeLookGlow">빛</string>
+    <string name="settingsAppearanceThemeLookLines">선</string>
+    <string name="settingsAppearanceThemeLookQuietText">보조 텍스트</string>
+    <string name="settingsAppearanceThemeLookScrollBar">스크롤 막대</string>
     <string name="settingsAppearanceThemeOwnDescribe">직접 설명하기</string>
     <string name="settingsAppearanceThemeOwnDraft">나만의 색상 테마를 만들어 주세요:\u0020</string>
     <string name="settingsAppearanceThemeOwnRemove">삭제</string>

@@ -6842,6 +6842,12 @@
     <string name="settingsAppearanceThemeDark">深色</string>
     <string name="settingsAppearanceThemeFewer">显示较少主题</string>
     <string name="settingsAppearanceThemeLight">浅色</string>
+    <string name="settingsAppearanceThemeLook">此主题还设置了：%1$s。</string>
+    <string name="settingsAppearanceThemeLookCorners">圆角</string>
+    <string name="settingsAppearanceThemeLookGlow">光晕</string>
+    <string name="settingsAppearanceThemeLookLines">线条</string>
+    <string name="settingsAppearanceThemeLookQuietText">次要文字</string>
+    <string name="settingsAppearanceThemeLookScrollBar">滚动条</string>
     <string name="settingsAppearanceThemeOwnDescribe">描述你自己的</string>
     <string name="settingsAppearanceThemeOwnDraft">为我做一个自己的颜色主题：</string>
     <string name="settingsAppearanceThemeOwnRemove">移除</string>

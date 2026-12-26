@@ -6346,6 +6346,12 @@ settingsAppearanceThemeAll	count	count
 settingsAppearanceThemeDark		
 settingsAppearanceThemeFewer		
 settingsAppearanceThemeLight		
+settingsAppearanceThemeLook	values	
+settingsAppearanceThemeLookCorners		
+settingsAppearanceThemeLookGlow		
+settingsAppearanceThemeLookLines		
+settingsAppearanceThemeLookQuietText		
+settingsAppearanceThemeLookScrollBar		
 settingsAppearanceThemeOwnDescribe		
 settingsAppearanceThemeOwnDraft		
 settingsAppearanceThemeOwnRemove		

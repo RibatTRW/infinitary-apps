@@ -7580,6 +7580,12 @@
     <string name="settingsAppearanceThemeDark">Tmavý</string>
     <string name="settingsAppearanceThemeFewer">Zobrazit méně motivů</string>
     <string name="settingsAppearanceThemeLight">Světlý</string>
+    <string name="settingsAppearanceThemeLook">Tento motiv nastavuje také: %1$s.</string>
+    <string name="settingsAppearanceThemeLookCorners">rohy</string>
+    <string name="settingsAppearanceThemeLookGlow">záře</string>
+    <string name="settingsAppearanceThemeLookLines">čáry</string>
+    <string name="settingsAppearanceThemeLookQuietText">tlumený text</string>
+    <string name="settingsAppearanceThemeLookScrollBar">posuvník</string>
     <string name="settingsAppearanceThemeOwnDescribe">Popsat vlastní</string>
     <string name="settingsAppearanceThemeOwnDraft">Chci vlastní barevný motiv:\u0020</string>
     <string name="settingsAppearanceThemeOwnRemove">Odebrat</string>

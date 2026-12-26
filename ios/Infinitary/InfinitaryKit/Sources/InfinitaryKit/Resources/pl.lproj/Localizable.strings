@@ -6101,6 +6101,12 @@
 "settingsAppearanceThemeDark" = "Ciemny";
 "settingsAppearanceThemeFewer" = "Pokaż mniej motywów";
 "settingsAppearanceThemeLight" = "Jasny";
+"settingsAppearanceThemeLook" = "Ten motyw ustawia też: %1$@.";
+"settingsAppearanceThemeLookCorners" = "rogi";
+"settingsAppearanceThemeLookGlow" = "poświata";
+"settingsAppearanceThemeLookLines" = "linie";
+"settingsAppearanceThemeLookQuietText" = "tekst drugorzędny";
+"settingsAppearanceThemeLookScrollBar" = "pasek przewijania";
 "settingsAppearanceThemeOwnDescribe" = "Opisz własny";
 "settingsAppearanceThemeOwnDraft" = "Stwórz mój własny motyw kolorów: ";
 "settingsAppearanceThemeOwnRemove" = "Usuń";

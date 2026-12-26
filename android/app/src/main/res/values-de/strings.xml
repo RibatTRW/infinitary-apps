@@ -7088,6 +7088,12 @@
     <string name="settingsAppearanceThemeDark">Dunkel</string>
     <string name="settingsAppearanceThemeFewer">Weniger Designs zeigen</string>
     <string name="settingsAppearanceThemeLight">Hell</string>
+    <string name="settingsAppearanceThemeLook">Dieses Design legt auch fest: %1$s.</string>
+    <string name="settingsAppearanceThemeLookCorners">Ecken</string>
+    <string name="settingsAppearanceThemeLookGlow">Leuchten</string>
+    <string name="settingsAppearanceThemeLookLines">Linien</string>
+    <string name="settingsAppearanceThemeLookQuietText">leiser Text</string>
+    <string name="settingsAppearanceThemeLookScrollBar">Scrollleiste</string>
     <string name="settingsAppearanceThemeOwnDescribe">Eigenes beschreiben</string>
     <string name="settingsAppearanceThemeOwnDraft">Mach mir ein eigenes Farbdesign:\u0020</string>
     <string name="settingsAppearanceThemeOwnRemove">Entfernen</string>
