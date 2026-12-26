@@ -373381,6 +373381,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** A closed card's dated note. */
     clarification: literal(true).optional(),
     unchanged: array(string()).optional(),
+    /**
+     * What a line on someone else's card was sent with and did not carry out,
+     * by its field name (title, body, choices, answering): such a write adds
+     * its words alone (`card-mutation-left-out.md`).
+     */
+    leftOut: array(string()).optional(),
     display: _enum(["available", "held"]),
     responseId: string().optional(),
     refusal: string().optional(),

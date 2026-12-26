@@ -611,7 +611,8 @@ export function buildFirstmateTools(
         ? [{ id: askId, excerpt: excerptOf(thread.ask.text) }]
         : [];
     });
-    return { mutation, note: answeringOnCommentWords(open) };
+    const note = answeringOnCommentWords(open, mutation.leftOut?.includes("answering"));
+    return note ? { mutation, note } : mutation;
   };
   const withNote = (
     written: CardMutation | NotedMutation,
@@ -630,7 +631,11 @@ export function buildFirstmateTools(
       // The tasks it names in related link to that card's record, as a line's do.
       const target = supervisor.cards.targetOf({ actor: "firstmate" }, card.id);
       const others = "card" in target ? target.card : undefined;
-      const names = { relatedTaskIds: card.relatedTaskIds };
+      // One that lands as a line never moves the card, as a line without a body never does.
+      const names = {
+        relatedTaskIds: card.relatedTaskIds,
+        ...(card.expectedRevision === undefined ? { taskId: card.taskId } : {}),
+      };
       const refusal = others && lineNamesRefusal(host.options.tasks, others, false, names);
       if (refusal) throw new Error(refusal);
       const contribution = supervisor.contributeAsFirstmate(card);

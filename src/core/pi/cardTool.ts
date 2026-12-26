@@ -327,6 +327,11 @@ export type EmittedCard = {
   /** The independent review whose findings the first mate relays; host validates reviewOf. */
   reviewTaskId?: string;
   /**
+   * The revision of someone else's card the write read (docs/card-threads.md, "Shared cards"):
+   * without it, the write is a line on that card's thread alone.
+   */
+  expectedRevision?: string;
+  /**
    * The tasks the card mentions, by id or key (INF-2714): the host links
    * each one's record to the card's own record as related. The card stays
    * the first mate's own. Only the Firstmate's schema carries it.

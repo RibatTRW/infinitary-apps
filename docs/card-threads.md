@@ -904,6 +904,15 @@ five cards of someone else's,
 a line and each revision with or without `reply` and `answers_message`,
 and each state of the four fields (1,500 cases).
 
+A write that lands as a line names what the line left out (INF-18081).
+`review_task_id` labels the findings a card's own body relays, so a contribution naming it is refused, a line or a revision.
+A first mate's `task_id` naming a task other than the card's own is refused, as on a line without a body; naming the card's own task is already so.
+The typed result's `leftOut` names the title,
+body or choices the write sent that differ from the card's,
+and `answering` true on a line that ends no captain question,
+and the receipt says each was left out.
+`firstmateLine.bounded.test.ts` checks the first mate's on five cards of someone else's and each state of seven fields (832 cases), and `sharedCards.test.ts` a crewmate's (32 cases).
+
 The record keeps who really wrote (migration `addCardContributions`).
 A thread line written by anyone but the card's answerer carries its contributor in `card_messages.contributor_json`: the first mate, or the crewmate by its task, with the host's own label such as "the crewmate on INF-12".
 A revision's line carries it too.
@@ -935,7 +944,11 @@ The author's own close-out still ends what its turn held, so its next turn revis
 A revision the stage takes at once, such as the first mate's on a card that waits on nobody, holds nothing and waits for no one's turn.
 
 The receipt is read from the typed result the host saved (`CardMutation`, `cardMutationText`), never written ahead of it: `created`, `revised`, `reply-only`, `unchanged` or `refused`, with the current revision, what stayed as it was, whether the captain sees it now or when the writer's turn ends, and what the line did to the captain's question.
-A first mate's line on someone else's card that ends no question and passed `answering` true adds that the mark did nothing there, and names each message the captain typed to the first mate in the main message box that has no answering card up and no work running, as still open, with the step that answers it: its own card with `answering` true.
+A line on someone else's card that ends no question and passed `answering` true adds that the mark did nothing there;
+a first mate's also names each message the captain typed to the first mate in the main message box that has no answering card up and no work running,
+as still open,
+with the step that answers it:
+its own card with `answering` true.
 
 Desktop and phone show the same words under such a line, from one owner (`contributorWords` in `threadWords.ts`, generated into `PhoneCardWords.contributor`): "Revised by …" under a revision's line, "Written by …" under a reply, and ", after the card closed" on a clarification.
 

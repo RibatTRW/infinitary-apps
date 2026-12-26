@@ -1041,6 +1041,12 @@ export const cardMutationSchema = z.object({
   /** A closed card's dated note. */
   clarification: z.literal(true).optional(),
   unchanged: z.array(z.string()).optional(),
+  /**
+   * What a line on someone else's card was sent with and did not carry out,
+   * by its field name (title, body, choices, answering): such a write adds
+   * its words alone (`card-mutation-left-out.md`).
+   */
+  leftOut: z.array(z.string()).optional(),
   display: z.enum(["available", "held"]),
   responseId: z.string().optional(),
   refusal: z.string().optional(),
