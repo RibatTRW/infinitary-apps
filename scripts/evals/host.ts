@@ -625,6 +625,7 @@ export async function approvalHost(
       coalesceMs: 0,
       reportHold: null,
       ...(scheduler ? { scheduler } : {}),
+      ...(test.letRowsWait ? { letRowsWait: test.letRowsWait } : {}),
     },
   );
   const appActions = test.appActions ?? [];
@@ -829,6 +830,7 @@ export async function approvalHost(
           "emit_card",
           "close_card",
           ...(test.openWork ? ["open_work"] : []),
+          ...(test.letRowsWait ? ["let_wait"] : []),
           ...(test.moveTask ? ["move_task"] : []),
           ...(scheduler ? ["schedule_prompt", "cancel_schedule"] : []),
           ...(knowledge ? ["knowledge"] : []),

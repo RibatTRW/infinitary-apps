@@ -29,10 +29,10 @@ export function newestLook(step: number, now: number): number | undefined {
   return step + standing;
 }
 
-/** Whether a look is owed: one came due and none was given since. */
-export function lookDue(step: number, now: number, lookedAt: number | undefined): boolean {
-  const look = newestLook(step, now);
-  return look !== undefined && (lookedAt === undefined || lookedAt < look);
+/** When work standing since `step` is next due a look: at 2 hours, then at each doubling. */
+export function nextLook(step: number, now: number): number {
+  const last = newestLook(step, now);
+  return step + (last === undefined ? FIRST_LOOK_MS : (last - step) * 2);
 }
 
 export type RealStep = { what: StepName; at: number };

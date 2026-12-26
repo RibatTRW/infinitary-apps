@@ -34,6 +34,7 @@ import {
 import { createCorrectionTool } from "../pi/correctionTool";
 import { type CrewDelegate, createCrewTools } from "../pi/crewTools";
 import { createIntegrationTools } from "../pi/integrationTools";
+import { createLetWaitTool } from "../pi/letWaitTool";
 import { createLocateProjectTool } from "../pi/locateTool";
 import { createOpenWorkTool } from "../pi/openWorkTool";
 import { createPersonalizeTool } from "../pi/personalizeTool";
@@ -918,6 +919,7 @@ export function buildFirstmateTools(
     createOpenWorkTool((input) =>
       readOpenWork(openWorkHost(host.options.tasks, supervisor), input),
     ),
+    ...(host.options.letRowsWait ? [createLetWaitTool(host.options.letRowsWait)] : []),
     // Design B: the durable outcome store's query side - what the fleet
     // did while the captain was not looking, on demand, never as a turn.
     ...(host.options.supervisionLog ? [createSupervisionLogTool(host.options.supervisionLog)] : []),

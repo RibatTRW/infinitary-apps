@@ -1018,6 +1018,16 @@ export class TaskEventStore {
     return row?.at ?? undefined;
   }
 
+  /** The first mate's newest steer of the task at or after a moment. */
+  latestFirstmateSteer(taskId: string, since: number): { at: number; text: string } | undefined {
+    return prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT at, text FROM task_events WHERE task_id = ? AND kind = 'steered'
+       AND actor = 'firstmate' AND at >= ? ORDER BY at DESC, id DESC LIMIT 1`,
+    ).get(taskId, since) as { at: number; text: string } | undefined;
+  }
+
   /** The first event of either kind on the task at or after a moment. */
   firstAtSince(
     taskId: string,
