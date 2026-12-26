@@ -149,6 +149,9 @@ export function weighGoTo(
       brought.set(card.id, titleOf(cards, handles, handle) ?? card.title);
   }
   if (brought.size > 1) return { refused: GO_TO_REFUSALS.severalFit([...brought.values()]) };
+  // Gemini 3.8 Live left missing out of each go-to, the two for cards nobody had included.
+  if (press.missing === undefined)
+    return { refused: GO_TO_REFUSALS.missingUnsaid(titleOf(cards, handles, said) ?? named.title) };
   return { card: named };
 }
 

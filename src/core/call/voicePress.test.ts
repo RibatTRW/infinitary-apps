@@ -92,6 +92,7 @@ describe.each([
       move: "cards.go-to",
       card: "release note",
       fits: "release note",
+      missing: "nothing",
     });
 
     standIn.askForWork("Merge it.");

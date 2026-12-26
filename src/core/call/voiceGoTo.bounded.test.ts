@@ -126,7 +126,7 @@ const MISSING = [undefined, "", "nothing", "None.", "widget"] as const;
 
 /**
  * What the rule says a weighed go-to naming `said` does: the card it brings
- * forward, or the titles the voice is told, or that none fits.
+ * forward, or the titles the voice is told, that none fits, or what it left out.
  */
 function weighedOf(
   stack: Stack,
@@ -148,7 +148,10 @@ function weighedOf(
     if (other && !brought.has(other))
       brought.set(other, TITLES[OPENING[Number(handle.slice(1)) - 1] as Id]);
   }
-  return brought.size > 1 ? { result: GO_TO_REFUSALS.severalFit([...brought.values()]) } : { card };
+  if (brought.size > 1) return { result: GO_TO_REFUSALS.severalFit([...brought.values()]) };
+  // A card comes forward only once the voice has said whether anything is missing.
+  if (missing === undefined) return { result: GO_TO_REFUSALS.missingUnsaid(TITLES[own]) };
+  return { card };
 }
 
 /** What the rule says a press of `said` does on `stack`: the card it brings forward, or nothing. */
@@ -267,7 +270,7 @@ describe("formal verification: a go-to brings forward only the card the voice na
         const { outcomes, lists } = await run(
           stack,
           ids,
-          SAID.map((said) => ({ said, fits: said })),
+          SAID.map((said) => ({ said, fits: said, missing: "nothing" })),
         );
         const where = `${JSON.stringify(stack)}${ids ? "" : " (a surface taking titles)"}`;
         // The opening list named each card by the handle the rule expects.

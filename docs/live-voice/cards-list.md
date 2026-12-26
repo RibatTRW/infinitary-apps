@@ -38,6 +38,8 @@ so a voice that wrongly says one card fits still moves it.
 When two or more fit, the voice hears their titles and to ask which;
 when none does, it hears the closest title and to say no open card fits;
 a go-to that leaves `fits` out hears to look down the list and press again.
+A go-to that would move a card but leaves `missing` out moves nothing and hears that card's title to compare,
+since Gemini 3.8 Live left it out and brought up the nearest card for both asks that no card fit.
 Rows of one automation card count as one, since that card comes forward for each.
 When none fits, it moves nothing, says so and names the closest; a card not on the list is closed, so it calls `work` for it.
 A window or phone whose connection lists `call-voice-card-ids` gets the card's id with its title; an older one gets the exact title alone and still finds the card by it.

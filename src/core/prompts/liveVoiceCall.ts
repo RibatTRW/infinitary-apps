@@ -482,7 +482,7 @@ export function moveRefusedResult(refusal: string): string {
 
 /**
  * Why a go-to moved nothing before any window ran it, served to the voice and
- * so in English. The last three are whole results: "Say so in a few words"
+ * so in English. The last four are whole results: "Say so in a few words"
  * after a question to ask would have the voice tell the captain and not ask.
  */
 export const GO_TO_REFUSALS = {
@@ -492,6 +492,8 @@ export const GO_TO_REFUSALS = {
       : "say which card: press cards.go-to with the handle of a card on the cards list, such as c4",
   notWeighed:
     "Nothing moved: that go-to left out fits. Look down the whole cards list, then press cards.go-to again with every card the captain's words fit in fits, and in missing what they named that the card is not about, or nothing.",
+  missingUnsaid: (title: string) =>
+    `Nothing moved yet: that go-to left out missing. Compare each thing the captain's words name with "${title}", then press cards.go-to again with what that card is not about in missing, or the word nothing when it is about all of it.`,
   noneFits: (closest: string | undefined) =>
     `Nothing moved: no open card fits the captain's words.${closest ? ` The closest is "${closest}", which is not what they asked for.` : ""} Tell them no open card is about that${closest ? ", and name the closest" : ""}.`,
   severalFit: (titles: readonly string[]) =>
