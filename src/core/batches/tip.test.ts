@@ -1,8 +1,13 @@
 import type { BatchChange } from "@shared/batches";
 import { describe, expect, it, vi } from "vitest";
+import { BatchHostForge } from "../../../tests/helpers/batchHost";
 import { change, type Host, host, run, write } from "../../../tests/helpers/combineHost";
+import { freshDatabase } from "../../../tests/helpers/database";
 import { practiceAt, report } from "../../../tests/helpers/practiceAt";
-import type { Combined, CombineInput } from "./combine";
+import { RepoRegistry } from "../workspace/repoRegistry";
+import { seedProject } from "../workspace/seedProject";
+import { Batches } from "./batches";
+import { type Combined, type CombineInput, combine } from "./combine";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -108,5 +113,90 @@ describe("the waiting batch's tip", () => {
     await home.run();
     expect(tried(reads)).toEqual(["task-report", "task-legend"]);
     expect(home.told.map(({ taskId }) => taskId)).toEqual(["task-report"]);
+  });
+
+  it("saves an approval, a withdrawal and Pause while a change is being tried, and ends holding what still stands", async () => {
+    const at = host();
+    const line = [
+      page(at, "title", 1_000),
+      page(at, "legend", 2_000),
+      page(at, "rows", 3_000),
+    ] as const;
+    const [title, legend, rows] = line;
+    const db = freshDatabase();
+    const repos = new RepoRegistry(db, at.home);
+    seedProject(db, {
+      id: "repo-meter",
+      name: "meter",
+      path: at.home,
+      origin: at.bare,
+      delivery: "queue-pr",
+    });
+    const forge = new BatchHostForge();
+    const approved = new Set<string>();
+    /** The try of the legend change, held until the test lets it go. */
+    let reached = () => {};
+    let letGo = () => {};
+    const trying = new Promise<void>((resolve) => (reached = resolve));
+    const held = new Promise<void>((resolve) => (letGo = resolve));
+    const batches = new Batches({
+      repos,
+      forgeFor: () => forge,
+      now: () => Date.UTC(2026, 11, 26),
+      approved: (taskId, head) => approved.has(`${taskId} ${head}`),
+      live: () => true,
+      story: async () => ({ region: "", projectText: "" }),
+      settle: () => {},
+      sentBack: () => {},
+      addressMoved: () => {},
+      held: () => {},
+      note: () => {},
+      taskNote: () => {},
+      rebuild: () => {},
+      practice: true,
+      combine: async (input) => {
+        const made = await combine(input);
+        if (input.changes[0]?.taskId === "task-legend") {
+          reached();
+          await held;
+        }
+        return made;
+      },
+    });
+    const approve = (one: BatchChange) => {
+      approved.add(`${one.taskId} ${one.head}`);
+      return batches.enqueue("repo-meter", one);
+    };
+    const record = () => batches.record("repo-meter");
+    await batches.control("repo-meter", { control: "pause" });
+    await approve(title);
+    await approve(legend);
+    void batches.pass("repo-meter");
+    await trying;
+
+    // Each write is asked and saved while that try still runs.
+    await approve(rows);
+    await batches.control("repo-meter", { control: "resume" });
+    await batches.control("repo-meter", { control: "pause" });
+    approved.delete(`task-title ${title.head}`);
+    await batches.withdraw("repo-meter", "task-title");
+    expect(record().paused).toBeDefined();
+    expect(ids(record().line)).toEqual(["task-legend", "task-rows"]);
+
+    letGo();
+    await batches.pass("repo-meter");
+    await batches.fitted("repo-meter");
+    expect(record().checked?.entries.map(({ taskId, state }) => [taskId, state])).toEqual([
+      ["task-legend", "fits"],
+      ["task-rows", "fits"],
+    ]);
+    const tip = run(at.home, "rev-parse", "refs/infinitary/practice/head");
+    expect(run(at.home, "ls-tree", "--name-only", tip, "src/").split("\n")).toEqual([
+      "src/legend.ts",
+      "src/parser.ts",
+      "src/report.ts",
+      "src/rows.ts",
+    ]);
+    db.close();
   });
 });
