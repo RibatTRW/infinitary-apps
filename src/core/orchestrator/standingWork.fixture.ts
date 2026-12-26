@@ -116,6 +116,7 @@ export function fixture(ladder: Partial<IdleLadderHost> = {}): StandingWorkFixtu
       actor: "firstmate",
       via: "tool",
       decision: null,
+      cardId: null,
       inboxId: null,
       outcome: "no-turn",
     });

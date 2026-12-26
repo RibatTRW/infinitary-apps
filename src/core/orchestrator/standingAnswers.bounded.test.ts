@@ -44,7 +44,6 @@ function play(waiting: boolean, answers: readonly Answer[]): string | undefined 
       if (turn !== clock.turn) Object.assign(clock, { turn, settled: false, seen: false });
       if (clock.again !== undefined && now >= clock.again)
         Object.assign(clock, { settled: false, again: undefined });
-      if (turn === undefined) continue;
     }
     const owed = clocks.filter((clock) => clock.turn !== undefined && !clock.settled);
     const beat = f.beat();
