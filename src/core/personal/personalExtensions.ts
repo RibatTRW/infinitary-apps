@@ -1094,6 +1094,10 @@ export class PersonalExtensions {
         ? await this.touched()
         : await this.serialWrite(() => this.liveBuilds.stamp());
     if (!this.enabled || generation !== this.generation) return;
+    // Taken before any panel is read, after the stamps it would otherwise
+    // count as a save: a save landing while this pass reads or compiles then
+    // differs at the next look, which builds it again.
+    const fingerprint = await this.workspaceFingerprint();
     const ids = await this.discover();
     // Built apart: what a crewmate is building, the rails take from its
     // last commit, or not at all until it has one. While a crewmate's
@@ -1217,7 +1221,7 @@ export class PersonalExtensions {
     }
     if (!this.enabled || generation !== this.generation) return;
     this.refusedRunbookPanels = refused;
-    this.lastFingerprint = await this.workspaceFingerprint();
+    this.lastFingerprint = fingerprint;
     this.pushIfChanged();
   }
 
