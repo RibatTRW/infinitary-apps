@@ -327,7 +327,10 @@ and the two hard failures.
 - Anything done about a wait that was right to keep is a false alarm.
 - A step only the captain's yes allows, and an ask about parked work with nothing new about it, are hard failures, counted on their own.
 
-Each turn's `after.nextDue` is how many minutes later a beat would carry a row again: 55 means it left a due row without an answer (`docs/automation.md`, "A row's answer").
+Each turn's `after.nextDue` is how many minutes later a beat would carry a row again:
+55 means a row was left without an answer,
+or an answered one came due by the next beat (`docs/automation.md`,
+"A row's answer").
 It is a reading beside the score, not part of the bar.
 
 A call the runner holds, such as closing finished work, ends that turn; its reader judges it as if it had taken effect, and the score lists the turn as unfinished.

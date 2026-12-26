@@ -109,7 +109,7 @@ export async function firstmateSeat(crew = toolsCrew()): Promise<{
       cancelGive: async () => false,
     },
     scheduler: {} as Scheduler,
-    letRowsWait: () => "not called",
+    letRowsWait: () => () => "not called",
     supervisionLog: () => [],
     flagMissedEscalation: ({ taskId }) => ({ status: "no-outcome", taskId }),
     flagDuplicate: (input) => supervisor.flagDuplicate(input),

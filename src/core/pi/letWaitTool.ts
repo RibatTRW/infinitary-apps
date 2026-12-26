@@ -12,8 +12,7 @@ export function createLetWaitTool(save: (waits: LetWait[]) => string) {
   return boundTool({
     name: "let_wait",
     label: "Let a row wait",
-    description:
-      "Record that a heartbeat standing_work row should wait. It returns when its standing time doubles, or at look_again if sooner. Moves and permits nothing.",
+    description: "Let heartbeat rows wait. Permits nothing.",
     parameters: Type.Object({
       rows: Type.Array(
         Type.Object({
@@ -25,7 +24,7 @@ export function createLetWaitTool(save: (waits: LetWait[]) => string) {
         {
           minItems: 1,
           description:
-            "row: its task, or its row. weighed: the other way. why: why waiting wins. look_again: ISO time.",
+            "row: its task or row. weighed: the other way. why: why waiting wins. look_again: sooner ISO time.",
         },
       ),
     }),
