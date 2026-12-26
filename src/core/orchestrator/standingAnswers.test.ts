@@ -139,8 +139,9 @@ describe("a row the first mate steered or asked about", () => {
     seedTask(f.tasks, { id: "next", title: "Next", status: "idle", blockedBy: ["base"] });
     f.at(2 * HOUR);
     f.beat().seen();
+    const base = f.tasks.get("base")?.key;
     expect(f.letWait("next")).toBe(
-      "next: not saved. It waits behind base: let that row wait instead.",
+      `next: not saved. It waits behind ${base}: let that row wait instead.`,
     );
   });
 });
@@ -156,8 +157,8 @@ describe("a row the captain answered about on a card the first mate asked on", (
     f.at(5 * HOUR);
     const text = f.beat().text();
     expect(text).toContain("card answered");
-    expect(text).toContain('card "Run it on credits?"');
-    expect(text).toContain("Wait for the reset");
+    // The text quotes the answer, so the quotes inside it are escaped.
+    expect(text).toContain(String.raw`card \"Run it on credits?\": chose \"Wait for the reset\"`);
   });
 
   it("takes no answer from a card that did not name it", () => {
