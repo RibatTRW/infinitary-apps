@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { setImmediate as nextTurn } from "node:timers/promises";
 import type { CostLimit } from "@shared/costLimit";
 import { HOME } from "@shared/deviceNames";
 import { HOLD_KINDS, isOverridable, type OverridableHold, overrideRefusal } from "@shared/holds";
@@ -36,6 +37,7 @@ import {
   type TaskQueryProject,
   type TaskQueryRow,
 } from "../tasks/taskQuery";
+import { inTurns } from "../turnParts";
 import {
   CONSTRAINTS_PARAM,
   checkInto,
@@ -45,7 +47,6 @@ import {
 } from "./crewTools";
 import { carriedWords, handOverTitle, type NamedWords } from "./handOver";
 import {
-  fitsPage,
   LIST_NOTE,
   MORE_PAGES,
   morePagesLine,
@@ -72,8 +73,6 @@ import {
   tasksFieldPageParts,
 } from "./taskFieldPages";
 import { MARKER_QUERY_PARAMETERS, MARKERS_PARAM, markerQueryRefusal } from "./taskMarkerTools";
-
-export { TASK_QUERY_PAGE_CHARACTERS } from "./listPages";
 
 export {
   parseTasksFieldPage,
@@ -1144,17 +1143,10 @@ export const TASK_OVERVIEW_FIELD_CHARACTERS = 1_000;
 const OVERVIEW_KEEPS = new Set(["resolution", "plan_parts"]);
 const OVERVIEW_NOTE =
   "An overview: each field below is one read away with field; nextOffset continues it.";
-type FieldAs = "text" | "json";
 
 type OmittedField = { field: string; as: FieldAs; length: number };
 /** What a named field holds, said beside its length when its name alone does not. */
 type FieldRoles = Readonly<Record<string, string>>;
-
-/** A string field is its own text. Any other field is JSON, so an offset is stable. */
-export function taskFieldBody(value: unknown): { as: FieldAs; text: string } {
-  if (typeof value === "string") return { as: "text", text: value };
-  return { as: "json", text: JSON.stringify(value) };
-}
 
 /**
  * The row with its longest fields named instead of shown: every field over

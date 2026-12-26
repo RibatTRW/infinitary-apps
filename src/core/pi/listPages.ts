@@ -2,7 +2,6 @@ import { setImmediate as nextTurn } from "node:timers/promises";
 import type { ReviewWindow } from "@shared/reviewWindow";
 import { tasksListPrintsWhole } from "../axi/appToolAnswers";
 import { TASK_AXI_COMMAND } from "../axi/appToolRegistry";
-import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
 import {
   TASK_QUERY_DEFAULT_LIMIT,
   type TaskListRow,
@@ -11,17 +10,8 @@ import {
 } from "../tasks/taskQuery";
 import type { TaskWindowSummary } from "../tasks/taskWindow";
 import { listNext } from "./taskEntryPages";
+import { fitsPage } from "./taskFieldPages";
 import { packWindowPage, renderWindowTasks, windowRowThatFits } from "./windowPages";
-
-/**
- * A page fits the client's unconditional text band (docs/claude-client.md),
- * in characters and in UTF-8 bytes. INF-416 piece K: a longer by-key read
- * pages by field and offset instead of compressing. INF-133's 100,000-token
- * cap stays the outer limit and is not this band. It is the longest answer
- * a crewmate's tool hands its model whole, so a full page reaches the model
- * itself and never goes to a file (`serveAnswerFiles`).
- */
-export const TASK_QUERY_PAGE_CHARACTERS = ANSWER_WHOLE_MAX_CHARACTERS;
 
 /** A list that stops short ends by naming the read that continues its one cut. */
 // i18n-exempt: served to the crew in English
@@ -34,13 +24,6 @@ export const LIST_NOTE =
 export function resultHeading(count: number, total: number): string {
   // i18n-exempt: served to the crew in English
   return `${count} of ${total} matching task${total === 1 ? "" : "s"}:\n`;
-}
-
-export function fitsPage(text: string): boolean {
-  return (
-    text.length <= TASK_QUERY_PAGE_CHARACTERS &&
-    Buffer.byteLength(text) <= TASK_QUERY_PAGE_CHARACTERS
-  );
 }
 
 export function tasksListText(result: { rows: readonly TaskQueryRow[]; total: number }): string {

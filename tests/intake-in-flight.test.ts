@@ -106,40 +106,36 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     );
   });
 
-  it("stops at the page where the finds holding the whole title end", () => {
+  it("stops at the page where the finds holding the whole text end", () => {
     // INF-8383: after every task whose title or goal holds the text, a search lists the tasks
-    // holding only some of its words, which for these titles was most of the live record.
-    const page = (match: string[]) =>
+    // holding only some of its words, which can be most of the live record.
+    const page = (snippet: string) =>
       [
         "shown: 2",
         "total: 944",
         "next: eyJjdXQiOiJkNzJkMDYyOSIsInNraXAiOjJ9",
         "tasks[2]:",
-        "  - key: INF-13648",
+        "  - key: INF-15201",
         "    status: open",
-        "    title: Outside intake drafts to send",
-        "    match:",
-        "      in: title",
-        "  - key: INF-13758",
-        "    status: running",
-        "    title: Intake list misses open in-flight intake tasks",
+        '    title: "Thank and close #1540"',
         "    match:",
         "      in: goal",
-        ...match,
+        '      snippet: "…by its section When the work ends, once merged…"',
+        "  - key: INF-15202",
+        "    status: open",
+        '    title: "Thank and close #1541"',
+        "    match:",
+        "      in: goal",
+        `      snippet: "${snippet}"`,
         "help[1]: Run `infinitary-task-axi tasks --key <KEY>` for a task's overview",
       ].join("\n");
-    const files = (match: string[]) =>
-      inFlightFrom(answers({ ...LISTS, "tasks-drafts-1": page(match) })).reads.map(
-        (read) => read.file,
-      );
-    expect(files(['      snippet: "…the outside intake list grepped its drafts"'])).toEqual([
-      "goal-INF-13648",
-      "goal-INF-13649",
-    ]);
-    expect(files(['      snippet: "…relisted what outside intake drafts to send hold"'])).toEqual([
-      "tasks-drafts-2",
-      "goal-INF-13648",
-      "goal-INF-13649",
+    const files = (snippet: string) =>
+      inFlightFrom(answers({ ...LISTS, "tasks-waiting-1": page(snippet) }), {
+        waitingTasks: true,
+      }).reads.map((read) => read.file);
+    expect(files("…when the row's work stops, the spinner ends…")).toEqual([]);
+    expect(files("…by its section When the work ends, once released…")).toEqual([
+      "tasks-waiting-2",
     ]);
   });
 
@@ -237,8 +233,7 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
         "…when the row's work stops, the spinner ends…",
       ),
     ].join("\n");
-    const lists = { ...LISTS, "tasks-drafts-1": NONE, "tasks-asks-1": NONE };
-    const result = inFlightFrom(answers({ ...lists, "tasks-waiting-1": waiting }), {
+    const result = inFlightFrom(answers({ ...LISTS, "tasks-waiting-1": waiting }), {
       waitingTasks: true,
     });
     expect(result.reads).toEqual([]);

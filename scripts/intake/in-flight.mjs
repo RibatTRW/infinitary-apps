@@ -17,18 +17,11 @@ import { decode } from "@toon-format/toon";
  * 25 to a page: a row lists every marker that found it, and a page past the answer's size comes
  * back with no rows at all.
  */
-export const IN_FLIGHT_TITLES = [
-  { title: "Outside intake drafts to send", file: "tasks-drafts", takes: false },
-  { title: "Outside intake asks", file: "tasks-asks", takes: false },
-  { title: "Outside intake picks", file: "tasks-picks", takes: true },
-  { title: "Send outside intake drafts", file: "tasks-send", takes: true },
-];
-
+const ITEMS_READ = "infinitary-task-axi tasks --status live --marker-prefix item: --limit 25";
+const ITEM_MARKER = /^item:(\d+)$/;
 /** What a waiting task's goal and a step's goal hold whole. */
 const WAITING_TEXT = "When the work ends";
 const NEWS_TEXT = "Outside request (#";
-/** `--status live`, since an idle task, such as a picks task waiting on its card, is not `open`. */
-const LIST_READ = (title) => `infinitary-task-axi tasks --status live --text "${title}" --limit 100`;
 /** Every issue's waiting task names this section of the method in its goal, as the thank-yous rule relies on. */
 const WAITING_READ = `infinitary-task-axi tasks --status live --side-effect true --text "${WAITING_TEXT}" --limit 100`;
 /** A step on an outside item opens its goal so ("The outside request first"). */
@@ -67,7 +60,7 @@ function rowsOf(answer, file) {
  * finds whole texts only, is never past them.
  */
 function pastWhole(row, text) {
-  if (!row?.match) return false;
+  if (text === undefined || !row?.match) return false;
   const held = `${row.title}\n${row.match.snippet ?? ""}`.toLowerCase();
   return !held.includes(text.toLowerCase());
 }
@@ -90,8 +83,12 @@ function goalOf(answer, file) {
  */
 export function inFlightFrom(answers, { newsSince = null, waitingTasks = false } = {}) {
   const reads = [];
-  /** Every saved row holding the text whole in one list read; its first page still to save is asked for. */
+  /**
+   * Every saved row of one list read, or with `text` only those holding it whole; its first page
+   * still to save is asked for.
+   */
   const rowsFrom = (file, first, text) => {
+    const limit = first.match(/--limit (\d+)$/)[1];
     const rows = [];
     let command = first;
     for (let page = 1; ; page++) {
@@ -108,13 +105,13 @@ export function inFlightFrom(answers, { newsSince = null, waitingTasks = false }
       command = `infinitary-task-axi tasks --next ${answer.next} --limit ${limit}`;
     }
   };
-  const live = new Map();
-  for (const { title, file } of IN_FLIGHT_TITLES) {
-    for (const row of rowsFrom(file, LIST_READ(title), title)) {
-      const kind = IN_FLIGHT_TITLES.find((entry) => String(row.title).startsWith(entry.title));
-      if (!kind || CLOSED.has(row.status) || live.has(row.key)) continue;
-      live.set(row.key, { key: row.key, title: row.title, takes: kind.takes });
-    }
+  const tasks = [];
+  for (const row of rowsFrom("tasks-items", ITEMS_READ)) {
+    if (CLOSED.has(row.status)) continue;
+    // A row without them would read as holding nothing, and its items would be listed again.
+    if (!Array.isArray(row.matching_markers)) throw new Error(`${row.key}'s row in tasks-items holds no markers: read the list again`);
+    const items = row.matching_markers.flatMap(({ marker }) => String(marker).match(ITEM_MARKER)?.[1] ?? []).map(Number);
+    tasks.push({ key: row.key, title: row.title, items: [...new Set(items)].sort((a, b) => a - b) });
   }
   const waiting = new Set();
   const unnamed = [];
