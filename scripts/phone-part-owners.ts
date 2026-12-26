@@ -96,6 +96,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneChrome.swift",
     // What the workspace tells that rule (PhoneWorkspace.swift).
     "ios/Infinitary/InfinitaryApp/PhoneChromeSignals.swift",
+    // What the View menu's Report and Share reach on Home (PhoneWorkspace.swift).
+    "ios/Infinitary/InfinitaryApp/PhoneHomeMenus.swift",
     // The Apple Pencil watch and placement under every part's Home and message box (PhoneWorkspace.swift).
     "ios/Infinitary/InfinitaryApp/PhonePencilWatch.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhonePencil.swift",
@@ -120,6 +122,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneFirstRun.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneFormats.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneFrame.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhonePushHold.swift",
     // What the session every part connects through hears, shows and sends (ReadOnlySession.swift): Activity's lines,
     // a card's in-app notice, the connection's socket and the changes a reading-only phone still sends.
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ActivityLine.swift",
@@ -143,6 +146,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOrder.generated.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+CardPresentation.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+CardsMove.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+Changes.swift",
     // INF-5445 piece 2: every card's draft, which the session reads at each welcome and every card on Home writes.
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardDrafts.swift",
@@ -472,6 +476,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneCallSound.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCallViews.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCall.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+Call.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCallSoundKeeper.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCallVoice.swift",
     "tests/helpers/phoneCall.ts",

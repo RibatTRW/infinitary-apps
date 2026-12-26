@@ -275,6 +275,41 @@ A change to either phone app keeps these rules, and Android keeps the same ones 
   A new card widens the pager by its "N new",
   so the workspace reads whether the pager and the message box share a row (`rowFits`),
   never the width that decides it.
+- **Keep a moving card's frames for it.**
+  From the touch that takes a card until the next card is in place the deck draws only that card's place:
+  `ReadOnlySession.cardsMove` holds what changes a card (`PhonePushHold`),
+  in order and for 0.9 s at most,
+  and shows it once the frame that brought the deck to rest was drawn.
+  An answer to the phone's own request never waits,
+  and a whole read of the cards or the board first takes in what waits before it.
+- **Prepare at rest, a part at a time.**
+  Once the deck has lain still for 450 ms (`keepDeckBodies`) it lets go of the bodies it no longer needs,
+  loads the next card's body behind its edge,
+  then builds that card's pane one part at a time, two frames apart (`PhoneCardDesk.built`),
+  in the shape the last card took, since a pane that changes its shape builds its choices again.
+  The card after that one loads its body last,
+  since a throw onto a card whose body has not drawn is refused and quick throws come sooner than one loads.
+  A swipe that comes sooner builds the pane at its touch.
+- **Land without handing the pane anything new.**
+  Each card's own desk says whether it is on top (`PhoneCardStands`),
+  so the card that comes up keeps its pane and draws again only what depends on being on top,
+  and the one that left does not draw again on its way out.
+- **Tell the page where its card came to rest.**
+  WebKit keeps the place it last took for the page's elements,
+  which VoiceOver and a tap by element read,
+  and a card that moves with its web view already in it changes nothing WebKit watches.
+  Once the deck rests, or a card arriving or closing moves it by an edge,
+  the shown card's body and fact strip take their place again (`CardWebHost.takePlace`), about 0.4 ms on a simulator.
+- **Tell the menus only what they may offer.**
+  A new `focusedSceneValue` makes the app build its menus and work out every window's traits again,
+  about 20 ms on a simulator,
+  and a value that holds a closure is new every time.
+  So a menu's value holds yes or no and the same few objects,
+  and a press looks up what it acts on then (`PhoneHomeMenus`).
+- **Lay a card out once.**
+  Home asks the stage's size only at the height it places it at,
+  and Home and each card in the deck answer no alignment asked from outside (`PhonePagesLayout`, `PhoneCardOwnLines`):
+  a layout's own default asks every view inside it.
 - **Wait for nothing.**
   The Keychain and iOS's widget service answer from other processes, so the widget's record is saved on a queue of its own ("The Home Screen widget").
 
@@ -285,7 +320,15 @@ a new card,
 with "N new" coming beside the pager,
 draws the stage and neither the workspace nor the shown card,
 and a message on the shown card or a change to it draws it, with what changed on screen.
-It also checks that the card stands at the height its loaded body gives it.
+It also checks that the card stands at the height its loaded body gives it,
+and that a swipe makes one pane and one web view,
+both once the deck rests,
+that a finger's step draws nothing around the card,
+that no card change is applied while a card moves,
+and that the computer closes the cards that were swiped and no other,
+with a card arriving mid-swipe,
+quick swipes in a row and Undo.
+`PhonePushHoldTests` runs every order of up to six steps through the hold.
 `PhoneFrameTests` checks that parts are joined off the main thread,
 that a pushed card's words are worked out once and none on the main thread,
 and that an unchanged card stays the one held;
@@ -300,16 +343,21 @@ For a change that may touch these rules, take the timed run on request on the bu
 node scripts/phone-holds.ts <Infinitary.app> <booted simulator> <output folder outside the project>
 ```
 
-It joins the Release build to a test home holding 46 open cards,
-14 of them put aside,
+It joins the Release build to a test home holding 47 open cards,
+15 of them put aside,
+the home's own one among them,
 0.93 MB in all (`tests/helpers/phoneFullList.ts`),
 sends five of each arrival,
-throws five cards toward their main choice and comes back from another app three times.
+swipes twelve cards toward their main choice,
+four of them with a card arriving under the finger and two begun before the next card is prepared,
+and comes back from another app three times.
+It reads each swipe in parts by the app's own marks (`PhoneDraws`): the touch, the move, the landing, the next card's preparation and the choice sent.
 For each it prints the longest unbroken hold of the main thread,
 in the thread's own processor time,
 which a busy Mac does not stretch,
 and how often the shown card drew;
-the bar is 16.7 ms for a new card at rest and for a sent choice.
+the bar is 8.3 ms while a finger or a card moves,
+and 16.7 ms for a landing, the next card's preparation, a new card at rest and a sent choice.
 The readings come from the app itself, in a simulator build started for the run only (`PhoneHoldProbe`).
 A simulator's times compare two builds, never a real phone's frame budget.
 
@@ -355,14 +403,32 @@ Under Reduce Motion the row stays still: the shown card dims as the finger moves
 With **Swipe to decide** on under Settings → Appearance (INF-9611's approved plan, off by default, saved on this device alone in `PhoneSwipeToDecide`, never sent to the computer), Home draws the cards as a deck: up to two peeking card edges show 8 points apart above the shown card at 97% scale, and the chevrons, the count's menu and Shift-Command-[ and ] change cards.
 The deck has one order (`PhoneCardDeckOrder`, INF-11143): the cards drawn under the shown card are the ones after it in stack order, going round past the last, less the card held for Undo and the cards whose choice went to be sent, and when the shown card leaves by a throw, a menu pick, a tapped button, putting it aside or closing on the computer, the card drawn under it comes up; an unread card elsewhere waits for "N new", as the count and chevrons go (the captain's answer to INF-11143's next-card question).
 From the touch that starts a drag until the deck rests again, a finger, a throw in flight or the parked menu holds the deck: the cards underneath stay the ones drawn at the touch, nothing changes the shown card, and a card asked for meanwhile, a marked arrival, "N new", a notification's or notice's tap, the first mate pointing at a card or a Tasks row, waits and flies in over the card that came up once the deck rests, that card staying drawn under it until it lands.
-The card drawn underneath is then a real pane with the same view identity it keeps once it comes up (`PhoneCardDeckSlot`'s id leaves out its depth, and one modifier, `PhoneCardDeckPlace`, places it at either depth), so its body and anything opened from it stay; it is kept to the shown card's height until the shown card leaves, so a taller next card never shows its foot under a shorter card or its thread.
+The card drawn underneath is a real pane once the resting deck has built it,
+or from the touch when that comes sooner ("What may run on the main thread"),
+with the same view identity it keeps once it comes up (`PhoneCardDeckSlot`'s id leaves out its depth,
+and one modifier,
+`PhoneCardDeckPlace`,
+places it at either depth),
+so its body and anything opened from it stay;
+it is kept to the shown card's height until the shown card leaves,
+so a taller next card never shows its foot under a shorter card or its thread.
 A sideways throw on the shown card, its face or its thread on the back, uses the same gesture recognizer (`PhoneCardSwipe`) and leans the card up to 8 degrees about its foot, deciding past 40% of the card's width (160 points at most) or after a flick of 800 points a second with 10% travel; a bookmark shows the choice's label (`PhoneCardSwipeBookmark`, INF-10660): a tab behind the card's face and above the next card, 40 points below the card's top and 50 tall, on the edge the card moves away from.
 It slides out as the card travels, keeping 14 points under the card and its notched ribbon tail 10 points inside the stage measured through the lean (`PhoneSwipeBookmark.slide`), fades in over the first quarter of the way to the decide line, and is one shape with one fill and one border: outlined while dragging, filled at the decide line with one selection haptic tick; right-to-left layouts mirror both sides.
 In either layout direction the card moves and leans with the finger, so it heads to the side whose choice the throw makes, and the bookmark comes out of the edge it moves away from: the deck holds the card's travel and lean on screen, as the finger's, and `PhoneCardDeckPlace` draws them flipped in a right-to-left layout, where SwiftUI mirrors `offset` and `rotationEffect` (INF-10796); a tapped fly-off, the parked menu and Undo's fly-in follow the same screen sides.
 `PhoneSwipeDecision` resolves each side from typed facts only, from the buttons the shown side offers (the thread's foot carries the face's choices but leaves out Save secret and Bring into Secrets, so a throw from the thread and its menu offer neither): toward the main button presses the `default` action or a note's one button; the other way puts a note aside, presses a lone non-danger other button, or opens a popover menu (`PhoneSwipeMenuPopover`) above the pager's centre when there are two or more other buttons or a lone `danger` button (danger rows first and set apart, others in footer order, the card's no last; rows wake 300 ms after let-go; outside tap, Escape, a changed card or a lost computer closes it and glides the card back).
 A throw alone never presses a `danger` choice, an `onMac` choice, a Secrets approval, save or bring, or a default with a required question unanswered: on the main side the card moves 30% as far as the finger, shows its reason in a dashed 48-point pill in the tab strip's place, the tabs fading under it, and returns (stepping to an unanswered required question), and on the other side opens the menu.
 A deciding let-go flies the card off from its first frame at the finger's speed on the row's release spring and frame driver, reading the card's answers in flight; a reading that fails glides the card back and its pane says why.
-A thrown choice or menu pick waits 4 seconds in `PhoneSwipeHold` with an Undo capsule (`arrow.uturn.backward`, choice label and draining ring, Command-Z) in the count's place; the next throw, a button tap, opening the menu, leaving the front or turning the switch off flushes it at once, and Undo, a changed or closed card, or losing reach drops it unsent and returns the card.
+A thrown choice or menu pick waits 4 seconds in `PhoneSwipeHold` with an Undo capsule (`arrow.uturn.backward`,
+choice label and draining ring,
+Command-Z;
+beside the message box the pill leaves the label to VoiceOver) in the count's place;
+the next throw,
+a button tap,
+opening the menu,
+leaving the front or turning the switch off flushes it at once,
+and Undo,
+a changed or closed card,
+or losing reach drops it unsent and returns the card.
 The host's Discard beside Merge is an exception: picking its menu row opens the same inline question as tapping its button instead of holding a choice for Undo.
 Cancel takes focus; Enter never confirms, and only a separate Discard press sends the choice.
 Undo flies the card back in from the side it was thrown to; a held card dropped because it changed, closed or lost reach comes back the same way once no finger or flight holds the deck, and the count's place says for 4 seconds that it was not sent and why.
@@ -918,6 +984,12 @@ and so does a pill that would leave the box's capsule under 104 points,
 or 200 during a call,
 as at a large text size on a narrow phone,
 where the pager stays under the card above a whole-width box (`PhoneLayout.besideRowFits`).
+While Swipe to decide holds a choice for Undo,
+the pill shows Undo with its ring between the chevrons and keeps its width,
+without the choice's name and "N new",
+which would not fit beside the box and would move the pager under the card as each choice lands;
+VoiceOver still says the choice,
+and why a choice was not sent takes the chevrons' room as well.
 At rest that box shows no photo glyph,
 no last turn and one line,
 its placeholder the short "Ask first mate",
