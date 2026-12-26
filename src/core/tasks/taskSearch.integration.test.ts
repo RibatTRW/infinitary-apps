@@ -5,6 +5,14 @@ import type { Card, CardAnswer } from "@shared/cards";
 import { WINDOW_SEARCH_ORDER } from "@shared/reviewWindow";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
+import {
+  EXCERPT,
+  notesOn,
+  PICK_LABEL,
+  picked,
+  READER_BODY,
+  WORDS as TYPED_WORDS,
+} from "../../../tests/helpers/readerReplyCards";
 import { bundleRecordProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { damageTaskSearchFile } from "../../../tests/helpers/taskSearchDamage";
@@ -18,6 +26,8 @@ import {
   servedNewestWords,
   servedResolutionForTask,
 } from "../orchestrator/readerResolution";
+import { runCard, runCardIdOf } from "../orchestrator/runCards";
+import { rowAlias } from "../orchestrator/runRowForm";
 import { TASK_SEARCH_FILE } from "../paths";
 import { createTasksQueryTool } from "../pi/taskTools";
 import { RecordReader } from "../recordReads/recordReader";
@@ -514,6 +524,74 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     expect(fenced).toBeGreaterThan(0);
     expect(replies.fenced).toBeGreaterThan(0);
     expect(replies.bare).toBeGreaterThan(0);
+  });
+
+  it("keeps a run card's outside words marked in a search after their row leaves it", async () => {
+    // INF-17035's rule: a run card counts as a reader's card by its id, since
+    // a reader's row leaves its body once answered while a message the captain
+    // typed under it keeps that row's words.
+    const w = world();
+    try {
+      const intake = seedTask(w.tasks, {
+        id: "intake",
+        title: "Read the new issues",
+        status: "running",
+        shape: { kind: "implement", unsafe_data_reader: true },
+      });
+      const other = seedTask(w.tasks, { id: "other", title: "Tidy the page", status: "running" });
+      const reached = seedTask(w.tasks, {
+        id: "reached",
+        title: "Fix the meter",
+        status: "running",
+      });
+      const run = {
+        kind: "automation" as const,
+        ruleId: "r-intake",
+        name: "Outside intake",
+        run: 41,
+      };
+      const [readerRow, otherRow] = [
+        { card: raise(w, intake.id, "issue-12", READER_BODY), task: intake, run, at: 1 },
+        { card: raise(w, other.id, "page-width", "<p>How wide?</p>"), task: other, run, at: 2 },
+      ];
+      const drawn = runCard(run.ruleId, [readerRow, otherRow], [])?.card as Card;
+      w.cardStore.upsert(drawn);
+      const runCardId = runCardIdOf(run.ruleId);
+      const notes = notesOn(drawn.body);
+      const answers = picked(rowAlias(readerRow.card));
+      const line = w.cardStore.appendMessage({
+        cardId: runCardId,
+        who: "captain",
+        text: replyWithSettings(TYPED_WORDS, answers),
+        captainText: TYPED_WORDS,
+        notes,
+        answers,
+        at: w.now(),
+      });
+      w.tasks.capture.openAsk({
+        id: "typed-under-run-card",
+        text: cardReplyText(TYPED_WORDS, notes, answers),
+        typedUnder: { cardId: runCardId, line: line.id },
+      });
+      w.tasks.capture.attachAsk("typed-under-run-card", reached.id, "tool:steer_crewmate");
+
+      // As a restart draws it once the reader's row was answered.
+      w.cardStore.upsert(runCard(run.ruleId, [otherRow], [])?.card as Card);
+      expect(w.cardStore.get(runCardId)?.body).not.toContain(EXCERPT);
+
+      for (const words of [EXCERPT, PICK_LABEL]) {
+        const rows = rowsOf((await w.tool.run({ text: words })).text);
+        const message = rows.find((row) => row.key === reached.key)?.match;
+        expect(message?.in, words).toBe("captain's message");
+        expect(message?.ref, words).toBe("typed-under-run-card");
+        expect(withoutReaderMarks(message?.snippet ?? ""), words).toContain(EXCERPT);
+        expect(holdsReaderData(message?.snippet ?? ""), words).toBe(true);
+        // The run card belongs to no task, so its own words are found on none.
+        expect(rows.map((row) => row.match?.ref)).not.toContain(runCardId);
+      }
+    } finally {
+      w.db.close();
+    }
   });
 
   it("writes the word index in the record process, never on the main process's connection", async () => {
