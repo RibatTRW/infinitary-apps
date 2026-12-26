@@ -7,6 +7,7 @@ export class ProcessRoots {
   private readonly protectedRoots = new Set<number>();
   private readonly sessionRoots = new Set<number>();
   private readonly ownBrowsers = new Set<number>();
+  private readonly ownWork = new Set<number>();
 
   /** A `session` is a crewmate's own model client, protected as well: its end cuts the session short. */
   add(pid: number, owner: string, protect: boolean | "session" = false): () => void {
@@ -53,6 +54,19 @@ export class ProcessRoots {
 
   readOwnBrowsers(): ReadonlySet<number> {
     return new Set(this.ownBrowsers);
+  }
+
+  /**
+   * A program the app runs for itself in a task's working copy, such as its
+   * git: only that folder names the task, as it does a crewmate's own command.
+   */
+  addOwnWork(pid: number): () => void {
+    this.ownWork.add(pid);
+    return () => this.ownWork.delete(pid);
+  }
+
+  readOwnWork(): ReadonlySet<number> {
+    return new Set(this.ownWork);
   }
 
   readGroups(): ReadonlyMap<number, ProcessGroupOwner> {

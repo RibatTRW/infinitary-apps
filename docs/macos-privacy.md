@@ -114,13 +114,14 @@ It ends one only when all of these hold, read again right before the end:
 It ends that program alone, with `SIGKILL`, and grants nothing: the question stays on the screen, and Settings → Devices keeps naming that Mac.
 Some programs are only shown, never ended:
 
-- the app itself, and a program it runs for itself, such as its own git in a task's working copy.
-  Its working folder alone names the task, while its parents lead to the app through nothing the app started for a crewmate (`onlyShown`);
-  one whose parents cannot be read counts as the app's own.
+- the app itself, and a program it runs for itself in a task's working copy, with every program that one starts:
+  its git and the install of a new working copy, marked where the app starts them (`processRoots.addOwnWork`).
+  A program whose parents cannot be read counts as one of these while any of them runs (`onlyShown`).
 - a program no task owns.
 - a crewmate's own model client (`processRoots.sessions()`), whose end would cut its session rather than one command.
 
-Everything else a crewmate runs can be ended, the saved start command of a page included.
+Everything else a crewmate runs can be ended, also where the app starts it without naming the task:
+its search tools, a command run with a protected secret, and the saved start command of a page.
 While someone uses that Mac, only the task's line stands.
 
 The waits travel in that computer's load reading (`privacyWaits`), with the program's file name and never a path, and stay there for ten minutes after they end.

@@ -11,11 +11,13 @@ import {
 import { dirname, join } from "node:path";
 import { BATCH_BRANCH_PREFIX } from "@shared/batches";
 import { describe, expect, it, vi } from "vitest";
+import { heldProgram } from "../../../tests/helpers/heldProgram";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { emptyService, service } from "../../../tests/helpers/workspaceServices";
 import { captureLoginPath, resetLoginPathForTests } from "../hostEnv";
 import { writeLoginShellStub } from "../loginShellStub";
 import { appPathsFor } from "../paths";
+import { processRoots } from "../placed/processRoots";
 import * as gitCommands from "./git";
 import { git } from "./git";
 import { checkLocalMergeTree, LocalMergeConflict } from "./localLand";
@@ -86,6 +88,19 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
     writeFileSync(join(cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
     return { workspace, cwd };
   }
+
+  // INF-18541's approved plan never ends a program the app runs for itself, which this mark names.
+  it("marks a running install as the app's own work until it ends", async () => {
+    const pnpm = join(scratchDir("infinitary-pnpm-"), "pnpm-held.sh");
+    const held = heldProgram(pnpm);
+    const { workspace, cwd } = directoryWithLockfile(pnpm);
+    const installing = workspace.installDependencies(cwd);
+    const pid = await held.started();
+    expect([...processRoots.readOwnWork()]).toEqual([pid]);
+    await held.release();
+    expect((await installing).outcome).toBe("offline");
+    expect([...processRoots.readOwnWork()]).toEqual([]);
+  });
 
   it("falls back to an online frozen install when the store misses a package", async () => {
     const stub = stubPnpm(scratchDir("infinitary-pnpm-"), 1, 0);

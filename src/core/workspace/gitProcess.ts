@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { processRoots } from "../placed/processRoots";
 import { hostPlatform } from "../platform";
 
 /**
@@ -115,6 +116,7 @@ export function runGitProcess(
     });
     child.once("close", settle);
     if (child.pid === undefined) return;
+    child.once("exit", processRoots.addOwnWork(child.pid));
     try {
       options.onStart?.(child.pid);
     } catch (caught) {
