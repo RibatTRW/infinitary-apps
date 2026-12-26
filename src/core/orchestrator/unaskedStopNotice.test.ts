@@ -35,7 +35,7 @@ function lastRun() {
     notice.tell({
       wake: (wake) => {
         const id = inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "agent");
-        if (id !== null) told.push(renderWake(wake.facts));
+        if (id !== null) told.push(renderWake(wake));
         return id;
       },
       broadcastEvent: (event) => void events.push(event),

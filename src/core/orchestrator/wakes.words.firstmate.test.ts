@@ -102,7 +102,7 @@ const CASES: WordsCases<FirstmateOtherWakeKind> = {
         },
       },
       words:
-        "[fm-op] A stop signal (SIGTERM) ended Infinitary on this computer at 2026-12-26T18:04:05.000Z, and Infinitary has no record of anyone asking for that stop. It was number 1 within an hour, and Infinitary started again by itself. This computer has started again since, so its own shutdown most likely sent it. If you can tell which command sent it, steer its crewmate to stop only its own process. Show the captain no card for this unless it keeps happening.",
+        "[fm-op] A stop signal (SIGTERM) ended Infinitary on this computer at 2026-12-26T18:04:05.000Z, and Infinitary has no record of anyone asking for that stop. It was number 1 within an hour. This computer has started again since, so its own shutdown most likely sent it. If you can tell which command sent it, steer its crewmate to stop only its own process. Show the captain no card for this unless it keeps happening.",
     },
   ],
   settled: [

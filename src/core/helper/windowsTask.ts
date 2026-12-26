@@ -534,12 +534,12 @@ export function windowsLockHeld(file: string): boolean {
 /** One run on a data folder: its process and the start its own note keeps, so a reused process number is another run. */
 export type RunInstance = { pid: number; startedAt: string };
 
-/** What a small JSON file in the data folder holds; null while it is missing or cannot be read. */
+/** What a small JSON file in the data folder holds; undefined while it is missing or cannot be read, since a file may hold null. */
 export function readJsonFile(file: string): unknown {
   try {
     return JSON.parse(readFileSync(file, "utf8"));
   } catch {
-    return null;
+    return undefined;
   }
 }
 
@@ -613,7 +613,7 @@ export function watchRunStop(
   const take = (name: string): Record<string, unknown> | null => {
     const file = join(dataDir, name);
     const request = readJsonFile(file);
-    if (request === null) return null;
+    if (request === undefined) return null;
     // A request that cannot be taken away still counts; the next reading meets it again.
     try {
       rmSync(file, { force: true });
