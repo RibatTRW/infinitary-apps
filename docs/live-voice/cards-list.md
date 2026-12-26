@@ -29,17 +29,18 @@ naming the two or three closest titles;
 since titles often share most of their words,
 the served words have it look down the whole list for a second card that fits as well before it goes to one.
 With each `cards.go-to` it says which open cards the words fit, by their handles or, as Gemini 3.8 Live gives them, their whole titles (`fits`),
-and what the person named that the card is not about (`missing`),
-and the call moves only when the card it names is the one card that fits and nothing is missing (`weighGoTo`,
+and, for each thing the person named, the words of that card's own line on the list that say it, or none (`quotes`, as `thing = words | thing = words`),
+and the call moves only when the card it names is the one card that fits, no thing is quoted as none and every quote stands on that line (`weighGoTo`,
 `src/core/call/callCards.ts`):
 the served words alone left Gemini 4 Live opening the nearest card for asks that two cards or none fit.
 The voice judges what the person meant and code reads only its answer,
-so a voice that wrongly says one card fits still moves it.
+so a voice that leaves out a thing the person named, or quotes words of the line that say something else, still moves the wrong card.
+A quote matches whatever its case and punctuation, as whole words in a row.
 When two or more fit, the voice hears their titles and to ask which;
 when none does, it hears the closest title and to say no open card fits;
 a go-to that leaves `fits` out hears to look down the list and press again.
-A go-to that would move a card but leaves `missing` out moves nothing and hears that card's title to compare,
-since Gemini 3.8 Live left it out and brought up the nearest card for both asks that no card fit.
+A go-to whose quotes are left out, cannot be read or are not on the card's line moves nothing and hears that line, to compare and press again.
+Quotes stand in place of asking the voice only what the card is not about: Gemini 3.8 Live answered "nothing" and brought up a card about an Android cover for one about a home screen widget.
 Rows of one automation card count as one, since that card comes forward for each.
 When none fits, it moves nothing, says so and names the closest; a card not on the list is closed, so it calls `work` for it.
 A window or phone whose connection lists `call-voice-card-ids` gets the card's id with its title; an older one gets the exact title alone and still finds the card by it.
@@ -53,7 +54,7 @@ after an opening list that gave the handles in another order,
 and checks that a go-to pushes only the card the handle named,
 or its row's automation card,
 or pushes nothing and tells the voice why;
-it also runs every answer the voice can give in `fits` and `missing` on every such stack.
+it also runs every answer the voice can give in `fits` with fourteen shapes of `quotes` on every such stack.
 
 Go to a card names the card by its handle;
 `Calls` takes the handle to the card's id,

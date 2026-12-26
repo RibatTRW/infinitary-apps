@@ -13,8 +13,8 @@ import type { VoiceEvents, VoiceSession } from "./voiceSession";
  * only the card the voice named by its handle on the cards list, or for a
  * row the automation card that draws it, or moves nothing and tells the
  * voice why; it brings one forward only when the voice says that card alone
- * fits the captain's words and names nothing they asked for that it is not
- * about; a handle keeps naming the same card for the whole call, so once
+ * fits the captain's words and gives, for each thing they named, words that
+ * stand on that card's own line of the list; a handle keeps naming the same card for the whole call, so once
  * that card closes the handle names nothing.
  *
  * Every stack of three cards, each absent, on the stack, put aside, waiting
@@ -125,18 +125,74 @@ const FITS = [
   "Merge the button wrapping fix?, c1",
 ] as const;
 
-/** What the voice may say the card is not about: nothing given, the ways to say nothing, and a thing. */
-const MISSING = [undefined, "", "nothing", "None.", "widget"] as const;
+/** A part of what the voice quotes: words, and the stacks' cards whose line holds them, or none. */
+type Quote = { words: string; on: (stack: Stack, id: Id) => boolean } | "none";
+
+const only = (id: Id) => (_stack: Stack, own: Id) => own === id;
+const nowhere = () => false;
+
+/** What the voice may quote for the things the captain named, and each quote in it; no quotes when it gave none that can be read. */
+const QUOTES: readonly { given: string | undefined; quotes?: readonly Quote[] }[] = [
+  { given: undefined },
+  { given: "" },
+  { given: "button wrapping" },
+  { given: " = button wrapping" },
+  { given: "wrapping = button wrapping | a widget" },
+  { given: "widget = none", quotes: ["none"] },
+  { given: "widget =", quotes: ["none"] },
+  {
+    given: "wrapping = button wrapping | widget = None.",
+    quotes: [{ words: "button wrapping", on: only("card-wrap") }, "none"],
+  },
+  {
+    given: 'folding buttons = "Button  Wrapping"',
+    quotes: [{ words: '"Button  Wrapping"', on: only("card-wrap") }],
+  },
+  {
+    given: "language = POLISH. | words = the new words",
+    quotes: [
+      { words: "POLISH.", on: only("card-polish") },
+      { words: "the new words", on: only("card-polish") },
+    ],
+  },
+  {
+    given: "fix = merge the button | language = Polish",
+    quotes: [
+      { words: "merge the button", on: only("card-wrap") },
+      { words: "Polish", on: only("card-polish") },
+    ],
+  },
+  // Part of a word, and words the title holds apart, are not on the line.
+  { given: "it = wrap", quotes: [{ words: "wrap", on: nowhere }] },
+  { given: "it = merge fix", quotes: [{ words: "merge fix", on: nowhere }] },
+  {
+    given: "put aside = put aside",
+    quotes: [{ words: "put aside", on: (stack, id) => stack[id] === "aside" }],
+  },
+];
+
+const PLACE_WORDS: Partial<Record<Spot, string>> = {
+  on_stack: "on the stack",
+  aside: "put aside",
+  "waiting-merge": "off the stack until its change merges",
+  "waiting-close-out": "off the stack until a turn ends",
+  "waiting-answer": "off the stack until its author answers",
+  inside: "a row inside c1, which comes forward with it",
+};
+
+/** What the list says of a card after its handle. */
+const lineOf = (stack: Stack, id: Id) =>
+  `"${TITLES[id]}" (task "Task for ${TITLES[id]}"; ${PLACE_WORDS[stack[id]]})`;
 
 /**
  * What the rule says a weighed go-to naming `said` does: the card it brings
- * forward, or the titles the voice is told, that none fits, or what it left out.
+ * forward, or the titles the voice is told, that none fits, or what its quotes lack.
  */
 function weighedOf(
   stack: Stack,
   said: string,
   fits: (typeof FITS)[number],
-  missing: (typeof MISSING)[number],
+  quoted: (typeof QUOTES)[number],
 ): { card: Id } | { result: string } {
   const card = expectedOf(stack, said);
   if (!card) return { result: moveRefusedResult(GO_TO_REFUSALS.noHandle(said.trim())) };
@@ -146,8 +202,7 @@ function weighedOf(
     OPENING.reduce((left, id, at) => left.replace(TITLES[id], `c${at + 1}`), fits as string)
       .toLowerCase()
       .match(/c\d/g) ?? [];
-  if (handles.length === 0 || missing === "widget")
-    return { result: GO_TO_REFUSALS.noneFits(TITLES[own]) };
+  if (handles.length === 0) return { result: GO_TO_REFUSALS.noneFits(TITLES[own]) };
   // Two rows of one automation card, or a row and that card, bring the same card.
   const brought = new Map<Id, string>([[card, TITLES[own]]]);
   for (const handle of handles) {
@@ -156,8 +211,11 @@ function weighedOf(
       brought.set(other, TITLES[OPENING[Number(handle.slice(1)) - 1] as Id]);
   }
   if (brought.size > 1) return { result: GO_TO_REFUSALS.severalFit([...brought.values()]) };
-  // A card comes forward only once the voice has said whether anything is missing.
-  if (missing === undefined) return { result: GO_TO_REFUSALS.missingUnsaid(TITLES[own]) };
+  const line = lineOf(stack, own);
+  if (!quoted.quotes) return { result: GO_TO_REFUSALS.quotesUnsaid(line) };
+  if (quoted.quotes.includes("none")) return { result: GO_TO_REFUSALS.noneFits(TITLES[own]) };
+  const absent = quoted.quotes.find((quote) => quote !== "none" && !quote.on(stack, own));
+  if (absent && absent !== "none") return { result: GO_TO_REFUSALS.notQuoted(absent.words, line) };
   return { card };
 }
 
@@ -175,7 +233,7 @@ function expectedOf(stack: Stack, said: string): Id | undefined {
 
 type Outcome = { pushed?: { card?: string; cardId?: string }; result?: string };
 
-type Press = { said: string; fits?: string | undefined; missing?: string | undefined };
+type Press = { said: string; fits?: string | undefined; quotes?: string | undefined };
 
 async function run(
   stack: Stack,
@@ -242,7 +300,7 @@ async function run(
   listed = listOf(stack);
   calls.cardsChanged();
   const outcomes: Outcome[] = [];
-  for (const [at, { said, fits, missing }] of presses.entries()) {
+  for (const [at, { said, fits, quotes }] of presses.entries()) {
     const id = `press-${at}`;
     const before = moves.length;
     events.press?.({
@@ -250,7 +308,7 @@ async function run(
       move: "cards.go-to",
       ...(said ? { card: said } : {}),
       ...(fits !== undefined ? { fits } : {}),
-      ...(missing !== undefined ? { missing } : {}),
+      ...(quotes !== undefined ? { quotes } : {}),
     });
     const move = moves.slice(before).at(0);
     if (move?.kind === "move") {
@@ -277,7 +335,10 @@ describe("formal verification: a go-to brings forward only the card the voice na
         const { outcomes, lists } = await run(
           stack,
           ids,
-          SAID.map((said) => ({ said, fits: said, missing: "nothing" })),
+          SAID.map((said) => {
+            const id = OPENING[Number(said.trim().slice(1)) - 1];
+            return { said, fits: said, quotes: `it = ${id ? TITLES[id] : "none"}` };
+          }),
         );
         const where = `${JSON.stringify(stack)}${ids ? "" : " (a surface taking titles)"}`;
         // The opening list named each card by the handle the rule expects.
@@ -305,10 +366,13 @@ describe("formal verification: a go-to brings forward only the card the voice na
   }, 300_000);
 
   // The captain's ask: neither voice brings a card forward when none on the list fits, and when
-  // two fit it asks first. The voice judges which fit; the call moves only on exactly one.
-  it("pushes a card only when the voice says it alone fits and nothing is missing, on every stack of three cards", async () => {
+  // two fit it asks first. The voice judges which fit and quotes that card for each thing named, as
+  // the captain chose after Gemini 3.8 Live said a card fit that did not; the call checks both.
+  it("pushes a card only when the voice says it alone fits and quotes its own words, on every stack of three cards", async () => {
     const presses = (["c1", "c2", "c3"] as const).flatMap((said) =>
-      FITS.flatMap((fits) => MISSING.map((missing) => ({ said, fits, missing }))),
+      FITS.flatMap((fits) =>
+        QUOTES.map((quoted) => ({ said, fits, quotes: quoted.given, quoted })),
+      ),
     );
     const reached = { pushed: 0, refused: 0 };
     let cases = 0;
@@ -316,7 +380,7 @@ describe("formal verification: a go-to brings forward only the card the voice na
       const { outcomes } = await run(stack, true, presses);
       for (const [at, press] of presses.entries()) {
         cases += 1;
-        const want = weighedOf(stack, press.said, press.fits, press.missing);
+        const want = weighedOf(stack, press.said, press.fits, press.quoted);
         const expected: Outcome =
           "card" in want ? { pushed: { card: TITLES[want.card], cardId: want.card } } : want;
         if (JSON.stringify(outcomes[at]) !== JSON.stringify(expected))
@@ -326,7 +390,7 @@ describe("formal verification: a go-to brings forward only the card the voice na
         reached["card" in want ? "pushed" : "refused"] += 1;
       }
     }
-    expect(cases).toBe(3 * FITS.length * MISSING.length * (5 * 8 * 8 + 2 * 7 * 7));
+    expect(cases).toBe(3 * FITS.length * QUOTES.length * (5 * 8 * 8 + 2 * 7 * 7));
     expect(reached.pushed).toBeGreaterThan(0);
     expect(reached.refused).toBeGreaterThan(0);
   }, 300_000);

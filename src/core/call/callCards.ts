@@ -2,6 +2,7 @@ import type { CardPlace, CardPlaces, OwnCardPlace } from "@shared/cardPlace";
 import type { Card } from "@shared/cards";
 import {
   type CardsListEntry,
+  cardsListLine,
   cardsListText,
   GO_TO_REFUSALS,
   moveRefusedResult,
@@ -80,19 +81,19 @@ export function callCardsText(cards: readonly CallCard[], handles: CallCardHandl
   const listed = listedCards(cards);
   // Every card's handle comes before any row names its holder's.
   for (const card of listed) handles.of(card.id);
-  return cardsListText(
-    listed.map((card): CardsListEntry => {
-      const place = card.place;
-      const task = card.task && card.task.trim() !== card.title.trim() ? card.task : undefined;
-      return {
-        handle: handles.of(card.id),
-        title: card.title,
-        ...(task ? { task } : {}),
-        ...(card.key ? { key: card.key } : {}),
-        place: place.place === "inside" ? { inside: handles.of(place.holder) } : placeOf(place),
-      };
-    }),
-  );
+  return cardsListText(listed.map((card) => entryOf(card, handles)));
+}
+
+function entryOf(card: ListedCard, handles: CallCardHandles): CardsListEntry {
+  const place = card.place;
+  const task = card.task && card.task.trim() !== card.title.trim() ? card.task : undefined;
+  return {
+    handle: handles.of(card.id),
+    title: card.title,
+    ...(task ? { task } : {}),
+    ...(card.key ? { key: card.key } : {}),
+    place: place.place === "inside" ? { inside: handles.of(place.holder) } : placeOf(place),
+  };
 }
 
 /**
@@ -123,36 +124,62 @@ const NONE = /^(none|nothing|no|n\/a|null)?\.?$/i;
 
 /**
  * A go-to as the voice pressed it. It judges, in typed arguments, which open
- * cards the captain's words fit (`fits`) and what those words name that the
- * card is not about (`missing`); a card comes forward only when it is the one
- * that fits and nothing is missing. The instructions alone did not hold:
- * Gemini 4 Live brought up the nearest card for all four replayed asks that
- * two cards or none fit. No code here reads what the captain said. Rows of one
+ * cards the captain's words fit (`fits`) and, for each thing those words name,
+ * which words of the card's own line on the list say it (`quotes`). A card
+ * comes forward only when it is the one that fits, no thing is quoted as none
+ * and every quote is on its line. The instructions alone did not hold: Gemini
+ * 4 Live brought up the nearest card for all four replayed asks that two cards
+ * or none fit. Asked only what the card was not about, Gemini 3.8 Live said
+ * "nothing" of a card about something else, so it must show the words instead.
+ * No code here reads what the captain said, so a voice that leaves a thing out
+ * or quotes words that say something else still moves the card. Rows of one
  * automation card count once, since that card comes forward for each of them.
  */
 export function weighGoTo(
   cards: readonly CallCard[],
   handles: CallCardHandles,
-  press: { card?: string; fits?: string; missing?: string },
+  press: { card?: string; fits?: string; quotes?: string },
 ): GoToRun {
   const said = (press.card ?? "").trim();
   const named = goToCard(cards, handles, said);
-  if (!named) return { refused: moveRefusedResult(GO_TO_REFUSALS.noHandle(said.slice(0, 40))) };
+  const own = listedCards(cards).find((card) => card.id === handles.card(said));
+  if (!named || !own)
+    return { refused: moveRefusedResult(GO_TO_REFUSALS.noHandle(said.slice(0, 40))) };
   if (press.fits === undefined) return { refused: GO_TO_REFUSALS.notWeighed };
   const fits = press.fits.trim();
-  if (NONE.test(fits) || !NONE.test((press.missing ?? "").trim()))
-    return { refused: GO_TO_REFUSALS.noneFits(titleOf(cards, handles, said)) };
-  const brought = new Map([[named.id, titleOf(cards, handles, said) ?? named.title]]);
+  if (NONE.test(fits)) return { refused: GO_TO_REFUSALS.noneFits(own.title) };
+  const brought = new Map([[named.id, own.title]]);
   for (const handle of handlesIn(cards, handles, fits)) {
     const card = goToCard(cards, handles, handle);
     if (card && !brought.has(card.id))
       brought.set(card.id, titleOf(cards, handles, handle) ?? card.title);
   }
   if (brought.size > 1) return { refused: GO_TO_REFUSALS.severalFit([...brought.values()]) };
-  // Gemini 3.8 Live left missing out, and so brought up the nearest card for asks no card fits.
-  if (press.missing === undefined)
-    return { refused: GO_TO_REFUSALS.missingUnsaid(titleOf(cards, handles, said) ?? named.title) };
+  const line = cardsListLine(entryOf(own, handles));
+  const quotes = quotesIn(press.quotes ?? "");
+  if (!quotes) return { refused: GO_TO_REFUSALS.quotesUnsaid(line) };
+  if (quotes.some((quote) => NONE.test(quote)))
+    return { refused: GO_TO_REFUSALS.noneFits(own.title) };
+  const absent = quotes.find((quote) => !holdsWords(line, quote));
+  if (absent !== undefined) return { refused: GO_TO_REFUSALS.notQuoted(absent.slice(0, 80), line) };
   return { card: named };
+}
+
+/** The words after each `=` of `thing = words | thing = words`; none when any part is not of that shape. */
+function quotesIn(quotes: string): string[] | undefined {
+  const pairs = quotes
+    .split("|")
+    .filter((pair) => pair.trim())
+    .map((pair) => pair.match(/^[^=]*[^=\s][^=]*=(.*)$/s)?.[1]?.trim());
+  return pairs.length > 0 && pairs.every((quote) => quote !== undefined) ? pairs : undefined;
+}
+
+const wordsOf = (text: string) => text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+
+/** Whether `line` holds the words of `quote` in a row, whatever their case and punctuation, which voices copy loosely. */
+function holdsWords(line: string, quote: string): boolean {
+  const words = wordsOf(quote);
+  return words.length > 0 && ` ${wordsOf(line).join(" ")} `.includes(` ${words.join(" ")} `);
 }
 
 /**

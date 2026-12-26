@@ -160,7 +160,7 @@ export class VoiceStandIn {
 
   /**
    * The captain asked aloud for a move on the card stack: the voice presses it, as a realtime voice does.
-   * A go-to names its own card as the only one that fits, with nothing missing, unless `more` says otherwise.
+   * A go-to names its own card as the only one that fits and quotes its whole title, unless `more` says otherwise.
    */
   press(move: string, card?: string, more: Readonly<Record<string, string>> = {}): string {
     const callId = `call-${++this.calls}`;
@@ -173,13 +173,24 @@ export class VoiceStandIn {
         arguments: JSON.stringify({
           move,
           ...(card ? { card } : {}),
-          ...(card && move === "cards.go-to" ? { fits: card, missing: "nothing" } : {}),
+          ...(card && move === "cards.go-to"
+            ? { fits: card, quotes: `it = ${this.listedTitle(card) ?? "none"}` }
+            : {}),
           ...more,
         }),
       },
       this.done(120, 8),
     ]);
     return callId;
+  }
+
+  /** The title the cards list in the newest session's instructions gives a handle. */
+  private listedTitle(handle: string): string | undefined {
+    const opening = `${handle.trim().toLowerCase()} "`;
+    const line = this.instructions()
+      ?.split("\n")
+      .find((one) => one.startsWith(opening));
+    return line?.slice(opening.length, line.lastIndexOf('" ('));
   }
 
   /** The tools the newest session offers, by name. */
