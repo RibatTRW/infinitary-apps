@@ -1,13 +1,20 @@
 import type { BatchChange } from "@shared/batches";
 import { describe, expect, it, vi } from "vitest";
 import { BatchHostForge } from "../../../tests/helpers/batchHost";
-import { change, type Host, host, run, write } from "../../../tests/helpers/combineHost";
+import {
+  change,
+  type Host,
+  host,
+  outsidePull,
+  run,
+  write,
+} from "../../../tests/helpers/combineHost";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { practiceAt, report } from "../../../tests/helpers/practiceAt";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { seedProject } from "../workspace/seedProject";
 import { Batches } from "./batches";
-import { type Combined, type CombineInput, combine } from "./combine";
+import { type Combined, type CombineInput, combine, LEFT_OUT_WORDS } from "./combine";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -113,6 +120,98 @@ describe("the waiting batch's tip", () => {
     await home.run();
     expect(tried(reads)).toEqual(["task-report", "task-legend"]);
     expect(home.told.map(({ taskId }) => taskId)).toEqual(["task-report"]);
+  });
+
+  it("carries the changes behind one that left over its place, trying none again", async () => {
+    const at = host();
+    const reads: CombineInput[] = [];
+    const [title, legend, rows] = [
+      page(at, "title", 1_000),
+      page(at, "legend", 2_000),
+      page(at, "rows", 3_000),
+    ];
+    const home = practiceAt(at, { line: [title, legend, rows] }, reads);
+    await home.run();
+    reads.length = 0;
+
+    home.set({ line: [legend, rows] });
+    const batch = await home.form();
+    expect(tried(reads)).toEqual([]);
+    expect(ids(batch?.members)).toEqual(["task-legend", "task-rows"]);
+    expect(run(at.home, "ls-tree", "--name-only", batch?.head ?? "", "src/").split("\n")).toEqual([
+      "src/legend.ts",
+      "src/parser.ts",
+      "src/report.ts",
+      "src/rows.ts",
+    ]);
+  });
+
+  it("keeps an edit two changes both made once the first of them leaves", async () => {
+    const at = host();
+    const same = "export const rows = ['date', 'total', 'tax'];\n";
+    const shared = (name: string, approvedAt: number) =>
+      change(at, {
+        taskId: `task-${name}`,
+        title: `feat(${name}): tax`,
+        files: { "src/report.ts": same, [`src/${name}.ts`]: `export const ${name} = 1;\n` },
+        approvedAt,
+      });
+    const [first, second] = [shared("first", 1_000), shared("second", 2_000)];
+    const home = practiceAt(at, { line: [first, second] });
+    await home.run();
+    home.set({ line: [second] });
+    await home.run();
+    const batch = await home.form();
+    expect(ids(batch?.members)).toEqual(["task-second"]);
+    expect(run(at.home, "show", `${batch?.head}:src/report.ts`)).toBe(same.trim());
+  });
+
+  // Intent: docs/forge.md, "Batches of your own": a change is left out with its reason when its
+  // branch is no longer at the approved version, and an outside pull request the project's merge
+  // setting refuses is left out to merge alone.
+  it("says why a change that cannot go stays out of a batch others start, after the default branch moved too", async () => {
+    const at = host();
+    const moved = page(at, "legend", 2_000);
+    const { change: outside } = outsidePull(at);
+    const line = [page(at, "title", 1_000), moved, outside];
+    const home = practiceAt(at, { line, ways: { merge: false, squash: true, rebase: true } });
+    run(at.work, "checkout", "--quiet", "-B", "again", moved.head);
+    write(at.work, "src/legend.ts", "export const legend = 2;\n");
+    run(at.work, "commit", "--quiet", "-am", "feat(legend): again");
+    run(at.work, "push", "--quiet", "origin", `HEAD:refs/heads/${moved.branch}`);
+    await home.run();
+    lands(at, "src/other.ts", "export const other = 1;\n");
+
+    const batch = await home.form();
+    expect(ids(batch?.members)).toEqual(["task-title"]);
+    expect(
+      batch?.leftOut.map(({ change: { taskId }, reason, alone }) => [taskId, reason, alone]),
+    ).toEqual([
+      ["task-legend", LEFT_OUT_WORDS.moved, undefined],
+      ["task-review", LEFT_OUT_WORDS.outsideNoMergeCommit, true],
+    ]);
+  });
+
+  it("leaves a stacked change in line while the one it is stacked on is not tried yet at its new version", async () => {
+    const at = host();
+    const [title, below] = [page(at, "title", 1_000), page(at, "legend", 2_000)];
+    const above: BatchChange = {
+      ...change(at, {
+        taskId: "task-above",
+        title: "feat(above): on the legend",
+        files: { "src/above.ts": "export const above = 1;\n" },
+        from: below.head,
+        approvedAt: 3_000,
+      }),
+      base: below.branch,
+    };
+    // The one below goes nowhere at this version, so the one above it cannot go either.
+    const home = practiceAt(at, { line: [title, { ...below, head: title.head }, above] });
+    await home.run();
+    home.set({ line: [title, below, above] });
+    const batch = await home.form();
+    expect(ids(batch?.members)).toEqual(["task-title"]);
+    expect(batch?.leftOut).toEqual([]);
   });
 
   it("saves an approval, a withdrawal and Pause while a change is being tried, and ends holding what still stands", async () => {

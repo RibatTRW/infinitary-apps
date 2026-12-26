@@ -81,7 +81,16 @@ export function practiceAt(
     run: () => practice.run(repo),
     /** The next batch, as a due time or Start now forms it. */
     form: () =>
-      practice.form(repo, { repoDir: at.home, defaultBranch: "main" }, record.line, AT + 60_000),
+      practice.form(
+        repo,
+        {
+          repoDir: at.home,
+          defaultBranch: "main",
+          ...(record.ways ? { mergeCommits: record.ways.merge } : {}),
+        },
+        record.line,
+        AT + 60_000,
+      ),
     snapshot: () => practice.snapshot(repo.id, record),
     record: () => record,
     set: (next: Partial<BatchRecord>) => {

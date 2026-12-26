@@ -68,6 +68,8 @@ vi.mock("./recommitted", async (importOriginal) => {
       steps.wait(["carriedTrees", ...args], () => actual.carriedTrees(...args)),
     recommitted: (input: Parameters<typeof actual.recommitted>[0]) =>
       steps.wait(["recommitted", input], () => actual.recommitted(input)),
+    wholeVersions: (...args: Parameters<typeof actual.wholeVersions>) =>
+      steps.wait(["wholeVersions", ...args], () => actual.wholeVersions(...args)),
     sameFiles: (...args: Parameters<typeof actual.sameFiles>) =>
       steps.wait(["sameFiles", ...args], () => actual.sameFiles(...args)),
   };
@@ -283,6 +285,9 @@ async function practiced(
     !ended.has(`${taskId} ${head}`) && (taskId !== "task-checking" || checkingApproved);
   const told: Told[] = [];
   const wrong: string[] = [];
+  /** The changes seen on the tip, and whether what lies beneath it moves in this case. */
+  const fitted: { taskId: string; head: string }[] = [];
+  const rebased = moves.some(({ move }) => /batch|branch/.test(move.kind));
   const stands = ({ taskId, head }: { taskId: string; head: string }) =>
     approved(taskId, head) &&
     [...(record.open?.members ?? []), ...record.line].some(
@@ -301,6 +306,13 @@ async function practiced(
     options: {
       combine: (input) => {
         steps.context = context();
+        for (const { taskId, head } of input.changes) {
+          const same = (one: { taskId: string; head: string }) =>
+            one.taskId === taskId && one.head === head;
+          if (fitted.some(same) && !rebased) wrong.push(`${taskId} tried again though it fits`);
+        }
+        // A rebuilt change is carried over nothing that left, so only its own try reads it again.
+        fitted.push(...(input.tip ?? []).filter(({ onBatch }) => !onBatch));
         return combine(input);
       },
       forgeFor: () => ({ defaultBranch: async () => "main" }) as unknown as Forge,

@@ -44,20 +44,48 @@ export async function carriedTrees(
   onto: string,
   commits: readonly string[],
 ): Promise<string[]> {
-  const [first, output] = await Promise.all([
+  const [first, trees] = await Promise.all([
     git(repoDir, ["rev-parse", `${onto}^{tree}`]),
-    git(repoDir, ["merge-tree", "--stdin", "--name-only", "--no-messages"], {
-      input: commits.map((commit) => `${from} -- ${onto} ${commit}\n`).join(""),
-      trim: false,
-    }).catch(() => ""),
+    cleanTrees(
+      repoDir,
+      commits.map((commit) => `${from} -- ${onto} ${commit}`),
+    ),
   ]);
+  const same = trees.findIndex((tree, index) => tree === (trees[index - 1] ?? first));
+  return same < 0 ? trees : trees.slice(0, same);
+}
+
+/**
+ * How many of `carried`, from the first, hold all of their own version: merging it in again changes
+ * nothing. Two changes that made one same edit combined it once, in the first one's commit, so
+ * carrying the second away from the first loses that edit without a clash.
+ */
+export async function wholeVersions(
+  repoDir: string,
+  carried: readonly { commit: string; tree: string; head: string }[],
+): Promise<number> {
+  if (!carried.length) return 0;
+  const trees = await cleanTrees(
+    repoDir,
+    carried.map(({ commit, head }) => `${commit} ${head}`),
+  );
+  const short = carried.findIndex(({ tree }, index) => trees[index] !== tree);
+  return short < 0 ? carried.length : short;
+}
+
+/** The tree of each of `merges` (`merge-tree --stdin` lines) up to the first that clashes. */
+async function cleanTrees(repoDir: string, merges: readonly string[]): Promise<string[]> {
+  const output = await git(repoDir, ["merge-tree", "--stdin", "--name-only", "--no-messages"], {
+    input: merges.map((merge) => `${merge}\n`).join(""),
+    trim: false,
+  }).catch(() => "");
   // Each merge reads `status NUL tree NUL`, a clash's paths each ending in NUL, then one NUL. The
   // walk ends at the first clash, so only that shape without paths is ever read past.
   const fields = output.split("\0");
   const trees: string[] = [];
-  for (let at = 0; trees.length < commits.length; at += 3) {
+  for (let at = 0; trees.length < merges.length; at += 3) {
     const [status, tree] = [fields[at], fields[at + 1]];
-    if (status !== "1" || !tree || tree === (trees.at(-1) ?? first)) break;
+    if (status !== "1" || !tree) break;
     trees.push(tree);
   }
   return trees;

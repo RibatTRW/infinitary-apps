@@ -577,13 +577,15 @@ export class BatchPractice {
     const tip = read ?? (await keptTip(repo.path));
     const known = tip && (await movedOnto(repo.path, tip, ground.onto, at));
     const moved = known?.tip ?? { onto: ground.onto, members: [] };
-    const stood = standingTip(
+    const stood = await standingTip(
+      repo.path,
       moved,
       plan.waiting,
       (members) =>
         ground.refsCurrent &&
         !!this.host.approved &&
         this.stacksStand(repo, [...plan.onMembers, ...members]),
+      at,
     );
     const next = await reworded(repo.path, stood, plan.waiting, at);
     if (state.tip !== read || state.formed !== formed) return undefined;
@@ -1108,7 +1110,8 @@ export class BatchPractice {
    * each approved now, on the default branch as `input` reads it, with none tried again. One not
    * tried yet waits for the next batch, so a start waits for no try; only while the tip holds
    * nothing are the waiting changes tried here, for `FIRST_TRIES_MS`, or no batch would start. A
-   * change found clashing is left out as it was read. Undefined when nothing approved waits.
+   * change found clashing is left out as it was read, and one refused for another reason is read
+   * again and left out with it. Undefined when nothing approved waits.
    */
   async form(
     repo: RepoView,
@@ -1125,11 +1128,25 @@ export class BatchPractice {
     const on = from ? from.tip.members : [];
     const known: Combined["leftOut"] = [];
     const owed: BatchChange[] = [];
+    const untried = new Set<string>();
     for (const change of changes) {
-      if (!plan.waiting.has(change.taskId)) continue;
-      if (on.some(({ member }) => member.taskId === change.taskId)) continue;
+      const { taskId } = change;
+      if (!plan.waiting.has(taskId)) continue;
+      if (on.some(({ member }) => member.taskId === taskId)) continue;
       const left = from && this.verdictOf(state, plan, from.ground, change)?.left;
-      if (left?.clash) known.push({ ...left, change });
+      if (left?.clash) {
+        known.push({ ...left, change });
+        continue;
+      }
+      // One its last try left out for another reason, such as a branch that moved or that adds
+      // nothing, is read again here, since each batch gives the next a new base to read it on, and
+      // the batch says why it stays out. One behind a change not tried yet waits with it.
+      const last = state.verdicts.get(taskId);
+      const refused =
+        last?.key === plan.waiting.get(taskId)?.key && !!last?.left && !last.left.clash;
+      const parent = goesBehind(change, plan.record.line);
+      if (on.length && (!refused || (parent !== undefined && untried.has(parent))))
+        untried.add(taskId);
       else owed.push(change);
     }
     const result = await (this.host.options.combine ?? combineChanges)({
@@ -1141,7 +1158,7 @@ export class BatchPractice {
             tip: named(from.tip, plan.waiting),
           }
         : {}),
-      changes: on.length ? [] : owed,
+      changes: owed,
       at,
       enough: (fitting) => fitting > 0 && this.host.options.now() - started >= FIRST_TRIES_MS,
     });

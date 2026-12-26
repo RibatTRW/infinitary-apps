@@ -7,7 +7,7 @@ import {
 import { z } from "zod";
 import { git } from "../workspace/git";
 import { type Combined, contains, readable } from "./combine";
-import { carriedTrees, recommitted, sameFiles } from "./recommitted";
+import { carriedTrees, recommitted, sameFiles, wholeVersions } from "./recommitted";
 
 /**
  * The waiting batch's tip (docs/forge.md, "The waiting batch's tip"): `onto`, the open batch's
@@ -88,24 +88,97 @@ function refreshed({ member }: TipMember, entry: BatchChange): BatchMember {
 }
 
 /**
- * `tip` as far as it still stands: up to the first change that left, moved or lost its approval,
- * since every commit after that one carries its work. The same object where all of it stands.
+ * `tip` without each change that left, moved or lost its approval. Those behind one are carried
+ * over the place it had, as over a branch that moved (`carriedOver`). The same object where all of
+ * it stands.
  */
-export function standingTip(
+export async function standingTip(
+  repoDir: string,
   tip: WaitingTip,
   /** The approved waiting changes, each with its key now. */
   waiting: ReadonlyMap<string, { change: BatchChange; key: string }>,
   /** Whether a stacked change on the tip still goes behind the ones before it. */
   stackStands: (members: readonly BatchMember[]) => boolean,
-): WaitingTip {
-  const moved = tip.members.findIndex(({ key, member }, index) => {
+  at: number,
+): Promise<WaitingTip> {
+  const stands = ({ key, member }: TipMember, before: readonly TipMember[]) => {
     const now = waiting.get(member.taskId);
-    if (now?.key !== key) return true;
+    if (now?.key !== key) return false;
     const mark = now.change.onBatch;
-    if (mark && member.onBatch && mark.head !== member.onBatch.head) return true;
-    return member.appliedParent !== undefined && !stackStands(membersOf(tip).slice(0, index + 1));
-  });
-  return moved < 0 ? tip : { onto: tip.onto, members: tip.members.slice(0, moved) };
+    if (mark && member.onBatch && mark.head !== member.onBatch.head) return false;
+    return (
+      member.appliedParent === undefined || stackStands([...before.map((on) => on.member), member])
+    );
+  };
+  let members: TipMember[] = [];
+  /** The commit of the last change that left, and those behind it up to the next that did. */
+  let left: string | undefined;
+  let behind: TipMember[] = [];
+  /** Whether each of `behind` was carried on behind `members`. */
+  const carry = async () => {
+    if (left === undefined || !behind.length) return true;
+    const onto = members.at(-1)?.member.commit ?? tip.onto;
+    const carried = await carriedOver(repoDir, left, onto, behind, at);
+    members = [...members, ...carried];
+    return carried.length === behind.length;
+  };
+  for (const on of tip.members) {
+    if (stands(on, [...members, ...behind])) {
+      if (left === undefined) members.push(on);
+      else behind.push(on);
+      continue;
+    }
+    if (!(await carry())) return { onto: tip.onto, members };
+    left = on.member.commit;
+    behind = [];
+  }
+  await carry();
+  return left === undefined ? tip : { onto: tip.onto, members };
+}
+
+/**
+ * `members`, which stand on `from` one on the other, written again on `onto` in one git process, up
+ * to the first that no longer goes along: one that clashes there, adds nothing or loses a part.
+ */
+async function carriedOver(
+  repoDir: string,
+  from: string,
+  onto: string,
+  members: readonly TipMember[],
+  at: number,
+): Promise<TipMember[]> {
+  // One built on another change's version is carried only onto a version that moved forward: one
+  // that lost a change may have lost what it holds, which only its own try reads. Nor can a merge
+  // of an outside pull request, or a change without its generated files, be read as whole there.
+  const ahead = await contains(repoDir, onto, from);
+  const own = ({ member }: TipMember) =>
+    !member.onBatch && !member.after && !member.base && !member.heldBase;
+  const read = (on: TipMember) =>
+    own(on) && on.member.fork === undefined && !on.member.generatedKept;
+  const stop = ahead ? -1 : members.findIndex((on) => !read(on));
+  const going = stop < 0 ? members : members.slice(0, stop);
+  if (!going.length) return [];
+  const trees = await carriedTrees(
+    repoDir,
+    from,
+    onto,
+    going.map(({ member }) => member.commit),
+  );
+  if (!trees.length) return [];
+  const { members: written } = await again(
+    repoDir,
+    { onto, members: going.slice(0, trees.length) },
+    0,
+    at,
+    trees,
+  );
+  const checked = written.flatMap((on, index) =>
+    read(on)
+      ? [{ index, commit: on.member.commit, tree: trees[index] as string, head: on.member.head }]
+      : [],
+  );
+  const short = checked[await wholeVersions(repoDir, checked)];
+  return short ? written.slice(0, short.index) : [...written];
 }
 
 /**
@@ -128,22 +201,8 @@ export async function movedOnto(
   const same = await sameFiles(repoDir, tip.onto, onto);
   if (!tip.members.length) return { tip: { onto, members: [] }, changed: !same };
   if (same) return { tip: await again(repoDir, { ...tip, onto }, 0, at), changed: false };
-  // One built on another change's version is carried only onto a branch that moved forward: a
-  // batch that lost a change may have lost the one it holds, which only its own try reads.
-  const ahead = await contains(repoDir, onto, tip.onto);
-  const leaning = tip.members.findIndex(
-    ({ member }) => member.onBatch ?? member.after ?? member.base ?? member.heldBase,
-  );
-  const carried = ahead || leaning < 0 ? tip.members : tip.members.slice(0, leaning);
-  const trees = await carriedTrees(
-    repoDir,
-    tip.onto,
-    onto,
-    carried.map(({ member }) => member.commit),
-  );
-  const members = carried.slice(0, trees.length);
-  if (!members.length) return { tip: { onto, members }, changed: true };
-  return { tip: await again(repoDir, { onto, members }, 0, at, trees), changed: true };
+  const members = await carriedOver(repoDir, tip.onto, onto, tip.members, at);
+  return { tip: { onto, members }, changed: true };
 }
 
 /** `tip` with each change's commit carrying the story words the line holds now. */
