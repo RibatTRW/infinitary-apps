@@ -323,6 +323,11 @@ export type ServiceManagerStandIn = {
    * when the supervisor did not answer, the ask then taken back unless it was already taken.
    */
   signal: (label: string, signal: NodeJS.Signals, pid: number) => Promise<SupervisorAnswer>;
+  /**
+   * Stops that run as the service manager itself stops its job, which it never starts again: its
+   * supervisor ends with it.
+   */
+  stop: (label: string, pid: number) => Promise<SupervisorAnswer>;
   /** Whether that run is "stopped" (suspended) or "running", as its supervisor reads it, or "gone". */
   state: (label: string, pid: number) => Promise<SupervisorAnswer>;
   /** Every start or stop it was asked for, by its words, in order; readings are left out. */
@@ -426,6 +431,7 @@ export function serviceManagerStandIn(homeDir: string): ServiceManagerStandIn {
     restartOnStop: (label) => writeFileSync(join(state, `${label}.restart-on-stop`), ""),
     crashOnStop: (label) => writeFileSync(join(state, `${label}.crash-on-stop`), ""),
     signal: (label, signal, pid) => request(label, signal, pid),
+    stop: (label, pid) => request(label, "stop", pid),
     state: (label, pid) => request(label, "state", pid),
     asks: () => {
       const file = join(state, "asks");

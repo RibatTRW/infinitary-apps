@@ -37,6 +37,8 @@ export type CommandEnd = {
   of: JoinedRun | null;
   /** When its own record says it stopped; null for an end that left none. */
   at: number | null;
+  /** Its record says too many stop signals nobody asked for came, so it stays stopped. */
+  held?: true;
 };
 
 /**
@@ -97,7 +99,13 @@ export function runEnd(
   const of = { pid: stop.pid, startedAt: stop.startedAt };
   if (stop.reason === "unrecorded") return crashed(of);
   const at = Date.parse(stop.stoppedAt);
-  return { ending: stop.reason, exitCode: stop.exitCode, of, at: Number.isNaN(at) ? null : at };
+  return {
+    ending: stop.reason,
+    exitCode: stop.exitCode,
+    of,
+    at: Number.isNaN(at) ? null : at,
+    ...(stop.reason === "signal" && stop.unasked?.held ? { held: true } : {}),
+  };
 }
 
 function sameRun(a: JoinedRun, b: JoinedRun): boolean {
@@ -135,7 +143,11 @@ export function commandNotice(input: {
   const { end } = input;
   if (!end) return null;
   const waits = entryRestarts(input.entry, end) && input.goneFor < input.waitMs;
-  return { state: waits ? "waiting" : "stopped", ending: end.ending };
+  return {
+    state: waits ? "waiting" : "stopped",
+    ending: end.ending,
+    ...(end.held ? { held: true } : {}),
+  };
 }
 
 /**

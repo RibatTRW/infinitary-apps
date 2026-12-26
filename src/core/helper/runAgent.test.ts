@@ -31,7 +31,8 @@ import {
   stopRunAgent,
 } from "./runAgent";
 import { RUN_FORCE_DIR } from "./runForce";
-import { wantedBy } from "./serviceLifecycle";
+import { type LaunchctlResult, wantedBy } from "./serviceLifecycle";
+import { stopRequested } from "./unaskedStop";
 import {
   RUN_RECORD_FILE,
   RUN_STOP_FILE,
@@ -526,6 +527,38 @@ function heldLaunchd(starts: "at-load" | "when-asked" | "never") {
   );
   return { context: { ...context, launchctl }, asked, job };
 }
+
+// The spec of a stop signal nobody asked for (docs/run.md): "Every stop the app asks for writes that
+// request first: Settings' Stop [...] and stopRunAgent."
+describe("the request a run its agent started reads before its service manager's stop", () => {
+  const RUN = { pid: 4242, startedAt: "2026-10-25T17:00:00.000Z" };
+  for (const [name, made, stops] of [
+    ["launchd", mac, "bootout"],
+    ["systemd", linux, "stop"],
+  ] as const) {
+    it.each([
+      { asks: "names the agent's run", agent: true, written: true },
+      { asks: "leaves a run started by hand alone", agent: false, written: false },
+    ])(`with ${name}: $asks`, async ({ agent, written }) => {
+      const { context } = made();
+      await startRunAgent(context);
+      writeFileSync(join(context.dataDir, RUN_RECORD_FILE), JSON.stringify({ ...RUN, agent }));
+      const atStop: boolean[] = [];
+      const heard =
+        (ask: (args: readonly string[]) => Promise<LaunchctlResult>) =>
+        async (args: readonly string[]) => {
+          if (args.includes(stops)) atStop.push(stopRequested(context.dataDir, RUN));
+          return ask(args);
+        };
+      const asked =
+        "launchctl" in context
+          ? { ...context, launchctl: heard(context.launchctl) }
+          : { ...context, systemctl: heard(context.systemctl) };
+      await stopRunAgent(asked as RunAgentContext, { forget: false });
+      expect(atStop).toEqual([written]);
+    });
+  }
+});
 
 describe("a Mac agent launchd took and did not start", () => {
   it("answers running once the start at load comes, asking nothing more", async () => {

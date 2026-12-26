@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { COMMAND_NOTICE_WORDS, type CommandNotice } from "@shared/commandNotice";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import {
@@ -107,8 +108,42 @@ describe("what a window says once its command stops", () => {
     expect(at(0)).toEqual({ state: "waiting", ending: "updated" });
     expect(at(waitMs - 1)).toEqual({ state: "waiting", ending: "updated" });
     expect(at(waitMs)).toEqual({ state: "stopped", ending: "updated" });
+    // A stop signal nobody asked for fails the run, which the entry starts again: "A window
+    // beside the run waits for the new start" (the spec of a stop signal nobody asked for).
+    const unasked = runEnd(recorded("signal", 143), JOINED);
+    expect(commandNotice({ end: unasked, entry: "mac-daemon", goneFor: 0, waitMs })).toEqual({
+      state: "waiting",
+      ending: "signal",
+    });
     // While a command runs there is nothing to say.
     expect(commandNotice({ end: null, entry: "linux-unit", goneFor: waitMs, waitMs })).toBeNull();
+  });
+
+  // The spec of a stop signal nobody asked for: "The third unasked stop within an hour ends 0,
+  // stays stopped and says why."
+  it("says at once why a run one unasked stop too many ended stays stopped", () => {
+    const records = recorded("signal", 0);
+    const unasked = { signal: "SIGTERM", at: STOPPED_AT, stoppedAt: STOPPED_AT, count: 3 };
+    const held = {
+      running: false,
+      lastStop: { ...records.lastStop, unasked: { ...unasked, held: true } },
+    };
+    const notice = commandNotice({
+      end: runEnd(held as Records, JOINED),
+      entry: "mac-daemon",
+      goneFor: 0,
+      waitMs,
+    });
+    expect(notice).toEqual({ state: "stopped", ending: "signal", held: true });
+    for (const byWindow of [true, undefined])
+      expect(
+        COMMAND_NOTICE_WORDS.line({
+          ...notice,
+          ...(byWindow ? { byWindow } : {}),
+        } as CommandNotice),
+      ).toBe(
+        "Something on this computer kept stopping Infinitary within the last hour, so it stays stopped. Find what stops it, then start it here to start it again.",
+      );
   });
 
   it("opens between two commands only where the entry starts the next one", () => {

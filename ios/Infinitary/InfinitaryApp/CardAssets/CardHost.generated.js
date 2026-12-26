@@ -63227,6 +63227,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate stopped without saying why and has not started again. Start it here to start it again.`;
   }
+  function commandNoticeWindowHeld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ظل شيء ما على هذا الكمبيوتر يوقف Infinitary خلال الساعة الأخيرة، لذلك بقي متوقفًا. اكتشف ما يوقفه، ثم ابدأه هنا ليبدأ من جديد.`;
+      case "cs":
+        return `Něco na tomto počítači během poslední hodiny opakovaně zastavovalo Infinitary, proto aplikace zůstává zastavená. Zjistěte, co ji zastavuje, a pak ji tady znovu spusťte.`;
+      case "de":
+        return `Etwas auf diesem Computer hat Infinitary in der letzten Stunde immer wieder gestoppt, daher bleibt es gestoppt. Finde heraus, was es stoppt, und starte es dann hier wieder.`;
+      case "es":
+        return `Algo en esta computadora detuvo Infinitary una y otra vez en la última hora, así que sigue detenido. Averigua qué lo detiene y luego inícialo aquí para volver a iniciarlo.`;
+      case "fr":
+        return `Quelque chose sur cet ordinateur a arrêté Infinitary à plusieurs reprises au cours de la dernière heure, il reste donc arrêté. Trouvez ce qui l’arrête, puis démarrez-le ici pour le redémarrer.`;
+      case "ja":
+        return `このコンピュータの何かが直近 1 時間に Infinitary を繰り返し停止させたため、停止したままになっています。原因を確かめてから、ここで開始してください。`;
+      case "ko":
+        return `지난 한 시간 동안 이 컴퓨터의 무언가가 Infinitary를 계속 멈춰서 멈춘 상태로 두었어요. 무엇이 멈추는지 찾은 다음 여기서 다시 시작하세요.`;
+      case "pl":
+        return `Coś na tym komputerze w ciągu ostatniej godziny wielokrotnie zatrzymywało Infinitary, dlatego aplikacja pozostaje zatrzymana. Ustal, co ją zatrzymuje, a potem uruchom ją tutaj ponownie.`;
+      case "pt-BR":
+        return `Algo neste computador parou o Infinitary várias vezes na última hora, então ele continua parado. Descubra o que o para e depois inicie-o aqui para iniciá-lo de novo.`;
+      case "ru":
+        return `Что-то на этом компьютере за последний час несколько раз останавливало Infinitary, поэтому приложение остаётся остановленным. Выясните, что его останавливает, а затем запустите его здесь снова.`;
+      case "vi":
+        return `Có gì đó trên máy tính này liên tục dừng Infinitary trong một giờ qua, nên Infinitary vẫn dừng. Hãy tìm nguyên nhân, rồi khởi chạy tại đây để bắt đầu lại.`;
+      case "zh-Hans":
+        return `过去一小时里，这台电脑上有程序反复停止 Infinitary，因此它保持停止。请找出是什么停止了它，然后在这里重新开始。`;
+      case "zh-Hant":
+        return `過去一小時內，這台電腦上有程式反覆停止 Infinitary，因此它保持停止。請找出是什麼停止了它，然後在這裡重新開始。`;
+      case "en-XA":
+        return `[Šöɱéţĥîñĝ öñ ţĥîš çöɱþûţéŕ ķéþţ šţöþþîñĝ Îñƒîñîţáŕý ŵîţĥîñ ţĥé ļášţ ĥöûŕ, šö îţ šţáýš šţöþþéð. Ƒîñð ŵĥáţ šţöþš îţ, ţĥéñ šţáŕţ îţ ĥéŕé ţö šţáŕţ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Something on this computer kept stopping Infinitary within the last hour, so it stays stopped. Find what stops it, then start it here to start it again.‬`;
+    }
+    return `Something on this computer kept stopping Infinitary within the last hour, so it stays stopped. Find what stops it, then start it here to start it again.`;
+  }
   function commandNoticeWindowNotAnswering() {
     switch (currentLanguage()) {
       case "ar":
@@ -65361,6 +65396,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮pane, panel, up‬`;
     }
     return `pane, panel, up`;
+  }
+  function commandRunUnasked(input2) {
+    const signal = input2.signal;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف Infinitary بعد ${signal}، وهي إشارة إيقاف لم يُسجَّل طلب لها. سيبدأ من جديد تلقائيًا ما لم يوقفه هذا الكمبيوتر، كما عند تسجيل الخروج.`;
+      case "cs":
+        return `Infinitary se zastavila po ${signal}, signálu k zastavení, o který nebyla požádána. Sama se znovu spustí, pokud ji nezastavil tento počítač, například při odhlášení.`;
+      case "de":
+        return `Infinitary hat nach ${signal} gestoppt, einem Stoppsignal ohne Aufforderung. Es startet von selbst wieder, außer dieser Computer hat es gestoppt, etwa bei einer Abmeldung.`;
+      case "es":
+        return `Infinitary se detuvo tras ${signal}, una señal de detención que nadie pidió. Se vuelve a iniciar solo, salvo que lo haya detenido esta computadora, como al cerrar sesión.`;
+      case "fr":
+        return `Infinitary s’est arrêté après ${signal}, un signal d’arrêt que personne n’a demandé. Il redémarre de lui-même, sauf si cet ordinateur l’a arrêté, comme à la fermeture de session.`;
+      case "ja":
+        return `Infinitary は、依頼の記録がない停止シグナル ${signal} で停止しました。ログアウトなどでこのコンピュータが停止させた場合を除き、自動的にもう一度開始します。`;
+      case "ko":
+        return `Infinitary가 요청 기록이 없는 중지 신호 ${signal}을(를) 받고 멈췄어요. 로그아웃처럼 이 컴퓨터가 멈춘 경우가 아니면 스스로 다시 시작해요.`;
+      case "pl":
+        return `Aplikacja Infinitary zatrzymała się po ${signal}, sygnale zatrzymania, o który nikt nie prosił. Uruchomi się ponownie sama, chyba że zatrzymał ją ten komputer, na przykład przy wylogowaniu.`;
+      case "pt-BR":
+        return `O Infinitary parou após ${signal}, um sinal de parada que ninguém pediu. Ele inicia de novo sozinho, a menos que este computador o tenha parado, como ao encerrar a sessão.`;
+      case "ru":
+        return `Infinitary остановлен по ${signal}, сигналу остановки, которого никто не запрашивал. Приложение запустится снова само, если только его не остановил этот компьютер, например при выходе из системы.`;
+      case "vi":
+        return `Infinitary đã dừng sau ${signal}, một tín hiệu dừng không có yêu cầu nào. Infinitary sẽ tự khởi chạy lại, trừ khi chính máy tính này đã dừng nó, chẳng hạn khi đăng xuất.`;
+      case "zh-Hans":
+        return `Infinitary 收到没有请求记录的停止信号 ${signal} 后停止。它会自行重新开始，除非是这台电脑停止了它，例如注销时。`;
+      case "zh-Hant":
+        return `Infinitary 收到沒有要求記錄的停止訊號 ${signal} 後停止。它會自行重新開始，除非是這台電腦停止了它，例如登出時。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý šţöþþéð áƒţéŕ ${signal}, á šţöþ šîĝñáļ îţ ĥáš ñö ŕéǫûéšţ ƒöŕ. Îţ šţáŕţš áĝáîñ ƀý îţšéļƒ ûñļéšš ţĥîš çöɱþûţéŕ šţöþþéð îţ, áš áţ á ļöĝ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary stopped after ‬${signal}‮, a stop signal it has no request for. It starts again by itself unless this computer stopped it, as at a log out.‬`;
+    }
+    return `Infinitary stopped after ${signal}, a stop signal it has no request for. It starts again by itself unless this computer stopped it, as at a log out.`;
+  }
+  function commandRunUnaskedHeld(input2) {
+    const signal = input2.signal;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف Infinitary بعد ${signal}، وهي إشارة إيقاف لم يُسجَّل طلب لها. تكرر ذلك كثيرًا خلال ساعة، لذلك سيبقى متوقفًا. اكتشف ما يرسل الإشارة، ثم افتح Infinitary ليبدأ من جديد.`;
+      case "cs":
+        return `Infinitary se zastavila po ${signal}, signálu k zastavení, o který nebyla požádána. Během hodiny se to stalo příliš často, proto zůstává zastavená. Zjistěte, co signál posílá, a pak Infinitary otevřete, aby se znovu spustila.`;
+      case "de":
+        return `Infinitary hat nach ${signal} gestoppt, einem Stoppsignal ohne Aufforderung. Das ist innerhalb einer Stunde zu oft passiert, daher bleibt es gestoppt. Finde heraus, was das Signal sendet, und öffne dann Infinitary, um es wieder zu starten.`;
+      case "es":
+        return `Infinitary se detuvo tras ${signal}, una señal de detención que nadie pidió. Ocurrió demasiadas veces en una hora, así que sigue detenido. Averigua qué envía la señal y luego abre Infinitary para volver a iniciarlo.`;
+      case "fr":
+        return `Infinitary s’est arrêté après ${signal}, un signal d’arrêt que personne n’a demandé. C’est arrivé trop souvent en une heure, il reste donc arrêté. Trouvez ce qui envoie le signal, puis ouvrez Infinitary pour le redémarrer.`;
+      case "ja":
+        return `Infinitary は、依頼の記録がない停止シグナル ${signal} で停止しました。1 時間以内に何度も起きたため、停止したままになります。シグナルの送信元を確かめてから、Infinitary を開いてもう一度開始してください。`;
+      case "ko":
+        return `Infinitary가 요청 기록이 없는 중지 신호 ${signal}을(를) 받고 멈췄어요. 한 시간 안에 너무 자주 일어나서 멈춘 상태로 있어요. 무엇이 신호를 보내는지 찾은 다음 Infinitary를 열어 다시 시작하세요.`;
+      case "pl":
+        return `Aplikacja Infinitary zatrzymała się po ${signal}, sygnale zatrzymania, o który nikt nie prosił. W ciągu godziny zdarzyło się to zbyt często, dlatego pozostaje zatrzymana. Ustal, co wysyła sygnał, a potem otwórz Infinitary, aby uruchomić ją ponownie.`;
+      case "pt-BR":
+        return `O Infinitary parou após ${signal}, um sinal de parada que ninguém pediu. Isso aconteceu vezes demais em uma hora, então ele continua parado. Descubra o que envia o sinal e depois abra o Infinitary para iniciá-lo de novo.`;
+      case "ru":
+        return `Infinitary остановлен по ${signal}, сигналу остановки, которого никто не запрашивал. За час это случилось слишком много раз, поэтому приложение остаётся остановленным. Выясните, что отправляет сигнал, а затем откройте Infinitary, чтобы запустить его снова.`;
+      case "vi":
+        return `Infinitary đã dừng sau ${signal}, một tín hiệu dừng không có yêu cầu nào. Việc này xảy ra quá nhiều lần trong một giờ, nên Infinitary vẫn dừng. Hãy tìm thứ gửi tín hiệu, rồi mở Infinitary để khởi chạy lại.`;
+      case "zh-Hans":
+        return `Infinitary 收到没有请求记录的停止信号 ${signal} 后停止。这在一小时内发生得太频繁，因此它保持停止。请找出是什么发送了该信号，然后打开 Infinitary 重新开始。`;
+      case "zh-Hant":
+        return `Infinitary 收到沒有要求記錄的停止訊號 ${signal} 後停止。這在一小時內發生得太頻繁，因此它保持停止。請找出是什麼傳送了該訊號，然後開啟 Infinitary 重新開始。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý šţöþþéð áƒţéŕ ${signal}, á šţöþ šîĝñáļ îţ ĥáš ñö ŕéǫûéšţ ƒöŕ. Ţĥáţ ĥáþþéñéð ţöö öƒţéñ ŵîţĥîñ áñ ĥöûŕ, šö îţ šţáýš šţöþþéð. Ƒîñð ŵĥáţ šéñðš ţĥé šîĝñáļ, ţĥéñ öþéñ Îñƒîñîţáŕý ţö šţáŕţ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary stopped after ‬${signal}‮, a stop signal it has no request for. That happened too often within an hour, so it stays stopped. Find what sends the signal, then open Infinitary to start it again.‬`;
+    }
+    return `Infinitary stopped after ${signal}, a stop signal it has no request for. That happened too often within an hour, so it stays stopped. Find what sends the signal, then open Infinitary to start it again.`;
   }
   function commandRunbooksOpenFolder() {
     switch (currentLanguage()) {
@@ -101684,6 +101791,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Started‬`;
     }
     return `Started`;
+  }
+  function feedStopUnasked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقف Infinitary دون أن يُطلب منه التوقف، مثلًا بسبب برنامج آخر أو تسجيل خروج، ثم بدأ من جديد.`;
+      case "cs":
+        return `Infinitary byla zastavena, aniž by o to byla požádána, například jiným programem nebo odhlášením, a znovu se spustila.`;
+      case "de":
+        return `Infinitary wurde ohne Aufforderung gestoppt, etwa durch ein anderes Programm oder eine Abmeldung, und ist wieder gestartet.`;
+      case "es":
+        return `Infinitary se detuvo sin que nadie se lo pidiera, por ejemplo por otro programa o un cierre de sesión, y se ha vuelto a iniciar.`;
+      case "fr":
+        return `Infinitary a été arrêté sans qu’on le lui demande, par exemple par un autre programme ou une fermeture de session, et a redémarré.`;
+      case "ja":
+        return `Infinitary は、ほかのプログラムやログアウトなどにより、依頼なしに停止しましたが、もう一度開始しました。`;
+      case "ko":
+        return `다른 프로그램이나 로그아웃 등으로 요청 없이 Infinitary가 멈췄다가 다시 시작했어요.`;
+      case "pl":
+        return `Aplikacja Infinitary została zatrzymana bez takiej prośby, na przykład przez inny program lub wylogowanie, i uruchomiła się ponownie.`;
+      case "pt-BR":
+        return `O Infinitary foi parado sem que ninguém pedisse, por exemplo por outro programa ou pelo fim da sessão, e iniciou de novo.`;
+      case "ru":
+        return `Infinitary остановлен без запроса, например другой программой или при выходе из системы, и снова запустился.`;
+      case "vi":
+        return `Infinitary đã bị dừng dù không có yêu cầu, chẳng hạn do chương trình khác hoặc do đăng xuất, và đã khởi chạy lại.`;
+      case "zh-Hans":
+        return `Infinitary 在没有收到停止请求的情况下被停止，例如被其他程序停止或因注销而停止，现已重新开始。`;
+      case "zh-Hant":
+        return `Infinitary 在沒有收到停止要求的情況下被停止，例如被其他程式停止或因登出而停止，現已重新開始。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŵáš šţöþþéð ŵîţĥöûţ ƀéîñĝ ášķéð ţö šţöþ, šûçĥ áš ƀý áñöţĥéŕ þŕöĝŕáɱ öŕ á ļöĝ öûţ, áñð ĥáš šţáŕţéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary was stopped without being asked to stop, such as by another program or a log out, and has started again.‬`;
+    }
+    return `Infinitary was stopped without being asked to stop, such as by another program or a log out, and has started again.`;
+  }
+  function feedStopUnaskedHeld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تكرر إيقاف Infinitary دون أن يُطلب منه التوقف، مثلًا بسبب برنامج آخر، لذلك بقي متوقفًا حتى بدأ هنا من جديد.`;
+      case "cs":
+        return `Infinitary byla opakovaně zastavována, aniž by o to byla požádána, například jiným programem, proto zůstala zastavená, dokud tu nebyla znovu spuštěna.`;
+      case "de":
+        return `Infinitary wurde immer wieder ohne Aufforderung gestoppt, etwa durch ein anderes Programm, und blieb daher gestoppt, bis es hier wieder gestartet wurde.`;
+      case "es":
+        return `Infinitary se detuvo una y otra vez sin que nadie se lo pidiera, por ejemplo por otro programa, así que siguió detenido hasta que se volvió a iniciar aquí.`;
+      case "fr":
+        return `Infinitary a été arrêté à plusieurs reprises sans qu’on le lui demande, par exemple par un autre programme, il est donc resté arrêté jusqu’à son redémarrage ici.`;
+      case "ja":
+        return `Infinitary は、ほかのプログラムなどにより、依頼なしに繰り返し停止したため、ここでもう一度開始されるまで停止していました。`;
+      case "ko":
+        return `다른 프로그램 등으로 요청 없이 Infinitary가 계속 멈춰서, 여기서 다시 시작할 때까지 멈춘 상태로 있었어요.`;
+      case "pl":
+        return `Aplikacja Infinitary była wielokrotnie zatrzymywana bez takiej prośby, na przykład przez inny program, dlatego pozostała zatrzymana, aż uruchomiono ją tutaj ponownie.`;
+      case "pt-BR":
+        return `O Infinitary foi parado várias vezes sem que ninguém pedisse, por exemplo por outro programa, então ficou parado até ser iniciado aqui de novo.`;
+      case "ru":
+        return `Infinitary несколько раз останавливали без запроса, например другая программа, поэтому приложение оставалось остановленным, пока его не запустили здесь снова.`;
+      case "vi":
+        return `Infinitary liên tục bị dừng dù không có yêu cầu, chẳng hạn do chương trình khác, nên đã dừng cho đến khi được khởi chạy lại tại đây.`;
+      case "zh-Hans":
+        return `Infinitary 在没有收到停止请求的情况下反复被停止，例如被其他程序停止，因此一直保持停止，直到在这里重新开始。`;
+      case "zh-Hant":
+        return `Infinitary 在沒有收到停止要求的情況下反覆被停止，例如被其他程式停止，因此一直保持停止，直到在這裡重新開始。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ķéþţ ƀéîñĝ šţöþþéð ŵîţĥöûţ ƀéîñĝ ášķéð ţö šţöþ, šûçĥ áš ƀý áñöţĥéŕ þŕöĝŕáɱ, šö îţ šţáýéð šţöþþéð ûñţîļ îţ ŵáš šţáŕţéð ĥéŕé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary kept being stopped without being asked to stop, such as by another program, so it stayed stopped until it was started here again.‬`;
+    }
+    return `Infinitary kept being stopped without being asked to stop, such as by another program, so it stayed stopped until it was started here again.`;
   }
   function feedStopped() {
     switch (currentLanguage()) {
@@ -208170,6 +208347,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your first mate keeps working without this window‬`;
     }
     return `Your first mate keeps working without this window`;
+  }
+  function settingsCommandStopUnwritten() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتمكن Infinitary من أن يطلب من نائب القبطان التوقف، لذلك ما زال يعمل. تأكد من وجود مساحة قرص خالية على هذا الكمبيوتر، ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Infinitary nemohla požádat vašeho prvního důstojníka o zastavení, takže stále běží. Zkontrolujte, zda je na tomto počítači volné místo na disku, a zkuste to znovu.`;
+      case "de":
+        return `Infinitary konnte deinen ersten Offizier nicht bitten anzuhalten, daher läuft er noch. Prüfe, ob auf diesem Computer Speicherplatz frei ist, und versuche es dann erneut.`;
+      case "es":
+        return `Infinitary no pudo pedirle a tu primer oficial que se detuviera, así que sigue funcionando. Comprueba que esta computadora tenga espacio libre en el disco y vuelve a intentarlo.`;
+      case "fr":
+        return `Infinitary n’a pas pu demander à votre second de s’arrêter, il fonctionne donc toujours. Vérifiez qu’il reste de l’espace disque sur cet ordinateur, puis réessayez.`;
+      case "ja":
+        return `Infinitary は一等航海士に停止を依頼できなかったため、一等航海士はまだ動いています。このコンピュータのディスクに空きがあることを確認して、もう一度お試しください。`;
+      case "ko":
+        return `Infinitary가 일등항해사에게 중지를 요청하지 못해서 아직 실행 중이에요. 이 컴퓨터에 디스크 여유 공간이 있는지 확인한 뒤 다시 시도하세요.`;
+      case "pl":
+        return `Infinitary nie może poprosić twojego pierwszego oficera o zatrzymanie, więc nadal działa. Sprawdź, czy na tym komputerze jest wolne miejsce na dysku, i spróbuj ponownie.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu pedir ao seu imediato que parasse, então ele continua em execução. Verifique se este computador tem espaço livre em disco e tente de novo.`;
+      case "ru":
+        return `Infinitary не удалось попросить вашего старпома остановиться, поэтому он продолжает работать. Проверьте, есть ли на этом компьютере свободное место на диске, и повторите попытку.`;
+      case "vi":
+        return `Infinitary không thể yêu cầu thuyền phó của bạn dừng, nên thuyền phó vẫn đang chạy. Hãy kiểm tra xem máy tính này còn dung lượng ổ đĩa trống không, rồi thử lại.`;
+      case "zh-Hans":
+        return `Infinitary 无法请求你的大副停止，因此它仍在运行。请检查这台电脑是否有可用的磁盘空间，然后重试。`;
+      case "zh-Hant":
+        return `Infinitary 無法要求你的大副停止，因此它仍在執行。請檢查這台電腦是否有可用的磁碟空間，然後再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ášķ ýöûŕ ƒîŕšţ ɱáţé ţö šţöþ, šö îţ šţîļļ ŕûñš. Çĥéçķ ţĥáţ ţĥîš çöɱþûţéŕ ĥáš ƒŕéé ðîšķ šþáçé, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not ask your first mate to stop, so it still runs. Check that this computer has free disk space, then try again.‬`;
+    }
+    return `Infinitary could not ask your first mate to stop, so it still runs. Check that this computer has free disk space, then try again.`;
   }
   function settingsCommandStopping() {
     switch (currentLanguage()) {
@@ -357547,6 +357759,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandNoticeUnreachable,
     commandNoticeWait,
     commandNoticeWindowCrashed,
+    commandNoticeWindowHeld,
     commandNoticeWindowNotAnswering,
     commandNoticeWindowRestarting,
     commandNoticeWindowStartFailed,
@@ -357608,6 +357821,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandRegionsRightWords,
     commandRegionsUp,
     commandRegionsUpWords,
+    commandRunUnasked,
+    commandRunUnaskedHeld,
     commandRunbooksOpenFolder,
     commandRunbooksOpenFolderWords,
     commandSecretsMove,
@@ -358574,6 +358789,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedServerWoken,
     feedSignedOff,
     feedStarted,
+    feedStopUnasked,
+    feedStopUnaskedHeld,
     feedStopped,
     feedTagCheckFinished,
     feedTagCheckFinishedMissed,
@@ -361315,6 +361532,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsCommandStopDescription,
     settingsCommandStopFailed,
     settingsCommandStopTitle,
+    settingsCommandStopUnwritten,
     settingsCommandStopping,
     settingsCommunityDiscord,
     settingsCommunityDiscordLine,
@@ -366631,6 +366849,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandNoticeUnreachable": [],
     "commandNoticeWait": [],
     "commandNoticeWindowCrashed": [],
+    "commandNoticeWindowHeld": [],
     "commandNoticeWindowNotAnswering": [],
     "commandNoticeWindowRestarting": [],
     "commandNoticeWindowStartFailed": [],
@@ -366692,6 +366911,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandRegionsRightWords": [],
     "commandRegionsUp": [],
     "commandRegionsUpWords": [],
+    "commandRunUnasked": ["signal"],
+    "commandRunUnaskedHeld": ["signal"],
     "commandRunbooksOpenFolder": [],
     "commandRunbooksOpenFolderWords": [],
     "commandSecretsMove": [],
@@ -367658,6 +367879,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedServerWoken": ["computer", "minutes"],
     "feedSignedOff": [],
     "feedStarted": [],
+    "feedStopUnasked": [],
+    "feedStopUnaskedHeld": [],
     "feedStopped": [],
     "feedTagCheckFinished": ["count", "project"],
     "feedTagCheckFinishedMissed": ["count", "missed", "project"],
@@ -370399,6 +370622,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsCommandStopDescription": [],
     "settingsCommandStopFailed": [],
     "settingsCommandStopTitle": [],
+    "settingsCommandStopUnwritten": [],
     "settingsCommandStopping": [],
     "settingsCommunityDiscord": [],
     "settingsCommunityDiscordLine": [],
@@ -391109,6 +391333,11 @@ ${startersHtml()}`;
       repeat: literal(true).optional()
     }).optional(),
     /**
+     * Set on `signal` when it was one stop too many that nobody asked for, so
+     * it stays stopped (docs/run.md, "A stop nobody asked for").
+     */
+    held: literal(true).optional(),
+    /**
      * Set when this window started the program itself (docs/run.md, "The
      * window starts it"): the person never ran a command, so the line speaks
      * of their first mate, and Start it here starts that program again.
@@ -397253,6 +397482,12 @@ ${startersHtml()}`;
       changedOn: string().optional()
     }),
     /**
+     * A stop signal nobody asked for ended the first mate's run
+     * (docs/run.md, "A stop nobody asked for"). `held` says it was one too many
+     * within an hour, so the run stayed stopped until someone started it.
+     */
+    object({ type: literal("stop_unasked"), held: boolean() }),
+    /**
      * A server the system had paused was woken by its guard, or ended by it
      * and started again (docs/run.md, "When the system pauses it"), after
      * `silentMs` without a sign of life. `deviceId` and `name` are absent for
@@ -401576,6 +401811,7 @@ ${startersHtml()}`;
     "device_scheduler",
     "device_reset_removal",
     "server_silent",
+    "stop_unasked",
     "device_signed_in",
     "device_signed_out",
     "turn_failed"

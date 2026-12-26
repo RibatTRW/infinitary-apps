@@ -39,6 +39,7 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
+import { bootedAt } from "./helper/lock";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -70,6 +71,7 @@ import { startHomeSeat } from "./orchestrator/homeSeat";
 import { openHomeTicker } from "./orchestrator/homeTicker";
 import { OfferAnswers } from "./orchestrator/offerAnswers";
 import { printSlowPass } from "./orchestrator/ticker";
+import { UnaskedStopNotice } from "./orchestrator/unaskedStopNotice";
 import { waitingMovesOf } from "./orchestrator/waitingMovesHost";
 import type { TypedWake } from "./orchestrator/wakes";
 import { initOverflowDir } from "./overflow";
@@ -122,6 +124,7 @@ import { type CardResolution, CardStore } from "./storage/cardStore";
 import { assertSavedDataCompatible, openDatabaseForStart } from "./storage/db";
 import { DecisionStore } from "./storage/decisionStore";
 import { usageReads } from "./storage/homeUsage";
+import { JobStore } from "./storage/jobStore";
 import { readLiveTasksAhead } from "./storage/liveTasksAhead";
 import { startReadsAhead } from "./storage/startReads";
 import { startHomeTailscale } from "./tailscale/homeTailscale";
@@ -368,6 +371,15 @@ async function buildServices(
     standIns,
     backendOf: (accountId) => vault.backendIdOf(accountId),
   });
+  const unaskedStop =
+    options.unaskedStop && !options.paused
+      ? new UnaskedStopNotice(options.unaskedStop, {
+          inbox,
+          tasks,
+          jobs: new JobStore(db).rows(),
+          booted: bootedAt(),
+        })
+      : undefined;
   recoverHomeInbox(inbox, tasks, runNote);
   // The Crewmate tab's transcripts: what each crewmate is writing now, fed from the seam below.
   const crewLive = new CrewLiveText();
@@ -1416,7 +1428,7 @@ async function buildServices(
     homeName,
   });
   if (!options.paused) ticker.start();
-  homeJobs.attachOwners({ firstmate, supervisor, broadcastEvent });
+  homeJobs.attachOwners({ firstmate, supervisor, broadcastEvent, unaskedStop });
   // Boot recovery (bootRecovery.ts): safe mode, unfinished steer copies, each job end the last
   // run left, then the cut-off, inbox and idle sweeps; supervision-lane wakes go to the first mate.
   const recovered = options.paused
@@ -1429,6 +1441,11 @@ async function buildServices(
         sweepRead: startReads.sweep,
         now: ticker.now,
         broadcastEvent,
+        tellUnaskedStop: () =>
+          unaskedStop?.tell({
+            wake: (wake) => firstmate.notifyOp(wake, "agent"),
+            broadcastEvent,
+          }),
       });
   const { claudeCards, syncClaudeCards, syncSignInAgain } = startHomeAccountCards({
     deviceSignIns,

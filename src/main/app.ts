@@ -128,6 +128,7 @@ import {
   commandPipe,
   holdCommandPipe,
   keepsStarterBesideGrant,
+  lastUnaskedStop,
   lockHolder,
   ownedRunOf,
   processAlive,
@@ -1229,6 +1230,8 @@ export async function startApp(
           const coreHost = commandLogin
             ? { ...voiceHost, presence: { ...voiceHost.presence, commandLogin } }
             : voiceHost;
+          // Read before this run's own end replaces that record.
+          const unaskedStop = lastUnaskedStop(dataDir);
           const core = await coreCode.startCore(coreHost, {
             policy,
             startedByCommand: windowless,
@@ -1248,6 +1251,7 @@ export async function startApp(
                 }
               : {}),
             computerLanguage: systemLanguage,
+            ...(unaskedStop ? { unaskedStop } : {}),
             ...(hooks?.onHomeMoved ? { onHomeMoved: hooks.onHomeMoved } : {}),
             joinWork: {
               version: app.getVersion(),

@@ -118,6 +118,8 @@ export type JobFacts =
       tail?: string;
       /** It never exited: its computer's run, or its Claude client, ended first (`JobExit.interrupted`). */
       interrupted?: "quit" | "crash" | "client";
+      /** With `quit`: a stop signal nobody asked for ended Infinitary (`JobExit.unasked`). */
+      unasked?: true;
       /** Its owner stopped it by its id (`JobExit.stopped`). */
       stopped?: "owner";
     };
@@ -387,6 +389,9 @@ export function jobBoundWake(task: WakeTask, job: BoundJob, now: number): TypedW
  */
 function renderJobExit(facts: Extract<WakeFacts, { kind: "job-exit" }>): string {
   const job = `${facts.to === "firstmate" ? "[fm-op]" : "[job]"} background job ${facts.jobId}`;
+  if (facts.interrupted === "quit" && facts.unasked)
+    // i18n-exempt: a wake served to the owner's model, never shown to a person
+    return `${job} did not finish: "${facts.command}" was stopped after ${formatJobDuration(facts.durationMs)}, when a stop signal nobody asked for ended Infinitary on this computer. No exit will come. This command may have sent that signal, as one that stops every process on a port does: check that it stops only its own processes before you run it again.`;
   if (facts.interrupted === "quit")
     return `${job} did not finish: "${facts.command}" was stopped after ${formatJobDuration(facts.durationMs)}, when Infinitary stopped on the computer running it. No exit will come; run it again if you still need its result.`;
   if (facts.interrupted === "crash")
