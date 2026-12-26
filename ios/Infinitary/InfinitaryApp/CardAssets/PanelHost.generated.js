@@ -222225,6 +222225,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make a new one when the phone is ready.`;
   }
+  function settingsDevicesFirewallBoth() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قد يمنع جدار الحماية على هذا الحاسوب حواسيبك الأخرى والمتصفحات على أجهزتك الأخرى من الوصول.`;
+      case "cs":
+        return `Firewall na tomto počítači může blokovat vaše ostatní počítače a prohlížeče na vašich ostatních zařízeních.`;
+      case "de":
+        return `Die Firewall auf diesem Computer kann deine anderen Computer und Browser auf deinen anderen Geräten aussperren.`;
+      case "es":
+        return `El firewall de esta computadora puede bloquear el acceso de tus otras computadoras y de los navegadores en tus otros dispositivos.`;
+      case "fr":
+        return `Le pare-feu de cet ordinateur peut bloquer vos autres ordinateurs et les navigateurs de vos autres appareils.`;
+      case "ja":
+        return `このコンピューターのファイアウォールが、ほかのコンピューターや、ほかのデバイスのブラウザからの接続を拒む可能性があります。`;
+      case "ko":
+        return `이 컴퓨터의 방화벽이 다른 컴퓨터와 다른 기기의 브라우저가 접근하지 못하게 막을 수 있어요.`;
+      case "pl":
+        return `Zapora na tym komputerze może nie wpuszczać twoich innych komputerów i przeglądarek na twoich innych urządzeniach.`;
+      case "pt-BR":
+        return `O firewall deste computador pode barrar seus outros computadores e os navegadores nos seus outros dispositivos.`;
+      case "ru":
+        return `Брандмауэр на этом компьютере может не пропускать другие ваши компьютеры и браузеры на других ваших устройствах.`;
+      case "vi":
+        return `Tường lửa trên máy tính này có thể chặn các máy tính khác của bạn và trình duyệt trên các thiết bị khác của bạn.`;
+      case "zh-Hans":
+        return `这台电脑上的防火墙可能会把你的其他电脑和其他设备上的浏览器挡在外面。`;
+      case "zh-Hant":
+        return `這台電腦上的防火牆可能會把你的其他電腦和其他裝置上的瀏覽器擋在外面。`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕéŵáļļ öñ ţĥîš çöɱþûţéŕ ɱáý ķééþ öûţ ýöûŕ öţĥéŕ çöɱþûţéŕš, áñð ƀŕöŵšéŕš öñ ýöûŕ öţĥéŕ ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The firewall on this computer may keep out your other computers, and browsers on your other devices.‬`;
+    }
+    return `The firewall on this computer may keep out your other computers, and browsers on your other devices.`;
+  }
+  function settingsDevicesFirewallBrowsers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قد يمنع جدار الحماية على هذا الحاسوب المتصفحات على أجهزتك الأخرى من الوصول.`;
+      case "cs":
+        return `Firewall na tomto počítači může blokovat prohlížeče na vašich ostatních zařízeních.`;
+      case "de":
+        return `Die Firewall auf diesem Computer kann Browser auf deinen anderen Geräten aussperren.`;
+      case "es":
+        return `El firewall de esta computadora puede bloquear el acceso de los navegadores en tus otros dispositivos.`;
+      case "fr":
+        return `Le pare-feu de cet ordinateur peut bloquer les navigateurs de vos autres appareils.`;
+      case "ja":
+        return `このコンピューターのファイアウォールが、ほかのデバイスのブラウザからの接続を拒む可能性があります。`;
+      case "ko":
+        return `이 컴퓨터의 방화벽이 다른 기기의 브라우저가 접근하지 못하게 막을 수 있어요.`;
+      case "pl":
+        return `Zapora na tym komputerze może nie wpuszczać przeglądarek na twoich innych urządzeniach.`;
+      case "pt-BR":
+        return `O firewall deste computador pode barrar os navegadores nos seus outros dispositivos.`;
+      case "ru":
+        return `Брандмауэр на этом компьютере может не пропускать браузеры на других ваших устройствах.`;
+      case "vi":
+        return `Tường lửa trên máy tính này có thể chặn trình duyệt trên các thiết bị khác của bạn.`;
+      case "zh-Hans":
+        return `这台电脑上的防火墙可能会把你其他设备上的浏览器挡在外面。`;
+      case "zh-Hant":
+        return `這台電腦上的防火牆可能會把你其他裝置上的瀏覽器擋在外面。`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕéŵáļļ öñ ţĥîš çöɱþûţéŕ ɱáý ķééþ öûţ ƀŕöŵšéŕš öñ ýöûŕ öţĥéŕ ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The firewall on this computer may keep out browsers on your other devices.‬`;
+    }
+    return `The firewall on this computer may keep out browsers on your other devices.`;
+  }
   function settingsDevicesFirewallHere() {
     switch (currentLanguage()) {
       case "ar":
@@ -222269,7 +222339,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `Um sie hereinzulassen, füge dies deiner NixOS-Konfiguration hinzu und baue sie neu:`;
       case "es":
-        return `Para dejarlas entrar, agrega esto a tu configuración de NixOS y recompílala:`;
+        return `Para permitir el acceso, agrega esto a tu configuración de NixOS y recompílala:`;
       case "fr":
         return `Pour les laisser entrer, ajoutez ceci à votre configuration NixOS et reconstruisez-la :`;
       case "ja":
@@ -222304,7 +222374,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `Um sie hereinzulassen, führe dies einmal in einem Terminal aus:`;
       case "es":
-        return `Para dejarlas entrar, ejecuta esto una vez en una terminal:`;
+        return `Para permitir el acceso, ejecuta esto una vez en una terminal:`;
       case "fr":
         return `Pour les laisser entrer, exécutez ceci une fois dans un terminal :`;
       case "ja":
@@ -363229,6 +363299,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesExpiredLink,
     settingsDevicesExpiredPhone,
     settingsDevicesExpiredPhoneReady,
+    settingsDevicesFirewallBoth,
+    settingsDevicesFirewallBrowsers,
     settingsDevicesFirewallHere,
     settingsDevicesFirewallNixos,
     settingsDevicesFirewallRunOnce,
@@ -372349,6 +372421,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesExpiredLink": [],
     "settingsDevicesExpiredPhone": [],
     "settingsDevicesExpiredPhoneReady": [],
+    "settingsDevicesFirewallBoth": [],
+    "settingsDevicesFirewallBrowsers": [],
     "settingsDevicesFirewallHere": [],
     "settingsDevicesFirewallNixos": [],
     "settingsDevicesFirewallRunOnce": [],
@@ -387441,6 +387515,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** This computer's name on the local network, such as `kuns-macbook-pro.local`, when it has one. */
     name: string().min(1).max(253).optional(),
     firewall: deviceFirewallSchema.optional(),
+    /**
+     * On a Linux home whose browser door serves its Tailscale name, its
+     * firewall that may keep browsers on other devices out, with the door's
+     * port (docs/browser-door.md); absent when none is known to, and while the
+     * door serves this computer alone.
+     */
+    browserFirewall: deviceFirewallSchema.optional(),
     /** On a Windows home, its firewall that may keep devices out; absent when none is known to. */
     windowsFirewall: windowsFirewallSchema.optional(),
     /**
