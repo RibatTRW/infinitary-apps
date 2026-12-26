@@ -565,7 +565,6 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
         text: replyWithSettings(TYPED_WORDS, answers),
         captainText: TYPED_WORDS,
         notes,
-        answers,
         at: w.now(),
       });
       w.tasks.capture.openAsk({
