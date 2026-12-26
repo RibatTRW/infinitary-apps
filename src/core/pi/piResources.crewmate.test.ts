@@ -587,6 +587,14 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     }
   });
 
+  it("serves every crewmate the rule against filing half a defect (INF-16001's approved plan; the captain's choice on INF-18948's half-fix finding)", () => {
+    for (const backend of [undefined, "pi", "claude"] as const) {
+      expect(buildCrewmateSystemPrompt(backend), `${backend}`).toContain(
+        "A follow-up never holds another case of the same defect.",
+      );
+    }
+  });
+
   it("ships at Default care by default: the procedure, one check at the final version, five headings, the repair stopping rule, from the care runbook's section", () => {
     const prompt = buildCrewmateSystemPrompt("pi");
     // The default is Default everywhere (captain ruling 2026-09-19), served
