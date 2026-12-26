@@ -90,13 +90,40 @@ export async function versionsClashEach(
 
 /** `mergedTree`, where a clash is no refusal: git's own tree, its clash markers left in the clashing files. */
 export async function markedTree(repoDir: string, ours: string, theirs: string): Promise<string> {
-  try {
-    return await git(repoDir, ["merge-tree", "--write-tree", "--no-messages", ours, theirs]);
-  } catch (caught) {
+  return (await markedMerge(repoDir, ours, theirs)).tree;
+}
+
+/** A file as one version holds it. */
+export type VersionFile = { mode: string; object: string };
+
+/**
+ * A file two sides' merge clashed in, as the version they share and each side holds it. Git
+ * follows a file a side moved, so each may hold it at a path of its own.
+ */
+type Clash = { shared?: VersionFile; ours?: VersionFile; theirs?: VersionFile };
+
+/** `markedTree`, with each file that clashed, by its path there. */
+export async function markedMerge(
+  repoDir: string,
+  ours: string,
+  theirs: string,
+): Promise<{ tree: string; clashing: Map<string, Clash> }> {
+  const args = ["merge-tree", "--write-tree", "--no-messages", "-z", ours, theirs];
+  const output = await git(repoDir, args, { trim: false }).catch((caught: unknown) => {
     const { code, stdout } = caught as { code?: unknown; stdout?: unknown };
     if (code !== CONFLICT) throw caught;
-    return String(stdout).split("\n")[0] as string;
+    return String(stdout);
+  });
+  const [tree, ...entries] = output.split("\0").filter(Boolean);
+  const clashing = new Map<string, Clash>();
+  for (const entry of entries) {
+    const at = entry.indexOf("\t");
+    const [mode = "", object = "", stage] = entry.slice(0, at).split(" ");
+    const path = entry.slice(at + 1);
+    const side = stage === "1" ? "shared" : stage === "2" ? "ours" : "theirs";
+    clashing.set(path, { ...clashing.get(path), [side]: { mode, object } });
   }
+  return { tree: tree as string, clashing };
 }
 
 /** A merge's tree, and the clashing files it settled by keeping `ours`'s copy (`settledTree`). */
