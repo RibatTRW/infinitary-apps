@@ -323,7 +323,7 @@ export function selectClosedTasks(db: AppDatabase, input: ClosedTaskSearchInput)
   const first = (key ? [key, ...today] : today).slice(0, input.limit);
   const ranked =
     first.length < input.limit
-      ? wordTier(() => rankTasks(db, typed, filter, new Set(first)), [])
+      ? wordTier(db, () => rankTasks(db, typed, filter, new Set(first)), [])
       : [];
   const words = searchPhrases(typed).length;
   const whole = ranked.filter((task) => task.held === words).length;
@@ -339,10 +339,14 @@ export function selectClosedTasks(db: AppDatabase, input: ClosedTaskSearchInput)
       : substringMatch(db, id, needle, true);
     if (match) matches[id] = match;
   }
-  const shown = wordTier(() => besideTitle(db, typed, added, words), new Map<string, RankedTask>());
+  const shown = wordTier(
+    db,
+    () => besideTitle(db, typed, added, words),
+    new Map<string, RankedTask>(),
+  );
   for (const task of added) {
     const part = shown.get(task.id) ?? task;
-    const match = wordTier(() => wordMatch(db, part, typed, true), undefined);
+    const match = wordTier(db, () => wordMatch(db, part, typed, true), undefined);
     if (match) matches[task.id] = match;
   }
   return { ids: [...first, ...added.map((task) => task.id)], matches };
