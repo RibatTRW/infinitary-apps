@@ -8,9 +8,10 @@ import { UsageStore } from "../storage/usageStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { AskEnding } from "./askEnding";
-import { type HandoffHost, heartbeatInventory } from "./heartbeatHandoffs";
+import { type HandoffHost, heartbeatInventory, letRowsWait } from "./heartbeatHandoffs";
 import { IdleLadder, type IdleLadderHost } from "./idleLadder";
-import { standingInventory } from "./standingWork";
+import { RowAnswers } from "./standingAnswers";
+import { type StandingRow, standingInventory } from "./standingWork";
 import type { WorkCapacityHost } from "./workCapacity";
 
 export const HOUR = 60 * 60_000;
@@ -32,6 +33,11 @@ interface StandingWorkFixture {
   /** Every row there is now, due or not. */
   read(): ReturnType<typeof standingInventory>;
   beat(): ReturnType<typeof heartbeatInventory>;
+  due(row: StandingRow): boolean;
+  /** The first mate's three answers to a row: it steers a task, asks on a card, or lets the row wait. */
+  steer(id: string): void;
+  ask(id: string, taskId: string): void;
+  letWait(row: string, again?: number): string;
   /**
    * A crewmate's turn ends now with this report, its first request `minutes` before. Without
    * `beganAt` it is a report kept before reports said when their turn began.
@@ -102,6 +108,48 @@ export function fixture(ladder: Partial<IdleLadderHost> = {}): StandingWorkFixtu
   };
   const read = () => standingInventory(host, clock.now);
   const beat = () => heartbeatInventory(host, clock.now);
+  const due = (row: StandingRow) => new RowAnswers(host, clock.now).rowDue(row);
+  // i18n-exempt: a test's words
+  const steer = (id: string) =>
+    void tasks.turns.recordSteer(id, {
+      text: "Run the check that is left, then report.",
+      actor: "firstmate",
+      via: "tool",
+      decision: null,
+      inboxId: null,
+      outcome: "no-turn",
+    });
+  // i18n-exempt: a test's words
+  const ask = (id: string, taskId: string) =>
+    void cards.upsert({
+      id,
+      taskId,
+      author: "crewmate",
+      priority: 1,
+      title: "Choose the proof",
+      meta: "",
+      body: "<p>Which proof?</p>",
+      actions: [
+        { id: "run", label: "Run it", default: true },
+        { id: "skip", label: "Skip it" },
+      ],
+      status: "ready",
+      createdAt: clock.now,
+    });
+  // i18n-exempt: a test's words
+  const letWait = (row: string, again?: number) =>
+    letRowsWait(
+      host,
+      [
+        {
+          row,
+          weighed: "Run it on the other plan.",
+          why: "The other plan cannot run this test.",
+          ...(again === undefined ? {} : { lookAgain: new Date(again).toISOString() }),
+        },
+      ],
+      clock.now,
+    );
   // i18n-exempt: a test's words
   const worked = (id: string, minutes: number, text = "Did the work.", beganAt?: number) => {
     usage.record({
@@ -143,6 +191,10 @@ export function fixture(ladder: Partial<IdleLadderHost> = {}): StandingWorkFixtu
     now: () => clock.now,
     read,
     beat,
+    due,
+    steer,
+    ask,
+    letWait,
     worked,
     parked,
     merge,

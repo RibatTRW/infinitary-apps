@@ -109,6 +109,7 @@ export function startHomeFirstmate({
   knowledge,
   agentSql,
   scheduler,
+  letRowsWait,
   keptJobs,
   selfSourceDir,
   source,
@@ -177,6 +178,7 @@ export function startHomeFirstmate({
   knowledge: KnowledgeService;
   agentSql: AgentSql;
   scheduler: Scheduler;
+  letRowsWait: FirstmateAgentOptions["letRowsWait"];
   /** The jobs kept running past their task's close, which keep the Automation panel shown. */
   keptJobs: Pick<KeptJobs, "list">;
   selfSourceDir: string;
@@ -292,6 +294,7 @@ export function startHomeFirstmate({
     knowledge,
     agentSql,
     scheduler,
+    letRowsWait,
     broadcastEvent,
     selfSourceDir,
     selfSourceFacts: source,

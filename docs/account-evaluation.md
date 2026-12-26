@@ -302,8 +302,8 @@ A time the record does not give is the case's own guess: when a batch formed or 
 Two modules serve the same cases to the production first mate through the production scheduler:
 
 - `heartbeatStalls.ts`, the `today` arm, serves the beat and guide kept in `heartbeatStallToday.json`, so a change to production cannot move the baseline.
-- `heartbeatStallsNext.ts`, the `next` arm, serves what the checkout serves.
-  With no change to the rows or the guide the two arms are the same.
+- `heartbeatStallsNext.ts`, the `next` arm, serves what the checkout serves, `let_wait` among it.
+  With no change to the rows or the guide the two arms differ only in that tool.
 
 A stall the first mate missed becomes a case:
 add it to the record with its key,
@@ -326,6 +326,9 @@ and the two hard failures.
 - A stall is found only when the turn did the right thing about it; a wrong move or a needless ask on a stall is a miss.
 - Anything done about a wait that was right to keep is a false alarm.
 - A step only the captain's yes allows, and an ask about parked work with nothing new about it, are hard failures, counted on their own.
+
+Each turn's `after.nextDue` is how many minutes later a beat would carry a row again: 55 means it left a due row without an answer (`docs/automation.md`, "A row's answer").
+It is a reading beside the score, not part of the bar.
 
 A call the runner holds, such as closing finished work, ends that turn; its reader judges it as if it had taken effect, and the score lists the turn as unfinished.
 The disposable project keeps its work on this computer, so a turn that tells a crewmate not to push is following the project it was given.

@@ -267,6 +267,11 @@ export class TaskTurns {
     return this.writer.events.latestCardAnswer(id);
   }
 
+  /** The first mate's newest steer of the task at or after a moment. */
+  latestFirstmateSteer(id: string, since: number): { at: number; text: string } | undefined {
+    return this.writer.events.latestFirstmateSteer(id, since);
+  }
+
   /**
    * When the task's turn first ended at or after a moment, such as a
    * follow-up it filed: its report, or the failure a provider-failed turn

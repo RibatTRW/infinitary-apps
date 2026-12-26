@@ -7,14 +7,13 @@ import {
   waitsInQueue,
 } from "@shared/checkSnapshot";
 import { standing } from "../batches/line";
-import type { InboxStore } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { liveFirstmateTask } from "../tasks/firstmateTasks";
 import { failedStartOf } from "../tasks/roomRetry";
 import { TaskService } from "../tasks/taskService";
 import type { AskEnding } from "./askEnding";
 import type { HeartbeatWaits } from "./idleLadder";
-import { FIRST_LOOK_MS, lastRealStep, lookDue, type RealStep, type StepHost } from "./standstill";
+import { FIRST_LOOK_MS, lastRealStep, type RealStep, type StepHost } from "./standstill";
 import type { WorkCapacityHost, WorkComputer } from "./workCapacity";
 
 /**
@@ -31,7 +30,6 @@ export type StandingRepos = {
 
 export type StandingWorkHost = StepHost & {
   repos: StandingRepos;
-  inbox: Pick<InboxStore, "inspectionAt">;
   waits: HeartbeatWaits;
   ending: Pick<AskEnding, "openThreads" | "listedWork" | "state">;
   capacity: WorkCapacityHost;
@@ -407,35 +405,6 @@ export function standingInventory(host: StandingWorkHost, now: number): Standing
 /** When a row's oldest clock began. */
 export function standingSince(row: StandingRow): number {
   return Math.min(row.ask?.at ?? Infinity, ...row.clocks.map(({ step }) => step.at));
-}
-
-/**
- * The clocks on a row that owe a look. A task's look counts only while the row it was shown on
- * was shown too, so a wait that moves to another end is looked at there, and one a long row
- * left out is still owed.
- */
-export function dueClocks(
-  row: StandingRow,
-  now: number,
-  lookedAt: (id: string) => number | undefined,
-): Standing[] {
-  const rowLook = lookedAt(row.id);
-  return row.clocks.filter(({ task, step }) => {
-    const own = lookedAt(task.id);
-    const last = own === undefined || rowLook === undefined ? undefined : Math.min(own, rowLook);
-    // Parked work is the captain's: its new fact is shown once, never on a doubling clock.
-    if (row.released !== undefined) return last === undefined || last < row.released;
-    return lookDue(step.at, now, last);
-  });
-}
-
-export function rowDue(
-  row: StandingRow,
-  now: number,
-  lookedAt: (id: string) => number | undefined,
-): boolean {
-  if (row.ask) return lookDue(row.ask.at, now, lookedAt(row.id));
-  return dueClocks(row, now, lookedAt).length > 0;
 }
 
 /** The change's own red checks, the unfinished ones and those its CI has not started, by the host's reading. */
