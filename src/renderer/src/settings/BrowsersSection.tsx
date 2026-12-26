@@ -15,7 +15,7 @@ const browsersApi = () => window.infinitary.devices.browsers;
 
 /**
  * Settings -> Devices' browsers (docs/browser-door.md): each browser paired
- * at this home's browser door with Remove, and + A browser's one-use link on
+ * at this home's browser door with Remove, and the button's one-use link on
  * this computer and, at the computer's Tailscale name, with its code. A home
  * without the browser door refuses the list, and then nothing is drawn.
  */
@@ -31,7 +31,7 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
   const add = useRef<HTMLButtonElement>(null);
   // The list is one Tab stop: the row focus last rested on, or else the first.
   const [stopAt, setStopAt] = useState<string | null>(null);
-  // Where focus goes once a removed row leaves the list: the next row, or + A browser.
+  // Where focus goes once a removed row leaves the list: the next row, or the button.
   const after = useRef<{ gone: string; next: string | null } | null>(null);
 
   useEffect(() => {
@@ -109,7 +109,7 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
       focusRow(moving.next);
       return;
     }
-    // + A browser is off while a link is open, so focus goes to that link's first button.
+    // The button is off while a link is open, so focus goes to that link's first button.
     const target =
       add.current && !add.current.disabled
         ? add.current
@@ -185,7 +185,7 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
               data-panel-state="open"
               data-browser-panel=""
             >
-              <SectionLabel>{m.devicesBrowserPanelLabel()}</SectionLabel>
+              <SectionLabel>{m.devicesBrowserAdd()}</SectionLabel>
               {/* localhost names the computer the browser runs on, so only the first mate's own computer offers it. */}
               {!fromAView &&
                 (invite.here ? (
@@ -266,7 +266,6 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
               <TailscaleLine tailscale={view.tailscale} onCertificate={certificate} />
             )}
             <div className="fm-devices-foot">
-              <span className="fm-devices-foot-label">{m.settingsDevicesAdd()}</span>
               <button
                 type="button"
                 ref={add}
@@ -276,14 +275,6 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
                 disabled={busy || invite !== null}
                 onClick={() => void make()}
               >
-                <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
-                  <path
-                    d="M6 2v8M2 6h8"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
                 <span>{m.devicesBrowserAdd()}</span>
               </button>
             </div>

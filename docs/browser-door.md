@@ -23,7 +23,7 @@ A link is handed out only at an origin the door holds the port at once it follow
 on this computer,
 127.0.0.1 and ::1 both,
 or ::1 missing because the computer has no IPv6 loopback.
-While another program, such as another account on this computer, holds the port there, + A browser says so and offers no link on this computer, since that program's page would read the code.
+While another program, such as another account on this computer, holds the port there, the panel says so and offers no link on this computer, since that program's page would read the code.
 The door holds loopback whole or not at all:
 while another program holds 127.0.0.1 or ::1 at the port,
 it listens at neither,
@@ -57,7 +57,7 @@ and every test run sets it to `none` unless a test names its own stand-in (`CLOS
 
 ## Pairing
 
-In Settings -> Devices, + A browser makes a one-use link,
+In Settings -> Devices, **Control from a web browser** makes a one-use link,
 open ten minutes:
 `http://localhost:47624/pair#<code>` on the first mate's computer,
 and the same at the Tailscale name,
@@ -65,6 +65,10 @@ with its code to scan,
 while the door serves that name.
 The code rides the fragment, which no browser sends to a server.
 A view on another computer offers only the Tailscale link, since localhost there names that computer.
+When the Tailscale name turns ready while a link is open, the panel asks for a new link and then stops the old one, whose code opens nothing from then on.
+In the other order no link would be open for a moment,
+and with no browser paired the home drops its reading of the Tailscale app then,
+so the next link would again be for this computer alone.
 
 The page the link opens makes a P-256 key with WebCrypto,
 non-extractable,

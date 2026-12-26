@@ -109,13 +109,13 @@ Para parar, abra Ajustes → **Dispositivos** nesse computador e pressione **Sai
 Para desligar um computador do computador onde seu imediato mora, abra o menu dele, os três pontos na linha dele, e escolha **Remover**.
 Um computador que só controla seu imediato precisa de um novo link para voltar.
 
-## Abrir seu imediato em um navegador {#open-your-first-mate-in-a-browser}
+## Controlar por um navegador web {#control-from-a-web-browser}
 
 Um navegador que você pareia mostra a mesma janela que o Infinitary, com seus cartões, tarefas e conversa.
 Ele controla seu imediato como outro computador faz.
 
 1. No computador onde seu imediato mora, abra Ajustes → **Dispositivos**.
-2. Em **Navegadores**, pressione **+ Um navegador**.
+2. Em **Navegadores**, pressione **Controlar por um navegador web**.
 3. Nesse computador, pressione **Abrir**, ou copie o link para uma versão atual do Chrome, Edge, Firefox ou Safari nele.
    Em outro dispositivo da sua rede Tailscale, leia o código ou abra o segundo link.
 

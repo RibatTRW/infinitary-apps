@@ -10,7 +10,7 @@ import { button, shown } from "./devicesTab";
  * -> Devices says what to turn on.
  */
 
-test("with no Tailscale app here, + A browser offers the link here and says what to turn on", async () => {
+test("with no Tailscale app here, Control from a web browser offers the link here and says what to turn on", async () => {
   const { bridge, devices } = await openedBrowsers(view({ tailscale: { state: "none" } }));
   bridge.answer("inf:browsers:invite", invite(false));
   await userEvent.click(devices.querySelector('[data-device-add="browser"]') as HTMLElement);

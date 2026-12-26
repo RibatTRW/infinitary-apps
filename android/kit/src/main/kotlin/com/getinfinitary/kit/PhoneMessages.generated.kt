@@ -2052,7 +2052,6 @@ object PhoneMessages {
     fun `devicesBrowserPageUsed`(): String = PhoneWords.format("devicesBrowserPageUsed", listOf())
     fun `devicesBrowserPaired`(`date`: String): String = PhoneWords.format("devicesBrowserPaired", listOf(`date`))
     fun `devicesBrowserPanelHere`(): String = PhoneWords.format("devicesBrowserPanelHere", listOf())
-    fun `devicesBrowserPanelLabel`(): String = PhoneWords.format("devicesBrowserPanelLabel", listOf())
     fun `devicesBrowserPanelTailscale`(): String = PhoneWords.format("devicesBrowserPanelTailscale", listOf())
     fun `devicesBrowserPortHeld`(): String = PhoneWords.format("devicesBrowserPortHeld", listOf())
     fun `devicesBrowserRemove`(): String = PhoneWords.format("devicesBrowserRemove", listOf())

@@ -109,13 +109,13 @@ Pour arrêter, ouvrez Réglages → **Appareils** sur cet ordinateur et appuyez 
 Pour couper un ordinateur de l’ordinateur où vit votre second, ouvrez son menu, les trois points sur sa ligne, et choisissez **Retirer**.
 Un ordinateur qui ne fait que piloter votre second a besoin d’un nouveau lien pour revenir.
 
-## Ouvrir votre second dans un navigateur {#open-your-first-mate-in-a-browser}
+## Contrôler depuis un navigateur web {#control-from-a-web-browser}
 
 Un navigateur que vous associez affiche la même fenêtre qu’Infinitary, avec vos cartes, vos tâches et votre conversation.
 Il pilote votre second comme le fait un autre ordinateur.
 
 1. Sur l’ordinateur où vit votre second, ouvrez Réglages → **Appareils**.
-2. Sous **Navigateurs**, appuyez sur **+ Un navigateur**.
+2. Sous **Navigateurs**, appuyez sur **Contrôler depuis un navigateur web**.
 3. Sur cet ordinateur, appuyez sur **Ouvrir**, ou copiez le lien dans une version récente de Chrome, Edge, Firefox ou Safari qui s’y trouve.
    Sur un autre appareil de votre réseau Tailscale, scannez le code ou ouvrez le deuxième lien.
 

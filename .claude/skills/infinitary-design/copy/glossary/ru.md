@@ -57,7 +57,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | branch | ветка | Feminine; "main branch" is "основная ветка". |
 | brief (a crewmate's) | постановка задачи | Kept apart from "задание", a job. |
 | bring up to date | обновить, привести в актуальное состояние | Replaces rebase and conflict; "расходится с более новой работой" says what happened. |
-| browser (a web browser paired with the first mate) | браузер | The button is «+ Браузер», like «+ Компьютер». |
+| browser (a web browser paired with the first mate) | браузер | The button that pairs one is «Управлять из веб-браузера», the feature's one name. |
 | built in place | собрано прямо в папке | Says where the work happened without "in place" jargon. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | отметка кеша | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Календарь, Диск, Документы, Таблицы | Google's own Russian names; Gmail stays Gmail. |

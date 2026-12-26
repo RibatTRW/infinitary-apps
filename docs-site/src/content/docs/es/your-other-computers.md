@@ -109,13 +109,13 @@ Para dejar de hacerlo, abre Configuración → **Dispositivos** en esa computado
 Para desconectar una computadora de la computadora donde vive tu primer oficial, abre su menú, los tres puntos de su fila, y elige **Quitar**.
 Una computadora que solo controla a tu primer oficial necesita un enlace nuevo para volver.
 
-## Abrir a tu primer oficial en un navegador {#open-your-first-mate-in-a-browser}
+## Controlar desde un navegador web {#control-from-a-web-browser}
 
 Un navegador que vinculas muestra la misma ventana que Infinitary, con tus tarjetas, tareas y conversación.
 Controla a tu primer oficial como lo hace otra computadora.
 
 1. En la computadora donde vive tu primer oficial, abre Configuración → **Dispositivos**.
-2. En **Navegadores**, presiona **+ Un navegador**.
+2. En **Navegadores**, presiona **Controlar desde un navegador web**.
 3. En esa computadora, presiona **Abrir**, o copia el enlace en una versión actual de Chrome, Edge, Firefox o Safari ahí.
    En otro dispositivo de tu red de Tailscale, escanea el código o abre el segundo enlace.
 

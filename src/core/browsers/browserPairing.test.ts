@@ -7,8 +7,8 @@ import { BROWSER_LINK_MS, BrowserPairing } from "./browserPairing";
 
 /**
  * The browsers a first mate keeps, from the approved plan for opening it in a
- * browser: + A browser makes a one-use link that runs out, a paired browser is
- * kept by its public key across restarts, and Remove refuses it at once.
+ * browser: a one-use link runs out, a paired browser is kept by its public key
+ * across restarts, and Remove refuses it at once.
  */
 
 function publicKey(): string {

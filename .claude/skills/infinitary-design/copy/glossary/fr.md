@@ -48,7 +48,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | bot (a Discord bot) | bot | Masculine, « le bot »; Discord's own French word. |
 | branch | branche | |
 | bring up to date | mettre à jour | "l’aura mise à jour"; never "rebaser" and never "conflit". |
-| browser (a web browser paired with the first mate) | navigateur | The button is + Un navigateur, like + Un ordinateur. |
+| browser (a web browser paired with the first mate) | navigateur | The button that pairs one is « Contrôler depuis un navigateur web », the feature's one name. |
 | builder (the crewmate whose change a review reads) | constructeur | The crewmate whose change a review reads; "le fournisseur du constructeur". |
 | built in place | construit sur place | |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | repère de cache | |

@@ -11,10 +11,10 @@ import {
 import { z } from "zod";
 import { writePrivateFile } from "../secrets/custody";
 
-/** How long a link + A browser made stays open, as a device's does (docs/devices.md, "The link"). */
+/** How long a browser's one-use link stays open, as a device's does (docs/devices.md, "The link"). */
 export const BROWSER_LINK_MS = 10 * 60_000;
 
-/** The most browsers one first mate keeps; + A browser makes no link past it. */
+/** The most browsers one first mate keeps; no link is made past it. */
 export const BROWSERS_MAX = 256;
 
 const BROWSERS_FILE = "browsers.json";

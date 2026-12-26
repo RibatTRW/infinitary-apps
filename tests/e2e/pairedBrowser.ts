@@ -4,7 +4,7 @@ import { openDevices } from "./deviceFixtures";
 import { promptInput } from "./prompt";
 import { pressKey } from "./windowKeys";
 
-/** Pairs `tab` through + A browser's one-use link on `page`, and waits for the first mate's window in it. */
+/** Pairs `tab` through a one-use link made on `page`, and waits for the first mate's window in it. */
 export async function pairTab(page: Page, tab: Page): Promise<void> {
   await openDevices(page);
   const add = page.locator('[data-device-add="browser"]');

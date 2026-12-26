@@ -777,7 +777,7 @@ export type FirstmateApi = {
     /** The browsers paired at this home's browser door (docs/browser-door.md). */
     browsers: {
       list: () => Promise<BrowsersView>;
-      /** + A browser: a one-use link at each address the door serves. */
+      /** A browser's one-use link at each address the door serves. */
       invite: () => Promise<BrowserInvite>;
       stop: (handle: string) => Promise<{ ok: true }>;
       /** Removes a browser; its tabs are cut at once. */

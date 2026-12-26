@@ -7,13 +7,13 @@ import { button, shown, unansweredOf } from "./devicesTab";
 /**
  * Settings -> Devices, from the approved plan for opening the first mate in a
  * browser (docs/browser-door.md), and the rule that every feature works from
- * the keyboard (docs/keyboard.md): + A browser pressed by keys puts focus on
+ * the keyboard (docs/keyboard.md): the button pressed by keys puts focus on
  * the new link's Copy. A defect left focus behind when the window's next
  * frame came before the panel was drawn, as the browser door journey showed
  * on Linux.
  */
 
-test("+ A browser puts focus on the new link's Copy even when a frame comes before the panel", async () => {
+test("Control from a web browser puts focus on the new link's Copy even when a frame comes before the panel", async () => {
   const { bridge, devices } = await openedBrowsers(view());
   const realFrame = window.requestAnimationFrame;
   onTestFinished(() => {

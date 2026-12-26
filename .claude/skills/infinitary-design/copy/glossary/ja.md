@@ -44,7 +44,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | bot (a Discord bot) | ボット | Discord's own Japanese word; ボットトークン for its token. |
 | branch | ブランチ | GitHub Japanese docs. |
 | bring up to date | 最新の状態に更新 | Replaces rebase; 競合 (conflict) is avoided and the clash is said as 食い違い. |
-| browser (a web browser paired with the first mate) | ブラウザ | Without the long-vowel mark, as the card's Browser tab says; the button is 「+ ブラウザ」. |
+| browser (a web browser paired with the first mate) | ブラウザ | Without the long-vowel mark, as the card's Browser tab says; the button that pairs one is 「Webブラウザから操作」, the feature's one name. |
 | builder (the crewmate whose change a review reads) | ビルダー | The crewmate whose change a review reads; ビルダーのプロバイダー. |
 | built in place | その場で作成 | Delivery with no branch or pull request. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | キャッシュ用の印 | |

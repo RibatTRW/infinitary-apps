@@ -7,12 +7,12 @@ import { button, shown, unansweredOf } from "./devicesTab";
 /**
  * Settings -> Devices, from the approved plan for opening the first mate in a
  * browser (docs/browser-door.md): before the first Tailscale certificate,
- * + A browser says the computer's name will appear in public certificate logs.
+ * Control from a web browser says the computer's name will appear in public certificate logs.
  * The link at the Tailscale name that replaces the first counts down from its
  * own ten minutes: a defect showed it counting from the first link's clock.
  */
 
-test("+ A browser says the name goes into public logs before the first certificate", async () => {
+test("Control from a web browser says the name goes into public logs before the first certificate", async () => {
   const { bridge, devices } = await openedBrowsers(view());
   // The panel's clock moves only when the test says, as in a window whose timers the system holds back.
   vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"], now: Date.now() });

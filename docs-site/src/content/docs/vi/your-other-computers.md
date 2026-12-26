@@ -109,13 +109,13 @@ Trong Cài đặt → **Chung**, bạn có thể đổi **Khởi chạy khi đă
 Để cắt một máy tính khỏi máy tính nơi thuyền phó của bạn sống, mở menu của nó, ba dấu chấm trên hàng của nó, và chọn **Gỡ bỏ**.
 Một máy tính chỉ dùng để điều khiển thuyền phó cần một liên kết mới để quay lại.
 
-## Mở thuyền phó trong trình duyệt {#open-your-first-mate-in-a-browser}
+## Điều khiển từ trình duyệt web {#control-from-a-web-browser}
 
 Một trình duyệt bạn ghép nối hiển thị cùng cửa sổ như Infinitary, với các thẻ, tác vụ và cuộc trò chuyện của bạn.
 Nó điều khiển thuyền phó của bạn như một máy tính khác.
 
 1. Trên máy tính nơi thuyền phó của bạn sống, mở Cài đặt → **Thiết bị**.
-2. Trong **Trình duyệt**, nhấn **+ Một trình duyệt**.
+2. Trong **Trình duyệt**, nhấn **Điều khiển từ trình duyệt web**.
 3. Trên máy tính đó, nhấn **Mở**, hoặc sao chép liên kết vào một bản Chrome, Edge, Firefox hoặc Safari mới ở đó.
    Trên một thiết bị khác trong mạng Tailscale của bạn, quét mã hoặc mở liên kết thứ hai.
 

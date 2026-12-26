@@ -44,7 +44,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | bot (a Discord bot) | 봇 | Discord's own Korean word; 봇 토큰 for its token. |
 | branch | 분기 | GitHub's Korean docs say 분기; the main branch is 기본 분기 |
 | bring up to date | 최신 상태로 맞추다 | Replaces rebase and conflict; "conflicts with newer work" is 더 새로운 작업과 겹쳐요 |
-| browser (a web browser paired with the first mate) | 브라우저 | The button is + 브라우저, like + 컴퓨터. |
+| browser (a web browser paired with the first mate) | 브라우저 | The button that pairs one is '웹 브라우저에서 조작', the feature's one name. |
 | budget (an account's spending budget) | 예산, 지출 예산 | An amount in US dollars per day, week or month; the menu item and command say 지출 예산. Kept apart from 사용 한도 (a plan's allowance). |
 | builder (the crewmate whose change a review reads) | 빌더 | The crewmate whose change a review reads; 빌더의 제공자. |
 | built in place | 그 자리에서 만듦 | |

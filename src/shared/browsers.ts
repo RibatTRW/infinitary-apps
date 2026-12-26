@@ -95,7 +95,7 @@ export type BrowserView = z.infer<typeof browserViewSchema>;
  * - `no-certificates`: it runs, but its network has no HTTPS certificates
  *   (MagicDNS and HTTPS off in Tailscale's admin console);
  * - `ask`: it offers a certificate for `name`, and none was fetched yet, so
- *   + A browser says the name will appear in public certificate logs first;
+ *   the panel says the name will appear in public certificate logs first;
  * - `fetching`: the certificate is being fetched;
  * - `ready`: the door serves that certificate at `name`;
  * - `failed`: Tailscale did not give the certificate;
@@ -119,7 +119,7 @@ export const browsersViewSchema = z.strictObject({
 });
 export type BrowsersView = z.infer<typeof browsersViewSchema>;
 
-/** A link + A browser made: one code, at each origin the door serves now. */
+/** A browser's one-use link: one code, at each origin the door serves now. */
 export const browserInviteSchema = z.strictObject({
   handle: z.string().uuid(),
   expiresAt: z.number().int().nonnegative(),

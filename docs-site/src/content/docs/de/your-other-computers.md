@@ -109,13 +109,13 @@ Um aufzuhören, öffne auf diesem Computer die Einstellungen → **Geräte** und
 Um einen Computer vom Computer deines ersten Offiziers abzutrennen, öffne sein Menü, die drei Punkte in seiner Zeile, und wähl **Entfernen**.
 Ein Computer, der deinen ersten Offizier nur steuert, braucht einen neuen Link, um zurückzukommen.
 
-## Deinen ersten Offizier in einem Browser öffnen {#open-your-first-mate-in-a-browser}
+## Über einen Webbrowser steuern {#control-from-a-web-browser}
 
 Ein Browser, den du koppelst, zeigt dasselbe Fenster wie Infinitary, mit deinen Karten, Aufgaben und deiner Unterhaltung.
 Er steuert deinen ersten Offizier wie ein anderer Computer.
 
 1. Öffne auf dem Computer, auf dem dein erster Offizier lebt, die Einstellungen → **Geräte**.
-2. Drück unter **Browser** auf **+ Einen Browser**.
+2. Drück unter **Browser** auf **Über einen Webbrowser steuern**.
 3. Drück auf diesem Computer **Öffnen**, oder kopier den Link dort in ein aktuelles Chrome, Edge, Firefox oder Safari.
    Scann auf einem anderen Gerät in deinem Tailscale-Netzwerk den Code oder öffne den zweiten Link.
 

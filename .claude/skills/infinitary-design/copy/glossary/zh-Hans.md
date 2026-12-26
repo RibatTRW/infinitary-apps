@@ -46,7 +46,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | bot (a Discord bot) | 机器人 | Discord's own Simplified Chinese word. |
 | branch | 分支 | |
 | bring up to date | 更新到最新 | Used instead of rebase and conflict where the app speaks. |
-| browser (a web browser paired with the first mate) | 浏览器 | Settings → Devices's Browsers section and its “+ 一个浏览器” button. |
+| browser (a web browser paired with the first mate) | 浏览器 | Settings → Devices's Browsers section and its “从网页浏览器控制” button, the feature's one name. |
 | budget (an account's spending budget) | 预算 / 支出预算 | An amount in US dollars per day, week or month; kept apart from 额度 (a plan's allowance). |
 | builder (the crewmate whose change a review reads) | 构建者 | The crewmate whose change a review reads; 服务商 as in 构建者的服务商. |
 | built in place | 就地构建 | |

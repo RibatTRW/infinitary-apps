@@ -51,7 +51,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | bot (a Discord bot) | Bot | Masculine, „der Bot“, „Discord-Bot“; Discord's own word. |
 | branch | Branch | Masculine; "main branch" is "Hauptbranch". |
 | bring up to date | auf den neuesten Stand bringen | Replaces rebase and conflict; "kollidiert mit neuerer Arbeit" says what happened. |
-| browser (a web browser paired with the first mate) | Browser | Masculine; the button is + Einen Browser, like + Einen Computer. |
+| browser (a web browser paired with the first mate) | Browser | Masculine; the button that pairs one is „Über einen Webbrowser steuern“, the feature's one name. |
 | builder (the crewmate whose change a review reads) | Ersteller | The crewmate whose change a review reads; "der Anbieter des Erstellers". |
 | built in place | direkt im Ordner gebaut | Says where the work happened without "in place" jargon. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | Cache-Markierung | |

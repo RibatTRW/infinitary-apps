@@ -56,7 +56,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | branch | gałąź | Feminine; "main branch" is "gałąź główna". |
 | brief (a crewmate's) | opis zadania | What the crewmate was asked; kept apart from "plan". |
 | bring up to date | zaktualizować | Replaces rebase and conflict; "rozmija się z nowszą pracą" says what happened. |
-| browser (a web browser paired with the first mate) | przeglądarka | Feminine; the button is „+ Przeglądarka”, like „+ Komputer”. |
+| browser (a web browser paired with the first mate) | przeglądarka | Feminine; the button that pairs one is „Steruj z przeglądarki”, the feature's one name. |
 | built in place | zbudowane bezpośrednio w folderze | Says where the work happened without "in place" jargon. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | oznaczenie pamięci podręcznej | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Kalendarz, Dysk, Dokumenty, Arkusze | Google's own Polish names; Gmail stays Gmail. |

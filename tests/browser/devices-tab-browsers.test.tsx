@@ -42,7 +42,7 @@ test("the browsers list is one Tab stop, and Remove takes a browser off it by ke
   await gone(`[data-browser-row="${CHROME.id}"]`);
   await expect.poll(() => document.activeElement).toBe(removeSafari);
 
-  // Removing the last row moves focus to + A browser.
+  // Removing the last row moves focus to the button that adds one.
   await userEvent.keyboard("{Enter}");
   expect(bridge.requests("inf:browsers:remove")).toEqual([[CHROME.id], [SAFARI.id]]);
   bridge.push("inf:browsers", view({ browsers: [] }));

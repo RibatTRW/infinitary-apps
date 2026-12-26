@@ -11,7 +11,7 @@ import { shown } from "./devicesTab";
  * nothing to stop.
  */
 
-test("with no link served, + A browser says the port is held and counts nothing down", async () => {
+test("with no link served, Control from a web browser says the port is held and counts nothing down", async () => {
   const { bridge, devices } = await openedBrowsers(view({ tailscale: { state: "none" } }));
   const { handle, expiresAt } = invite(false);
   bridge.answer("inf:browsers:invite", { handle, expiresAt });

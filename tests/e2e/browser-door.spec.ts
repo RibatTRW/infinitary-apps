@@ -26,7 +26,7 @@ import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * The browser door (docs/browser-door.md), from the approved plan for
- * opening the first mate in a browser: + A browser in Settings -> Devices
+ * opening the first mate in a browser: Control from a web browser in Settings -> Devices
  * makes a one-use link; a Chromium that opens it on this computer pairs,
  * shows the first mate's window, answers a card with a note pointed at in it
  * and a picture, as the app does, and runs a card's own
@@ -288,7 +288,7 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     await expect(copy).toBeFocused();
 
     // Remove, from the list's one Tab stop: the browser's tab is cut at once and says so, and
-    // focus goes to the open link, since + A browser is off while it is open.
+    // focus goes to the open link, since the button is off while it is open.
     // The row's one button is Remove; its accessible name also names the browser it removes.
     const removeButton = row.getByRole("button");
     await expect(removeButton).toHaveText(m.devicesBrowserRemove());

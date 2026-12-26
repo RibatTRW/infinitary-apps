@@ -46,7 +46,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | bot (a Discord bot) | bot | Masculine, «el bot»; Discord's own word. |
 | branch | rama | GitHub's Spanish docs say "rama"; "la rama principal". |
 | bring up to date | poner al día | "lo haya puesto al día"; used where English says rebase or resolve a conflict. |
-| browser (a web browser paired with the first mate) | navegador | The button is + Un navegador, like + Una computadora. |
+| browser (a web browser paired with the first mate) | navegador | The button that pairs one is «Controlar desde un navegador web», the feature's one name. |
 | builder (the crewmate whose change a review reads) | quien construyó el cambio | The crewmate whose change a review reads; "el proveedor de quien construyó el cambio". |
 | built in place, builds in place | construido en el lugar, construye en el lugar | Delivery with no working copy and no pull request. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | marca de caché | |

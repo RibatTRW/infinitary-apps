@@ -1128,7 +1128,7 @@ export const deviceChannels = {
     request: z.tuple([]),
     response: browsersViewSchema,
   },
-  // + A browser: a one-use link, open ten minutes, at each origin the door serves.
+  // A browser's one-use link, open ten minutes, at each origin the door serves.
   "inf:browsers:invite": {
     effect: "change",
     surface: "core",

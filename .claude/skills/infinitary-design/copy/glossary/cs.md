@@ -62,7 +62,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | branch | větev | Feminine; "main branch" is "hlavní větev". |
 | brief (a crewmate's) | zadání | |
 | bring up to date | aktualizovat | Replaces rebase and conflict; "koliduje s novější prací" says what happened. |
-| browser (a web browser paired with the first mate) | prohlížeč | Masculine; the button is „+ Prohlížeč“, quoted mid-sentence like „+ Počítač“. |
+| browser (a web browser paired with the first mate) | prohlížeč | Masculine; the button that pairs one is „Ovládat z webového prohlížeče“, the feature's one name. |
 | build (of the app, from its code) | sestavení, sestavit | |
 | builder (the crewmate whose change a review reads) | autor změny | "poskytovatel autora změny". |
 | built in place | sestaveno přímo ve složce | Says where the work happened without "in place" jargon. |
