@@ -390588,7 +390588,7 @@ ${words$3(402, 88, 112, 98, said.tasks)}</g>
 <div data-part="crewmate" data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;z-index:2;${over$1(CREWMATE)}"></div>
 </div>`;
   const steps = () => `<div data-welcome-steps hidden><div style="display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-2);max-width:520px">
-<span data-dots style="display:inline-flex;gap:6px" aria-hidden="true">${'<span style="width:7px;height:7px;border-radius:50%;border:1px solid var(--line-2)"></span>'.repeat(WELCOME_CHAPTERS)}</span>
+<span data-dots style="display:inline-flex;gap:6px" aria-hidden="true">${'<span style="width:7px;height:7px;border-radius:50%;border:1px solid var(--field-line, var(--line-2))"></span>'.repeat(WELCOME_CHAPTERS)}</span>
 <span data-count dir="ltr" style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--fg-3)">1 / ${WELCOME_CHAPTERS}</span>
 <span style="margin-inline-start:auto;display:inline-flex;gap:var(--space-2)"><button type="button" data-step="back">${welcomeBack()}</button><button type="button" data-step="next">${welcomeNext()}</button></span>
 </div></div>`;
@@ -390658,8 +390658,8 @@ ${words$3(402, 88, 112, 98, said.tasks)}</g>
       (LOOKS[look] || []).forEach(function (rule) { element.style[rule[0]] = on ? rule[1] : rule[2]; });
     });
     dots.forEach(function (dot, i) {
-      dot.style.background = i === chapter - 1 ? "var(--accent)" : i < chapter - 1 ? "var(--line-2)" : "transparent";
-      dot.style.borderColor = i === chapter - 1 ? "var(--accent)" : "var(--line-2)";
+      dot.style.background = i === chapter - 1 ? "var(--accent)" : i < chapter - 1 ? "var(--field-line, var(--line-2))" : "transparent";
+      dot.style.borderColor = i === chapter - 1 ? "var(--accent)" : "var(--field-line, var(--line-2))";
     });
     count.textContent = chapter + " / " + ADDS.length;
     figure.setAttribute("data-chapter", String(chapter));
