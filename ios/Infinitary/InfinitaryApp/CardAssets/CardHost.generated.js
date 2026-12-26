@@ -375053,7 +375053,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     if (fact.m === SAID_NOTED) {
       const text2 = wordNumbered(fact.a)?.[0];
-      return text2 === void 0 ? void 0 : MESSAGES.feedNoted({ text: text2 });
+      return text2 === void 0 ? void 0 : MESSAGES$1.feedNoted({ text: text2 });
     }
     if (!isMessage(fact.m)) return void 0;
     const given = fact.a ?? {};
@@ -402708,7 +402708,7 @@ ${startersHtml()}`;
         welcome = void 0;
         schedule();
       };
-      const heard = (moves) => {
+      const heard2 = (moves) => {
         if (moves(hasValue ? current : void 0)) refresh();
         else if (inFlight) passedOver.push(moves);
       };
@@ -402727,7 +402727,7 @@ ${startersHtml()}`;
       }
       if (invalidate.events) {
         const accepts = invalidate.events;
-        detach.push(this.api.onEvent((event) => heard((held) => accepts(event, args, held))));
+        detach.push(this.api.onEvent((event) => heard2((held) => accepts(event, args, held))));
       }
       for (const channel of invalidate.pushes ?? []) {
         detach.push(this.api.onPush(channel, refresh));
@@ -402738,7 +402738,7 @@ ${startersHtml()}`;
           this.api.onPush(channel, (payload) => {
             const before = last;
             last = payload;
-            heard((held) => moves(payload, args, held, before));
+            heard2((held) => moves(payload, args, held, before));
           })
         );
       }
