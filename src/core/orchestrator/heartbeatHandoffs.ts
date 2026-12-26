@@ -1,4 +1,5 @@
 import type { InboxStore } from "../storage/inboxStore";
+import { keyOrId } from "../tasks/taskWriter";
 import { RowAnswers } from "./standingAnswers";
 import {
   type Standing,
@@ -64,6 +65,8 @@ const WAIT_SAID = {
   unsaid: "not saved. Say both what you weighed and why waiting wins.",
   past: "not saved. look_again takes a future ISO time, or leave it out.",
   noRow: "not saved. It is no standing row now, so it needs no answer.",
+  behind: (rows: readonly string[]) =>
+    `not saved. It waits behind ${rows.join(", ")}: let that row wait instead.`,
   unseen: "not saved. No heartbeat has shown you this row yet.",
   more: "saved. It returns on the next heartbeat with what it has not shown you yet.",
   onFact: "saved. It returns only on a new fact.",
@@ -80,7 +83,12 @@ export function letRowsWait(host: HandoffHost, waits: readonly LetWait[], now: n
     if (again !== undefined && !(again > now)) return WAIT_SAID.past;
     const id = host.tasks.resolve(name)?.id ?? name;
     const row = rows.find((one) => one.id === id);
-    if (!row) return WAIT_SAID.noRow;
+    if (!row) {
+      const shownOn = rows.filter((one) => one.clocks.some(({ task }) => task.id === id));
+      return shownOn.length > 0
+        ? WAIT_SAID.behind(shownOn.map((one) => (one.task ? keyOrId(one.task) : one.id)))
+        : WAIT_SAID.noRow;
+    }
     const wait = { at: now, weighed, why, ...(again === undefined ? {} : { again }) };
     if (!host.inbox.looks.noteWait(row.id, wait)) return WAIT_SAID.unseen;
     // The word covers what the row had shown; a clock that came due since is still owed its look.

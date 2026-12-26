@@ -331,6 +331,12 @@ export function startHomeFirstmate({
     proposeSetting: (action, value) => settingPress.propose(action, value),
     changeProject: (action, value, actor) => projectChanges.request(action, value, actor),
   });
+  let letsWait = letRowsWait?.() !== undefined;
+  runbooks.subscribe(() => {
+    if (letsWait === (letRowsWait?.() !== undefined)) return;
+    letsWait = !letsWait;
+    firstmate.toolsChanged();
+  });
   settingPress.attachFirstmate((facts) => firstmate.notifyOp({ facts }, "agent"));
   askToConfirmDirections({ knowledge, inbox, notify: (wake) => firstmate.notifyOp(wake, "agent") });
   const untilTask = new DirectionsUntilTask({

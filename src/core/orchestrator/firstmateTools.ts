@@ -508,6 +508,7 @@ export function buildFirstmateTools(
     },
   };
   const scheduler = host.options.scheduler;
+  const letRowsWait = host.options.letRowsWait?.();
   const flagMissedEscalation = host.options.flagMissedEscalation;
   const flagDuplicate = host.options.flagDuplicate;
   const personalize = host.options.personalize;
@@ -919,7 +920,7 @@ export function buildFirstmateTools(
     createOpenWorkTool((input) =>
       readOpenWork(openWorkHost(host.options.tasks, supervisor), input),
     ),
-    ...(host.options.letRowsWait ? [createLetWaitTool(host.options.letRowsWait)] : []),
+    ...(letRowsWait ? [createLetWaitTool(letRowsWait)] : []),
     // Design B: the durable outcome store's query side - what the fleet
     // did while the captain was not looking, on demand, never as a turn.
     ...(host.options.supervisionLog ? [createSupervisionLogTool(host.options.supervisionLog)] : []),

@@ -1,4 +1,5 @@
 import type { FmEvent } from "@shared/events";
+import { HEARTBEAT_RULE_ID } from "@shared/heartbeat";
 import { INBOX_WORDS } from "@shared/integrations";
 import type { DecisionModels } from "../decisions/decisionModel";
 import { EventScreenOffer } from "../decisions/eventScreenOffer";
@@ -191,7 +192,11 @@ export function startHomeAutomation({
     scheduleStore,
     eventScreenOffer,
     scheduler,
-    letRowsWait: (waits: LetWait[]) => letRowsWait(beatHost, waits, now()),
+    // A personal copy serves under the built-in's id, so either one brings the tool.
+    letRowsWait: () =>
+      runbooks.rules().serving.has(HEARTBEAT_RULE_ID)
+        ? (waits: LetWait[]) => letRowsWait(beatHost, waits, now())
+        : undefined,
     projectFiles,
   };
 }

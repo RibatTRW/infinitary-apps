@@ -625,7 +625,7 @@ export async function approvalHost(
       coalesceMs: 0,
       reportHold: null,
       ...(scheduler ? { scheduler } : {}),
-      ...(test.letRowsWait ? { letRowsWait: test.letRowsWait } : {}),
+      ...(test.letRowsWait ? { letRowsWait: () => test.letRowsWait } : {}),
     },
   );
   const appActions = test.appActions ?? [];
