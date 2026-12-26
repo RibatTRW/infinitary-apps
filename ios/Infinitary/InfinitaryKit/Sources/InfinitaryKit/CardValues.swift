@@ -182,6 +182,11 @@ public struct PhoneCard: Decodable, Identifiable, Sendable, Equatable {
     public var body: String { value["body"].text! }
     public var offerID: String? { value["offerId"].text }
     public var lifecycleID: String? { value["lifecycleId"].text }
+    /// The card's version as the home names it to a call's voice (`cardVersionOf`, `src/shared/cardVersion.ts`).
+    public var version: String? {
+        let offer = offerID ?? "", opening = lifecycleID ?? ""
+        return offer.isEmpty && opening.isEmpty ? nil : "\(offer)/\(opening)"
+    }
     public var currentUpdateID: String? { value["currentUpdateId"].text }
     public var currentUpdateSeen: Bool { value["currentUpdateSeen"].flag }
     public var actions: [PhoneJSON] { value["actions"].list }
