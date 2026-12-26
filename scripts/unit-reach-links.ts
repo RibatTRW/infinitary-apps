@@ -187,6 +187,26 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       path === "tests/helpers/reachTimings.json" || path === "tests/helpers/shardTimings.json",
     readers: ["tests/unit-repeats.test.ts"],
   },
+  // INF-7820's audit, the captain's pick "Four reach rows": a renamed job failed cut-stop.test.ts
+  // in the merge batch, and these tests hold the same job-name assertions through
+  // tests/helpers/ciJobNames.ts. Several read ci.yml or release.yml in no recorded scenario, so
+  // the read ledger, which credits a called helper's reads to its caller, never selects them.
+  {
+    owns: (path) => path === ".github/workflows/ci.yml" || path === ".github/workflows/release.yml",
+    readers: [
+      "tests/batch-pull.alpha.test.ts",
+      "tests/batch-pull.confirm.test.ts",
+      "tests/batch-pull.main.test.ts",
+      "tests/batch-pull.test.ts",
+      "tests/ci-job-names.test.ts",
+      "tests/cut-stop.test.ts",
+      "tests/installer-reuse.test.ts",
+      "tests/journey-budget.test.ts",
+      "tests/phone-order.test.ts",
+      "tests/release-workflows-main-check.test.ts",
+      "tests/release-workflows-verification.test.ts",
+    ],
+  },
   // Tool-surface moves broke the first mate tests whose stand-ins answer these channels (INF-10458, INF-11301).
   {
     owns: (path) => path === "src/core/pi/appTools.ts" || path === "src/shared/crewActionsActions.ts",
