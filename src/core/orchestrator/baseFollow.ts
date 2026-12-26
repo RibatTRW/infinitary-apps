@@ -1,4 +1,5 @@
 import type { BatchRecord } from "@shared/batches";
+import { isForkReview } from "@shared/mergeReview";
 import { endedBuiltOnVersions } from "../batches/branchVersions";
 import { LEFT_OUT_WORDS } from "../batches/combine";
 import { builtOnVersions, versionsCarrying } from "../batches/line";
@@ -40,7 +41,10 @@ export function newestBase(
  * not, the batch line's own words say why that version cannot merge, which
  * a merge card refuses with. Undefined when nothing stands in the way,
  * including a `head` this checkout does not hold, which the batch line
- * still checks when it combines.
+ * still checks when it combines, and a contributor's pull request the task
+ * reviews whose branch holds no version of that part: the contributor never
+ * built on it, and the batch line takes that pull request with no part to
+ * go behind (INF-18674).
  */
 export async function followBase(
   tasks: TaskService,
@@ -62,6 +66,18 @@ export async function followBase(
       : [];
     for (const version of carriers)
       if (await holds(record.repoDir, head, version)) return undefined;
+    const review = record.delivery?.checkTarget;
+    if (review && isForkReview(review)) {
+      const versions = [
+        base.from,
+        ...(tasks.changeFor(base.task.id)?.versions ?? []).map((version) => version.head),
+      ];
+      const dir = record.repoDir;
+      const carried = await Promise.all(
+        [...new Set(versions)].map((version) => holds(dir, head, version)),
+      );
+      if (!carried.includes(true)) return undefined;
+    }
     return LEFT_OUT_WORDS.behindBase(base.newest);
   }
   if (base.newest !== base.from)

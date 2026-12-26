@@ -2094,6 +2094,7 @@ Every other outside pull request merges alone as before, and so does any on GitL
 At the click the app runs every gate a merge alone runs, reads the project's merges again, and makes the last look before anything is sent.
 It then sends one approving review with no words to the pull request at the approved version, under the captain's sign-in (`Forge.approveChange`), so its author sees the approval at once; the review is marked on the merge review before it goes out (`MergeReview.approval`) and never sent again, whatever came back.
 The approved version goes in line with its number and source repository (`BatchChange.number`, `BatchChange.fork`), carrying the crew's story title and words; the saved-story card's merge and a merge card naming the review do the same (`ChangeMerge.outsideInLine`).
+It names no task to go behind (`BatchChange.after`), even when the review's working copy started on another task's approved version, since the contributor's branch is not built on it.
 A project that stopped allowing merge commits by the click merges it alone, with no approving review.
 
 The combine reads its approved head from the host's own pull request ref (`refs/pull/<n>/head`) and leaves it out as moved unless the ref is at that version (`combineOutside` in `combine.ts`).
