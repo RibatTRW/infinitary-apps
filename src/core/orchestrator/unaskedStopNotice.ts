@@ -85,7 +85,8 @@ export class UnaskedStopNotice {
   /**
    * The first mate hears it once however many starts read the same record, and
    * Activity with it, except after the computer itself started again: its own
-   * shutdown sent that signal, which is nothing to warn a person of.
+   * shutdown most likely sent that signal, which is nothing to warn a person
+   * of. Another program's stop from before that start gets no line either.
    */
   tell(to: {
     wake: (wake: TypedWake) => number | null;

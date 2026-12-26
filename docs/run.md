@@ -166,7 +166,8 @@ A run its own agent started (`startedByAgent`) on a Mac or Linux comes back from
   the first mate hears neither that the run stayed stopped nor that it came back by itself,
   since a login may have started it either way,
   and Activity gets no line,
-  since the computer's own shutdown sent the signal.
+  since the computer's own shutdown most likely sent the signal;
+  another program's stop from before that start gets no line either.
   The owner of each job it cut is told to check that its command stops only its own processes before running it again.
   A start that fails tells nobody and keeps the stop for the next one.
 
