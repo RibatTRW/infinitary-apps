@@ -7,6 +7,7 @@ const EXPECTED: Record<keyof typeof HOME_TAKES_BY_NAME, string> = {
   moveFromView: "move-from-a-view",
   homeResets: "home-reset",
   homeSettings: "home-settings",
+  sharesListings: "share-listings",
   adminSteps: "admin-steps",
   pictureSets: "message-picture-sets",
   anyFiles: "message-any-files",

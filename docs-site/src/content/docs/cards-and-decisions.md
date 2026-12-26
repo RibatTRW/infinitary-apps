@@ -260,7 +260,7 @@ Infinitary keeps no pictures or sound from a card.
 Once you have allowed it, the card sends something only when you press something in it.
 
 On Windows and Linux a card can use both, and on a Mac the microphone only.
-A card on your phone, a past card and a card shared as a link can use neither.
+A card on your phone, a card in a web browser, a past card and a card shared as a link can use neither.
 
 ## Sharing a card
 

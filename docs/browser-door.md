@@ -145,6 +145,7 @@ A request the desktop app's own program answers is answered in the page (`answer
   in the newest tab of that browser,
   and none when that tab was not just pressed,
   since a browser opens its picker only after a press (`tests/e2e/browser-door-page-file.spec.ts`);
+- no camera or microphone for a card's own code (`StackedCard.tsx`): its ask is refused as in a card on a phone, since the hold that ends a capture as the computer locks or sleeps is the desktop program's;
 - no Minimize, Maximize or Close window buttons, and no Open Screen Sharing beside a Mac's permission question (`inBrowser`, `src/renderer/src/design/core/desktop.ts`);
 - the keys the window takes anywhere, matched in the page.
 

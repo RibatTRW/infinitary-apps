@@ -260,7 +260,7 @@ Infinitary behält keine Bilder und keinen Ton aus einer Karte.
 Sobald du es erlaubt hast, sendet die Karte nur etwas, wenn du etwas in ihr drückst.
 
 Unter Windows und Linux kann eine Karte beides verwenden, auf einem Mac nur das Mikrofon.
-Eine Karte auf deinem Telefon, eine frühere Karte und eine als Link geteilte Karte können keines von beiden verwenden.
+Eine Karte auf deinem Telefon, eine Karte in einem Browser, eine frühere Karte und eine als Link geteilte Karte können keines von beiden verwenden.
 
 ## Eine Karte teilen {#sharing-a-card}
 

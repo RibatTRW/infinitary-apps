@@ -469,7 +469,7 @@ The window reads nothing from the pictures or the sound but how loud the microph
 
 **Who may ask.**
 An open card in front in the main window, from the first mate or a crewmate.
-A past or ended card, a card shared as a link, the card panel over other apps, a part of a card opened full screen, a panel, and a card on a phone are offered none.
+A past or ended card, a card shared as a link, the card panel over other apps, a part of a card opened full screen, a panel, a card in a paired browser, and a card on a phone are offered none.
 Allow counts only from the captain's own press or key in the window, spent as it is used, and not in the row's first half second, so a press already under way as the row arrives allows nothing.
 Not now refuses the card until it is opened again.
 

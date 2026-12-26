@@ -260,7 +260,7 @@ Infinitary không giữ hình ảnh hay âm thanh nào từ thẻ.
 Sau khi bạn cho phép, thẻ chỉ gửi đi khi bạn nhấn vào thứ gì đó trong thẻ.
 
 Trên Windows và Linux, thẻ có thể dùng cả hai, còn trên Mac chỉ dùng được micro.
-Thẻ trên điện thoại của bạn, thẻ đã qua và thẻ được chia sẻ dưới dạng liên kết không dùng được cả hai.
+Thẻ trên điện thoại của bạn, thẻ trong trình duyệt, thẻ đã qua và thẻ được chia sẻ dưới dạng liên kết không dùng được cả hai.
 
 ## Chia sẻ thẻ {#sharing-a-card}
 

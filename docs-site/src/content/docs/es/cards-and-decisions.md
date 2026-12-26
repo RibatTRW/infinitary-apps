@@ -260,7 +260,7 @@ Infinitary no guarda imágenes ni sonido de una tarjeta.
 Una vez que lo permites, la tarjeta solo envía algo cuando presionas algo en ella.
 
 En Windows y Linux una tarjeta puede usar ambos, y en una Mac solo el micrófono.
-Una tarjeta en tu teléfono, una tarjeta anterior y una tarjeta compartida como enlace no pueden usar ninguno de los dos.
+Una tarjeta en tu teléfono, una tarjeta en un navegador, una tarjeta anterior y una tarjeta compartida como enlace no pueden usar ninguno de los dos.
 
 ## Compartir una tarjeta {#sharing-a-card}
 

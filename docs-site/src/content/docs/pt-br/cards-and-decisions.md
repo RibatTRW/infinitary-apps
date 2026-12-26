@@ -260,7 +260,7 @@ O Infinitary não guarda imagens nem som de um cartão.
 Depois que você permite, o cartão só envia algo quando você pressiona algo nele.
 
 No Windows e no Linux um cartão pode usar os dois, e no Mac só o microfone.
-Um cartão no seu celular, um cartão anterior e um cartão compartilhado como link não podem usar nenhum dos dois.
+Um cartão no seu celular, um cartão em um navegador, um cartão anterior e um cartão compartilhado como link não podem usar nenhum dos dois.
 
 ## Compartilhar um cartão {#sharing-a-card}
 

@@ -517,6 +517,12 @@ export const HOST_NOT_ANSWERED_HERE: Readonly<Record<string, string>> = {
     "Dictation's recognizer answers none here, so the microphone never shows.",
   "inf:voice:window-failure":
     "Dictation's recognizer answers none here, so no recognizer of the window's own runs.",
+  "inf:capture:camera":
+    "A browser offers no card its camera or microphone, so no capture asks it.",
+  "inf:capture:begin":
+    "A browser offers no card its camera or microphone, so no capture asks it.",
+  "inf:capture:end":
+    "A browser offers no card its camera or microphone, so no capture asks it.",
 };
 
 const LOOK_READS = new Set(["inf:settings:appearance:get", "inf:settings:layout:get"]);
