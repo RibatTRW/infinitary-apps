@@ -430,7 +430,7 @@
   "recordNoteCrewPausedForUpdate": "em pausa enquanto o Infinitary é atualizado",
   "recordNoteCrewPausedForUpdateOn": "em pausa enquanto o Infinitary em {computer} é atualizado",
   "recordNoteCrewPersonalCommitFailed": "não foi possível fazer o commit do espaço de trabalho pessoal, então as mudanças dele ficam salvas lá sem commit: {reason}",
-  "recordNoteCrewPersonalRead": "Leu as instruções e habilidades pessoais, versão {version}, em {computer}.",
+  "recordNoteCrewPersonalRead": "Leu as instruções e habilidades pessoais, versão {version}, que {computer} guarda.",
   "recordNoteCrewPlacedOnRail": "colocado na barra lateral: {placed}",
   "recordNoteCrewProgramStartedWhileWorking": "iniciado durante o trabalho em “{title}” ({key})",
   "recordNoteCrewQueuedGuidanceDelivered": "Entregou as orientações que aguardavam o fim do turno",

@@ -274,8 +274,8 @@
   "cardConsentMovesLine": "Pode enfileirar, iniciar e abandonar suas tarefas quando você clica",
   "cardConsentMovesValue": "Suas tarefas quando você clica: enfileirar, iniciar e abandonar",
   "cardConsentNothingOfYours": "Nada seu",
-  "cardConsentPanelNote": "Ele não executa código próprio no app e não envia nada para fora de {here}.",
-  "cardConsentPanelNoteThrough": "Ele não executa código próprio no app e não envia nada para fora de {here}, exceto por essas integrações.",
+  "cardConsentPanelNote": "Ele não executa código próprio no app e não envia nada para outro lugar: tudo fica com {here}.",
+  "cardConsentPanelNoteThrough": "Ele não executa código próprio no app e não envia nada para outro lugar: tudo fica com {here}, exceto o que passa por essas integrações.",
   "cardConsentReaches": "Alcance",
   "cardConsentReachesAll": "Todos os projetos e seu espaço de trabalho pessoal",
   "cardConsentReachesNamed": "Os projetos que ele nomeia",
@@ -285,15 +285,15 @@
   "cardConsentReadsNothing": "Não lê nada seu",
   "cardConsentRunbookPanels": {
     "plural": "count",
-    "one": "Ao adicioná-lo, você também concorda com o painel dele. Ele não executa código próprio no app e não envia nada para fora de {here}.",
-    "many": "Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para fora de {here}.",
-    "other": "Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para fora de {here}."
+    "one": "Ao adicioná-lo, você também concorda com o painel dele. Ele não executa código próprio no app e não envia nada para outro lugar: tudo fica com {here}.",
+    "many": "Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para outro lugar: tudo fica com {here}.",
+    "other": "Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para outro lugar: tudo fica com {here}."
   },
   "cardConsentRunbookPanelsThrough": {
     "plural": "count",
-    "one": "Ao adicioná-lo, você também concorda com o painel dele. Ele não executa código próprio no app e não envia nada para fora de {here}, exceto por essas integrações.",
-    "many": "Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para fora de {here}, exceto por essas integrações.",
-    "other": "Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para fora de {here}, exceto por essas integrações."
+    "one": "Ao adicioná-lo, você também concorda com o painel dele. Ele não executa código próprio no app e não envia nada para outro lugar: tudo fica com {here}, exceto o que passa por essas integrações.",
+    "many": "Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para outro lugar: tudo fica com {here}, exceto o que passa por essas integrações.",
+    "other": "Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para outro lugar: tudo fica com {here}, exceto o que passa por essas integrações."
   },
   "cardConsentShowsPanels": {
     "plural": "count",

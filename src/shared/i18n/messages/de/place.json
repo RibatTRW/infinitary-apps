@@ -40,6 +40,7 @@
   "placeNamedModelWait": "Wartet auf einen Computer, dessen Anmeldungen {model} anbieten – das Modell, um das du gebeten hast. Bestehende Arbeit bleibt, wo sie begonnen hat.",
   "placeOn": "auf {computer}",
   "placeOnOther": "auf dem anderen Computer",
+  "placeOnThisComputer": "auf diesem Computer",
   "placeOneTaskWait": "Wartet, solange eine andere Aufgabe arbeitet: Wenn macOS wenig Arbeitsspeicher hat, startet immer nur eine Aufgabe. Bestehende Arbeit bleibt, wo sie begonnen hat.",
   "placeOther": "Der andere Computer",
   "placePickedAwayWait": "Wartet, bis {computer} wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.",

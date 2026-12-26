@@ -4669,6 +4669,7 @@
 "placeNamedModelWait" = "Waiting for a computer whose sign-ins serve %1$@, the model you asked for. Existing work stays where it started.";
 "placeOn" = "on %1$@";
 "placeOnOther" = "on the other computer";
+"placeOnThisComputer" = "on this computer";
 "placeOneTaskWait" = "Waiting while another task is at work: one task starts at a time while macOS is short on memory. Existing work stays where it started.";
 "placeOther" = "The other computer";
 "placePickedAwayWait" = "Waiting for %1$@ to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.";
@@ -9044,6 +9045,7 @@
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ could not change that permission right now.";
 "settingsWebsiteSignInsEmpty" = "None yet. A site is added when you sign in to it in a task's browser and return control.";
 "settingsWebsiteSignInsOn" = "On %1$@";
+"settingsWebsiteSignInsOnHere" = "On this computer";
 "settingsWebsiteSignInsRemove" = "Remove";
 "settingsWebsiteSignInsRemoveAll" = "Remove all";
 "settingsWebsiteSignInsRemoveAllFailed" = "%1$@ could not remove every sign-in right now. Try again.";

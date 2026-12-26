@@ -1994,13 +1994,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$@: v Infinitary %2$ld minutu nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
+      <string>V aplikaci Infinitary, kterou spouští %1$@, %2$ld minutu nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
       <key>few</key>
-      <string>%1$@: v Infinitary %2$ld minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
+      <string>V aplikaci Infinitary, kterou spouští %1$@, %2$ld minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
       <key>many</key>
-      <string>%1$@: v Infinitary %2$ld minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
+      <string>V aplikaci Infinitary, kterou spouští %1$@, %2$ld minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
       <key>other</key>
-      <string>%1$@: v Infinitary %2$ld minut nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
+      <string>V aplikaci Infinitary, kterou spouští %1$@, %2$ld minut nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
     </dict>
   </dict>
   <key>feedServerWoken</key>
@@ -2014,13 +2014,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$@: systém pozastavil Infinitary na %2$ld minutu. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
+      <string>Systém na %2$ld minutu pozastavil aplikaci Infinitary, kterou spouští %1$@. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
       <key>few</key>
-      <string>%1$@: systém pozastavil Infinitary na %2$ld minuty. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
+      <string>Systém na %2$ld minuty pozastavil aplikaci Infinitary, kterou spouští %1$@. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
       <key>many</key>
-      <string>%1$@: systém pozastavil Infinitary na %2$ld minuty. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
+      <string>Systém na %2$ld minuty pozastavil aplikaci Infinitary, kterou spouští %1$@. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
       <key>other</key>
-      <string>%1$@: systém pozastavil Infinitary na %2$ld minut. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
+      <string>Systém na %2$ld minut pozastavil aplikaci Infinitary, kterou spouští %1$@. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
     </dict>
   </dict>
   <key>feedTagCheckFinished</key>

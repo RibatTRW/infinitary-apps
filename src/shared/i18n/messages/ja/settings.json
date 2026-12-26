@@ -3247,6 +3247,7 @@
   "settingsWebsiteSignInsAutomaticFailed": "{place} は現在その権限を変更できませんでした。",
   "settingsWebsiteSignInsEmpty": "まだありません。タスクのブラウザでサイトにサインインして操作を戻すと追加されます。",
   "settingsWebsiteSignInsOn": "{computer}",
+  "settingsWebsiteSignInsOnHere": "このコンピューター",
   "settingsWebsiteSignInsRemove": "削除",
   "settingsWebsiteSignInsRemoveAll": "すべて削除",
   "settingsWebsiteSignInsRemoveAllFailed": "{place} は現在すべてのサインインを削除できませんでした。もう一度お試しください。",

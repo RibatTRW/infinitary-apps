@@ -40,6 +40,7 @@
   "placeNamedModelWait": "等待一台登入可提供 {model}（你要求的模型）的電腦。現有的工作留在開始的地方。",
   "placeOn": "在 {computer} 上",
   "placeOnOther": "在另一台電腦上",
+  "placeOnThisComputer": "在 這台電腦 上",
   "placeOneTaskWait": "等待中，因為另一個任務正在工作：macOS 記憶體不足時，一次只開始一個任務。現有的工作留在開始的地方。",
   "placeOther": "另一台電腦",
   "placePickedAwayWait": "等待 {computer} 恢復連線：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。",

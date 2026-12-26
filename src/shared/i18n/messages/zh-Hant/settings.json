@@ -3247,6 +3247,7 @@
   "settingsWebsiteSignInsAutomaticFailed": "{place} 目前無法變更這項權限。",
   "settingsWebsiteSignInsEmpty": "還沒有。在任務的瀏覽器中登入一個網站並交還控制權後，它就會出現在這裡。",
   "settingsWebsiteSignInsOn": "{computer} 上",
+  "settingsWebsiteSignInsOnHere": "這台電腦 上",
   "settingsWebsiteSignInsRemove": "移除",
   "settingsWebsiteSignInsRemoveAll": "全部移除",
   "settingsWebsiteSignInsRemoveAllFailed": "{place} 目前無法移除所有登入資訊。請再試一次。",

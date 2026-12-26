@@ -5,6 +5,7 @@ The register is calm, plain and polite Russian, the way a careful colleague writ
 The person is addressed as "вы", lowercase, with "ваш/ваша/ваше" for what belongs to them; buttons, menu items and commands use the infinitive, as macOS Russian does ("Открыть", "Показать следующую карточку"), and instructions in sentences use the polite imperative ("Выберите", "Нажмите").
 Where grammar forces a gender, the masculine default is used ("капитан", "старпом", "член экипажа", "автор"); a feed line about a task agrees with "задача" in the feminine ("Слита", "Запущена"), and a line about a change, a project or a crewmate stays masculine.
 A filled value such as a name, a key or a count stays in its own form, so a sentence puts a noun before it that carries the case ("в проекте {project}", "к компьютеру {computer}"), never a case ending on the value itself.
+A blank that can hold this computer is the exception: it fills in its own form there, so it stands where that form reads (Terms, "this computer").
 Quotation marks are guillemets « », with „ “ inside them; a dash between clauses is a spaced em dash " — "; the letter ё is written wherever it belongs ("ещё", "всё", "тёмная"), except in a name another product gives in its own spelling.
 Numbers use a decimal comma and a no-break space between thousands, and a no-break space sits between a number and its unit or the percent sign ("1,6 ГБ", "40 %", "5 мин", "2 ч"); a menu item that opens a dialog ends in an ellipsis with no space ("Настройки…").
 The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few" for 2–4, 22–24, "many" for 5–20 and 0, and "other", which only a fraction takes, repeats the "few" wording ("1,5 строки").
@@ -325,7 +326,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | the project's host | хостинг проекта | |
 | the record (a task's record) | журнал, журнал задачи | A record of every task. |
 | Theme: Device / Dark / Light | Тема: Как на устройстве / Тёмная / Светлая | Kept apart from "Оформление" (Appearance). |
-| this computer | этот компьютер | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
+| this computer | этот компьютер | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). A blank it fills stands where the nominative or accusative reads ("её держит {computer}", "перейдёт на {to}", "покинет {from}"), never after "на компьютере" or "с", since a computer's name fills the same blank. |
 | This phone, This iPad (the phone's Settings side) | Этот телефон; Этот iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | переписка | Kept apart from "ветка", a branch. |
 | time zone | часовой пояс | As Settings → Automation names it; «в поясе {zone}» for times in a zone. |

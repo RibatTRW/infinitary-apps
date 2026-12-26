@@ -40,6 +40,7 @@
   "placeNamedModelWait": "요청한 모델 {model}을(를) 로그인으로 쓸 수 있는 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placeOn": "{computer}에서",
   "placeOnOther": "다른 컴퓨터에서",
+  "placeOnThisComputer": "이 컴퓨터에서",
   "placeOneTaskWait": "다른 작업이 진행 중이라 기다리는 중이에요. macOS의 메모리가 부족한 동안에는 작업이 한 번에 하나씩 시작돼요. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placeOther": "다른 컴퓨터",
   "placePickedAwayWait": "{computer}에 다시 연결되기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.",

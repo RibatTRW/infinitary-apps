@@ -3387,6 +3387,7 @@
   "settingsWebsiteSignInsAutomaticFailed": "{place} no pudo cambiar ese permiso en este momento.",
   "settingsWebsiteSignInsEmpty": "Todavía no hay ninguno. Un sitio se agrega cuando inicias sesión en él en el navegador de una tarea y devuelves el control.",
   "settingsWebsiteSignInsOn": "En {computer}",
+  "settingsWebsiteSignInsOnHere": "En esta computadora",
   "settingsWebsiteSignInsRemove": "Quitar",
   "settingsWebsiteSignInsRemoveAll": "Quitar todo",
   "settingsWebsiteSignInsRemoveAllFailed": "{place} no pudo quitar todos los inicios de sesión en este momento. Inténtalo de nuevo.",

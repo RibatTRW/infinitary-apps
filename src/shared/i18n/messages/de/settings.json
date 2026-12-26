@@ -3317,6 +3317,7 @@
   "settingsWebsiteSignInsAutomaticFailed": "{place} konnte diese Berechtigung gerade nicht ändern.",
   "settingsWebsiteSignInsEmpty": "Noch keine. Eine Website kommt hinzu, wenn du dich im Browser einer Aufgabe bei ihr anmeldest und die Kontrolle zurückgibst.",
   "settingsWebsiteSignInsOn": "Auf {computer}",
+  "settingsWebsiteSignInsOnHere": "Auf diesem Computer",
   "settingsWebsiteSignInsRemove": "Entfernen",
   "settingsWebsiteSignInsRemoveAll": "Alle entfernen",
   "settingsWebsiteSignInsRemoveAllFailed": "{place} konnte gerade nicht alle Anmeldungen entfernen. Versuch es noch einmal.",

@@ -3387,6 +3387,7 @@
   "settingsWebsiteSignInsAutomaticFailed": "{place} n’a pas pu modifier cette autorisation pour l’instant.",
   "settingsWebsiteSignInsEmpty": "Aucun pour l’instant. Un site s’ajoute quand vous vous y connectez dans le navigateur d’une tâche et rendez le contrôle.",
   "settingsWebsiteSignInsOn": "Sur {computer}",
+  "settingsWebsiteSignInsOnHere": "Sur cet ordinateur",
   "settingsWebsiteSignInsRemove": "Retirer",
   "settingsWebsiteSignInsRemoveAll": "Tout retirer",
   "settingsWebsiteSignInsRemoveAllFailed": "{place} n’a pas pu retirer toutes les connexions pour l’instant. Réessayez.",

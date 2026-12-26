@@ -6040,6 +6040,7 @@
     <string name="placeNamedModelWait">في انتظار حاسوب تتيح عمليات تسجيل الدخول فيه %1$s، النموذج الذي طلبته. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeOn">على %1$s</string>
     <string name="placeOnOther">على الحاسوب الآخر</string>
+    <string name="placeOnThisComputer">على هذا الحاسوب</string>
     <string name="placeOneTaskWait">في الانتظار ما دامت مهمة أخرى قيد العمل: تبدأ مهمة واحدة في كل مرة ما دامت ذاكرة macOS منخفضة. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeOther">الحاسوب الآخر</string>
     <string name="placePickedAwayWait">في انتظار عودة %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.</string>
@@ -11551,6 +11552,7 @@
     <string name="settingsWebsiteSignInsAutomaticFailed">تعذّر على %1$s تغيير هذا الإذن الآن.</string>
     <string name="settingsWebsiteSignInsEmpty">لا شيء بعد. يُضاف موقع حين تسجّل الدخول إليه في متصفح مهمة وتعيد التحكم.</string>
     <string name="settingsWebsiteSignInsOn">على %1$s</string>
+    <string name="settingsWebsiteSignInsOnHere">على هذا الحاسوب</string>
     <string name="settingsWebsiteSignInsRemove">إزالة</string>
     <string name="settingsWebsiteSignInsRemoveAll">إزالة الكل</string>
     <string name="settingsWebsiteSignInsRemoveAllFailed">تعذّر على %1$s إزالة كل تسجيلات الدخول الآن. أعِد المحاولة.</string>

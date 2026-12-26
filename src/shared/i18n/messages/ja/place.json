@@ -40,6 +40,7 @@
   "placeNamedModelWait": "頼んだモデル {model} をサインインで使えるコンピューターを待っています。既存の作業は始まった場所に残ります。",
   "placeOn": " {computer} で",
   "placeOnOther": "別のコンピューターで",
+  "placeOnThisComputer": " このコンピューター で",
   "placeOneTaskWait": "ほかのタスクの作業が終わるのを待っています。macOS のメモリが不足している間、開始するタスクは一度に 1 件です。既存の作業は始まった場所に残ります。",
   "placeOther": "別のコンピューター",
   "placePickedAwayWait": "{computer} が戻るのを待っています。判断用モデルがあなたの方針を読んで選びました。既存の作業は始まった場所に残ります。",

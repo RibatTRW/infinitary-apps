@@ -824,11 +824,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Ao adicioná-lo, você também concorda com o painel dele. Ele não executa código próprio no app e não envia nada para fora de %2$@.</string>
+      <string>Ao adicioná-lo, você também concorda com o painel dele. Ele não executa código próprio no app e não envia nada para outro lugar: tudo fica com %2$@.</string>
       <key>many</key>
-      <string>Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para fora de %2$@.</string>
+      <string>Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para outro lugar: tudo fica com %2$@.</string>
       <key>other</key>
-      <string>Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para fora de %2$@.</string>
+      <string>Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para outro lugar: tudo fica com %2$@.</string>
     </dict>
   </dict>
   <key>cardConsentRunbookPanelsThrough</key>
@@ -842,11 +842,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Ao adicioná-lo, você também concorda com o painel dele. Ele não executa código próprio no app e não envia nada para fora de %2$@, exceto por essas integrações.</string>
+      <string>Ao adicioná-lo, você também concorda com o painel dele. Ele não executa código próprio no app e não envia nada para outro lugar: tudo fica com %2$@, exceto o que passa por essas integrações.</string>
       <key>many</key>
-      <string>Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para fora de %2$@, exceto por essas integrações.</string>
+      <string>Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para outro lugar: tudo fica com %2$@, exceto o que passa por essas integrações.</string>
       <key>other</key>
-      <string>Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para fora de %2$@, exceto por essas integrações.</string>
+      <string>Ao adicioná-lo, você também concorda com os painéis dele. Eles não executam código próprio no app e não enviam nada para outro lugar: tudo fica com %2$@, exceto o que passa por essas integrações.</string>
     </dict>
   </dict>
   <key>cardConsentShowsPanels</key>
@@ -1796,11 +1796,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Nada do Infinitary foi executado em %1$@ por %2$ld minuto, e despertá-lo não adiantou. Por isso ele foi reiniciado.</string>
+      <string>Nada do Infinitary que %1$@ roda foi executado por %2$ld minuto, e despertá-lo não adiantou. Por isso ele foi reiniciado.</string>
       <key>many</key>
-      <string>Nada do Infinitary foi executado em %1$@ por %2$ld minutos, e despertá-lo não adiantou. Por isso ele foi reiniciado.</string>
+      <string>Nada do Infinitary que %1$@ roda foi executado por %2$ld minutos, e despertá-lo não adiantou. Por isso ele foi reiniciado.</string>
       <key>other</key>
-      <string>Nada do Infinitary foi executado em %1$@ por %2$ld minutos, e despertá-lo não adiantou. Por isso ele foi reiniciado.</string>
+      <string>Nada do Infinitary que %1$@ roda foi executado por %2$ld minutos, e despertá-lo não adiantou. Por isso ele foi reiniciado.</string>
     </dict>
   </dict>
   <key>feedServerWoken</key>
@@ -1814,11 +1814,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>O sistema pausou o Infinitary em %1$@ por %2$ld minuto. Ele foi despertado e continuou de onde parou.</string>
+      <string>O sistema pausou por %2$ld minuto o Infinitary que %1$@ roda. Ele foi despertado e continuou de onde parou.</string>
       <key>many</key>
-      <string>O sistema pausou o Infinitary em %1$@ por %2$ld minutos. Ele foi despertado e continuou de onde parou.</string>
+      <string>O sistema pausou por %2$ld minutos o Infinitary que %1$@ roda. Ele foi despertado e continuou de onde parou.</string>
       <key>other</key>
-      <string>O sistema pausou o Infinitary em %1$@ por %2$ld minutos. Ele foi despertado e continuou de onde parou.</string>
+      <string>O sistema pausou por %2$ld minutos o Infinitary que %1$@ roda. Ele foi despertado e continuou de onde parou.</string>
     </dict>
   </dict>
   <key>feedTagCheckFinished</key>

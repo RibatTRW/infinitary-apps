@@ -5527,6 +5527,7 @@
     <string name="placeNamedModelWait">En attente d’un ordinateur dont les connexions donnent accès à %1$s, le modèle que vous avez demandé. Le travail existant reste là où il a commencé.</string>
     <string name="placeOn">sur %1$s</string>
     <string name="placeOnOther">sur l’autre ordinateur</string>
+    <string name="placeOnThisComputer">sur cet ordinateur</string>
     <string name="placeOneTaskWait">En attente pendant qu’une autre tâche travaille : une seule tâche à la fois démarre tant que macOS manque de mémoire. Le travail existant reste là où il a commencé.</string>
     <string name="placeOther">L’autre ordinateur</string>
     <string name="placePickedAwayWait">En attente du retour de %1$s : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.</string>
@@ -10612,6 +10613,7 @@
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s n’a pas pu modifier cette autorisation pour l’instant.</string>
     <string name="settingsWebsiteSignInsEmpty">Aucun pour l’instant. Un site s’ajoute quand vous vous y connectez dans le navigateur d’une tâche et rendez le contrôle.</string>
     <string name="settingsWebsiteSignInsOn">Sur %1$s</string>
+    <string name="settingsWebsiteSignInsOnHere">Sur cet ordinateur</string>
     <string name="settingsWebsiteSignInsRemove">Retirer</string>
     <string name="settingsWebsiteSignInsRemoveAll">Tout retirer</string>
     <string name="settingsWebsiteSignInsRemoveAllFailed">%1$s n’a pas pu retirer toutes les connexions pour l’instant. Réessayez.</string>
