@@ -2036,6 +2036,7 @@ public enum PhoneMessages {
     public static func `devicesBrowserAdd`() -> String { PhoneWords.format("devicesBrowserAdd", []) }
     public static func `devicesBrowserCodeLabel`() -> String { PhoneWords.format("devicesBrowserCodeLabel", []) }
     public static func `devicesBrowserConnected`() -> String { PhoneWords.format("devicesBrowserConnected", []) }
+    public static func `devicesBrowserConnectedTailscale`(`name`: String) -> String { PhoneWords.format("devicesBrowserConnectedTailscale", [`name`]) }
     public static func `devicesBrowserCopy`() -> String { PhoneWords.format("devicesBrowserCopy", []) }
     public static func `devicesBrowserExpired`() -> String { PhoneWords.format("devicesBrowserExpired", []) }
     public static func `devicesBrowserMakeFailed`() -> String { PhoneWords.format("devicesBrowserMakeFailed", []) }
@@ -12567,6 +12568,7 @@ extension PhoneWords {
         "devicesBrowserAdd": [],
         "devicesBrowserCodeLabel": [],
         "devicesBrowserConnected": [],
+        "devicesBrowserConnectedTailscale": ["name"],
         "devicesBrowserCopy": [],
         "devicesBrowserExpired": [],
         "devicesBrowserMakeFailed": [],
