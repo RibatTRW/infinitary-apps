@@ -88,18 +88,48 @@ requestAnimationFrame(() => requestAnimationFrame(() => parent.postMessage('draw
   // moves its target to an app link, and the page shows whether Chrome let it.
   "/tree": `<!doctype html><title>Tree</title><p id="s">case waiting</p><script>${TREE}</script>`,
   "/node": `<!doctype html><title>Node</title><body><script>${TREE}</script>`,
+  // Opens the page its hash names, as a site does on a press.
+  "/opens": `<!doctype html><title>Opener</title><style>body{margin:0}button{width:100vw;height:100vh}</style><button onclick="window.open(decodeURIComponent(location.hash.slice(1)))">Open</button>`,
+  // Sends one call to the address its query names, then goes as the query says.
+  "/sends": `<!doctype html><title>Sends</title><script>
+const q = new URLSearchParams(location.search);
+const send = {
+  read: () => fetch(q.get('to'), { mode: 'no-cors', keepalive: true }),
+  post: () => fetch(q.get('to'), { mode: 'no-cors', keepalive: true, method: 'POST', body: 'x', referrerPolicy: 'no-referrer' }),
+  beacon: () => navigator.sendBeacon(q.get('to'), 'x'),
+}[q.get('send')];
+const go = {
+  closes: () => { send(); close(); },
+  'leaves and closes': () => { addEventListener('pagehide', send); location.href = '/closes'; },
+  'keeps busy and closes': () => { send(); const until = Date.now() + 2500; while (Date.now() < until); close(); },
+  stays: send,
+}[q.get('then')];
+addEventListener('load', () => setTimeout(go, 100));</script>`,
+  "/closes": `<!doctype html><title>Closes</title><script>close()</script>`,
 };
 const WORKER = `const [port, path] = location.search.slice(1).split('&');
 fetch('http://127.0.0.1:' + port + '/' + path).catch(() => undefined);`;
 
 const site = { server: undefined as Server | undefined, port: 0 };
 const openedPorts = new Set<number>();
+/** Each address the site's `/sends-on` answered with. */
+const sentOn = new Set<string>();
 const engines: ChromeEngine[] = [];
 const guards: ConnectionGuardHandle[] = [];
 
 beforeAll(async () => {
   const server = createServer((request, response) => {
     const path = (request.url ?? "/").split("?")[0] ?? "/";
+    // A site's own address that sends a call on once the page that made it is long closed.
+    if (path === "/sends-on") {
+      const location = URL.parse(request.url ?? "", "http://site")?.searchParams.get("to") ?? "";
+      setTimeout(() => {
+        response.writeHead(302, { location });
+        response.end();
+        sentOn.add(location);
+      }, 600);
+      return;
+    }
     if (path === "/app-redirect" || path === "/app-redirect-top") {
       response.writeHead(302, {
         location:
@@ -131,6 +161,7 @@ afterEach(async () => {
   await Promise.all(engines.splice(0).map((engine) => engine.stop()));
   for (const guard of guards.splice(0)) guard.close();
   openedPorts.clear();
+  sentOn.clear();
 });
 
 function engine(): ChromeEngine {
@@ -162,8 +193,8 @@ async function opening(
     lookup: async (host) => (host === PUBLIC_NAME ? [PUBLIC_ADDRESS] : []),
     listed: (host) => host === PUBLIC_NAME,
     local: (_host, port) => port === site.port || openedPorts.has(port),
-    connect: (address, port) =>
-      address === PUBLIC_ADDRESS ? connect(site.port, "127.0.0.1") : connect(port, address),
+    // Every stand-in listens at 127.0.0.1, whichever of this computer's addresses a page wrote.
+    connect: (address, port) => connect(address === PUBLIC_ADDRESS ? site.port : port, "127.0.0.1"),
   });
   guards.push(guard);
   const open: HostBrowserOpen = {
@@ -409,5 +440,79 @@ describe.skipIf(!chrome)("a program on this computer in Google Chrome", () => {
     // The review's case: a frame of another site moving the frame of the page's site it embeds.
     expect(ran).toContain("ba-f1-f2");
     page.close();
+  });
+
+  /**
+   * Intent: INF-19331's review, that a site the captain never allowed reaches
+   * a program by sending a call and closing its window at once, while Allow
+   * once lets another site reach it; and INF-19359, the same with a call the
+   * app still holds as a busy page closes. Chrome sends a page's calls on
+   * once the page is gone, so only the site let through may be heard.
+   */
+  it("keeps a program Allow once let one site reach from every page of another site that sends a call and closes", async () => {
+    const listening = await program();
+    const opened = await program();
+    const allowed = `http://${PUBLIC_NAME}:${site.port}`;
+    const other = `http://localhost:${site.port}`;
+    const at = (host: string, path: string) => `http://${host}:${listening.port}/${path}`;
+    openedPorts.add(listening.port);
+    openedPorts.add(opened.port);
+    const allow: HostBrowserOpen["allow"] = (request) => {
+      const { port, host, protocol } = URL.parse(request.url) ?? {};
+      if (port !== String(listening.port) && port !== String(opened.port)) return true;
+      return decidePageRequest(
+        request,
+        new Set([`http://127.0.0.1:${opened.port}`]),
+        new Set(),
+        () => false,
+        new Set(),
+        undefined,
+        new Set([`${allowed} ${protocol}//${host}`]),
+      ).allowed;
+    };
+    const chromeEngine = engine();
+    const sends = async (from: string, send: string, then: string, to: string): Promise<void> => {
+      const { open } = await opening(allow);
+      let shown: HostBrowserPage | undefined;
+      let gone = false;
+      const events = { ...open, onClosed: () => (gone = true) };
+      open.onPopup = () => ({
+        events,
+        viewport: open.viewport,
+        opened: (page) => (shown = page),
+      });
+      const page = await chromeEngine.open(open);
+      const popup = `${from}/sends?${new URLSearchParams({ send, then, to })}`;
+      await page.load(`${other}/opens#${encodeURIComponent(popup)}`);
+      await page.click({ x: 200, y: 200 });
+      await until(() => (then === "stays" ? shown !== undefined : gone) || undefined);
+    };
+    const late = at("127.0.0.1", "other-sent-on");
+    try {
+      await Promise.all([
+        sends(other, "read", "closes", at("127.0.0.1", "other-read")),
+        sends(other, "post", "closes", at("127.9.8.7", "other-post")),
+        sends(other, "beacon", "closes", at("localhost", "other-beacon")),
+        sends(other, "read", "closes", at("app.localhost", "other-name")),
+        sends(other, "beacon", "closes", at("[::1]", "other-six")),
+        sends(other, "beacon", "leaves and closes", at("127.0.0.1", "other-leaves")),
+        sends(other, "read", "keeps busy and closes", at("127.0.0.1", "other-busy")),
+        sends(other, "read", "closes", `${other}/sends-on?to=${late}`),
+        sends(allowed, "beacon", "closes", at("127.0.0.1", "allowed-beacon")),
+        sends(other, "read", "closes", `http://127.0.0.1:${opened.port}/opened-read`),
+      ]);
+      await until(() => sentOn.has(late) || undefined);
+      // Sent after every other call, so what Chrome let on before it is heard by then.
+      await sends(allowed, "read", "stays", at("127.0.0.1", "allowed-read"));
+      await until(() => listening.heard.some((each) => each.includes("allowed-read")) || undefined);
+      expect(listening.heard.sort()).toEqual([
+        `/allowed-beacon ${allowed}`,
+        "/allowed-read no origin",
+      ]);
+      expect(opened.heard).toEqual(["/opened-read no origin"]);
+    } finally {
+      listening.close();
+      opened.close();
+    }
   });
 });

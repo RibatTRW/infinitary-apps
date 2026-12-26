@@ -185,6 +185,7 @@ The core reads those rules before each decision (`rules`, `src/core/browser/task
 - A page that rests on such an address shows the engine's own error, and its open fact carries `policyBlocked`: the view's line says the organization blocked the site (`cardBrowserBlockedPolicy`), and the crewmate's first look after the captain returns control says so too (`pageBlock` kind `policy`, `blockedPageWords`).
 - Each header goes on every request to an address its rule names (`HostBrowserOpen.headers`, `headersOf`): in the built-in engine through `onBeforeSendHeaders` on the browser's session, the kept profile's included, and in Chrome and Edge in `Fetch.continueRequest`'s headers as each paused request goes on.
   A header the page set with the same name, in any case, is replaced; Chrome adds cookies after that stage, so a site's cookies still go with the request.
+  Chrome alone writes `Referer`: one the app set would go on whole to a site the request is redirected to, with the page's full address.
 - With downloads off, `onDownload` answers no folder for each file a page offers, so nothing is saved, and the crewmate's next answer names the site and file and says the organization turned downloads off (`downloadsOffWords`, `src/core/browser/pageNotices.ts`).
 - With Open over http removed, the open fact carries `httpLocked`, the view never offers Open over http, and `captainHttp` refuses a public website over http in the captain's language (`cardBrowserAddressHttpLocked`).
 
@@ -344,6 +345,26 @@ the browser's fact carries it as `reach` (`browser-reach` in `src/shared/contrac
   and no page for a request whose maker it does not know (`chromePage.ts`),
   as the built-in engine names the request's initiator.
   A frame's own document load never uses Allow once and never raises its row, on either engine, so a frame cannot move itself or a frame inside it to the port.
+  Chrome sends a call on unasked once the page that made it is gone,
+  so a page's own session is not the last to judge one:
+  Chrome's browser session,
+  which outlives every page,
+  pauses each call to this computer once more (`src/main/host/chrome/computerCalls.ts`).
+  A call goes on there with a mark its page's session put on it when the core let it on,
+  good for that one call and taken off there,
+  so no program and no site hears it.
+  A call without a mark,
+  such as one a page sends as it closes,
+  is asked of the core there by the site Chrome says sent it,
+  and one that names no sender is a call from no page.
+  So a page of the allowed site that sends a `no-cors` read,
+  which names no sender,
+  has to stay open until the call is on its way.
+  Two kinds of call are no page's,
+  and only the guard judges them:
+  an organization's extension's,
+  and a service worker's own script,
+  which Chrome loads again to see whether it changed.
   A websocket,
   which Chrome's pausing never sees,
   is judged by the guard alone,
@@ -1570,6 +1591,14 @@ It also holds a ref from before a move refused for every action and a full read,
 `chromeEngine.integration.test.ts` (`src/main/host/chrome/`, a probe that skips where Chrome is not installed or a Linux computer has no display) starts the installed Chrome against a local site and the real connection guard: a page sites see as Chrome and not automation, sized as asked, real typing and clicks, a refused request, a public name reached only through the guard, a certificate that does not verify, a site's sign-in box, a confirm and a prompt held until the core answers and given its OK and answer, a dialog left unanswered ended with its page, a request for a file, a second page let in and one refused, a second page that closes itself told as closed, a download, a file built in a frame from another site and in a frame inside it saved where the core says in an empty context and in the kept profile, with nothing left in Chrome's temporary folder, a form never reloaded, a form whose answer opens in a second page sent once and never again on its reload, each browser's own empty site data, a site's notifications ask granted in Chrome on a yes and asked again once taken back, each clipboard read a site makes in a kept browser the crewmate drives asking the core, on its page, in a window it opened and in a frame inside that window, with every read and write there refused while no browser holds a clipboard grant, pictures of a long scrolled page, the visible part, the whole page from its top and one element, taken without the window ever showing and with the page's size and scroll put back, and a watched page made larger whose stream's pictures come at its new size, and the real task browsers on it sending each top-level page, a redirect's hop, a refused page and a download with its hash to a local collector (`docs/audit-stream.md`).
 `chromeEngine.profiles.integration.test.ts`, a probe like it, holds a page a site lets Chrome keep for an hour, in a kept profile and a fresh one under a scratch home's app data folder: the kept profile's cache inside its folder and none in the cache folder, and nothing of the fresh profile's left in either once its browser closes.
 `chromeEngine.ownBrowser.integration.test.ts`, a probe like them, holds on a Mac a task window that a person zoomed, closed and Chrome opened zoomed in the Dock again handing the person's own browser nothing, and a Dock click on it opening it once.
+`chromeReach.integration.test.ts`,
+a probe like them,
+holds a program Allow once let one site reach:
+that site's calls arriving,
+and none from another site's page that sends one and closes,
+leaves,
+or has its own server redirect the call on once it has gone.
+`computerCalls.bounded.test.ts` holds which calls go on at Chrome's browser session, for every pairing of an address, a sender, a mark and a frame.
 `chromeEngine.integration.test.ts` also holds a page's move to another app in each of the eleven ways a page makes one - a link, a script's move, a form, a refresh tag, a timed move, a frame a script adds, the server's redirect of the page and of a frame, a frame written in the page, a new window and a link to a new tab - refused, told to the core, and leaving the page where it was and taking input; the blank page and back running once until new input and never in a loop, never when no app claims the address but on Linux, where Chrome asks anyway, and never from a form's answer, which is sent once.
 `chromePictures.windows.integration.test.ts` (`src/main/host/chrome/`, in the Windows check's tests job, `docs/windows.md`) takes six pictures in a row of a fresh page, the third of the whole page, in the machine's own Edge and in Chrome where it is installed, and each comes back at the page's size, the first showing the page's own colour.
 It first reads both browsers' program files once, since a hosted Windows machine reads them slowly the first time and a browser's first start there could pass the engine's 20 s bound.

@@ -99,13 +99,15 @@ function resolved(location: string, base: string): string {
  * A paused request's headers as `Fetch.continueRequest` takes them, with the
  * organization's added (`HostBrowserOpen.headers`), each replacing one of the
  * same name in any case. Chrome attaches cookies after this stage, so they
- * are never among the headers replaced.
+ * are never among the headers replaced. `Referer` is left for Chrome to
+ * send: one named here goes on whole when the request is redirected to
+ * another site, past the page's referrer policy.
  */
-function withHeaders(
+export function withHeaders(
   sent: Record<string, string>,
   added: readonly { name: string; value: string }[],
 ): { name: string; value: string }[] {
-  const names = new Set(added.map((header) => header.name.toLowerCase()));
+  const names = new Set(["referer", ...added.map((header) => header.name.toLowerCase())]);
   return [
     ...Object.entries(sent)
       .filter(([name]) => !names.has(name.toLowerCase()))
