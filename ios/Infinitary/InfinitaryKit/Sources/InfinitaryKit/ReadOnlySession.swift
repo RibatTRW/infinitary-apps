@@ -700,17 +700,6 @@ import Observation
         PhoneConversation.strip(turn: lastTurn, page: stripPage, readAt: stripReadAt, count: PhoneConversation.roundsRead)
     }
 
-    /// The strip's rounds, newest first, each turn of a call as one (docs/live-voice/the-words.md).
-    public var strip: [PhoneShownRound] { PhoneConversation.strip(stripRounds, turns: call.turns) }
-
-    /// The strip above a message box at rest beside a card.
-    public var stripBesideCard: [PhoneShownRound] { PhoneConversation.besideCard(stripRounds, turns: call.turns, onCall: call.on) }
-
-    /// The newest moment the record holds, as far as this phone knows: what a turn that opens now stands after.
-    private var recordedUntil: Double {
-        ([lastTurn?.sentAt, lastTurn?.previous?.sentAt].compactMap(\.self) + (stripPage ?? []).map(\.at)).max() ?? 0
-    }
-
     /// One page of the conversation, newest first, older than `before` when given; with `projectId`, only the rounds
     /// about that project and those about no project (docs/project-focus.md).
     public func readConversation(before: PhoneConversationRound? = nil, limit: Int,
