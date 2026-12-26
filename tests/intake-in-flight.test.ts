@@ -211,6 +211,41 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     expect(result.unnamed).toEqual(["INF-15202"]);
   });
 
+  it("leaves out a waiting task whose goal holds only some of the searched words", () => {
+    // INF-16648: after its whole-text finds, a search now lists tasks holding only some of the
+    // words, so a list that takes every row would name items nothing waits on.
+    const row = (key: string, title: string, snippet: string) => [
+      `  - key: ${key}`,
+      "    status: open",
+      `    title: "${title}"`,
+      "    match:",
+      "      in: goal",
+      `      snippet: "${snippet}"`,
+    ];
+    const waiting = [
+      "shown: 2",
+      "total: 2",
+      "tasks[2]:",
+      ...row(
+        "INF-15201",
+        "Thank and close #1540",
+        "…by its section When the work ends, once merged…",
+      ),
+      ...row(
+        "INF-17904",
+        "Fix the stuck row (#1602)",
+        "…when the row's work stops, the spinner ends…",
+      ),
+    ].join("\n");
+    const lists = { ...LISTS, "tasks-drafts-1": NONE, "tasks-asks-1": NONE };
+    const result = inFlightFrom(answers({ ...lists, "tasks-waiting-1": waiting }), {
+      waitingTasks: true,
+    });
+    expect(result.reads).toEqual([]);
+    expect(result.waiting).toEqual([1540]);
+    expect(result.unnamed).toEqual([]);
+  });
+
   it("refuses an answer the command refused", () => {
     expect(() =>
       parseTaskAnswer('error: "Unknown flag: --json"\ncode: VALIDATION_ERROR', "tasks-items-1"),

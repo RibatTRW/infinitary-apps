@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { openDatabase } from "./db";
+import { migration as pluginListing } from "./migration-steps/plugin-listing";
+import { MIGRATIONS } from "./migrations";
 import { scheduleTaskSearchIndex } from "./taskSearchIndex";
 
 beforeEach(() => {
@@ -43,6 +47,31 @@ it("rests after each step as long as the step took, at most the idle wait, so th
     expect(rests.slice(0, 3)).toEqual([10, 300, 1_000]);
   } finally {
     cancel();
+    db.close();
+  }
+});
+
+// INF-16648: while this change waited, main took numbers 195 to 197, so a record main opened held
+// this step's old number as another step's, and would have kept no word index for good.
+it("makes the word index on a record that main's newest step, number 197, already ran on", async () => {
+  vi.useRealTimers();
+  const dir = scratchDir("task-search-after-main");
+  const older = openDatabase(dir, 197);
+  expect(MIGRATIONS[197 - 1]).toBe(pluginListing);
+  expect(
+    older.prepare("SELECT name FROM sqlite_master WHERE name LIKE 'task_search%'").all(),
+  ).toEqual([]);
+  const before = new TaskService({ db: older });
+  seedTask(before, { id: "harbour", title: "Chart the harbour", status: "running" });
+  before.turns.recordReport("harbour", { text: "The sandbar moved west.", summary: "Charted" });
+  older.close();
+
+  const db = openDatabase(dir);
+  try {
+    const tasks = new TaskService({ db });
+    while (tasks.searchIndex?.step()) {}
+    expect(tasks.select({ text: "sandbar", limit: 10, skip: 0 }).ids).toEqual(["harbour"]);
+  } finally {
     db.close();
   }
 });
