@@ -460,6 +460,14 @@ On Responses, Pi joins the call's id and its item's id with `|`, so an id holdin
 A request carries an id twice, so two ids of the largest size fill the 1 MiB every request may use.
 A conversation moved to another model has its earlier ids rewritten by Pi where the new protocol's own rule is narrower.
 A tool call the app quit in the middle of reaches the paired-history check already answered as unknown, because the session answers it when the record reopens (`docs/architecture.md`, "Sessions").
+A call to a tool the request did not offer, such as `Read` where the app offers `read`, is passed on beside any other call:
+the session answers it `Tool Read not found` and the turn goes on, so the model can correct itself.
+Three replies in a row from one model are answered this way (`UNOFFERED_TOOL_REPLIES_MAX` in `src/core/pi/customApiUnofferedTool.ts`).
+The next one fails the turn as an incompatible protocol, with words of its own that quote nothing from the reply.
+A reply that calls only offered tools, or none, starts the count again.
+The count is read from the conversation, which a refused reply never joins, so a later try gets one more reply rather than three.
+A request that offered no tools, such as a summary, has nothing to answer the call, so it is refused at once, and the connection check still refuses any tool but its own.
+A name outside the safe tool names is refused too, since a server would refuse it when it was sent back.
 Chat requests usage and a terminal finish reason; Responses keeps the checked output cap.
 A narrow payload policy enforces storage consent and refuses remote continuation, background requests and service-tier changes.
 The connection transport remains the only sender and ignores Pi's URL, headers and availability marker except for validating the expected operation.
