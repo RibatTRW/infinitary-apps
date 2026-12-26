@@ -232,7 +232,11 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
   Another job then starts `intake-handoff.yml`,
   which lists the labeled issues in one artifact.
   The posting job alone holds an issue write and only the two jobs that start the hand-off an Actions write; none of them holds the plan's token, and every other job's token only reads.
-  Every job runs on GitHub's hosted Ubuntu with no cache, and a run starts at most 25 batches of 20, and a day 60 (`tests/intake-shadow-workflow.test.ts`).
+  Every job runs on GitHub's hosted Ubuntu with no cache,
+  a run starts at most 25 batches,
+  and a day uses no more of the plan than 60 full batches of 20 would,
+  a smaller one counting as its share (`docs/outside-intake.md`,
+  "On GitHub").
 - **Bugs reproduced on GitHub.**
   A public repository of its own,
   `infinitary-labs/reproduce-lab`,

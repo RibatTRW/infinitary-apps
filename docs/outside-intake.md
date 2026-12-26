@@ -1833,7 +1833,13 @@ It starts on a new issue, a new comment, every 30 minutes and on a manual start 
    a local round lists that one by itself.
    The run's token cannot see a private organization membership, so a crew account that has committed reads as `CONTRIBUTOR` there; the list reads a contributor's collaborator permission too, so its replies still count as the crew's.
    An item GitHub left unanswered stays owed: it is read once a Pacific day for each outside act, and again only after a new one or when its batch did not finish.
-   It starts at most 25 batches of 20 in one run and 60 in a day, counted in a run artifact that names each attempt it counts; the rest wait for a later run.
+   It starts at most 25 batches in one run, and in a day no more than what 60 full batches of 20 use of the plan; the rest wait for a later run.
+   A run starts on each new issue,
+   so most batches hold one or two:
+   each counts as its share of a full one,
+   its items and 5 more for starting it (`batchShare` in `list.mjs`),
+   so 250 issues that each come alone fit in a day.
+   The count is kept in a run artifact that names each attempt it counts.
    When it has batches to start, it installs Claude Code and checks that it starts with each role's settings, holding no token (`start-check.mjs`); a failed check fails the run there, before any batch is counted or read.
    The run's last job, which starts even when a batch failed, keeps the window and the items read in a run artifact (`cursor.mjs`): an item counts as read once its batch went through steps 2 to 6.
    When a step of a batch fails, gives no usable answer or is stopped at its time limit, the batch's items are read once more by a later run the same day, and no other batch is read again with them.
@@ -1943,6 +1949,7 @@ Re-run all jobs makes GitHub first delete the run's artifacts, its count of the 
 So such a rerun reads that run's finished batches again.
 Every list also reads those jobs for the workflow's own runs on `main` since yesterday that were started again,
 and adds the batches the count it found leaves out,
+each as a full one,
 even after a rerun whose list never finished (`rerunBatches` and `recount` in `list.mjs`).
 A run made before yesterday starts nothing when started again, since a later list would not look back that far; it says to start a new run.
 Re-run failed jobs, or starting one job again, reuses the run's earlier list without counting, so `agent.mjs` starts an agent only in the attempt whose list counted its batch; in any other, a job that would start one fails with that advice and uses none of the plan.
