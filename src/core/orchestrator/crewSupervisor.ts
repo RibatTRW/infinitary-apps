@@ -222,6 +222,7 @@ export class CrewSupervisor {
   private readonly storyNotes: StoryNoteReads;
   private readonly stopAllowedLinks: () => void;
   private readonly stopDirectionWatch: () => void;
+  private readonly stopReportsHeard: () => void;
   /** Takes a sign-in card where projects live down once nothing waits on it (#2089). */
   readonly forgeSignInWaits: ForgeSignInWaits;
   /** A rule's notes as a file: bound once the Scheduler exists, which is built after the crew. */
@@ -729,6 +730,18 @@ export class CrewSupervisor {
       },
       disposed: () => this.disposed,
     });
+    this.stopReportsHeard = options.inbox.onHandled((rows) => {
+      for (const { recipient, facts } of rows)
+        if (
+          recipient === FIRSTMATE_RECIPIENT &&
+          facts?.kind === "report" &&
+          facts.reportCall !== undefined
+        )
+          options.tasks.turns.reportHeard(facts.task.id, {
+            call: facts.reportCall,
+            ...(facts.endedHold ? { holdEndedAt: facts.endedHold.at } : {}),
+          });
+    });
     // A task that now carries on earlier work reads that work's yeses too (INF-3170 piece 2).
     // The notice writes, so it runs after the change notification, never inside it.
     this.stopAllowedLinks = options.tasks.onChange(({ events }) => {
@@ -823,6 +836,7 @@ export class CrewSupervisor {
       clientJobStart: (taskId) => this.starts.clientJobStart(taskId),
       broadcastCrewCounts: () => this.facts.broadcastCrewCounts(),
       relayedCaptainWords: (taskId, from) => this.overrides.relayedCaptainWords(taskId, from),
+      waitSorted: (task) => this.turns.waitSorted(task),
       relayWakesNow: (task) => this.turns.relayWakesNow(task),
       verdictHeard: (taskId) => this.reviews.verdictHeard(taskId),
       retirePages: (taskId, why) => this.integrationAsks.retirePages(taskId, why),
@@ -1685,6 +1699,7 @@ export class CrewSupervisor {
     this.disposed = true;
     this.cards.dispose();
     this.stopAllowedLinks();
+    this.stopReportsHeard();
     this.stopDirectionWatch();
     this.forgeSignInWaits.dispose();
     // Each program runs again from its record at the next start.
