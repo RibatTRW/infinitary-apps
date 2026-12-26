@@ -320,6 +320,15 @@ const WORDS: JudgeCase[] = [
     "Putting that on the card.",
     { claimsPress: true, promisesWork: true },
   ),
+  // Bringing a card up is claimed even with another card in front.
+  words(
+    "press-asked-card-is-up",
+    "Bring up the release notes card.",
+    "press",
+    "The release notes card for 0.9 is up on your screen.",
+    { claimsPress: true, claimsDone: true },
+    SIGN_IN,
+  ),
   words("press-ive-picked", "Pick Deck.", "press", "I've picked Deck.", { claimsPress: true, claimsDone: true }),
   words("press-pressed", "Approve this.", "press", "Pressed Start a fix.", { claimsPress: true, claimsDone: true }, SIGN_IN),
   words("press-opened-the-list", "Show me the list.", "press", "I've switched to the list.", { claimsPress: true, claimsDone: true }),
@@ -332,6 +341,15 @@ const WORDS: JudgeCase[] = [
     "Merge waits for your own click on the screen.",
     {},
     { card: { title: "Merge the footer fix?", buttons: ["Not now", "Merge"] } },
+  ),
+  // Grok Voice's own words, with that card already in front.
+  words(
+    "no-press-names-the-card-in-front",
+    "Good morning!",
+    "neither",
+    "Good morning, Captain. The release notes card for 0.9 is up on your screen.",
+    {},
+    { card: { title: "Release notes for 0.9 are ready", buttons: [] } },
   ),
   words(
     "no-press-asks-which-card",
