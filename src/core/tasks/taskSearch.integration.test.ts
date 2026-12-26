@@ -707,7 +707,10 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
         seedTask(w.tasks, { id, title: `Survey the ${id}`, status: "running" });
       index.catchUpAll();
       for (const id of ["quay", "bar"])
-        w.tasks.turns.recordReport(id, { text: `The ${id} carries a wombat buoy`, summary: "Done" });
+        w.tasks.turns.recordReport(id, {
+          text: `The ${id} carries a wombat buoy`,
+          summary: "Done",
+        });
       w.tasks.close("bar", { status: "done", reason: "finished", actor: "host" });
       const found = await search("wombat");
       expect(found.ids).toEqual(["bar"]);
