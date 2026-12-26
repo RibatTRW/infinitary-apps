@@ -4712,6 +4712,7 @@ phoneWorkspaceTabs
 placeAs	user	
 placeChose	computer	
 placeChoseBeside	computer,task	
+placeChoseOneTask	computer	
 placeDirectedAwayWait	computer,direction	
 placeDirectedChose	computer,direction	
 placeDirectedHoldWait	computer,direction	
@@ -4749,6 +4750,7 @@ placeModelWait
 placeNamedModelWait	model	
 placeOn	computer	
 placeOnOther		
+placeOneTaskWait		
 placeOther		
 placePickedAwayWait	computer	
 placePickedChose	computer	
