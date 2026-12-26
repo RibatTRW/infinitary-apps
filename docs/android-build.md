@@ -122,6 +122,10 @@ a step never showed,
 the crash buffer holds anything but uiautomator's own crash,
 an ANR names the app,
 or WorkManager gave no success for that work.
+
+The same check caught a second kind of break, which no debug build shows.
+`CardPage` had grown to about 250 registers, and R8 gave two values that were both still needed one register, so Android refused the class with a `VerifyError` as the app started.
+Its self-contained parts are composables of their own in `CardPageParts.kt`, so a new part that needs little of the page's state goes there.
 The check reads each window with `uiautomator dump`,
 and a run that has written its window can crash as it shuts down,
 when an accessibility event reaches the connection it just closed (`FATAL EXCEPTION: UiAutomation`,
