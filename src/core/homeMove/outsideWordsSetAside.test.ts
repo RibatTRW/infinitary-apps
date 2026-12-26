@@ -114,7 +114,7 @@ function home(computers: ReturnType<typeof computer>[] = []) {
         legacyCalls: () => [],
       },
       claudeLoginFolders: () => [],
-      settings: { getFirstmateClaudeSession: () => null },
+      settings: { getFirstmateClaudeSession: () => null, getKeptFilesThere: () => ({}) },
       firstmate: {
         conversationBusy: () => false,
         releaseConversation: async () => true,
@@ -127,7 +127,8 @@ function home(computers: ReturnType<typeof computer>[] = []) {
           conversationHeld: () => false,
         },
       },
-      placed: { deleteOutside: async () => "gone" },
+      placed: { deleteOutside: async () => "gone", cleaningOutputs: () => [] },
+      jobs: { runningOutputs: () => [] },
       setAside: homeSetAsideWords(
         paths.userData,
         {
@@ -237,6 +238,8 @@ describe("Google content in the task folders a move set aside on the first mate'
       "command-output/job-output-0a1b2c3d.txt": text.slice(0, text.indexOf(WORDS) + WORDS.length),
       "temp/answers/use_integration-0a1b2c3d.txt": text,
       "temp/claude-501/-work-shoot/5f0c1f0e/tasks/b1xcagmzo.output": text,
+      // The Claude client's scratch on a Windows PC.
+      "temp/claude/C--work-shoot/5f0c1f0e/tasks/b1xcagmzo.output": text,
       "outbox.jsonl": `${JSON.stringify({ seq: 1, at: READ_AT, event: unread })}\n`,
       "jobs.json": `${JSON.stringify([ended])}\n`,
     };
