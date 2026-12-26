@@ -1950,7 +1950,7 @@
     <string name="commandNoticeUnreachable">A inicialização terminou, mas esta janela não consegue se conectar. Confira se o software de segurança permite conexões locais do Infinitary.</string>
     <string name="commandNoticeWait">Aguarde. Esta janela vai se conectar automaticamente.</string>
     <string name="commandNoticeWindowCrashed">Seu imediato parou sem dizer por quê e não iniciou de novo. Inicie-o aqui para iniciá-lo de novo.</string>
-    <string name="commandNoticeWindowHeld">Algo neste computador parou o Infinitary várias vezes na última hora, então ele continua parado. Descubra o que o para e depois inicie-o aqui para iniciá-lo de novo.</string>
+    <string name="commandNoticeWindowHeld">Algo neste computador parou o Infinitary vezes demais em uma hora, então ele continua parado. Descubra o que o para e depois inicie-o aqui para iniciá-lo de novo.</string>
     <string name="commandNoticeWindowNotAnswering">Seu imediato está em execução, mas não responde. Reinicie-o para pará-lo e iniciá-lo de novo, ou espere por ele.</string>
     <string name="commandNoticeWindowRestarting">Seu imediato parou e está iniciando de novo. Esta janela espera por ele.</string>
     <string name="commandNoticeWindowStartFailed">Seu imediato não conseguiu iniciar. Inicie-o aqui para tentar de novo.</string>

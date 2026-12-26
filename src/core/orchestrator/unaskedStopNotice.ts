@@ -13,7 +13,7 @@ export type UnaskedStopFacts = {
   at: string;
   /** How many came within the hour, this one included. */
   count: number;
-  /** The run stayed stopped after it, one too many; unsaid once the computer started again, which starts a run whatever ended the last. */
+  /** The run stayed stopped after it, one too many; unsaid once the computer started again, since its login may have started the run. */
   held?: true;
   /** This computer itself started again since, as after its shutdown. */
   computerStarted?: true;
@@ -82,13 +82,18 @@ export class UnaskedStopNotice {
       : exit;
   }
 
-  /** The first mate hears it once however many starts read the same record, and Activity with it. */
+  /**
+   * The first mate hears it once however many starts read the same record, and
+   * Activity with it, except after the computer itself started again: its own
+   * shutdown sent that signal, which is nothing to warn a person of.
+   */
   tell(to: {
     wake: (wake: TypedWake) => number | null;
     broadcastEvent: (event: FmEvent) => void;
   }): void {
     if (to.wake({ facts: this.facts, once: `unasked-stop:${this.stop.at}` }) === null) return;
-    to.broadcastEvent({ type: "stop_unasked", held: this.facts.held === true });
+    if (!this.facts.computerStarted)
+      to.broadcastEvent({ type: "stop_unasked", held: this.stop.held });
   }
 }
 

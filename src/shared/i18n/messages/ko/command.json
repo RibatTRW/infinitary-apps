@@ -195,7 +195,7 @@
   "commandNoticeUnreachable": "시작이 끝났지만 이 창에서 연결할 수 없습니다. 보안 소프트웨어가 Infinitary의 로컬 연결을 허용하는지 확인하세요.",
   "commandNoticeWait": "기다려 주세요. 이 창에서 자동으로 연결합니다.",
   "commandNoticeWindowCrashed": "일등항해사가 이유 없이 멈춘 뒤 다시 시작하지 않았어요. 여기서 시작하면 다시 시작해요.",
-  "commandNoticeWindowHeld": "지난 한 시간 동안 이 컴퓨터의 무언가가 Infinitary를 계속 멈춰서 멈춘 상태로 두었어요. 무엇이 멈추는지 찾은 다음 여기서 다시 시작하세요.",
+  "commandNoticeWindowHeld": "이 컴퓨터의 무언가가 한 시간 안에 Infinitary를 너무 자주 멈춰서 멈춘 상태로 두었어요. 무엇이 멈추는지 찾은 다음 여기서 다시 시작하세요.",
   "commandNoticeWindowNotAnswering": "일등항해사가 실행 중이지만 응답하지 않아요. 다시 시작하면 멈춘 뒤 다시 시작해요. 아니면 기다려요.",
   "commandNoticeWindowRestarting": "일등항해사가 멈췄다가 다시 시작하고 있어요. 이 창은 기다리고 있어요.",
   "commandNoticeWindowStartFailed": "일등항해사를 시작할 수 없었어요. 여기서 시작해 다시 시도하세요.",

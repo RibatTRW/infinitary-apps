@@ -161,8 +161,12 @@ A run its own agent started (`startedByAgent`) on a Mac or Linux comes back from
   when the signal came,
   how many came within the hour,
   and the turns and background jobs it cut.
-  After the computer itself started again, it says neither that the run stayed stopped nor that it came back by itself, since the computer's start may have started it either way.
   Activity gets one line (`stop_unasked`).
+  After the computer itself started again,
+  the first mate hears neither that the run stayed stopped nor that it came back by itself,
+  since a login may have started it either way,
+  and Activity gets no line,
+  since the computer's own shutdown sent the signal.
   The owner of each job it cut is told to check that its command stops only its own processes before running it again.
   A start that fails tells nobody and keeps the stop for the next one.
 
@@ -443,7 +447,7 @@ While the first mate is out of reach the window reads the command's own records 
 - **The notice.**
   It covers the whole window; Escape does not close it, Tab moves between its buttons, and Quit is always there (`CommandStopped`, `src/renderer/src/devices/CommandStopped.tsx`; the design skill's `components/devices/CommandStopped.prompt.md`).
   Its words say "started by a command" and how it ended (`COMMAND_NOTICE_WORDS`, `src/shared/commandNotice.ts`), and the window hears it as `command` on what this app is (`inf:devices:this-mac`).
-  After one unasked stop too many, the notice (`held`) says something on this computer kept stopping Infinitary, and to find what does before starting it here.
+  After one unasked stop too many, the notice (`held`) says something on this computer stopped Infinitary too often within an hour, and to find what does before starting it here.
   Beside the program the window started itself, where the person never ran a command, the notice carries `byWindow` and its line speaks of their first mate instead, from the message catalog; a command the person set up keeps the words above.
   On a Mac, if that start never produces a run, the window reads launchd's log for this account's job since that start and shows launchd's own line when macOS supplies one it knows: a start failure, or a start held in on-demand-only mode (`macStartReason`, `src/main/macStartReason.ts`).
   A standard account may not be allowed to read the log; the notice says so instead of presenting that refusal as the start's cause.

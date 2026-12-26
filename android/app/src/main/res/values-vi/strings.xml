@@ -1784,7 +1784,7 @@
     <string name="commandNoticeUnreachable">Đã khởi động xong nhưng cửa sổ này không thể kết nối. Hãy kiểm tra xem phần mềm bảo mật có cho phép Infinitary kết nối cục bộ không.</string>
     <string name="commandNoticeWait">Hãy chờ một chút. Cửa sổ này sẽ tự kết nối.</string>
     <string name="commandNoticeWindowCrashed">Thuyền phó của bạn đã dừng mà không rõ lý do và chưa khởi chạy lại. Hãy khởi chạy tại đây để bắt đầu lại.</string>
-    <string name="commandNoticeWindowHeld">Có gì đó trên máy tính này liên tục dừng Infinitary trong một giờ qua, nên Infinitary vẫn dừng. Hãy tìm nguyên nhân, rồi khởi chạy tại đây để bắt đầu lại.</string>
+    <string name="commandNoticeWindowHeld">Có gì đó trên máy tính này đã dừng Infinitary quá nhiều lần trong một giờ, nên Infinitary vẫn dừng. Hãy tìm nguyên nhân, rồi khởi chạy tại đây để bắt đầu lại.</string>
     <string name="commandNoticeWindowNotAnswering">Thuyền phó của bạn đang chạy nhưng không phản hồi. Hãy khởi động lại để dừng rồi chạy lại, hoặc chờ một chút.</string>
     <string name="commandNoticeWindowRestarting">Thuyền phó của bạn đã dừng và đang khởi chạy lại. Cửa sổ này đang chờ.</string>
     <string name="commandNoticeWindowStartFailed">Thuyền phó của bạn không thể khởi chạy. Hãy khởi chạy tại đây để thử lại.</string>

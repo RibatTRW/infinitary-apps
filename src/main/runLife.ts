@@ -111,7 +111,7 @@ export class RunLife {
   stop: () => void = () => {};
   /** Whether the run was asked to stop, which then alone ends it (`stop`). */
   stopping = false;
-  /** 0 for a stop; an update ends the run with a code its starter starts again on. */
+  /** 0 for a stop someone asked for; an update and a stop nobody asked for end the run with a code its starter starts again on. */
   exitCode = 0;
   /** What the run ends with once its core stopped: its reason, its code and its last lines. */
   end: RunEnd = { reason: "quit", exitCode: 0, lines: [RUN_WORDS.stopped] };

@@ -195,7 +195,7 @@
   "commandNoticeUnreachable": "Der Start ist abgeschlossen, aber dieses Fenster kann keine Verbindung herstellen. Prüfe, ob deine Sicherheitssoftware lokale Verbindungen für Infinitary zulässt.",
   "commandNoticeWait": "Gib ihm Zeit. Dieses Fenster verbindet sich automatisch.",
   "commandNoticeWindowCrashed": "Dein erster Offizier hat ohne Angabe von Gründen angehalten und ist nicht wieder gestartet. Starte ihn hier, um ihn wieder zu starten.",
-  "commandNoticeWindowHeld": "Etwas auf diesem Computer hat Infinitary in der letzten Stunde immer wieder gestoppt, daher bleibt es gestoppt. Finde heraus, was es stoppt, und starte es dann hier wieder.",
+  "commandNoticeWindowHeld": "Etwas auf diesem Computer hat Infinitary innerhalb einer Stunde zu oft gestoppt, daher bleibt es gestoppt. Finde heraus, was es stoppt, und starte es dann hier wieder.",
   "commandNoticeWindowNotAnswering": "Dein erster Offizier läuft, antwortet aber nicht. Starte ihn neu, um ihn anzuhalten und wieder zu starten, oder warte auf ihn.",
   "commandNoticeWindowRestarting": "Dein erster Offizier hat angehalten und startet neu. Dieses Fenster wartet auf ihn.",
   "commandNoticeWindowStartFailed": "Dein erster Offizier konnte nicht starten. Starte ihn hier, um es noch einmal zu versuchen.",

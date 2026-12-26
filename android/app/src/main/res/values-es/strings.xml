@@ -1950,7 +1950,7 @@
     <string name="commandNoticeUnreachable">El inicio terminó, pero esta ventana no puede conectarse. Comprueba si el software de seguridad permite conexiones locales a Infinitary.</string>
     <string name="commandNoticeWait">Dale tiempo. Esta ventana se conectará automáticamente.</string>
     <string name="commandNoticeWindowCrashed">Tu primer oficial se detuvo sin decir por qué y no se ha vuelto a iniciar. Inícialo aquí para volver a iniciarlo.</string>
-    <string name="commandNoticeWindowHeld">Algo en esta computadora detuvo Infinitary una y otra vez en la última hora, así que sigue detenido. Averigua qué lo detiene y luego inícialo aquí para volver a iniciarlo.</string>
+    <string name="commandNoticeWindowHeld">Algo en esta computadora detuvo Infinitary demasiadas veces en una hora, así que sigue detenido. Averigua qué lo detiene y luego inícialo aquí para volver a iniciarlo.</string>
     <string name="commandNoticeWindowNotAnswering">Tu primer oficial está en marcha pero no responde. Reinícialo para detenerlo e iniciarlo de nuevo, o espéralo.</string>
     <string name="commandNoticeWindowRestarting">Tu primer oficial se detuvo y se está iniciando de nuevo. Esta ventana lo espera.</string>
     <string name="commandNoticeWindowStartFailed">Tu primer oficial no pudo iniciarse. Inícialo aquí para volver a intentarlo.</string>

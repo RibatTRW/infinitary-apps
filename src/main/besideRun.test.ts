@@ -154,7 +154,7 @@ describe("what a window says once its command stops", () => {
           ...(byWindow ? { byWindow } : {}),
         } as CommandNotice),
       ).toBe(
-        "Something on this computer kept stopping Infinitary within the last hour, so it stays stopped. Find what stops it, then start it here to start it again.",
+        "Something on this computer stopped Infinitary too often within an hour, so it stays stopped. Find what stops it, then start it here to start it again.",
       );
   });
 

@@ -294,8 +294,11 @@ export async function startRunAgent(context: RunAgentContext): Promise<MacLoad> 
     return loaded;
   }
   // A run going under an earlier unit stops first, as a Mac's load lets the job go first.
-  askAgentRunStop(context.dataDir);
-  return await systemdOf(context).load(context.label, () => ensureUnit(context));
+  // It is asked only once systemd can start one in its place.
+  return await systemdOf(context).load(context.label, () => {
+    ensureUnit(context);
+    askAgentRunStop(context.dataDir);
+  });
 }
 
 /**

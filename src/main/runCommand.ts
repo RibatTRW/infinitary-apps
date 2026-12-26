@@ -154,7 +154,7 @@ export function windowProfileDir(dataDir: string): string {
 /**
  * The code a run ends with once the installed app was updated: "try again"
  * (`EX_TEMPFAIL`), so a starter that starts it again only after a failure
- * starts the new version too; a stop ends with 0.
+ * starts the new version too; a stop someone asked for ends with 0.
  */
 export const RUN_UPDATED_EXIT = 75;
 

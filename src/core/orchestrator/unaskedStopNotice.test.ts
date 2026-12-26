@@ -78,14 +78,14 @@ describe("the start after a stop signal nobody asked for", () => {
     expect(events).toEqual([{ type: "stop_unasked", held: false }]);
   });
 
-  it("does not say the run stayed stopped or came back by itself once the computer started again", () => {
+  it("after the computer started again, says neither that the run stayed stopped nor that it came back by itself, and nothing in Activity", () => {
     const { start, told, events, tell } = lastRun();
     // The computer's own shutdown was the third unasked stop within the hour.
     tell(start({ ...STOP, count: 3, held: true }, 9_000));
     expect(told[0]).toContain(
       "It was number 3 within an hour. This computer has started again since",
     );
-    expect(events).toEqual([{ type: "stop_unasked", held: false }]);
+    expect(events).toEqual([]);
   });
 
   it("marks only the ends of the jobs it cut", () => {

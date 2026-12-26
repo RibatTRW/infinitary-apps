@@ -1532,7 +1532,7 @@
 "commandNoticeUnreachable" = "已完成啟動，但此視窗無法連線。請檢查安全軟體是否允許 Infinitary 在這台電腦上進行本機連線。";
 "commandNoticeWait" = "請稍候。此視窗會自動連線。";
 "commandNoticeWindowCrashed" = "你的大副沒有說明原因就停止了，尚未重新開始。在這裡開始它，即可讓它重新開始。";
-"commandNoticeWindowHeld" = "過去一小時內，這台電腦上有程式反覆停止 Infinitary，因此它保持停止。請找出是什麼停止了它，然後在這裡重新開始。";
+"commandNoticeWindowHeld" = "這台電腦上有程式在一小時內過於頻繁地停止 Infinitary，因此它保持停止。請找出是什麼停止了它，然後在這裡重新開始。";
 "commandNoticeWindowNotAnswering" = "你的大副正在執行，但沒有回應。重新開始它可以停止它並再次開始，或者等它。";
 "commandNoticeWindowRestarting" = "你的大副停止了，正在重新開始。這個視窗在等它。";
 "commandNoticeWindowStartFailed" = "你的大副無法開始。在這裡開始它，再試一次。";

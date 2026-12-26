@@ -2033,7 +2033,7 @@
     <string name="commandNoticeUnreachable">Uruchamianie zakończone, ale to okno nie może się połączyć. Sprawdź, czy oprogramowanie zabezpieczające zezwala Infinitary na połączenia lokalne.</string>
     <string name="commandNoticeWait">Daj mu czas. To okno połączy się automatycznie.</string>
     <string name="commandNoticeWindowCrashed">Twój pierwszy oficer zatrzymał się bez podania przyczyny i nie uruchomił się ponownie. Uruchom go tutaj, aby znów działał.</string>
-    <string name="commandNoticeWindowHeld">Coś na tym komputerze w ciągu ostatniej godziny wielokrotnie zatrzymywało Infinitary, dlatego aplikacja pozostaje zatrzymana. Ustal, co ją zatrzymuje, a potem uruchom ją tutaj ponownie.</string>
+    <string name="commandNoticeWindowHeld">Coś na tym komputerze zatrzymywało Infinitary zbyt często w ciągu godziny, dlatego aplikacja pozostaje zatrzymana. Ustal, co ją zatrzymuje, a potem uruchom ją tutaj ponownie.</string>
     <string name="commandNoticeWindowNotAnswering">Twój pierwszy oficer działa, ale nie odpowiada. Uruchom go ponownie, aby go zatrzymać i uruchomić od nowa, albo poczekaj na niego.</string>
     <string name="commandNoticeWindowRestarting">Twój pierwszy oficer zatrzymał się i uruchamia się ponownie. To okno na niego czeka.</string>
     <string name="commandNoticeWindowStartFailed">Nie udało się uruchomić twojego pierwszego oficera. Uruchom go tutaj, aby spróbować ponownie.</string>

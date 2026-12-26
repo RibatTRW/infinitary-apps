@@ -195,7 +195,7 @@
   "commandNoticeUnreachable": "Spouštění skončilo, ale toto okno se nemůže připojit. Zkontrolujte, zda bezpečnostní software na tomto počítači povoluje aplikaci Infinitary navázat spojení.",
   "commandNoticeWait": "Ještě chvíli počkejte. Toto okno se připojí automaticky.",
   "commandNoticeWindowCrashed": "Váš první důstojník se bez udání důvodu zastavil a znovu se nespustil. Spusťte ho znovu tady.",
-  "commandNoticeWindowHeld": "Něco na tomto počítači během poslední hodiny opakovaně zastavovalo Infinitary, proto aplikace zůstává zastavená. Zjistěte, co ji zastavuje, a pak ji tady znovu spusťte.",
+  "commandNoticeWindowHeld": "Něco na tomto počítači zastavilo Infinitary během hodiny příliš často, proto aplikace zůstává zastavená. Zjistěte, co ji zastavuje, a pak ji tady znovu spusťte.",
   "commandNoticeWindowNotAnswering": "Váš první důstojník běží, ale neodpovídá. Restartujte ho, tím se zastaví a znovu spustí, nebo na něj počkejte.",
   "commandNoticeWindowRestarting": "Váš první důstojník se zastavil a znovu se spouští. Toto okno na něj čeká.",
   "commandNoticeWindowStartFailed": "Váš první důstojník se nemohl spustit. Spusťte ho tady a zkuste to znovu.",

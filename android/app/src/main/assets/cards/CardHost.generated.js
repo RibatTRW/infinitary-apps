@@ -63230,37 +63230,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandNoticeWindowHeld() {
     switch (currentLanguage()) {
       case "ar":
-        return `ظل شيء ما على هذا الكمبيوتر يوقف Infinitary خلال الساعة الأخيرة، لذلك بقي متوقفًا. اكتشف ما يوقفه، ثم ابدأه هنا ليبدأ من جديد.`;
+        return `أوقف شيء ما على هذا الكمبيوتر Infinitary مرات كثيرة خلال ساعة، لذلك بقي متوقفًا. اكتشف ما يوقفه، ثم ابدأه هنا ليبدأ من جديد.`;
       case "cs":
-        return `Něco na tomto počítači během poslední hodiny opakovaně zastavovalo Infinitary, proto aplikace zůstává zastavená. Zjistěte, co ji zastavuje, a pak ji tady znovu spusťte.`;
+        return `Něco na tomto počítači zastavilo Infinitary během hodiny příliš často, proto aplikace zůstává zastavená. Zjistěte, co ji zastavuje, a pak ji tady znovu spusťte.`;
       case "de":
-        return `Etwas auf diesem Computer hat Infinitary in der letzten Stunde immer wieder gestoppt, daher bleibt es gestoppt. Finde heraus, was es stoppt, und starte es dann hier wieder.`;
+        return `Etwas auf diesem Computer hat Infinitary innerhalb einer Stunde zu oft gestoppt, daher bleibt es gestoppt. Finde heraus, was es stoppt, und starte es dann hier wieder.`;
       case "es":
-        return `Algo en esta computadora detuvo Infinitary una y otra vez en la última hora, así que sigue detenido. Averigua qué lo detiene y luego inícialo aquí para volver a iniciarlo.`;
+        return `Algo en esta computadora detuvo Infinitary demasiadas veces en una hora, así que sigue detenido. Averigua qué lo detiene y luego inícialo aquí para volver a iniciarlo.`;
       case "fr":
-        return `Quelque chose sur cet ordinateur a arrêté Infinitary à plusieurs reprises au cours de la dernière heure, il reste donc arrêté. Trouvez ce qui l’arrête, puis démarrez-le ici pour le redémarrer.`;
+        return `Quelque chose sur cet ordinateur a arrêté Infinitary trop souvent en une heure, il reste donc arrêté. Trouvez ce qui l’arrête, puis démarrez-le ici pour le redémarrer.`;
       case "ja":
-        return `このコンピュータの何かが直近 1 時間に Infinitary を繰り返し停止させたため、停止したままになっています。原因を確かめてから、ここで開始してください。`;
+        return `このコンピュータの何かが 1 時間以内に Infinitary を何度も停止させたため、停止したままになっています。原因を確かめてから、ここで開始してください。`;
       case "ko":
-        return `지난 한 시간 동안 이 컴퓨터의 무언가가 Infinitary를 계속 멈춰서 멈춘 상태로 두었어요. 무엇이 멈추는지 찾은 다음 여기서 다시 시작하세요.`;
+        return `이 컴퓨터의 무언가가 한 시간 안에 Infinitary를 너무 자주 멈춰서 멈춘 상태로 두었어요. 무엇이 멈추는지 찾은 다음 여기서 다시 시작하세요.`;
       case "pl":
-        return `Coś na tym komputerze w ciągu ostatniej godziny wielokrotnie zatrzymywało Infinitary, dlatego aplikacja pozostaje zatrzymana. Ustal, co ją zatrzymuje, a potem uruchom ją tutaj ponownie.`;
+        return `Coś na tym komputerze zatrzymywało Infinitary zbyt często w ciągu godziny, dlatego aplikacja pozostaje zatrzymana. Ustal, co ją zatrzymuje, a potem uruchom ją tutaj ponownie.`;
       case "pt-BR":
-        return `Algo neste computador parou o Infinitary várias vezes na última hora, então ele continua parado. Descubra o que o para e depois inicie-o aqui para iniciá-lo de novo.`;
+        return `Algo neste computador parou o Infinitary vezes demais em uma hora, então ele continua parado. Descubra o que o para e depois inicie-o aqui para iniciá-lo de novo.`;
       case "ru":
-        return `Что-то на этом компьютере за последний час несколько раз останавливало Infinitary, поэтому приложение остаётся остановленным. Выясните, что его останавливает, а затем запустите его здесь снова.`;
+        return `Что-то на этом компьютере слишком часто останавливало Infinitary в течение часа, поэтому приложение остаётся остановленным. Выясните, что его останавливает, а затем запустите его здесь снова.`;
       case "vi":
-        return `Có gì đó trên máy tính này liên tục dừng Infinitary trong một giờ qua, nên Infinitary vẫn dừng. Hãy tìm nguyên nhân, rồi khởi chạy tại đây để bắt đầu lại.`;
+        return `Có gì đó trên máy tính này đã dừng Infinitary quá nhiều lần trong một giờ, nên Infinitary vẫn dừng. Hãy tìm nguyên nhân, rồi khởi chạy tại đây để bắt đầu lại.`;
       case "zh-Hans":
-        return `过去一小时里，这台电脑上有程序反复停止 Infinitary，因此它保持停止。请找出是什么停止了它，然后在这里重新开始。`;
+        return `这台电脑上有程序在一小时内过于频繁地停止 Infinitary，因此它保持停止。请找出是什么停止了它，然后在这里重新开始。`;
       case "zh-Hant":
-        return `過去一小時內，這台電腦上有程式反覆停止 Infinitary，因此它保持停止。請找出是什麼停止了它，然後在這裡重新開始。`;
+        return `這台電腦上有程式在一小時內過於頻繁地停止 Infinitary，因此它保持停止。請找出是什麼停止了它，然後在這裡重新開始。`;
       case "en-XA":
-        return `[Šöɱéţĥîñĝ öñ ţĥîš çöɱþûţéŕ ķéþţ šţöþþîñĝ Îñƒîñîţáŕý ŵîţĥîñ ţĥé ļášţ ĥöûŕ, šö îţ šţáýš šţöþþéð. Ƒîñð ŵĥáţ šţöþš îţ, ţĥéñ šţáŕţ îţ ĥéŕé ţö šţáŕţ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šöɱéţĥîñĝ öñ ţĥîš çöɱþûţéŕ šţöþþéð Îñƒîñîţáŕý ţöö öƒţéñ ŵîţĥîñ áñ ĥöûŕ, šö îţ šţáýš šţöþþéð. Ƒîñð ŵĥáţ šţöþš îţ, ţĥéñ šţáŕţ îţ ĥéŕé ţö šţáŕţ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Something on this computer kept stopping Infinitary within the last hour, so it stays stopped. Find what stops it, then start it here to start it again.‬`;
+        return `‮Something on this computer stopped Infinitary too often within an hour, so it stays stopped. Find what stops it, then start it here to start it again.‬`;
     }
-    return `Something on this computer kept stopping Infinitary within the last hour, so it stays stopped. Find what stops it, then start it here to start it again.`;
+    return `Something on this computer stopped Infinitary too often within an hour, so it stays stopped. Find what stops it, then start it here to start it again.`;
   }
   function commandNoticeWindowNotAnswering() {
     switch (currentLanguage()) {

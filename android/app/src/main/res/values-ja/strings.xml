@@ -1784,7 +1784,7 @@
     <string name="commandNoticeUnreachable">起動は完了しましたが、このウインドウから接続できません。セキュリティソフトで Infinitary のローカル接続が許可されているか確認してください。</string>
     <string name="commandNoticeWait">そのままお待ちください。このウインドウが自動的に接続します。</string>
     <string name="commandNoticeWindowCrashed">一等航海士が理由を告げずに停止し、まだ開始していません。ここで開始すると、もう一度開始します。</string>
-    <string name="commandNoticeWindowHeld">このコンピュータの何かが直近 1 時間に Infinitary を繰り返し停止させたため、停止したままになっています。原因を確かめてから、ここで開始してください。</string>
+    <string name="commandNoticeWindowHeld">このコンピュータの何かが 1 時間以内に Infinitary を何度も停止させたため、停止したままになっています。原因を確かめてから、ここで開始してください。</string>
     <string name="commandNoticeWindowNotAnswering">一等航海士は動いていますが応答しません。もう一度開始すると、停止してから開始し直します。または応答を待ちます。</string>
     <string name="commandNoticeWindowRestarting">一等航海士が停止し、もう一度開始しています。このウインドウは開始を待っています。</string>
     <string name="commandNoticeWindowStartFailed">一等航海士を開始できませんでした。ここで開始して、もう一度お試しください。</string>
