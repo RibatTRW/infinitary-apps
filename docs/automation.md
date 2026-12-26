@@ -156,7 +156,7 @@ The captain's ask was one general way to see a task that is not progressing inst
   checks started or finished,
   a step of its review or that review's verdict,
   a merge,
-  a card the captain answered,
+  a card the captain answered, its own or a first mate's card that names it in `related` (`latestCaptainAnswer`, `captainAnswers.ts`),
   its change taken into a batch,
   a task it waited on or a part of it closed,
   or a working turn.
@@ -217,10 +217,13 @@ So a due row is either answered or due again on the next beat, and three things 
 
 - **Moved**: a real step starts the clock again, and a steer the first mate sent after the look, to the task or to what its wait ends on, answers the look.
 - **Asked**: an open card asks the captain about the task: the task's own, or a first mate's card that names it in `related` or lists it.
+  A card the captain put off with Not until still asks, and one its author withdrew no longer does, so its rows come back.
+  The captain's answer is a real step of each task the card asked about: the row stands from it and shows it as `last_answer`.
   A merge card the app itself holds asks nothing the captain can act on, so it does not count.
 - **Left to wait**: the first mate called `let_wait` (`src/core/pi/letWaitTool.ts`), or `infinitary-task-axi let-wait` where its seat serves commands.
   It says the other way it weighed, why waiting wins and, when it wants one, a time to look again.
   The answer covers what the row had shown by then.
+  The tool is served only while a Heartbeat runbook is on, since no row comes without one; a conversation already open takes it up on its next turn (`FirstmateSeat.reattachWhenIdle`).
 
 An answered row returns when its standing time next doubles, or at the time the first mate gave when that is sooner.
 A later time is saved and changes nothing: a date the first mate set for itself is what hid a stalled task for 45 hours.

@@ -287,6 +287,8 @@ export type IdleLadderHost = Pick<
    * the next-move check reads it once a pass. Absent = none is kept.
    */
   putOffsOnTasks?: () => (KeptPutOff & { task: string })[];
+  /** The cards put off now (`PutOffs.cards`). Absent = none is kept. */
+  putOffCards?: () => Card[];
 };
 
 /** The plan card that waits off the stack for its critique (`critiqueHolds`), if any. */
@@ -808,14 +810,15 @@ export class IdleLadder {
 
   /**
    * The open cards that ask the captain something they can act on, by each task they ask about:
-   * the card's own, and those a first mate's card names in `related`.
+   * the card's own, and those a first mate's card names in `related`. A card put off with
+   * "Not until" is off the stack and still asks: it comes back at its moment.
    */
   openQuestions(): Map<string, string[]> {
     const { tasks } = this.host;
     const asked = new Map<string, string[]>();
-    for (const card of this.host.openCards()) {
+    const up = [...this.host.openCards()].filter((card) => keepsCaptainTurn(this.placeOf(card.id)));
+    for (const card of [...up, ...(this.host.putOffCards?.() ?? [])]) {
       if (cardWord(card) !== "decision" || mergeHeldOn(card)) continue;
-      if (!keepsCaptainTurn(this.placeOf(card.id))) continue;
       const about = new Set([
         ...(card.taskId ? [card.taskId] : []),
         ...(card.author === "firstmate" ? tasks.capture.cardRelated(card.id) : []),

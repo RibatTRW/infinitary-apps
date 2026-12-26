@@ -1,4 +1,4 @@
-import type { Card } from "@shared/cards";
+import { type Card, MERGE_HELD_MARK } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import { seedTask } from "../tasks/seedTask";
 import { STANDING_ROW_CAP } from "./heartbeatHandoffs";
@@ -23,30 +23,6 @@ function shown() {
   f.at(2 * HOUR + MINUTE);
   return f;
 }
-
-const firstMateCard = (f: ReturnType<typeof fixture>, extra: Partial<Card>, related: string[]) => {
-  f.cards.upsert({
-    id: "heartbeat",
-    author: "firstmate",
-    priority: 1,
-    title: "Run it on credits?",
-    meta: "",
-    body: "<p>The plan resets on Saturday.</p>",
-    actions: [
-      { id: "run", label: "Run it on credits" },
-      { id: "wait", label: "Wait for the reset", default: true },
-    ],
-    status: "ready",
-    createdAt: f.now(),
-    ...extra,
-  });
-  f.tasks.capture.fileDecision({
-    id: "ask",
-    title: "Run it on credits?",
-    cardId: "heartbeat",
-    related,
-  });
-};
 
 describe("a row the first mate let wait", () => {
   it("says beside its facts, the next time it comes, what was weighed, why and when to look again", () => {
@@ -127,22 +103,94 @@ describe("a row the first mate steered or asked about", () => {
     expect(f.beat().text()).toContain("no_answer_since_that_look");
   });
 
-  it("is answered by the first mate's card while it names the task and is open", () => {
+  it("is answered by the first mate's card while it names the task and is open, and comes back once the card is withdrawn", () => {
     const f = shown();
-    firstMateCard(f, {}, ["a"]);
+    const card = f.askOnCard(["a"]);
     f.at(NEXT);
     expect(f.beat().due).toBe(false);
-    f.cards.resolve("heartbeat", "wait");
-    expect(f.beat().due).toBe(true);
+    card.withdraw();
+    expect(f.beat().text()).toContain("no_answer_since_that_look");
+  });
+
+  // The captain's Not until keeps the question open for them, so it is still asked.
+  it("is answered by a card the captain put off", () => {
+    const f = shown();
+    f.askOnCard(["a"]).putOff();
+    f.at(NEXT);
+    expect(f.cards.listOpen()).toEqual([]);
+    expect(f.beat().due).toBe(false);
   });
 
   it.each<[string, Partial<Card>, string[]]>([
     ["a card about other work", {}, []],
     ["a note with nothing to choose", { actions: [] }, ["a"]],
+    ["a merge card the app holds", { body: `<p ${MERGE_HELD_MARK}="behind">Held.</p>` }, ["a"]],
   ])("is not answered by %s", (_what, extra, related) => {
     const f = shown();
-    firstMateCard(f, extra, related);
+    f.askOnCard(related, extra);
     f.at(NEXT);
     expect(f.beat().due).toBe(true);
+  });
+
+  // `let_wait` answers a row, so a task listed behind one is sent to it.
+  it("names the row a task waits behind when the first mate lets the task itself wait", () => {
+    const f = fixture();
+    seedTask(f.tasks, { id: "base", title: "Base", status: "idle", createdAt: T0 });
+    seedTask(f.tasks, { id: "next", title: "Next", status: "idle", blockedBy: ["base"] });
+    f.at(2 * HOUR);
+    f.beat().seen();
+    expect(f.letWait("next")).toBe(
+      "next: not saved. It waits behind base: let that row wait instead.",
+    );
+  });
+});
+
+describe("a row the captain answered about on a card the first mate asked on", () => {
+  it("stands from that answer on, and shows it when it comes back", () => {
+    const f = shown();
+    const card = f.askOnCard(["a"]);
+    f.at(3 * HOUR);
+    card.answer();
+    f.at(5 * HOUR - 1);
+    expect(f.beat().due).toBe(false);
+    f.at(5 * HOUR);
+    const text = f.beat().text();
+    expect(text).toContain("card answered");
+    expect(text).toContain('card "Run it on credits?"');
+    expect(text).toContain("Wait for the reset");
+  });
+
+  it("takes no answer from a card that did not name it", () => {
+    const f = shown();
+    seedTask(f.tasks, { id: "b", title: "Another", status: "idle", createdAt: T0 });
+    f.askOnCard(["b"]).answer();
+    f.at(NEXT);
+    expect(
+      f
+        .read()
+        .rows.filter((row) => f.due(row))
+        .map(({ id }) => id),
+    ).toEqual(["a"]);
+  });
+
+  it("is not brought back when it is parked work whose last blocker closed before the answer", () => {
+    const f = fixture();
+    seedTask(f.tasks, {
+      id: "plan",
+      title: "Plan",
+      status: "queued",
+      startPolicy: "on-request",
+      createdAt: T0,
+    });
+    seedTask(f.tasks, { id: "base", title: "Base", parentId: "plan", status: "running" });
+    f.parked("later", "Later part", "plan", ["base"]);
+    f.at(HOUR);
+    f.merge("base");
+    f.at(3 * HOUR);
+    const listed = () => f.read().rows.some(({ id }) => id === "later");
+    expect(listed()).toBe(true);
+    f.askOnCard(["later"]).answer();
+    f.at(6 * HOUR);
+    expect(listed()).toBe(false);
   });
 });

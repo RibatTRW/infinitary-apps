@@ -7,6 +7,7 @@ import { failedStartOf } from "../tasks/roomRetry";
 import { liveGates } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { keyOrId } from "../tasks/taskWriter";
+import { latestCaptainAnswer } from "./captainAnswers";
 import { keptMergeStop } from "./keptMergeStop";
 import { readerSavedLine, servedTaskTitle, withReaderDataReminder } from "./readerData";
 import type { RowAnswers } from "./standingAnswers";
@@ -279,7 +280,7 @@ export function standingWorkText(
 
   const rowText = ({ row, last, behind }: ShownRow) => {
     const { task, line, ask } = row;
-    const answer = task ? tasks.turns.latestCardAnswer(task.id) : undefined;
+    const answer = task ? latestCaptainAnswer(tasks, task.id) : undefined;
     const report = task ? tasks.lastReportEntries(task.id).at(-1) : undefined;
     const own = task && row.clocks.find((clock) => clock.task.id === task.id);
     const named_behind = new Set(behind.map((one) => one.task.id));

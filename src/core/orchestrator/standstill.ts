@@ -2,6 +2,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import type { UsageStore } from "../storage/usageStore";
 import { savedStartNotice } from "../tasks/roomRetry";
 import { TaskService } from "../tasks/taskService";
+import { latestCaptainAnswer } from "./captainAnswers";
 
 /**
  * The standstill clock (docs/automation.md, "The standstill clock"): when a task last took a
@@ -81,7 +82,7 @@ export function lastRealStep({ tasks, usage }: StepHost, record: TaskRecord): Re
     ["start failed", savedStartNotice(record.startNotice)?.at],
     ["checks started", record.delivery?.ciStartedAt],
     ["checks finished", record.delivery?.ciFinishedAt],
-    ["card answered", tasks.turns.latestCardAnswer(record.id)?.at],
+    ["card answered", latestCaptainAnswer(tasks, record.id)?.at],
     ["blocking task closed", tasks.graph.latestBlockerClose(record.id)],
     ...tasks.graph
       .children(record.id)
