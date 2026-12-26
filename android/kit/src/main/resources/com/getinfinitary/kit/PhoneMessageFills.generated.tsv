@@ -6160,13 +6160,21 @@ secretsGiveConfirm
 secretsGiveConnection		
 secretsGiveFailed	connection,name	
 secretsGiveForgetHolds	connections	
+secretsGiveGoesTo		
 secretsGiveKeep		
 secretsGiveNoAllow		
 secretsGiveNoAllowUpdate		
+secretsGiveOnceAllowed		
+secretsGivePlaceFailed	connection,name	
+secretsGivePlaceKeep		
+secretsGivePlaceReplacesValue	field	
+secretsGivePlaceUsedValue		
 secretsGiveReplaces		
 secretsGiveReplacesValue	variable	
 secretsGiveSavedHeld	connections	
 secretsGiveSavedUpdated	connections	
+secretsGiveSentTo		
+secretsGiveSetTo		
 secretsGiveStays		
 secretsGiveStaysActions	actions	
 secretsGiveStaysChanges		
@@ -6656,6 +6664,10 @@ settingsCrewActionsDescription
 settingsCrewActionsFull		
 settingsCrewActionsFullDoes		
 settingsCrewActionsRunsAs	mode	
+settingsCustomApiKeptLabel	name	
+settingsCustomApiUseOperation	name	
+settingsCustomApiUseReason	name	
+settingsCustomApiUseResult		
 settingsDecisionUseActionReviewDoes		
 settingsDecisionUseActionReviewName		
 settingsDecisionUseActionReviewReads		
@@ -6763,6 +6775,7 @@ settingsDecisionsConnect	provider
 settingsDecisionsDisclosureChoice		
 settingsDecisionsDisclosureCost		
 settingsDecisionsDisclosureShared		
+settingsDecisionsGivenAnswers	model	
 settingsDecisionsGoogleChoice	model	
 settingsDecisionsGoogleCost	model,price	
 settingsDecisionsGoogleShared	model,vendor	
@@ -8630,6 +8643,7 @@ settingsSecretsFinishFormOrChange
 settingsSecretsForgetRemovesThere	mac	
 settingsSecretsForgottenThere	mac	
 settingsSecretsHistoryExported		
+settingsSecretsKeptCustomApi		
 settingsSecretsKeptDecisionModels		
 settingsSecretsKeptForProgram		
 settingsSecretsKeptLeftOver		
@@ -8993,6 +9007,7 @@ settingsUsageConnectionClaudeCodeWords	host
 settingsUsageConnectionEdit		
 settingsUsageConnectionEmailLine		
 settingsUsageConnectionFailed		
+settingsUsageConnectionGivenEmail		
 settingsUsageConnectionHeaderKept		
 settingsUsageConnectionHeaderName		
 settingsUsageConnectionHeaderValue		

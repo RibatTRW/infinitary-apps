@@ -6166,13 +6166,21 @@ public enum PhoneMessages {
     public static func `secretsGiveConnection`() -> String { PhoneWords.format("secretsGiveConnection", []) }
     public static func `secretsGiveFailed`(`connection`: String, `name`: String) -> String { PhoneWords.format("secretsGiveFailed", [`connection`, `name`]) }
     public static func `secretsGiveForgetHolds`(`connections`: String) -> String { PhoneWords.format("secretsGiveForgetHolds", [`connections`]) }
+    public static func `secretsGiveGoesTo`() -> String { PhoneWords.format("secretsGiveGoesTo", []) }
     public static func `secretsGiveKeep`() -> String { PhoneWords.format("secretsGiveKeep", []) }
     public static func `secretsGiveNoAllow`() -> String { PhoneWords.format("secretsGiveNoAllow", []) }
     public static func `secretsGiveNoAllowUpdate`() -> String { PhoneWords.format("secretsGiveNoAllowUpdate", []) }
+    public static func `secretsGiveOnceAllowed`() -> String { PhoneWords.format("secretsGiveOnceAllowed", []) }
+    public static func `secretsGivePlaceFailed`(`connection`: String, `name`: String) -> String { PhoneWords.format("secretsGivePlaceFailed", [`connection`, `name`]) }
+    public static func `secretsGivePlaceKeep`() -> String { PhoneWords.format("secretsGivePlaceKeep", []) }
+    public static func `secretsGivePlaceReplacesValue`(`field`: String) -> String { PhoneWords.format("secretsGivePlaceReplacesValue", [`field`]) }
+    public static func `secretsGivePlaceUsedValue`() -> String { PhoneWords.format("secretsGivePlaceUsedValue", []) }
     public static func `secretsGiveReplaces`() -> String { PhoneWords.format("secretsGiveReplaces", []) }
     public static func `secretsGiveReplacesValue`(`variable`: String) -> String { PhoneWords.format("secretsGiveReplacesValue", [`variable`]) }
     public static func `secretsGiveSavedHeld`(`connections`: String) -> String { PhoneWords.format("secretsGiveSavedHeld", [`connections`]) }
     public static func `secretsGiveSavedUpdated`(`connections`: String) -> String { PhoneWords.format("secretsGiveSavedUpdated", [`connections`]) }
+    public static func `secretsGiveSentTo`() -> String { PhoneWords.format("secretsGiveSentTo", []) }
+    public static func `secretsGiveSetTo`() -> String { PhoneWords.format("secretsGiveSetTo", []) }
     public static func `secretsGiveStays`() -> String { PhoneWords.format("secretsGiveStays", []) }
     public static func `secretsGiveStaysActions`(`actions`: String) -> String { PhoneWords.format("secretsGiveStaysActions", [`actions`]) }
     public static func `secretsGiveStaysChanges`() -> String { PhoneWords.format("secretsGiveStaysChanges", []) }
@@ -6662,6 +6670,10 @@ public enum PhoneMessages {
     public static func `settingsCrewActionsFull`() -> String { PhoneWords.format("settingsCrewActionsFull", []) }
     public static func `settingsCrewActionsFullDoes`() -> String { PhoneWords.format("settingsCrewActionsFullDoes", []) }
     public static func `settingsCrewActionsRunsAs`(`mode`: String) -> String { PhoneWords.format("settingsCrewActionsRunsAs", [`mode`]) }
+    public static func `settingsCustomApiKeptLabel`(`name`: String) -> String { PhoneWords.format("settingsCustomApiKeptLabel", [`name`]) }
+    public static func `settingsCustomApiUseOperation`(`name`: String) -> String { PhoneWords.format("settingsCustomApiUseOperation", [`name`]) }
+    public static func `settingsCustomApiUseReason`(`name`: String) -> String { PhoneWords.format("settingsCustomApiUseReason", [`name`]) }
+    public static func `settingsCustomApiUseResult`() -> String { PhoneWords.format("settingsCustomApiUseResult", []) }
     public static func `settingsDecisionUseActionReviewDoes`() -> String { PhoneWords.format("settingsDecisionUseActionReviewDoes", []) }
     public static func `settingsDecisionUseActionReviewName`() -> String { PhoneWords.format("settingsDecisionUseActionReviewName", []) }
     public static func `settingsDecisionUseActionReviewReads`() -> String { PhoneWords.format("settingsDecisionUseActionReviewReads", []) }
@@ -6769,6 +6781,7 @@ public enum PhoneMessages {
     public static func `settingsDecisionsDisclosureChoice`() -> String { PhoneWords.format("settingsDecisionsDisclosureChoice", []) }
     public static func `settingsDecisionsDisclosureCost`() -> String { PhoneWords.format("settingsDecisionsDisclosureCost", []) }
     public static func `settingsDecisionsDisclosureShared`() -> String { PhoneWords.format("settingsDecisionsDisclosureShared", []) }
+    public static func `settingsDecisionsGivenAnswers`(`model`: String) -> String { PhoneWords.format("settingsDecisionsGivenAnswers", [`model`]) }
     public static func `settingsDecisionsGoogleChoice`(`model`: String) -> String { PhoneWords.format("settingsDecisionsGoogleChoice", [`model`]) }
     public static func `settingsDecisionsGoogleCost`(`model`: String, `price`: String) -> String { PhoneWords.format("settingsDecisionsGoogleCost", [`model`, `price`]) }
     public static func `settingsDecisionsGoogleShared`(`model`: String, `vendor`: String) -> String { PhoneWords.format("settingsDecisionsGoogleShared", [`model`, `vendor`]) }
@@ -8636,6 +8649,7 @@ public enum PhoneMessages {
     public static func `settingsSecretsForgetRemovesThere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsForgetRemovesThere", [`mac`]) }
     public static func `settingsSecretsForgottenThere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsForgottenThere", [`mac`]) }
     public static func `settingsSecretsHistoryExported`() -> String { PhoneWords.format("settingsSecretsHistoryExported", []) }
+    public static func `settingsSecretsKeptCustomApi`() -> String { PhoneWords.format("settingsSecretsKeptCustomApi", []) }
     public static func `settingsSecretsKeptDecisionModels`() -> String { PhoneWords.format("settingsSecretsKeptDecisionModels", []) }
     public static func `settingsSecretsKeptForProgram`() -> String { PhoneWords.format("settingsSecretsKeptForProgram", []) }
     public static func `settingsSecretsKeptLeftOver`() -> String { PhoneWords.format("settingsSecretsKeptLeftOver", []) }
@@ -8999,6 +9013,7 @@ public enum PhoneMessages {
     public static func `settingsUsageConnectionEdit`() -> String { PhoneWords.format("settingsUsageConnectionEdit", []) }
     public static func `settingsUsageConnectionEmailLine`() -> String { PhoneWords.format("settingsUsageConnectionEmailLine", []) }
     public static func `settingsUsageConnectionFailed`() -> String { PhoneWords.format("settingsUsageConnectionFailed", []) }
+    public static func `settingsUsageConnectionGivenEmail`() -> String { PhoneWords.format("settingsUsageConnectionGivenEmail", []) }
     public static func `settingsUsageConnectionHeaderKept`() -> String { PhoneWords.format("settingsUsageConnectionHeaderKept", []) }
     public static func `settingsUsageConnectionHeaderName`() -> String { PhoneWords.format("settingsUsageConnectionHeaderName", []) }
     public static func `settingsUsageConnectionHeaderValue`() -> String { PhoneWords.format("settingsUsageConnectionHeaderValue", []) }
@@ -16646,13 +16661,21 @@ extension PhoneWords {
         "secretsGiveConnection": [],
         "secretsGiveFailed": ["connection", "name"],
         "secretsGiveForgetHolds": ["connections"],
+        "secretsGiveGoesTo": [],
         "secretsGiveKeep": [],
         "secretsGiveNoAllow": [],
         "secretsGiveNoAllowUpdate": [],
+        "secretsGiveOnceAllowed": [],
+        "secretsGivePlaceFailed": ["connection", "name"],
+        "secretsGivePlaceKeep": [],
+        "secretsGivePlaceReplacesValue": ["field"],
+        "secretsGivePlaceUsedValue": [],
         "secretsGiveReplaces": [],
         "secretsGiveReplacesValue": ["variable"],
         "secretsGiveSavedHeld": ["connections"],
         "secretsGiveSavedUpdated": ["connections"],
+        "secretsGiveSentTo": [],
+        "secretsGiveSetTo": [],
         "secretsGiveStays": [],
         "secretsGiveStaysActions": ["actions"],
         "secretsGiveStaysChanges": [],
@@ -17142,6 +17165,10 @@ extension PhoneWords {
         "settingsCrewActionsFull": [],
         "settingsCrewActionsFullDoes": [],
         "settingsCrewActionsRunsAs": ["mode"],
+        "settingsCustomApiKeptLabel": ["name"],
+        "settingsCustomApiUseOperation": ["name"],
+        "settingsCustomApiUseReason": ["name"],
+        "settingsCustomApiUseResult": [],
         "settingsDecisionUseActionReviewDoes": [],
         "settingsDecisionUseActionReviewName": [],
         "settingsDecisionUseActionReviewReads": [],
@@ -17249,6 +17276,7 @@ extension PhoneWords {
         "settingsDecisionsDisclosureChoice": [],
         "settingsDecisionsDisclosureCost": [],
         "settingsDecisionsDisclosureShared": [],
+        "settingsDecisionsGivenAnswers": ["model"],
         "settingsDecisionsGoogleChoice": ["model"],
         "settingsDecisionsGoogleCost": ["model", "price"],
         "settingsDecisionsGoogleShared": ["model", "vendor"],
@@ -19116,6 +19144,7 @@ extension PhoneWords {
         "settingsSecretsForgetRemovesThere": ["mac"],
         "settingsSecretsForgottenThere": ["mac"],
         "settingsSecretsHistoryExported": [],
+        "settingsSecretsKeptCustomApi": [],
         "settingsSecretsKeptDecisionModels": [],
         "settingsSecretsKeptForProgram": [],
         "settingsSecretsKeptLeftOver": [],
@@ -19479,6 +19508,7 @@ extension PhoneWords {
         "settingsUsageConnectionEdit": [],
         "settingsUsageConnectionEmailLine": [],
         "settingsUsageConnectionFailed": [],
+        "settingsUsageConnectionGivenEmail": [],
         "settingsUsageConnectionHeaderKept": [],
         "settingsUsageConnectionHeaderName": [],
         "settingsUsageConnectionHeaderValue": [],
