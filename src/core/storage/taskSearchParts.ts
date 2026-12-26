@@ -1,7 +1,7 @@
 import { cardActionSchema, cardAnswersSchema } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { withoutFences } from "@shared/outsideData";
-import { READER_DATA_LABEL, RUN_READER_ROW } from "../orchestrator/readerData";
+import { READER_DATA_LABEL } from "../orchestrator/readerData";
 import {
   ACTION_OBSERVATIONS,
   closingAction,
@@ -72,7 +72,7 @@ export type TaskSearchPartWords = TaskSearchPartKey & {
 export const TASK_SEARCH_PART_MAX_CHARS = 50_000;
 
 function plain(text: string): { words: string; marked: boolean } {
-  const marked = text.includes(`[[${READER_DATA_LABEL} fence=`) || text.includes(RUN_READER_ROW);
+  const marked = text.includes(`[[${READER_DATA_LABEL} fence=`);
   return { words: marked ? withoutFences(text, READER_DATA_LABEL) : text, marked };
 }
 
