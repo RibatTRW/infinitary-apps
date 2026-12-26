@@ -209,8 +209,8 @@ jobs:
       # including an earlier version the batch's runs name after the batch
       # moved on, or a practice version the batch line told it to rebuild on
       # (INF-8389), and names it as the step's `batch` output. Every later
-      # step but the code checks' setup, release notes check, install and pnpm
-      # check skips on it: the batch's own run checks the branch with every
+      # step but the code checks' job order step, setup, release notes check,
+      # install and pnpm check skips on it: the batch's own run checks the branch with every
       # change beside it once it joins, its phone contract flag included
       # (batch-checks.yml's notes job; docs/testing.md, "A pushed branch"). A
       # branch that also
@@ -230,9 +230,12 @@ jobs:
           size-headroom: true
       # A stand-in differs from the base's exactly when a job, need, condition
       # or output of its source workflow changed (docs/testing/job-order.md); `pnpm check` below refuses one not regenerated.
+      # It runs on a branch built on a batch's version too, measured from that
+      # version, since the batch's own run starts no stand-in: a held batch's
+      # fix to a job order would otherwise merge with none.
       - name: Find job order changes
         id: job-order
-        if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) && steps.base.outputs.batch == '' }}
+        if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) }}
         run: |
           changed=$(git diff --name-only --no-renames "$CHANGE_BASE" HEAD -- \
             '.github/workflows/*job-order*' .github/workflows/ci.yml \
@@ -240,8 +243,8 @@ jobs:
           if [ -n "$changed" ]; then
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi
-      # On a branch built on a batch's version the setup, the release notes
-      # check, the install and pnpm check still run, measured from that
+      # On a branch built on a batch's version the job order step, the setup,
+      # the release notes check, the install and pnpm check still run, measured from that
       # version, and every other step after the base step skips: a held
       # batch's fix that broke the raw-words ledger passed this check and held
       # the rebuilt batch again, 15.8 minutes later (INF-16542's fix 5), and

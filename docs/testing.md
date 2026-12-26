@@ -990,7 +990,7 @@ Why the gate names the runs it stands in for: crewmates who had read this sectio
 Why the base decides:
 on `main` the branch check runs the typecheck and the tests the change reaches,
 while on a batch or practice version it runs only its install,
-the release notes check and `pnpm check` and skips every other step ("A pushed branch").
+the release notes check, `pnpm check` and any job order stand-ins and skips every other step ("A pushed branch").
 The focused tests are only the tests of the clashing files,
 never every test either change edited:
 a test file that clashed,
@@ -1446,7 +1446,7 @@ The repair requests no full run of its own: no `verify.yml` with `full_system`, 
 The batch's version is its branch's, `infinitary-batch/<id>`, which any clone fetches: one commit per change on the `main` version its last job names.
 A fix built on that version runs its branch's own check,
 which finds that version,
-runs the release notes check and `pnpm check` from it and skips every other step ("A pushed branch"),
+runs the release notes check, `pnpm check` and, for a fix to a job order, the job order stand-ins from it and skips every other step ("A pushed branch"),
 and the fix requests no journeys of its own:
 once it joins,
 the batch's rebuild runs every check and every journey on it with the held changes beside it ("The swept batch").
@@ -1936,7 +1936,7 @@ The step then names that version as its `batch` output and in a notice,
 `Checked in the batch`,
 and every later step skips except the code checks' setup,
 release notes check (`docs/testing/release-notes-on-a-batch.md`),
-install and `pnpm check`,
+install, `pnpm check` and job order step, with the stand-ins it starts (`docs/testing/job-order.md`),
 which run measured from that version,
 so its ledger checks,
 such as the raw-words count,

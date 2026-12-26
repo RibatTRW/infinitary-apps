@@ -680,8 +680,9 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   // being covered by the batch's checks run", except pnpm check (INF-16542's
   // fix 5) and the release notes check (INF-17641): a fix that broke the
   // raw-words ledger, and one whose note was over its limit, each passed and
-  // failed its batch.
-  it("runs only the base step and the code checks' release notes check and pnpm check on a batch's version", () => {
+  // failed its batch. The job order step runs there too, since the batch's own
+  // run starts no stand-in (docs/testing/job-order.md).
+  it("runs only the base step and the code checks' job order step, release notes check and pnpm check on a batch's version", () => {
     const held = "c".repeat(40);
     const checked = ["pnpm install --frozen-lockfile", "pnpm check"];
     const setup = ["pnpm", "setup-node", "Release notes", "node-headers", "electron-download"];
@@ -707,7 +708,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         id,
       ).toEqual(
         id === "code-checks"
-          ? [...base, ...setup, ...checked]
+          ? [...base, "Find job order changes", ...setup, ...checked]
           : // A batch's run builds no Linux package and starts none of the
             // path-listed checks, so a held batch's fix still asks for both.
             id === "journeys-list"
@@ -727,6 +728,11 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const checkout = loadCi().jobs["code-checks"]?.steps[1];
     expect(checkout?.name).toBe(BRANCH_CHECKOUT);
     const fetched = interpolated(checkout ?? {}, { github: { event_name: "push" } });
+    const jobOrderStep = loadCi().jobs["code-checks"]?.steps.find(
+      (step) => step.id === "job-order",
+    );
+    const jobOrder = interpolated(jobOrderStep ?? {}, { github: { event_name: "push" } });
+    expect(jobOrder).toContain('git diff --name-only --no-renames "$CHANGE_BASE" HEAD');
     expect(
       ciJobs("push", false, undefined, held, REACH_PARTS_AT_ONCE + 2).map(({ id, runs }) => [
         id,
@@ -742,6 +748,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
           id === "code-checks"
             ? [
                 fetched,
+                jobOrder,
                 'bash scripts/release-notes-change.sh origin/main "$CHANGE_BASE"',
                 ...checked,
               ]
