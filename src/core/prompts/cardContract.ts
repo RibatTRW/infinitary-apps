@@ -536,8 +536,8 @@ const RISK_PARAM = [
   `Key each of the seven dimensions to {level, why}: a level - low, medium or high, rating the change itself, never how careful you were - and why: one plain line of at most ${RISK_WHY_MAX} characters naming the concrete reason.`,
   "The app adds no measurements; the body never repeats the assessment. Read your standing directions against it first, as your care guidance says.",
   ...RISK_DIMENSIONS.map((dimension) => {
-    const { label, ask, levels } = RISK_WORDS[dimension];
-    return `${dimension} (${label}, ${ask}): low ${levels.low}; medium ${levels.medium}; high ${levels.high}.`;
+    const { ask, levels } = RISK_WORDS[dimension];
+    return `${dimension} (${ask}): low ${levels.low}; medium ${levels.medium}; high ${levels.high}.`;
   }),
 ].join(" ");
 
