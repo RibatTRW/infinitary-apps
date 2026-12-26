@@ -5035,6 +5035,20 @@ public enum PhoneMessages {
     public static func `recordAgeShortHours`(`hours`: String) -> String { PhoneWords.format("recordAgeShortHours", [`hours`]) }
     public static func `recordAgeShortMinutes`(`minutes`: String) -> String { PhoneWords.format("recordAgeShortMinutes", [`minutes`]) }
     public static func `recordAgeShortNow`() -> String { PhoneWords.format("recordAgeShortNow", []) }
+    public static func `recordAttentionBlockedGuidance`() -> String { PhoneWords.format("recordAttentionBlockedGuidance", []) }
+    public static func `recordAttentionDependencyDropped`() -> String { PhoneWords.format("recordAttentionDependencyDropped", []) }
+    public static func `recordAttentionDependencyDroppedGuidance`() -> String { PhoneWords.format("recordAttentionDependencyDroppedGuidance", []) }
+    public static func `recordAttentionFailed`() -> String { PhoneWords.format("recordAttentionFailed", []) }
+    public static func `recordAttentionInterrupted`() -> String { PhoneWords.format("recordAttentionInterrupted", []) }
+    public static func `recordAttentionInterruptedGuidance`() -> String { PhoneWords.format("recordAttentionInterruptedGuidance", []) }
+    public static func `recordAttentionPartsDo`(`count`: Int) -> String { PhoneWords.format("recordAttentionPartsDo", [`count`]) }
+    public static func `recordAttentionPartsProgress`(`closed`: String, `open`: String) -> String { PhoneWords.format("recordAttentionPartsProgress", [`closed`, `open`]) }
+    public static func `recordAttentionPaused`() -> String { PhoneWords.format("recordAttentionPaused", []) }
+    public static func `recordAttentionPausedGuidance`() -> String { PhoneWords.format("recordAttentionPausedGuidance", []) }
+    public static func `recordAttentionProblem`(`problem`: String) -> String { PhoneWords.format("recordAttentionProblem", [`problem`]) }
+    public static func `recordAttentionStartTime`() -> String { PhoneWords.format("recordAttentionStartTime", []) }
+    public static func `recordAttentionStuckGuidance`() -> String { PhoneWords.format("recordAttentionStuckGuidance", []) }
+    public static func `recordAttentionTurnStopped`() -> String { PhoneWords.format("recordAttentionTurnStopped", []) }
     public static func `recordCancelRequested`() -> String { PhoneWords.format("recordCancelRequested", []) }
     public static func `recordCardClosed`() -> String { PhoneWords.format("recordCardClosed", []) }
     public static func `recordCardDecision`() -> String { PhoneWords.format("recordCardDecision", []) }
@@ -9943,13 +9957,31 @@ public enum PhoneMessages {
     public static func `taskTimeWholeClosed`(`duration`: String) -> String { PhoneWords.format("taskTimeWholeClosed", [`duration`]) }
     public static func `taskTimeWholeOpen`(`duration`: String) -> String { PhoneWords.format("taskTimeWholeOpen", [`duration`]) }
     public static func `taskWaitBackgroundRunningSince`(`time`: String) -> String { PhoneWords.format("taskWaitBackgroundRunningSince", [`time`]) }
+    public static func `taskWaitBackgroundWork`() -> String { PhoneWords.format("taskWaitBackgroundWork", []) }
+    public static func `taskWaitBacklog`() -> String { PhoneWords.format("taskWaitBacklog", []) }
     public static func `taskWaitChainUntil`(`end`: String, `on`: String, `time`: String) -> String { PhoneWords.format("taskWaitChainUntil", [`end`, `on`, `time`]) }
     public static func `taskWaitChainUpdate`(`end`: String, `on`: String) -> String { PhoneWords.format("taskWaitChainUpdate", [`end`, `on`]) }
     public static func `taskWaitChainVia`(`end`: String, `on`: String) -> String { PhoneWords.format("taskWaitChainVia", [`end`, `on`]) }
+    public static func `taskWaitDecision`() -> String { PhoneWords.format("taskWaitDecision", []) }
+    public static func `taskWaitDueCheckBack`(`time`: String) -> String { PhoneWords.format("taskWaitDueCheckBack", [`time`]) }
+    public static func `taskWaitDueEvents`(`time`: String) -> String { PhoneWords.format("taskWaitDueEvents", [`time`]) }
+    public static func `taskWaitDueRead`(`time`: String) -> String { PhoneWords.format("taskWaitDueRead", [`time`]) }
+    public static func `taskWaitDueReset`(`time`: String) -> String { PhoneWords.format("taskWaitDueReset", [`time`]) }
+    public static func `taskWaitDueStart`(`time`: String) -> String { PhoneWords.format("taskWaitDueStart", [`time`]) }
+    public static func `taskWaitLabelRecorded`(`label`: String, `time`: String) -> String { PhoneWords.format("taskWaitLabelRecorded", [`label`, `time`]) }
+    public static func `taskWaitLine`(`event`: String, `label`: String) -> String { PhoneWords.format("taskWaitLine", [`event`, `label`]) }
+    public static func `taskWaitLineRecorded`(`event`: String, `label`: String, `time`: String) -> String { PhoneWords.format("taskWaitLineRecorded", [`event`, `label`, `time`]) }
+    public static func `taskWaitNextCheckBack`(`time`: String) -> String { PhoneWords.format("taskWaitNextCheckBack", [`time`]) }
+    public static func `taskWaitNextEvents`(`time`: String) -> String { PhoneWords.format("taskWaitNextEvents", [`time`]) }
+    public static func `taskWaitNextRead`(`time`: String) -> String { PhoneWords.format("taskWaitNextRead", [`time`]) }
+    public static func `taskWaitNextReset`(`time`: String) -> String { PhoneWords.format("taskWaitNextReset", [`time`]) }
+    public static func `taskWaitNextStart`(`time`: String) -> String { PhoneWords.format("taskWaitNextStart", [`time`]) }
     public static func `taskWaitNotStarted`(`task`: String) -> String { PhoneWords.format("taskWaitNotStarted", [`task`]) }
     public static func `taskWaitOn`(`on`: String) -> String { PhoneWords.format("taskWaitOn", [`on`]) }
     public static func `taskWaitOnUntil`(`on`: String, `time`: String) -> String { PhoneWords.format("taskWaitOnUntil", [`on`, `time`]) }
     public static func `taskWaitOnUpdate`(`on`: String) -> String { PhoneWords.format("taskWaitOnUpdate", [`on`]) }
+    public static func `taskWaitScheduledContinuation`() -> String { PhoneWords.format("taskWaitScheduledContinuation", []) }
+    public static func `taskWaitScheduledStart`() -> String { PhoneWords.format("taskWaitScheduledStart", []) }
     public static func `terminalStepClose`() -> String { PhoneWords.format("terminalStepClose", []) }
     public static func `terminalStepCommand`() -> String { PhoneWords.format("terminalStepCommand", []) }
     public static func `terminalStepExited`() -> String { PhoneWords.format("terminalStepExited", []) }
@@ -15450,6 +15482,20 @@ extension PhoneWords {
         "recordAgeShortHours": ["hours"],
         "recordAgeShortMinutes": ["minutes"],
         "recordAgeShortNow": [],
+        "recordAttentionBlockedGuidance": [],
+        "recordAttentionDependencyDropped": [],
+        "recordAttentionDependencyDroppedGuidance": [],
+        "recordAttentionFailed": [],
+        "recordAttentionInterrupted": [],
+        "recordAttentionInterruptedGuidance": [],
+        "recordAttentionPartsDo": ["count"],
+        "recordAttentionPartsProgress": ["closed", "open"],
+        "recordAttentionPaused": [],
+        "recordAttentionPausedGuidance": [],
+        "recordAttentionProblem": ["problem"],
+        "recordAttentionStartTime": [],
+        "recordAttentionStuckGuidance": [],
+        "recordAttentionTurnStopped": [],
         "recordCancelRequested": [],
         "recordCardClosed": [],
         "recordCardDecision": [],
@@ -20358,13 +20404,31 @@ extension PhoneWords {
         "taskTimeWholeClosed": ["duration"],
         "taskTimeWholeOpen": ["duration"],
         "taskWaitBackgroundRunningSince": ["time"],
+        "taskWaitBackgroundWork": [],
+        "taskWaitBacklog": [],
         "taskWaitChainUntil": ["end", "on", "time"],
         "taskWaitChainUpdate": ["end", "on"],
         "taskWaitChainVia": ["end", "on"],
+        "taskWaitDecision": [],
+        "taskWaitDueCheckBack": ["time"],
+        "taskWaitDueEvents": ["time"],
+        "taskWaitDueRead": ["time"],
+        "taskWaitDueReset": ["time"],
+        "taskWaitDueStart": ["time"],
+        "taskWaitLabelRecorded": ["label", "time"],
+        "taskWaitLine": ["event", "label"],
+        "taskWaitLineRecorded": ["event", "label", "time"],
+        "taskWaitNextCheckBack": ["time"],
+        "taskWaitNextEvents": ["time"],
+        "taskWaitNextRead": ["time"],
+        "taskWaitNextReset": ["time"],
+        "taskWaitNextStart": ["time"],
         "taskWaitNotStarted": ["task"],
         "taskWaitOn": ["on"],
         "taskWaitOnUntil": ["on", "time"],
         "taskWaitOnUpdate": ["on"],
+        "taskWaitScheduledContinuation": [],
+        "taskWaitScheduledStart": [],
         "terminalStepClose": [],
         "terminalStepCommand": [],
         "terminalStepExited": [],
@@ -21027,6 +21091,7 @@ extension PhoneWords {
         "recordAgeDays": "count",
         "recordAgeHours": "count",
         "recordAgeMinutes": "count",
+        "recordAttentionPartsDo": "count",
         "recordCompacted": "count",
         "recordDeliveredCopyCommits": "count",
         "recordDeliveredCopyCommitsEdits": "count",

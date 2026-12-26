@@ -4659,6 +4659,30 @@
       <string>قبل %1$ld دقيقة</string>
     </dict>
   </dict>
+  <key>recordAttentionPartsDo</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>يؤدي العمل %1$ld جزء تابع لها</string>
+      <key>one</key>
+      <string>يؤدي العمل %1$ld جزء تابع لها</string>
+      <key>two</key>
+      <string>يؤدي العمل %1$ld جزآن تابعان لها</string>
+      <key>few</key>
+      <string>يؤدي العمل %1$ld أجزاء تابعة لها</string>
+      <key>many</key>
+      <string>يؤدي العمل %1$ld جزءًا تابعًا لها</string>
+      <key>other</key>
+      <string>يؤدي العمل %1$ld جزء تابع لها</string>
+    </dict>
+  </dict>
   <key>recordCompacted</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

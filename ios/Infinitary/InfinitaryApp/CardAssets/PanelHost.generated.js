@@ -146553,6 +146553,596 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `now`;
   }
+  function recordAttentionBlockedGuidance() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعمال أخرى تعيق هذه المهمة.`;
+      case "cs":
+        return `Tento úkol blokuje jiná práce.`;
+      case "de":
+        return `Diese Aufgabe wird von anderer Arbeit blockiert.`;
+      case "es":
+        return `Esta tarea está bloqueada por otro trabajo.`;
+      case "fr":
+        return `Cette tâche est bloquée par d’autres travaux.`;
+      case "ja":
+        return `このタスクはほかの作業を待っています。`;
+      case "ko":
+        return `이 작업은 다른 작업에 막혀 있어요.`;
+      case "pl":
+        return `To zadanie jest blokowane przez inną pracę.`;
+      case "pt-BR":
+        return `Esta tarefa está bloqueada por outro trabalho.`;
+      case "ru":
+        return `Эту задачу блокирует другая работа.`;
+      case "vi":
+        return `Tác vụ này đang bị chặn bởi công việc khác.`;
+      case "zh-Hans":
+        return `这个任务被其他工作阻挡。`;
+      case "zh-Hant":
+        return `這項任務被其他工作擋住了。`;
+      case "en-XA":
+        return `[Ţĥîš ţášķ îš ƀļöçķéð ƀý öţĥéŕ ŵöŕķ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This task is blocked by other work.‬`;
+    }
+    return `This task is blocked by other work.`;
+  }
+  function recordAttentionDependencyDropped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُسقطت مهمة تنتظرها`;
+      case "cs":
+        return `Úkol, na který čeká, byl vzdán`;
+      case "de":
+        return `Eine Aufgabe, auf die sie wartet, wurde aufgegeben`;
+      case "es":
+        return `Se abandonó una tarea a la que espera`;
+      case "fr":
+        return `Une tâche qu’elle attend a été écartée`;
+      case "ja":
+        return `待っていたタスクが取りやめになりました`;
+      case "ko":
+        return `기다리던 작업이 중단됐어요`;
+      case "pl":
+        return `Zadanie, na które czeka, zostało porzucone`;
+      case "pt-BR":
+        return `Uma tarefa que ela aguarda foi abandonada`;
+      case "ru":
+        return `Задача, которую она ждёт, снята`;
+      case "vi":
+        return `Một tác vụ mà tác vụ này chờ đã bị bỏ qua`;
+      case "zh-Hans":
+        return `它等待的一个任务已被放弃`;
+      case "zh-Hant":
+        return `它等待的一項任務已被放棄`;
+      case "en-XA":
+        return `[Å ţášķ îţ ŵáîţš öñ ŵáš ðŕöþþéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A task it waits on was dropped‬`;
+    }
+    return `A task it waits on was dropped`;
+  }
+  function recordAttentionDependencyDroppedGuidance() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسأل نائب القبطان عن المهام التي تعتمد عليها قبل البدء.`;
+      case "cs":
+        return `Než úkol spustíte, zeptejte se prvního důstojníka na jeho závislosti.`;
+      case "de":
+        return `Frag deinen ersten Offizier vor dem Start nach ihren Abhängigkeiten.`;
+      case "es":
+        return `Pregúntale a tu primer oficial por sus dependencias antes de iniciarla.`;
+      case "fr":
+        return `Interrogez votre second sur ses dépendances avant de démarrer.`;
+      case "ja":
+        return `開始する前に、依存関係について一等航海士に尋ねてください。`;
+      case "ko":
+        return `시작하기 전에 일등항해사에게 기다리는 작업에 대해 물어보세요.`;
+      case "pl":
+        return `Przed uruchomieniem zapytaj swojego pierwszego oficera o jego zależności.`;
+      case "pt-BR":
+        return `Pergunte ao seu imediato sobre as dependências dela antes de iniciar.`;
+      case "ru":
+        return `Прежде чем запускать, спросите старпома о её зависимостях.`;
+      case "vi":
+        return `Hãy hỏi thuyền phó của bạn về các phần phụ thuộc trước khi khởi chạy.`;
+      case "zh-Hans":
+        return `开始之前，先问问你的大副它的依赖关系。`;
+      case "zh-Hant":
+        return `開始之前，先問問你的大副它的前置任務。`;
+      case "en-XA":
+        return `[Åšķ ýöûŕ ƒîŕšţ ɱáţé áƀöûţ îţš ðéþéñðéñçîéš ƀéƒöŕé šţáŕţîñĝ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask your first mate about its dependencies before starting.‬`;
+    }
+    return `Ask your first mate about its dependencies before starting.`;
+  }
+  function recordAttentionFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت المهمة`;
+      case "cs":
+        return `Úkol selhal`;
+      case "de":
+        return `Aufgabe fehlgeschlagen`;
+      case "es":
+        return `La tarea falló`;
+      case "fr":
+        return `Tâche échouée`;
+      case "ja":
+        return `タスクが失敗しました`;
+      case "ko":
+        return `작업 실패`;
+      case "pl":
+        return `Zadanie się nie powiodło`;
+      case "pt-BR":
+        return `A tarefa falhou`;
+      case "ru":
+        return `Сбой задачи`;
+      case "vi":
+        return `Tác vụ thất bại`;
+      case "zh-Hans":
+        return `任务失败`;
+      case "zh-Hant":
+        return `任務失敗`;
+      case "en-XA":
+        return `[Ţášķ ƒáîļéð ~~~~]`;
+      case "ar-XB":
+        return `‮Task failed‬`;
+    }
+    return `Task failed`;
+  }
+  function recordAttentionInterrupted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انقطع العمل`;
+      case "cs":
+        return `Práce byla přerušena`;
+      case "de":
+        return `Die Arbeit wurde unterbrochen`;
+      case "es":
+        return `El trabajo se interrumpió`;
+      case "fr":
+        return `Le travail a été interrompu`;
+      case "ja":
+        return `作業が中断されました`;
+      case "ko":
+        return `작업이 중간에 멈췄어요`;
+      case "pl":
+        return `Praca została przerwana`;
+      case "pt-BR":
+        return `O trabalho foi interrompido`;
+      case "ru":
+        return `Работа прервана`;
+      case "vi":
+        return `Công việc bị gián đoạn`;
+      case "zh-Hans":
+        return `工作被中断`;
+      case "zh-Hant":
+        return `工作已中斷`;
+      case "en-XA":
+        return `[Ŵöŕķ ŵáš îñţéŕŕûþţéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Work was interrupted‬`;
+    }
+    return `Work was interrupted`;
+  }
+  function recordAttentionInterruptedGuidance() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسأل نائب القبطان عن كيفية المتابعة.`;
+      case "cs":
+        return `Zeptejte se prvního důstojníka, jak pokračovat.`;
+      case "de":
+        return `Frag deinen ersten Offizier, wie es weitergehen soll.`;
+      case "es":
+        return `Pregúntale a tu primer oficial cómo continuar.`;
+      case "fr":
+        return `Demandez à votre second comment poursuivre.`;
+      case "ja":
+        return `続け方を一等航海士に尋ねてください。`;
+      case "ko":
+        return `어떻게 이어 갈지 일등항해사에게 물어보세요.`;
+      case "pl":
+        return `Zapytaj swojego pierwszego oficera, jak kontynuować.`;
+      case "pt-BR":
+        return `Pergunte ao seu imediato como continuar.`;
+      case "ru":
+        return `Спросите старпома, как продолжить.`;
+      case "vi":
+        return `Hãy hỏi thuyền phó của bạn cách tiếp tục.`;
+      case "zh-Hans":
+        return `问问你的大副该如何继续。`;
+      case "zh-Hant":
+        return `問問你的大副要怎麼繼續。`;
+      case "en-XA":
+        return `[Åšķ ýöûŕ ƒîŕšţ ɱáţé ĥöŵ ţö çöñţîñûé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask your first mate how to continue.‬`;
+    }
+    return `Ask your first mate how to continue.`;
+  }
+  function recordAttentionPartsDo(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `يؤدي العمل ${count} جزء تابع لها`;
+          case "one":
+            return `يؤدي العمل ${count} جزء تابع لها`;
+          case "two":
+            return `يؤدي العمل ${count} جزآن تابعان لها`;
+          case "few":
+            return `يؤدي العمل ${count} أجزاء تابعة لها`;
+          case "many":
+            return `يؤدي العمل ${count} جزءًا تابعًا لها`;
+          default:
+            return `يؤدي العمل ${count} جزء تابع لها`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Práci dělá jeho ${count} část`;
+          case "few":
+            return `Práci dělají jeho ${count} části`;
+          case "many":
+            return `Práci dělá jeho ${count} části`;
+          default:
+            return `Práci dělá jeho ${count} částí`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ihr ${count} Teil erledigt die Arbeit`;
+          default:
+            return `Ihre ${count} Teile erledigen die Arbeit`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Su ${count} parte hace el trabajo`;
+          case "many":
+            return `Sus ${count} de partes hacen el trabajo`;
+          default:
+            return `Sus ${count} partes hacen el trabajo`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} partie fait le travail`;
+          case "many":
+            return `${count} parties font le travail`;
+          default:
+            return `${count} parties font le travail`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}件のパートが作業を行います`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `부분 ${count}개가 작업을 해요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Pracę wykonuje jego ${count} część`;
+          case "few":
+            return `Pracę wykonują jego ${count} części`;
+          case "many":
+            return `Pracę wykonuje jego ${count} części`;
+          default:
+            return `Pracę wykonuje jego ${count} części`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `A ${count} parte dela faz o trabalho`;
+          case "many":
+            return `As ${count} partes dela fazem o trabalho`;
+          default:
+            return `As ${count} partes dela fazem o trabalho`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Работу делает её ${count} часть`;
+          case "few":
+            return `Работу делают её ${count} части`;
+          case "many":
+            return `Работу делают её ${count} частей`;
+          default:
+            return `Работу делают её ${count} части`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phần của tác vụ này thực hiện công việc`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `由它的 ${count} 个部分完成工作`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `由它的 ${count} 個部分進行工作`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Îţš ${count} þáŕţ ðöéš ţĥé ŵöŕķ ~~~~~~~~]`;
+          default:
+            return `[Îţš ${count} þáŕţš ðö ţĥé ŵöŕķ ~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Its ‬${count}‮ part does the work‬`;
+          default:
+            return `‮Its ‬${count}‮ parts do the work‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Its ${count} part does the work`;
+      default:
+        return `Its ${count} parts do the work`;
+    }
+  }
+  function recordAttentionPartsProgress(input2) {
+    const closed = input2.closed;
+    const open2 = input2.open;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلق ${closed}، ولا يزال ${open2} مفتوحًا.`;
+      case "cs":
+        return `Uzavřeno: ${closed}, stále otevřeno: ${open2}.`;
+      case "de":
+        return `${closed} geschlossen, ${open2} noch offen.`;
+      case "es":
+        return `Cerradas: ${closed}; aún abiertas: ${open2}.`;
+      case "fr":
+        return `${closed} closes, ${open2} encore ouvertes.`;
+      case "ja":
+        return `${closed}件が終了、${open2}件がまだ進行中です。`;
+      case "ko":
+        return `${closed}개 닫힘, ${open2}개 아직 열림.`;
+      case "pl":
+        return `Zamknięte: ${closed}, nadal otwarte: ${open2}.`;
+      case "pt-BR":
+        return `${closed} encerradas, ${open2} ainda abertas.`;
+      case "ru":
+        return `Закрыто: ${closed}, ещё открыто: ${open2}.`;
+      case "vi":
+        return `${closed} đã đóng, ${open2} vẫn đang mở.`;
+      case "zh-Hans":
+        return `${closed} 个已关闭，${open2} 个仍未关闭。`;
+      case "zh-Hant":
+        return `已關閉 ${closed} 個，仍有 ${open2} 個未關閉。`;
+      case "en-XA":
+        return `[${closed} çļöšéð, ${open2} šţîļļ öþéñ. ~~~~~~~]`;
+      case "ar-XB":
+        return `${closed}‮ closed, ‬${open2}‮ still open.‬`;
+    }
+    return `${closed} closed, ${open2} still open.`;
+  }
+  function recordAttentionPaused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العمل متوقف مؤقتًا`;
+      case "cs":
+        return `Práce je pozastavena`;
+      case "de":
+        return `Die Arbeit ist pausiert`;
+      case "es":
+        return `El trabajo está en pausa`;
+      case "fr":
+        return `Le travail est en pause`;
+      case "ja":
+        return `作業は一時停止中です`;
+      case "ko":
+        return `작업이 일시 정지됐어요`;
+      case "pl":
+        return `Praca jest na pauzie`;
+      case "pt-BR":
+        return `O trabalho está pausado`;
+      case "ru":
+        return `Работа на паузе`;
+      case "vi":
+        return `Công việc đang tạm dừng`;
+      case "zh-Hans":
+        return `工作已暂停`;
+      case "zh-Hant":
+        return `工作已暫停`;
+      case "en-XA":
+        return `[Ŵöŕķ îš þáûšéð ~~~~~]`;
+      case "ar-XB":
+        return `‮Work is paused‬`;
+    }
+    return `Work is paused`;
+  }
+  function recordAttentionPausedGuidance() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُبلَّغ عن أي سبب بعد.`;
+      case "cs":
+        return `Zatím nebyl nahlášen žádný důvod.`;
+      case "de":
+        return `Es wurde noch kein Grund gemeldet.`;
+      case "es":
+        return `Aún no se ha informado ningún motivo.`;
+      case "fr":
+        return `Aucune raison n’a encore été signalée.`;
+      case "ja":
+        return `まだ理由は報告されていません。`;
+      case "ko":
+        return `아직 보고된 이유가 없어요.`;
+      case "pl":
+        return `Nie zgłoszono jeszcze powodu.`;
+      case "pt-BR":
+        return `Nenhum motivo foi relatado ainda.`;
+      case "ru":
+        return `Причина пока не сообщена.`;
+      case "vi":
+        return `Chưa có lý do nào được báo cáo.`;
+      case "zh-Hans":
+        return `还没有汇报原因。`;
+      case "zh-Hant":
+        return `還沒有回報原因。`;
+      case "en-XA":
+        return `[Ñö ŕéášöñ ĥáš ƀééñ ŕéþöŕţéð ýéţ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No reason has been reported yet.‬`;
+    }
+    return `No reason has been reported yet.`;
+  }
+  function recordAttentionProblem(input2) {
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${problem}.`;
+      case "cs":
+        return `${problem}.`;
+      case "de":
+        return `${problem}.`;
+      case "es":
+        return `${problem}.`;
+      case "fr":
+        return `${problem}.`;
+      case "ja":
+        return `${problem}。`;
+      case "ko":
+        return `${problem}.`;
+      case "pl":
+        return `${problem}.`;
+      case "pt-BR":
+        return `${problem}.`;
+      case "ru":
+        return `${problem}.`;
+      case "vi":
+        return `${problem}.`;
+      case "zh-Hans":
+        return `${problem}。`;
+      case "zh-Hant":
+        return `${problem}。`;
+      case "en-XA":
+        return `[${problem}. ~]`;
+      case "ar-XB":
+        return `${problem}‮.‬`;
+    }
+    return `${problem}.`;
+  }
+  function recordAttentionStartTime() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وقت البدء المسجّل لا يضمن أن العمل قد استؤنف.`;
+      case "cs":
+        return `Zaznamenaný čas spuštění nezaručuje, že práce znovu běží.`;
+      case "de":
+        return `Die festgehaltene Startzeit verspricht nicht, dass die Arbeit wieder aufgenommen wurde.`;
+      case "es":
+        return `La hora de inicio registrada no garantiza que el trabajo se haya reanudado.`;
+      case "fr":
+        return `L’heure de démarrage enregistrée ne garantit pas que le travail a repris.`;
+      case "ja":
+        return `記録された開始時刻は、作業が再開したことを保証するものではありません。`;
+      case "ko":
+        return `기록된 시작 시각이 작업 재개를 보장하지는 않아요.`;
+      case "pl":
+        return `Zapisany czas uruchomienia nie gwarantuje, że praca została wznowiona.`;
+      case "pt-BR":
+        return `O horário de início registrado não garante que o trabalho foi retomado.`;
+      case "ru":
+        return `Записанное время запуска не означает, что работа возобновилась.`;
+      case "vi":
+        return `Thời gian bắt đầu được ghi nhận không đảm bảo rằng công việc đã tiếp tục.`;
+      case "zh-Hans":
+        return `记录的开始时间并不代表工作已经恢复。`;
+      case "zh-Hant":
+        return `記錄的開始時間不代表工作已經恢復。`;
+      case "en-XA":
+        return `[Ţĥé ŕéçöŕðéð šţáŕţ ţîɱé ðöéš ñöţ þŕöɱîšé ţĥáţ ŵöŕķ ĥáš ŕéšûɱéð. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The recorded start time does not promise that work has resumed.‬`;
+    }
+    return `The recorded start time does not promise that work has resumed.`;
+  }
+  function recordAttentionStuckGuidance() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ظل المزوّد يرفض طلبها بالطريقة نفسها، فتوقف التطبيق عن إعادة المحاولة واحتفظ برسالته. يختار نائب القبطان الآن بين إعادة تشغيلها في محادثة جديدة أو نقلها إلى نموذج آخر.`;
+      case "cs":
+        return `Poskytovatel opakovaně stejným způsobem odmítal požadavek, takže aplikace přestala zkoušet znovu a uchovává jeho zprávu. Váš první důstojník rozhoduje, zda ho restartovat v nové konverzaci, nebo přesunout na jiný model.`;
+      case "de":
+        return `Der Anbieter hat die Anfrage immer wieder auf dieselbe Weise abgelehnt, deshalb hat die App aufgehört, es erneut zu versuchen, und behält seine Meldung. Dein erster Offizier entscheidet, ob er sie in einer neuen Unterhaltung neu startet oder zu einem anderen Modell verschiebt.`;
+      case "es":
+        return `El proveedor siguió rechazando su solicitud de la misma manera, así que la app dejó de reintentar y conserva su mensaje. Tu primer oficial está decidiendo si reiniciarla en una conversación nueva o moverla a otro modelo.`;
+      case "fr":
+        return `Le fournisseur refusait sans cesse sa requête de la même façon, donc l’app a cessé de réessayer et garde son message. Votre second choisit entre la relancer dans une nouvelle conversation et la déplacer vers un autre modèle.`;
+      case "ja":
+        return `プロバイダーが同じようにリクエストを拒否し続けたため、アプリは再試行をやめ、そのメッセージを残しています。一等航海士が、新しい会話で再開するか別のモデルに移すかを選んでいます。`;
+      case "ko":
+        return `제공자가 같은 방식으로 요청을 계속 거부해서 앱이 재시도를 멈추고 그 메시지를 보관하고 있어요. 일등항해사가 새 대화에서 다시 시작할지 다른 모델로 옮길지 고르고 있어요.`;
+      case "pl":
+        return `Dostawca wciąż w ten sam sposób odrzucał żądanie, więc aplikacja przestała ponawiać próby i zachowuje jego komunikat. Twój pierwszy oficer wybiera, czy uruchomić je ponownie w nowej rozmowie, czy przenieść na inny model.`;
+      case "pt-BR":
+        return `O provedor continuou recusando o pedido da mesma forma, então o app parou de tentar de novo e guarda a mensagem dele. Seu imediato está escolhendo entre reiniciá-la em uma nova conversa ou movê-la para outro modelo.`;
+      case "ru":
+        return `Провайдер раз за разом одинаково отклонял запрос, поэтому приложение перестало повторять попытки и сохраняет его сообщение. Ваш старпом решает, перезапустить задачу в новом разговоре или перенести её на другую модель.`;
+      case "vi":
+        return `Nhà cung cấp liên tục từ chối yêu cầu theo cùng một cách, nên ứng dụng đã ngừng thử lại và giữ thông báo của họ. Thuyền phó của bạn đang chọn khởi động lại nó trong một cuộc trò chuyện mới hay chuyển nó sang mô hình khác.`;
+      case "zh-Hans":
+        return `服务商一直以同样的方式拒绝它的请求，所以应用停止了重试，并保留了服务商的消息。你的大副正在决定是在新对话中重新开始它，还是把它移到另一个模型。`;
+      case "zh-Hant":
+        return `供應商一直以同樣的方式拒絕它的請求，所以應用程式停止了重試，並保留了供應商的訊息。你的大副正在決定要在新的對話中重新開始它，還是把它移到另一個模型。`;
+      case "en-XA":
+        return `[Ţĥé þŕöṽîðéŕ ķéþţ ŕéƒûšîñĝ îţš ŕéǫûéšţ ţĥé šáɱé ŵáý, šö ţĥé áþþ šţöþþéð ŕéţŕýîñĝ áñð ķééþš îţš ɱéššáĝé. Ýöûŕ ƒîŕšţ ɱáţé îš çĥööšîñĝ ŵĥéţĥéŕ ţö ŕéšţáŕţ îţ îñ á ñéŵ çöñṽéŕšáţîöñ öŕ ɱöṽé îţ ţö áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The provider kept refusing its request the same way, so the app stopped retrying and keeps its message. Your first mate is choosing whether to restart it in a new conversation or move it to another model.‬`;
+    }
+    return `The provider kept refusing its request the same way, so the app stopped retrying and keeps its message. Your first mate is choosing whether to restart it in a new conversation or move it to another model.`;
+  }
+  function recordAttentionTurnStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقفت جولتها قبل أن تنتهي.`;
+      case "cs":
+        return `Jeho kolo bylo zastaveno dřív, než skončilo.`;
+      case "de":
+        return `Ihr Durchgang wurde beendet, bevor er fertig war.`;
+      case "es":
+        return `Su turno se detuvo antes de terminar.`;
+      case "fr":
+        return `Son tour a été arrêté avant la fin.`;
+      case "ja":
+        return `ターンが終わる前に止められました。`;
+      case "ko":
+        return `차례가 끝나기 전에 멈췄어요.`;
+      case "pl":
+        return `Jej tura została zatrzymana, zanim się skończyła.`;
+      case "pt-BR":
+        return `O turno dela foi interrompido antes de terminar.`;
+      case "ru":
+        return `Её ход остановили до того, как он закончился.`;
+      case "vi":
+        return `Lượt của nó đã bị dừng trước khi xong.`;
+      case "zh-Hans":
+        return `它的这一轮在完成前被停止了。`;
+      case "zh-Hant":
+        return `它的這一輪在完成前被停止了。`;
+      case "en-XA":
+        return `[Îţš ţûŕñ ŵáš šţöþþéð ƀéƒöŕé îţ ƒîñîšĥéð. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its turn was stopped before it finished.‬`;
+    }
+    return `Its turn was stopped before it finished.`;
+  }
   function recordCancelRequested() {
     switch (currentLanguage()) {
       case "ar":
@@ -335140,6 +335730,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Background work · running since ${time2}`;
   }
+  function taskWaitBackgroundWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العمل في الخلفية`;
+      case "cs":
+        return `Práce na pozadí`;
+      case "de":
+        return `Hintergrundarbeit`;
+      case "es":
+        return `Trabajo en segundo plano`;
+      case "fr":
+        return `Travail en arrière-plan`;
+      case "ja":
+        return `バックグラウンド処理`;
+      case "ko":
+        return `백그라운드 작업`;
+      case "pl":
+        return `Praca w tle`;
+      case "pt-BR":
+        return `Trabalho em segundo plano`;
+      case "ru":
+        return `Фоновая работа`;
+      case "vi":
+        return `Công việc chạy nền`;
+      case "zh-Hans":
+        return `后台工作`;
+      case "zh-Hant":
+        return `背景工作`;
+      case "en-XA":
+        return `[Ɓáçķĝŕöûñð ŵöŕķ ~~~~~]`;
+      case "ar-XB":
+        return `‮Background work‬`;
+    }
+    return `Background work`;
+  }
+  function taskWaitBacklog() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار «بدء»`;
+      case "cs":
+        return `Čeká na „Spustit“`;
+      case "de":
+        return `Wartet auf Starten`;
+      case "es":
+        return `Esperando a Iniciar`;
+      case "fr":
+        return `En attente de Démarrer`;
+      case "ja":
+        return `開始待ち`;
+      case "ko":
+        return `시작 대기 중`;
+      case "pl":
+        return `Czeka na „Uruchom”`;
+      case "pt-BR":
+        return `Aguardando Iniciar`;
+      case "ru":
+        return `Ждёт «Запустить»`;
+      case "vi":
+        return `Đang chờ Bắt đầu`;
+      case "zh-Hans":
+        return `等待开始`;
+      case "zh-Hant":
+        return `等待開始`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ Šţáŕţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for Start‬`;
+    }
+    return `Waiting for Start`;
+  }
   function taskWaitChainUntil(input2) {
     const end = input2.end;
     const on = input2.on;
@@ -335251,6 +335911,513 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting on ‬${on}‮ · which waits on ‬${end}`;
     }
     return `Waiting on ${on} · which waits on ${end}`;
+  }
+  function taskWaitDecision() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار قرارك`;
+      case "cs":
+        return `Čeká na vaše rozhodnutí`;
+      case "de":
+        return `Wartet auf deine Entscheidung`;
+      case "es":
+        return `Esperando tu decisión`;
+      case "fr":
+        return `En attente de votre décision`;
+      case "ja":
+        return `あなたの判断待ち`;
+      case "ko":
+        return `결정을 기다리는 중`;
+      case "pl":
+        return `Czeka na twoją decyzję`;
+      case "pt-BR":
+        return `Aguardando sua decisão`;
+      case "ru":
+        return `Ждёт вашего решения`;
+      case "vi":
+        return `Đang chờ quyết định của bạn`;
+      case "zh-Hans":
+        return `等待你的决定`;
+      case "zh-Hant":
+        return `等待你的決定`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ýöûŕ ðéçîšîöñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for your decision‬`;
+    }
+    return `Waiting for your decision`;
+  }
+  function taskWaitDueCheckBack(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كانت العودة للتحقق مستحقة ${time2}`;
+      case "cs":
+        return `měl se znovu podívat v ${time2}`;
+      case "de":
+        return `nächster Blick war fällig ${time2}`;
+      case "es":
+        return `vuelta a mirar vencida ${time2}`;
+      case "fr":
+        return `nouveau point en retard depuis ${time2}`;
+      case "ja":
+        return `再確認は ${time2} の予定でした`;
+      case "ko":
+        return `다시 살펴보기 예정 시각 ${time2} 지남`;
+      case "pl":
+        return `ponowne sprawdzenie: termin minął ${time2}`;
+      case "pt-BR":
+        return `o retorno era para ${time2}`;
+      case "ru":
+        return `возврат к работе был назначен на ${time2}`;
+      case "vi":
+        return `đến hạn kiểm tra lại lúc ${time2}`;
+      case "zh-Hans":
+        return `回头查看原定于 ${time2}`;
+      case "zh-Hant":
+        return `回頭查看原定於 ${time2}`;
+      case "en-XA":
+        return `[çĥéçķ-ƀáçķ ŵáš ðûé ${time2} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮check-back was due ‬${time2}`;
+    }
+    return `check-back was due ${time2}`;
+  }
+  function taskWaitDueEvents(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كانت الأحداث التالية مستحقة ${time2}`;
+      case "cs":
+        return `další události měly proběhnout v ${time2}`;
+      case "de":
+        return `nächste Ereignisse waren fällig ${time2}`;
+      case "es":
+        return `próximos eventos vencidos ${time2}`;
+      case "fr":
+        return `prochains événements en retard depuis ${time2}`;
+      case "ja":
+        return `次の予定は ${time2} でした`;
+      case "ko":
+        return `다음 일정 예정 시각 ${time2} 지남`;
+      case "pl":
+        return `następne zdarzenia: termin minął ${time2}`;
+      case "pt-BR":
+        return `os próximos eventos eram para ${time2}`;
+      case "ru":
+        return `следующие события были назначены на ${time2}`;
+      case "vi":
+        return `đến hạn các sự kiện tiếp theo lúc ${time2}`;
+      case "zh-Hans":
+        return `下一批事件原定于 ${time2}`;
+      case "zh-Hant":
+        return `下一批事件原定於 ${time2}`;
+      case "en-XA":
+        return `[ñéẋţ éṽéñţš ŵáš ðûé ${time2} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮next events was due ‬${time2}`;
+    }
+    return `next events was due ${time2}`;
+  }
+  function taskWaitDueRead(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كانت القراءة التالية مستحقة ${time2}`;
+      case "cs":
+        return `další načtení mělo proběhnout v ${time2}`;
+      case "de":
+        return `nächstes Lesen war fällig ${time2}`;
+      case "es":
+        return `próxima lectura vencida ${time2}`;
+      case "fr":
+        return `prochaine lecture en retard depuis ${time2}`;
+      case "ja":
+        return `次回の取得は ${time2} の予定でした`;
+      case "ko":
+        return `다음 확인 예정 시각 ${time2} 지남`;
+      case "pl":
+        return `następny odczyt: termin minął ${time2}`;
+      case "pt-BR":
+        return `a próxima leitura era para ${time2}`;
+      case "ru":
+        return `следующее чтение было назначено на ${time2}`;
+      case "vi":
+        return `đến hạn đọc tiếp lúc ${time2}`;
+      case "zh-Hans":
+        return `下次读取原定于 ${time2}`;
+      case "zh-Hant":
+        return `下次讀取原定於 ${time2}`;
+      case "en-XA":
+        return `[ñéẋţ ŕéáð ŵáš ðûé ${time2} ~~~~~~]`;
+      case "ar-XB":
+        return `‮next read was due ‬${time2}`;
+    }
+    return `next read was due ${time2}`;
+  }
+  function taskWaitDueReset(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كانت إعادة التعيين مستحقة ${time2}`;
+      case "cs":
+        return `obnovení mělo proběhnout v ${time2}`;
+      case "de":
+        return `Zurücksetzung war fällig ${time2}`;
+      case "es":
+        return `renovación vencida ${time2}`;
+      case "fr":
+        return `renouvellement en retard depuis ${time2}`;
+      case "ja":
+        return `リセットは ${time2} の予定でした`;
+      case "ko":
+        return `한도 초기화 예정 시각 ${time2} 지남`;
+      case "pl":
+        return `reset: termin minął ${time2}`;
+      case "pt-BR":
+        return `a renovação era para ${time2}`;
+      case "ru":
+        return `сброс лимита был назначен на ${time2}`;
+      case "vi":
+        return `đến hạn đặt lại lúc ${time2}`;
+      case "zh-Hans":
+        return `重置原定于 ${time2}`;
+      case "zh-Hant":
+        return `重設原定於 ${time2}`;
+      case "en-XA":
+        return `[ŕéšéţ ŵáš ðûé ${time2} ~~~~~]`;
+      case "ar-XB":
+        return `‮reset was due ‬${time2}`;
+    }
+    return `reset was due ${time2}`;
+  }
+  function taskWaitDueStart(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان وقت البدء مستحقًا ${time2}`;
+      case "cs":
+        return `spuštění mělo proběhnout v ${time2}`;
+      case "de":
+        return `Startzeit war fällig ${time2}`;
+      case "es":
+        return `hora de inicio vencida ${time2}`;
+      case "fr":
+        return `démarrage en retard depuis ${time2}`;
+      case "ja":
+        return `開始は ${time2} の予定でした`;
+      case "ko":
+        return `시작 예정 시각 ${time2} 지남`;
+      case "pl":
+        return `czas uruchomienia minął ${time2}`;
+      case "pt-BR":
+        return `o início era para ${time2}`;
+      case "ru":
+        return `запуск был назначен на ${time2}`;
+      case "vi":
+        return `đến giờ bắt đầu lúc ${time2}`;
+      case "zh-Hans":
+        return `开始时间原定于 ${time2}`;
+      case "zh-Hant":
+        return `開始時間原定於 ${time2}`;
+      case "en-XA":
+        return `[šţáŕţ ţîɱé ŵáš ðûé ${time2} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮start time was due ‬${time2}`;
+    }
+    return `start time was due ${time2}`;
+  }
+  function taskWaitLabelRecorded(input2) {
+    const label = input2.label;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${label} · سُجّل الانتظار ${time2}`;
+      case "cs":
+        return `${label} · čekání zaznamenáno v ${time2}`;
+      case "de":
+        return `${label} · Warten festgehalten ${time2}`;
+      case "es":
+        return `${label} · espera registrada ${time2}`;
+      case "fr":
+        return `${label} · attente enregistrée ${time2}`;
+      case "ja":
+        return `${label} · ${time2} に待機を記録`;
+      case "ko":
+        return `${label} · ${time2}에 기다림 기록됨`;
+      case "pl":
+        return `${label} · oczekiwanie zapisano ${time2}`;
+      case "pt-BR":
+        return `${label} · espera registrada ${time2}`;
+      case "ru":
+        return `${label} · ожидание записано ${time2}`;
+      case "vi":
+        return `${label} · ghi nhận chờ lúc ${time2}`;
+      case "zh-Hans":
+        return `${label} · 等待记录于 ${time2}`;
+      case "zh-Hant":
+        return `${label} · 等待記錄於 ${time2}`;
+      case "en-XA":
+        return `[${label} · ŵáîţ ŕéçöŕðéð ${time2} ~~~~~~]`;
+      case "ar-XB":
+        return `${label}‮ · wait recorded ‬${time2}`;
+    }
+    return `${label} · wait recorded ${time2}`;
+  }
+  function taskWaitLine(input2) {
+    const event = input2.event;
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${label} · ${event}`;
+      case "cs":
+        return `${label} · ${event}`;
+      case "de":
+        return `${label} · ${event}`;
+      case "es":
+        return `${label} · ${event}`;
+      case "fr":
+        return `${label} · ${event}`;
+      case "ja":
+        return `${label} · ${event}`;
+      case "ko":
+        return `${label} · ${event}`;
+      case "pl":
+        return `${label} · ${event}`;
+      case "pt-BR":
+        return `${label} · ${event}`;
+      case "ru":
+        return `${label} · ${event}`;
+      case "vi":
+        return `${label} · ${event}`;
+      case "zh-Hans":
+        return `${label} · ${event}`;
+      case "zh-Hant":
+        return `${label} · ${event}`;
+      case "en-XA":
+        return `[${label} · ${event} ~]`;
+      case "ar-XB":
+        return `${label}‮ · ‬${event}`;
+    }
+    return `${label} · ${event}`;
+  }
+  function taskWaitLineRecorded(input2) {
+    const event = input2.event;
+    const label = input2.label;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${label} · ${event} · سُجّل الانتظار ${time2}`;
+      case "cs":
+        return `${label} · ${event} · čekání zaznamenáno v ${time2}`;
+      case "de":
+        return `${label} · ${event} · Warten festgehalten ${time2}`;
+      case "es":
+        return `${label} · ${event} · espera registrada ${time2}`;
+      case "fr":
+        return `${label} · ${event} · attente enregistrée ${time2}`;
+      case "ja":
+        return `${label} · ${event} · ${time2} に待機を記録`;
+      case "ko":
+        return `${label} · ${event} · ${time2}에 기다림 기록됨`;
+      case "pl":
+        return `${label} · ${event} · oczekiwanie zapisano ${time2}`;
+      case "pt-BR":
+        return `${label} · ${event} · espera registrada ${time2}`;
+      case "ru":
+        return `${label} · ${event} · ожидание записано ${time2}`;
+      case "vi":
+        return `${label} · ${event} · ghi nhận chờ lúc ${time2}`;
+      case "zh-Hans":
+        return `${label} · ${event} · 等待记录于 ${time2}`;
+      case "zh-Hant":
+        return `${label} · ${event} · 等待記錄於 ${time2}`;
+      case "en-XA":
+        return `[${label} · ${event} · ŵáîţ ŕéçöŕðéð ${time2} ~~~~~~~]`;
+      case "ar-XB":
+        return `${label}‮ · ‬${event}‮ · wait recorded ‬${time2}`;
+    }
+    return `${label} · ${event} · wait recorded ${time2}`;
+  }
+  function taskWaitNextCheckBack(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة للتحقق ${time2}`;
+      case "cs":
+        return `znovu se podívá v ${time2}`;
+      case "de":
+        return `nächster Blick ${time2}`;
+      case "es":
+        return `vuelta a mirar ${time2}`;
+      case "fr":
+        return `nouveau point ${time2}`;
+      case "ja":
+        return `再確認 ${time2}`;
+      case "ko":
+        return `다시 살펴보기 ${time2}`;
+      case "pl":
+        return `ponowne sprawdzenie ${time2}`;
+      case "pt-BR":
+        return `retorno ${time2}`;
+      case "ru":
+        return `возврат к работе в ${time2}`;
+      case "vi":
+        return `kiểm tra lại ${time2}`;
+      case "zh-Hans":
+        return `回头查看 ${time2}`;
+      case "zh-Hant":
+        return `回頭查看 ${time2}`;
+      case "en-XA":
+        return `[çĥéçķ-ƀáçķ ${time2} ~~~~]`;
+      case "ar-XB":
+        return `‮check-back ‬${time2}`;
+    }
+    return `check-back ${time2}`;
+  }
+  function taskWaitNextEvents(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأحداث التالية ${time2}`;
+      case "cs":
+        return `další události v ${time2}`;
+      case "de":
+        return `nächste Ereignisse ${time2}`;
+      case "es":
+        return `próximos eventos ${time2}`;
+      case "fr":
+        return `prochains événements ${time2}`;
+      case "ja":
+        return `次の予定 ${time2}`;
+      case "ko":
+        return `다음 일정 ${time2}`;
+      case "pl":
+        return `następne zdarzenia ${time2}`;
+      case "pt-BR":
+        return `próximos eventos ${time2}`;
+      case "ru":
+        return `следующие события в ${time2}`;
+      case "vi":
+        return `các sự kiện tiếp theo ${time2}`;
+      case "zh-Hans":
+        return `下一批事件 ${time2}`;
+      case "zh-Hant":
+        return `下一批事件 ${time2}`;
+      case "en-XA":
+        return `[ñéẋţ éṽéñţš ${time2} ~~~~]`;
+      case "ar-XB":
+        return `‮next events ‬${time2}`;
+    }
+    return `next events ${time2}`;
+  }
+  function taskWaitNextRead(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `القراءة التالية ${time2}`;
+      case "cs":
+        return `další načtení v ${time2}`;
+      case "de":
+        return `nächstes Lesen ${time2}`;
+      case "es":
+        return `próxima lectura ${time2}`;
+      case "fr":
+        return `prochaine lecture ${time2}`;
+      case "ja":
+        return `次回の取得 ${time2}`;
+      case "ko":
+        return `다음 확인 ${time2}`;
+      case "pl":
+        return `następny odczyt ${time2}`;
+      case "pt-BR":
+        return `próxima leitura ${time2}`;
+      case "ru":
+        return `следующее чтение в ${time2}`;
+      case "vi":
+        return `lần đọc tiếp theo ${time2}`;
+      case "zh-Hans":
+        return `下次读取 ${time2}`;
+      case "zh-Hant":
+        return `下次讀取 ${time2}`;
+      case "en-XA":
+        return `[ñéẋţ ŕéáð ${time2} ~~~~]`;
+      case "ar-XB":
+        return `‮next read ‬${time2}`;
+    }
+    return `next read ${time2}`;
+  }
+  function taskWaitNextReset(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة التعيين ${time2}`;
+      case "cs":
+        return `obnovení v ${time2}`;
+      case "de":
+        return `Zurücksetzung ${time2}`;
+      case "es":
+        return `renovación ${time2}`;
+      case "fr":
+        return `renouvellement ${time2}`;
+      case "ja":
+        return `リセット ${time2}`;
+      case "ko":
+        return `한도 초기화 ${time2}`;
+      case "pl":
+        return `reset ${time2}`;
+      case "pt-BR":
+        return `renova ${time2}`;
+      case "ru":
+        return `сброс лимита в ${time2}`;
+      case "vi":
+        return `đặt lại ${time2}`;
+      case "zh-Hans":
+        return `重置 ${time2}`;
+      case "zh-Hant":
+        return `重設 ${time2}`;
+      case "en-XA":
+        return `[ŕéšéţ ${time2} ~~]`;
+      case "ar-XB":
+        return `‮reset ‬${time2}`;
+    }
+    return `reset ${time2}`;
+  }
+  function taskWaitNextStart(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وقت البدء ${time2}`;
+      case "cs":
+        return `spuštění v ${time2}`;
+      case "de":
+        return `Startzeit ${time2}`;
+      case "es":
+        return `hora de inicio ${time2}`;
+      case "fr":
+        return `démarrage prévu ${time2}`;
+      case "ja":
+        return `開始時刻 ${time2}`;
+      case "ko":
+        return `시작 시각 ${time2}`;
+      case "pl":
+        return `czas uruchomienia ${time2}`;
+      case "pt-BR":
+        return `início ${time2}`;
+      case "ru":
+        return `запуск в ${time2}`;
+      case "vi":
+        return `giờ bắt đầu ${time2}`;
+      case "zh-Hans":
+        return `开始时间 ${time2}`;
+      case "zh-Hant":
+        return `開始時間 ${time2}`;
+      case "en-XA":
+        return `[šţáŕţ ţîɱé ${time2} ~~~~]`;
+      case "ar-XB":
+        return `‮start time ‬${time2}`;
+    }
+    return `start time ${time2}`;
   }
   function taskWaitNotStarted(input2) {
     const task = input2.task;
@@ -335396,6 +336563,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting on ‬${on}‮ · it waits for an app update‬`;
     }
     return `Waiting on ${on} · it waits for an app update`;
+  }
+  function taskWaitScheduledContinuation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متابعة مجدولة`;
+      case "cs":
+        return `Naplánované pokračování`;
+      case "de":
+        return `Geplante Fortsetzung`;
+      case "es":
+        return `Continuación programada`;
+      case "fr":
+        return `Reprise planifiée`;
+      case "ja":
+        return `継続予定`;
+      case "ko":
+        return `예약된 이어하기`;
+      case "pl":
+        return `Zaplanowana kontynuacja`;
+      case "pt-BR":
+        return `Continuação agendada`;
+      case "ru":
+        return `Запланированное продолжение`;
+      case "vi":
+        return `Tiếp tục theo lịch`;
+      case "zh-Hans":
+        return `计划继续`;
+      case "zh-Hant":
+        return `排定繼續`;
+      case "en-XA":
+        return `[Šçĥéðûļéð çöñţîñûáţîöñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Scheduled continuation‬`;
+    }
+    return `Scheduled continuation`;
+  }
+  function taskWaitScheduledStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء مجدول`;
+      case "cs":
+        return `Naplánované spuštění`;
+      case "de":
+        return `Geplanter Start`;
+      case "es":
+        return `Inicio programado`;
+      case "fr":
+        return `Démarrage planifié`;
+      case "ja":
+        return `開始予定`;
+      case "ko":
+        return `예약된 시작`;
+      case "pl":
+        return `Zaplanowane uruchomienie`;
+      case "pt-BR":
+        return `Início agendado`;
+      case "ru":
+        return `Запланированный запуск`;
+      case "vi":
+        return `Bắt đầu theo lịch`;
+      case "zh-Hans":
+        return `计划开始`;
+      case "zh-Hant":
+        return `排定開始`;
+      case "en-XA":
+        return `[Šçĥéðûļéð šţáŕţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Scheduled start‬`;
+    }
+    return `Scheduled start`;
   }
   function terminalStepClose() {
     switch (currentLanguage()) {
@@ -357079,6 +358316,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordAgeShortHours,
     recordAgeShortMinutes,
     recordAgeShortNow,
+    recordAttentionBlockedGuidance,
+    recordAttentionDependencyDropped,
+    recordAttentionDependencyDroppedGuidance,
+    recordAttentionFailed,
+    recordAttentionInterrupted,
+    recordAttentionInterruptedGuidance,
+    recordAttentionPartsDo,
+    recordAttentionPartsProgress,
+    recordAttentionPaused,
+    recordAttentionPausedGuidance,
+    recordAttentionProblem,
+    recordAttentionStartTime,
+    recordAttentionStuckGuidance,
+    recordAttentionTurnStopped,
     recordCancelRequested,
     recordCardClosed,
     recordCardDecision,
@@ -361987,13 +363238,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskTimeWholeClosed,
     taskTimeWholeOpen,
     taskWaitBackgroundRunningSince,
+    taskWaitBackgroundWork,
+    taskWaitBacklog,
     taskWaitChainUntil,
     taskWaitChainUpdate,
     taskWaitChainVia,
+    taskWaitDecision,
+    taskWaitDueCheckBack,
+    taskWaitDueEvents,
+    taskWaitDueRead,
+    taskWaitDueReset,
+    taskWaitDueStart,
+    taskWaitLabelRecorded,
+    taskWaitLine,
+    taskWaitLineRecorded,
+    taskWaitNextCheckBack,
+    taskWaitNextEvents,
+    taskWaitNextRead,
+    taskWaitNextReset,
+    taskWaitNextStart,
     taskWaitNotStarted,
     taskWaitOn,
     taskWaitOnUntil,
     taskWaitOnUpdate,
+    taskWaitScheduledContinuation,
+    taskWaitScheduledStart,
     terminalStepClose,
     terminalStepCommand,
     terminalStepExited,
@@ -366083,6 +367352,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordAgeShortHours": ["hours"],
     "recordAgeShortMinutes": ["minutes"],
     "recordAgeShortNow": [],
+    "recordAttentionBlockedGuidance": [],
+    "recordAttentionDependencyDropped": [],
+    "recordAttentionDependencyDroppedGuidance": [],
+    "recordAttentionFailed": [],
+    "recordAttentionInterrupted": [],
+    "recordAttentionInterruptedGuidance": [],
+    "recordAttentionPartsDo": ["count"],
+    "recordAttentionPartsProgress": ["closed", "open"],
+    "recordAttentionPaused": [],
+    "recordAttentionPausedGuidance": [],
+    "recordAttentionProblem": ["problem"],
+    "recordAttentionStartTime": [],
+    "recordAttentionStuckGuidance": [],
+    "recordAttentionTurnStopped": [],
     "recordCancelRequested": [],
     "recordCardClosed": [],
     "recordCardDecision": [],
@@ -370991,13 +372274,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskTimeWholeClosed": ["duration"],
     "taskTimeWholeOpen": ["duration"],
     "taskWaitBackgroundRunningSince": ["time"],
+    "taskWaitBackgroundWork": [],
+    "taskWaitBacklog": [],
     "taskWaitChainUntil": ["end", "on", "time"],
     "taskWaitChainUpdate": ["end", "on"],
     "taskWaitChainVia": ["end", "on"],
+    "taskWaitDecision": [],
+    "taskWaitDueCheckBack": ["time"],
+    "taskWaitDueEvents": ["time"],
+    "taskWaitDueRead": ["time"],
+    "taskWaitDueReset": ["time"],
+    "taskWaitDueStart": ["time"],
+    "taskWaitLabelRecorded": ["label", "time"],
+    "taskWaitLine": ["event", "label"],
+    "taskWaitLineRecorded": ["event", "label", "time"],
+    "taskWaitNextCheckBack": ["time"],
+    "taskWaitNextEvents": ["time"],
+    "taskWaitNextRead": ["time"],
+    "taskWaitNextReset": ["time"],
+    "taskWaitNextStart": ["time"],
     "taskWaitNotStarted": ["task"],
     "taskWaitOn": ["on"],
     "taskWaitOnUntil": ["on", "time"],
     "taskWaitOnUpdate": ["on"],
+    "taskWaitScheduledContinuation": [],
+    "taskWaitScheduledStart": [],
     "terminalStepClose": [],
     "terminalStepCommand": [],
     "terminalStepExited": [],

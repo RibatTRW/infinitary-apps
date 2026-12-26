@@ -3883,6 +3883,26 @@
       <string>před %1$ld min</string>
     </dict>
   </dict>
+  <key>recordAttentionPartsDo</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Práci dělá jeho %1$ld část</string>
+      <key>few</key>
+      <string>Práci dělají jeho %1$ld části</string>
+      <key>many</key>
+      <string>Práci dělá jeho %1$ld části</string>
+      <key>other</key>
+      <string>Práci dělá jeho %1$ld částí</string>
+    </dict>
+  </dict>
   <key>recordCompacted</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

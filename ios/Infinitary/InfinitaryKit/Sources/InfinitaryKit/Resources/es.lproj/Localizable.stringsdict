@@ -3495,6 +3495,24 @@
       <string>hace %1$ld min</string>
     </dict>
   </dict>
+  <key>recordAttentionPartsDo</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Su %1$ld parte hace el trabajo</string>
+      <key>many</key>
+      <string>Sus %1$ld de partes hacen el trabajo</string>
+      <key>other</key>
+      <string>Sus %1$ld partes hacen el trabajo</string>
+    </dict>
+  </dict>
   <key>recordCompacted</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

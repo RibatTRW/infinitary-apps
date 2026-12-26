@@ -2,10 +2,12 @@ import { mergeEffectOf } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
 import { deliveryFactsOf } from "@shared/deliveryFacts";
+import * as m from "@shared/i18n/messages.generated";
+import { englishOf, wordSaid } from "@shared/i18n/said";
 import { liveValidationSummary } from "@shared/liveValidationSummary";
 import { providerLabel, slotSchema } from "@shared/modelSlots";
 import { personalReadOf } from "@shared/personalSet";
-import { failureProblem } from "@shared/plainProblem";
+import { failureProblemSaid } from "@shared/plainProblem";
 import { isAllowanceProvider, servedProviderOf } from "@shared/quota";
 import { type Reasoning, reasoningSchema } from "@shared/reasoning";
 import { type TaskHold, taskHoldWords } from "@shared/taskHold";
@@ -518,12 +520,16 @@ function holdOf(record: TaskRecord): TaskHold | undefined {
 function problemOf(events: readonly TaskEventView[], record: TaskRecord): string | null {
   const last = events.findLast((event) => event.kind === "failed" || event.kind === "interrupted");
   if (!last) return null;
-  if (last.kind === "interrupted") return "Its turn was stopped before it finished.";
+  if (last.kind === "interrupted") return m.recordAttentionTurnStopped();
   // Who heard it, as its Activity line says (`taskFeedLine`): only a crewmate's
   // turn or merge leaves a failure on a task that lives on.
   const crewmate = last.data?.fatal === false || Boolean(record.assignee);
-  const words = failureProblem(last.data, last.text, crewmate);
-  return `${words.charAt(0).toUpperCase()}${words.slice(1)}.`;
+  const line = failureProblemSaid(last.data, last.text, crewmate);
+  // The record reads in the language the core speaks; a fact this catalog cannot word keeps its English.
+  const words = typeof line === "string" ? line : (wordSaid(line) ?? englishOf(line));
+  return m.recordAttentionProblem({
+    problem: `${words.charAt(0).toUpperCase()}${words.slice(1)}`,
+  });
 }
 
 /**

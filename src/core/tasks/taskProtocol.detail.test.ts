@@ -1,3 +1,4 @@
+import { inLanguage } from "@shared/i18n/current";
 import {
   DROPPED_BEFORE_START_ACTIVITY,
   dropReviewKeys,
@@ -950,6 +951,13 @@ describe("the task protocol (task-system P3)", () => {
     tasks.turns.recordTurnFailure("a", "Connection error.");
     expect(protocol.detail("a").problem).toBe(
       "Could not reach the provider - your first mate is told.",
+    );
+    // INF-18136: a problem the catalog words reads in the language the core speaks.
+    tick();
+    tasks.turns.recordTurnFailure("a", "zzz");
+    expect(protocol.detail("a").problem).toBe("Something went wrong - your first mate is told.");
+    expect(inLanguage("de", () => protocol.detail("a").problem)).toBe(
+      "Etwas ist schiefgelaufen – dein erster Offizier ist informiert.",
     );
     tick();
     tasks.turns.recordTurnFailure("a", "Connection error.", undefined, {

@@ -5029,6 +5029,20 @@ recordAgeShortDays	days
 recordAgeShortHours	hours	
 recordAgeShortMinutes	minutes	
 recordAgeShortNow		
+recordAttentionBlockedGuidance		
+recordAttentionDependencyDropped		
+recordAttentionDependencyDroppedGuidance		
+recordAttentionFailed		
+recordAttentionInterrupted		
+recordAttentionInterruptedGuidance		
+recordAttentionPartsDo	count	count
+recordAttentionPartsProgress	closed,open	
+recordAttentionPaused		
+recordAttentionPausedGuidance		
+recordAttentionProblem	problem	
+recordAttentionStartTime		
+recordAttentionStuckGuidance		
+recordAttentionTurnStopped		
 recordCancelRequested		
 recordCardClosed		
 recordCardDecision		
@@ -9937,13 +9951,31 @@ taskTimeUnderMinute
 taskTimeWholeClosed	duration	
 taskTimeWholeOpen	duration	
 taskWaitBackgroundRunningSince	time	
+taskWaitBackgroundWork		
+taskWaitBacklog		
 taskWaitChainUntil	end,on,time	
 taskWaitChainUpdate	end,on	
 taskWaitChainVia	end,on	
+taskWaitDecision		
+taskWaitDueCheckBack	time	
+taskWaitDueEvents	time	
+taskWaitDueRead	time	
+taskWaitDueReset	time	
+taskWaitDueStart	time	
+taskWaitLabelRecorded	label,time	
+taskWaitLine	event,label	
+taskWaitLineRecorded	event,label,time	
+taskWaitNextCheckBack	time	
+taskWaitNextEvents	time	
+taskWaitNextRead	time	
+taskWaitNextReset	time	
+taskWaitNextStart	time	
 taskWaitNotStarted	task	
 taskWaitOn	on	
 taskWaitOnUntil	on,time	
 taskWaitOnUpdate	on	
+taskWaitScheduledContinuation		
+taskWaitScheduledStart		
 terminalStepClose		
 terminalStepCommand		
 terminalStepExited		
