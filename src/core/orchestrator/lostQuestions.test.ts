@@ -307,7 +307,12 @@ describe("the first mate's own close, told which question it took down", () => {
         closing_sentence: "You called it finished, so I closed it.",
       },
     ],
-    ["a drop from the backlog", "queued", "update_task", { drop: true, reason: "Not wanted." }],
+    [
+      "a drop from the backlog",
+      "queued",
+      "update_task",
+      { drop: true, confirm: true, reason: "Not wanted." },
+    ],
   ] as const)("%s", async (_how, status, tool, args) => {
     const { f, call, asks } = await seat();
     const task = asks("charts", status);
