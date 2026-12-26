@@ -13,7 +13,7 @@ export type UnaskedStopFacts = {
   at: string;
   /** How many came within the hour, this one included. */
   count: number;
-  /** The run stayed stopped after it, one too many. */
+  /** The run stayed stopped after it, one too many; unsaid once the computer started again, which starts a run whatever ended the last. */
   held?: true;
   /** This computer itself started again since, as after its shutdown. */
   computerStarted?: true;
@@ -44,6 +44,7 @@ export class UnaskedStopNotice {
       booted: number;
     },
   ) {
+    const computerStarted = stop.stoppedAt < from.booted;
     const named = (record: { id: string; key: string | null; title: string }): WakeKeyedTask => ({
       id: record.id,
       key: record.key ?? record.id,
@@ -59,8 +60,8 @@ export class UnaskedStopNotice {
       signal: stop.signal,
       at: new Date(stop.at).toISOString(),
       count: stop.count,
-      ...(stop.held ? { held: true as const } : {}),
-      ...(stop.stoppedAt < from.booted ? { computerStarted: true as const } : {}),
+      ...(stop.held && !computerStarted ? { held: true as const } : {}),
+      ...(computerStarted ? { computerStarted: true as const } : {}),
       // A turn on another computer went on without this one.
       turns: from.tasks
         .listActive()
@@ -87,7 +88,7 @@ export class UnaskedStopNotice {
     broadcastEvent: (event: FmEvent) => void;
   }): void {
     if (to.wake({ facts: this.facts, once: `unasked-stop:${this.stop.at}` }) === null) return;
-    to.broadcastEvent({ type: "stop_unasked", held: this.stop.held });
+    to.broadcastEvent({ type: "stop_unasked", held: this.facts.held === true });
   }
 }
 
@@ -101,6 +102,12 @@ function listed(all: readonly string[]): string {
 }
 
 export function unaskedStopWords(facts: UnaskedStopFacts): string {
+  // i18n-exempt: served to the first mate, never shown to a person
+  const after = facts.held
+    ? ", one too many, so Infinitary stayed stopped until someone started it again"
+    : facts.computerStarted
+      ? ""
+      : ", and Infinitary started again by itself";
   const taskWords = (task: WakeKeyedTask) => `${task.key} "${task.title}"`;
   // i18n-exempt: served to the first mate, never shown to a person
   const turns = [
@@ -113,7 +120,7 @@ export function unaskedStopWords(facts: UnaskedStopFacts): string {
   );
   // i18n-exempt: served to the first mate, never shown to a person
   return [
-    `[fm-op] A stop signal (${facts.signal}) ended Infinitary on this computer at ${facts.at}, and Infinitary has no record of anyone asking for that stop. It was number ${facts.count} within an hour${facts.held ? ", one too many, so Infinitary stayed stopped until someone started it again" : ", and Infinitary started again by itself"}.`,
+    `[fm-op] A stop signal (${facts.signal}) ended Infinitary on this computer at ${facts.at}, and Infinitary has no record of anyone asking for that stop. It was number ${facts.count} within an hour${after}.`,
     facts.computerStarted
       ? "This computer has started again since, so its own shutdown most likely sent it."
       : "Another program may have sent it, such as a command that stops every process on a port; a log out of this computer reads the same.",

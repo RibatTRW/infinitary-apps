@@ -27,8 +27,8 @@ function lastRun() {
   seedTask(tasks, { id: "cut", title: "Serve the preview", status: "active" });
   seedTask(tasks, { id: "idle", title: "Write the notes", status: "active" });
   const jobs = new JobStore(db);
-  const start = () =>
-    new UnaskedStopNotice(STOP, { inbox, tasks, jobs: jobs.rows(), booted: 1_000 });
+  const start = (stop = STOP, booted = 1_000) =>
+    new UnaskedStopNotice(stop, { inbox, tasks, jobs: jobs.rows(), booted });
   const told: string[] = [];
   const events: FmEvent[] = [];
   const tell = (notice: UnaskedStopNotice) =>
@@ -66,6 +66,16 @@ describe("the start after a stop signal nobody asked for", () => {
     expect(told[0]).toMatch(/It cut these turns[^:]*: \S+ "Serve the preview"\./);
     expect(told[0]).toMatch(
       /It cut these background jobs: "pnpm dev" \(\S+ "Serve the preview"\)\./,
+    );
+    expect(events).toEqual([{ type: "stop_unasked", held: false }]);
+  });
+
+  it("does not say the run stayed stopped or came back by itself once the computer started again", () => {
+    const { start, told, events, tell } = lastRun();
+    // The computer's own shutdown was the third unasked stop within the hour.
+    tell(start({ ...STOP, count: 3, held: true }, 9_000));
+    expect(told[0]).toContain(
+      "It was number 3 within an hour. This computer has started again since",
     );
     expect(events).toEqual([{ type: "stop_unasked", held: false }]);
   });

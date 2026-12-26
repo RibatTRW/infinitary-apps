@@ -161,6 +161,7 @@ A run its own agent started (`startedByAgent`) on a Mac or Linux comes back from
   when the signal came,
   how many came within the hour,
   and the turns and background jobs it cut.
+  After the computer itself started again, it says neither that the run stayed stopped nor that it came back by itself, since the computer's start may have started it either way.
   Activity gets one line (`stop_unasked`).
   The owner of each job it cut is told to check that its command stops only its own processes before running it again.
   A start that fails tells nobody and keeps the stop for the next one.
