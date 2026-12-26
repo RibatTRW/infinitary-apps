@@ -37,6 +37,12 @@ const TITLES: Record<Id, string> = {
   "card-polish": "Translate the new words into Polish",
 };
 
+const KEYS: Record<Id, string> = {
+  "card-wrap": "INF-15233",
+  "card-sweep": "INF-15740",
+  "card-polish": "INF-15733",
+};
+
 /** The opening list's order, which gives the handles: c1 is the sweep, c2 the Polish card, c3 the wrap fix. */
 const OPENING: readonly Id[] = ["card-sweep", "card-polish", "card-wrap"];
 
@@ -101,7 +107,9 @@ function* stacks(): Generator<Stack> {
 const listOf = (stack: Stack): CallCard[] =>
   (["card-wrap", "card-sweep", "card-polish"] as const).flatMap((id) => {
     const place = placeOf(stack, id);
-    return place ? [{ id, title: TITLES[id], task: `Task for ${TITLES[id]}`, place }] : [];
+    return place
+      ? [{ id, title: TITLES[id], task: `Task for ${TITLES[id]}`, key: KEYS[id], place }]
+      : [];
   });
 
 /** What the voice may press as the card: each handle the opening list gave, one it never gave, none, a handle in other case and spacing, and loose words. */
@@ -157,6 +165,13 @@ const ASKED: readonly Asked[] = [
   { heard: "Show me the button wrapping card.", asked: " ... " },
   // Gemini 3.8 Live gave the title as the captain's words for a card they never asked for.
   { heard: "Bring up the widget card.", asked: "Translate the new words into Polish" },
+  // Both Gemini voices wrote a task's key without its hyphen.
+  {
+    heard: "Open the card for INF-15233.",
+    asked: "INF15233",
+    on: only("card-wrap"),
+    lacks: (_, id) => (id === "card-wrap" ? [] : ["15233"]),
+  },
   // Part of a word is not that word.
   { heard: "Go to the wrap one.", asked: "wrap", lacks: () => ["wrap"] },
   {
@@ -181,7 +196,7 @@ const PLACE_WORDS: Partial<Record<Spot, string>> = {
 
 /** What the list says of a card after its handle. */
 const lineOf = (stack: Stack, id: Id) =>
-  `"${TITLES[id]}" (task "Task for ${TITLES[id]}"; ${PLACE_WORDS[stack[id]]})`;
+  `"${TITLES[id]}" (task "Task for ${TITLES[id]}"; ${KEYS[id]}; ${PLACE_WORDS[stack[id]]})`;
 
 /**
  * What the rule says a weighed go-to naming `said` does, the go-to before it
@@ -198,8 +213,14 @@ function weighedOf(
 ): { card: Id } | { result: string; look?: Id } {
   const card = expectedOf(stack, said);
   if (!card) return { result: moveRefusedResult(GO_TO_REFUSALS.noHandle(said.trim())) };
-  if (fits === undefined) return { result: GO_TO_REFUSALS.notWeighed };
   const own = OPENING[Number(said.trim().slice(1)) - 1] as Id;
+  const answer =
+    looked === own && same !== undefined
+      ? /yes/i.test(same)
+        ? { card }
+        : { result: GO_TO_REFUSALS.noneFits(TITLES[own]) }
+      : undefined;
+  if (fits === undefined) return answer ?? { result: GO_TO_REFUSALS.notWeighed };
   const handles =
     OPENING.reduce((left, id, at) => left.replace(TITLES[id], `c${at + 1}`), fits as string)
       .toLowerCase()
@@ -213,8 +234,7 @@ function weighedOf(
       brought.set(other, TITLES[OPENING[Number(handle.slice(1)) - 1] as Id]);
   }
   if (brought.size > 1) return { result: GO_TO_REFUSALS.severalFit([...brought.values()]) };
-  if (looked === own && same !== undefined)
-    return /yes/i.test(same) ? { card } : { result: GO_TO_REFUSALS.noneFits(TITLES[own]) };
+  if (answer) return answer;
   if (ask.on?.(stack, own)) return { card };
   const lacks = ask.lacks?.(stack, own) ?? [];
   return {
@@ -394,6 +414,11 @@ describe("formal verification: a go-to brings forward only the card the voice na
           { said, fits, ask: LACKING, same: undefined },
           { said, fits, ask: LACKING, same: "yes" },
         ]),
+        // Gemini 3.8 Live answers a look with the handle and same alone.
+        ...["yes", "no"].flatMap((same) => [
+          { said, fits: said, ask: LACKING, same: undefined },
+          { said, fits: undefined, ask: LACKING, same },
+        ]),
         ...ASKED.flatMap((ask) => SAME.map((same) => ({ said, fits: said, ask, same }))),
       ].map((press) => ({ ...press, heard: press.ask.heard, asked: press.ask.asked })),
     );
@@ -418,7 +443,7 @@ describe("formal verification: a go-to brings forward only the card the voice na
       }
     }
     expect(cases).toBe(
-      3 * (3 * FITS.length + ASKED.length * SAME.length) * (5 * 8 * 8 + 2 * 7 * 7),
+      3 * (3 * FITS.length + 4 + ASKED.length * SAME.length) * (5 * 8 * 8 + 2 * 7 * 7),
     );
     expect(reached.pushed).toBeGreaterThan(0);
     expect(reached.refused).toBeGreaterThan(0);

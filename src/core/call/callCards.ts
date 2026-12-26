@@ -157,8 +157,10 @@ export function weighGoTo(
   const own = listedCards(cards).find((card) => card.id === handles.card(said));
   if (!named || !own)
     return { refused: moveRefusedResult(GO_TO_REFUSALS.noHandle(said.slice(0, 40))) };
-  if (press.fits === undefined) return { refused: GO_TO_REFUSALS.notWeighed };
-  const fits = press.fits.trim();
+  // Gemini 3.8 Live answers a look with `same` alone; the look already weighed `fits`.
+  const answered = call.looking === own.id && press.same !== undefined;
+  if (press.fits === undefined && !answered) return { refused: GO_TO_REFUSALS.notWeighed };
+  const fits = press.fits?.trim() ?? said;
   if (NONE.test(fits)) return { refused: GO_TO_REFUSALS.noneFits(own.title) };
   const brought = new Map([[named.id, own.title]]);
   for (const handle of handlesIn(cards, handles, fits)) {
@@ -167,8 +169,8 @@ export function weighGoTo(
       brought.set(card.id, titleOf(cards, handles, handle) ?? card.title);
   }
   if (brought.size > 1) return { refused: GO_TO_REFUSALS.severalFit([...brought.values()]) };
-  if (call.looking === own.id && press.same !== undefined) {
-    if (YES.test(press.same.trim())) return { card: named };
+  if (answered) {
+    if (YES.test(press.same?.trim() ?? "")) return { card: named };
     return { refused: GO_TO_REFUSALS.noneFits(own.title) };
   }
   const line = cardsListLine(entryOf(own, handles));
@@ -180,8 +182,9 @@ export function weighGoTo(
   return { refused: GO_TO_REFUSALS.lookAgain(line, quoted, unsaid.slice(0, 8)), looking: own.id };
 }
 
+/** Letters and digits split, since the Gemini voices write INF-15733 as INF15733. */
 const wordsOf = (text: string) => [
-  ...new Set(text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []),
+  ...new Set(text.toLowerCase().match(/[\p{L}\p{M}]+|\p{N}+/gu) ?? []),
 ];
 
 /** The words `text` does not hold, as whole words whatever their case. */

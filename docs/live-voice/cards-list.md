@@ -61,7 +61,7 @@ after an opening list that gave the handles in another order,
 and checks that a go-to pushes only the card the handle named,
 or its row's automation card,
 or pushes nothing and tells the voice why;
-it also runs every answer the voice can give in `fits` on every such stack, and seven wordings of `asked` with each answer in `same`, before and after a look.
+it also runs every answer the voice can give in `fits` on every such stack, and eight wordings of `asked` with each answer in `same`, before and after a look.
 
 Go to a card names the card by its handle;
 `Calls` takes the handle to the card's id,
