@@ -332,7 +332,7 @@ describe("the first mate's own close, told which question it took down", () => {
       id: "program",
       title: "Publish every chart",
       status: "queued",
-      shape: { program: { script: "return 1", bound: 1 } },
+      shape: { kind: "implement", program: { script: "return 1", bound: 1 } },
     });
     const part = seedTask(f.tasks, {
       id: "part",
