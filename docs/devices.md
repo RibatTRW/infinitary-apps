@@ -1515,6 +1515,20 @@ A step that fails takes every noted step back, starts the service again, and kee
 A start cut short part way takes the noted steps back at the next start, before anything else, and then holds until a later version as a failure does; a join cut short after its hand-over finished only stops a service its background started again meanwhile, sets the service's start aside and lets the kept copies go.
 A step the undo cannot take back yet stays noted, and the record does not open over it: the app says the first mate could not start, and the next start tries that step again; the failure is kept only once every step is back.
 
+### A copy left beside the first mate
+
+A computer whose work joined its first mate may still hold a copy of the record in `work/standby/` ("Keeping a copy on another computer"):
+after a move by a version before moves took work over,
+the new home sent its own computer a full copy again,
+and the join leaves that folder in place.
+The copy holds the first mate's own key, and no home orders it deleted once the service is gone.
+So each start of the first mate deletes it, in the background and whichever version left it (`dropLeftCopy`, `src/core/standby/leftCopy.ts`), and touches nothing of the first mate's own record.
+It stays while `work/home.json` is there,
+since the copy may then be kept for another home or a takeover may still start from it,
+while a join is noted and not settled,
+and while a run works from the folder;
+the next start looks again.
+
 ### What stays
 
 The Secrets go along, sealed to the new home's own lock, after one confirmation where the captain presses Move now (below, "Secrets in a move").
@@ -1544,6 +1558,7 @@ The named computers are kept in `devices/standbys.json`, part of the record, so 
 Turning it off ends that computer's copy at its next order, in the middle of a full copy too: the home asks it nothing more, and asks it to delete its copy (`inf:standby:drop`) only once every order already on its way has its answer, so nothing lands after the copy is gone.
 Until that computer answers, the home keeps it in the list's copies still to go (`dropping`) and asks again at its next start or when the computer comes back; a computer removed or moved to meanwhile is asked nothing.
 A removed computer's copy goes with the rest of what Infinitary set up there (`cleanUp`, `docs/helper.md`, "Removed"), and a computer the first mate moves to drops its own copy once the first mate starts there; either way the home takes it off the list without asking it anything.
+One an earlier version left beside the first mate goes at its next start (above, "A copy left beside the first mate").
 The home sends each copy (`StandbyStream`, `src/core/standby/stream.ts`) and the computer keeps it (`StandbyKeeper`, `src/core/standby/keeper.ts`), over the connection it already keeps, under the contract change `standby-copy` (`src/shared/contract-changes/standby-copy.md`).
 A computer from before is never asked; its row says to update it.
 The record still has one writer, the first mate on its home, and nothing here holds up a save.
@@ -2846,6 +2861,13 @@ A link that expires with nothing paired stops the listener.
   and its `.git` file put back by an undo;
   it runs only on Windows, in the Windows check's tests job (`.github/windows-tests/hand-over-copies.yml`).
 - `src/core/homeMove/handOverObjects.property.test.ts`: after every run of up to two pieces of work in a copy, each of a commit, an amend, a dropped commit, a staged edit, a file to add later and a rebase with a conflict, git's own whole check finds nothing missing in the project once the copy is re-linked, nor once the repair ran over what an earlier version left behind; `src/core/homeMove/handOverRepair.test.ts`: git's cleanup stopping in a project an earlier version left short, and finishing after the repair, which is taken again when the clone could not be read; `src/core/core.boot.test.ts`, "a project folder an earlier hand-over left short": the first mate's start runs it.
+- `src/core/standby/leftCopy.bounded.test.ts`:
+  across every pairing of a grant,
+  an unsettled join,
+  a run on the folder and a takeover's last answer,
+  a left copy goes only with no grant,
+  no unsettled join and no run,
+  and nothing beside it changes.
 - `src/core/homeMove/workTakeover.property.test.ts`: across every step a hand-over can be cut at, and once finished then refused, the arrive's own undo from the saved journal leaves every file of the work folder and data folder as before the arrive, for each way a working copy goes; across every step the arrive's undo can be ended at, and right after its last, the undo run again by the service's next start and the old home's next ask leaves them as before too, and so does a copy's own undo after its unpack anew fails, ended at any of its steps; and across 300 seeded pairs of account and host stores, no sign-in is lost or doubled.
 - `src/core/homeMove/workTakeover.test.ts`, "the hand-over inside the arrive": over a whole move, the service stopped before the first step, a first mate that does not start taking all of it back and resuming the service, the service let go once the first mate started and that last step taken again after a restart, a service starting again taking back, or holding, a hand-over a restart cut short before it loads any work, a step the undo could not take back kept with the placed record until it can, and a takeover laid out from a copy handing the service's work over the same way, the service ending only once that takeover started.
 - `src/core/homeMove/leavingSignIns.test.ts`: a computer the first mate left over real files: its accounts, hosts, kept profile and signed-in site taken into its work half keeping ids with the work half's kept where both held one and the rest set aside, taken once, left alone for work run for another home or while a first mate lives or arrives there, and taken back whole when a step fails; `src/core/homeMove/leavingSignIns.property.test.ts`: across generated stores on both sides, no sign-in lost or doubled, and a hand-over cut at any step by a failure leaves both folders as they were, and one cut by the run ending is taken back at the next start, which ends where an uncut one does; `tests/e2e/home-move-existing-work.spec.ts`: after the move, the old home's work run holds its Codex account under the same id and its GitHub sign-in, which the new home reads from it over the link.

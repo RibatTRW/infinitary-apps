@@ -27,6 +27,7 @@ import type { ManagedPolicyOwner } from "./policy/managedPolicy";
 import { restClock } from "./restClock";
 import { createServices } from "./services";
 import { SIGN_IN_RETURN, SIGN_IN_RETURN_WORDS, SignInReturns } from "./signInReturns";
+import { dropLeftCopy } from "./standby/leftCopy";
 import { type Standbys, standbyCopies } from "./standby/wiring";
 import { giveCacheBackAtRest } from "./storage/cacheAtRest";
 import { foldLogOffThread } from "./storage/logFold";
@@ -349,6 +350,15 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     void repairHandedOver(host.app.userDataDir, (line) => console.warn(`[devices] ${line}`)).catch(
       () => {},
     );
+  // A copy of the record left by a work service that is gone from beside the
+  // first mate goes, in the background, since a large one takes a minute.
+  if (!paused) {
+    const log = (line: string) => console.warn(`[devices] ${line}`);
+    void dropLeftCopy(host.app.userDataDir, log).catch((error: unknown) =>
+      // i18n-exempt: a line of the app's own log, never shown
+      log(`could not delete the copy left here, tried again at the next start: ${String(error)}`),
+    );
+  }
   // Saved work whose ref is gone from its project's folder is named again,
   // in the background (docs/task-record.md, "Saved work named again").
   const savedWork = new AbortController();
