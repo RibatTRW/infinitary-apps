@@ -5,16 +5,24 @@ export class ProcessRoots {
   private readonly roots = new Map<number, string>();
   private readonly groups = new Map<number, ProcessGroupOwner>();
   private readonly protectedRoots = new Set<number>();
+  private readonly sessionRoots = new Set<number>();
   private readonly ownBrowsers = new Set<number>();
 
-  add(pid: number, owner: string, protect = false): () => void {
+  /** A `session` is a crewmate's own model client, protected as well: its end cuts the session short. */
+  add(pid: number, owner: string, protect: boolean | "session" = false): () => void {
     this.roots.set(pid, owner);
     if (protect) this.protectedRoots.add(pid);
+    if (protect === "session") this.sessionRoots.add(pid);
     return () => {
       if (this.roots.get(pid) !== owner) return;
       this.roots.delete(pid);
       this.protectedRoots.delete(pid);
+      this.sessionRoots.delete(pid);
     };
+  }
+
+  sessions(): ReadonlySet<number> {
+    return new Set(this.sessionRoots);
   }
 
   protected(): ReadonlySet<number> {

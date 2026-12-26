@@ -7,10 +7,15 @@ import {
   macosQuestionOf,
   type PrivacyWaitState,
 } from "@shared/macosQuestions";
-import { readProcesses, readReceiptProcess } from "../placed/processResources";
-import { processRoots } from "../placed/processRoots";
+import {
+  descendsFrom,
+  type ProcessReading,
+  readProcesses,
+  readReceiptProcess,
+} from "../placed/processResources";
+import { type ProcessRoots, processRoots } from "../placed/processRoots";
 import type { ShellGroups } from "../placed/shellGroups";
-import { ANSWER_WAIT_MS, bundleOf, startedHere, taskOfProgram } from "./captureWatch";
+import { ANSWER_WAIT_MS, bundleOf, ownerIn, startedHere, taskOfProgram } from "./captureWatch";
 import { heldInOpen } from "./heldInOpen";
 import {
   type PrivacyAnswer,
@@ -125,8 +130,8 @@ export type QuestionWatchOptions = {
   end?: (pid: number) => void;
   /** Whether a person uses this Mac; anything but true counts as nobody there to see the question. */
   someoneUsing: (() => boolean | undefined) | undefined;
-  /** A crewmate's own session, which is no command of its: shown, never ended by the watch. */
-  session?: (pid: number) => boolean;
+  /** Whether a program is no command of its task (`onlyShown`): shown, never ended by the watch. */
+  onlyShown: (pid: number) => Promise<boolean>;
   /** Hears that a wait began or ended, which nobody may be asking for. */
   changed?: () => void;
   now?: () => number;
@@ -464,14 +469,14 @@ export class QuestionWatch {
     if (held === false && wait.behind) {
       this.close(wait, "other");
       this.told();
-    } else if (held && this.unseen(wait)) {
+    } else if (held && this.unseen(wait) && !(await this.options.onlyShown(wait.pid))) {
       await this.endHeld(wait, "ended", () => this.unseen(wait));
     }
   }
 
   /** Whether a crewmate's command waited its two minutes for an answer on a Mac nobody is using. */
   private unseen(wait: Wait): boolean {
-    if (!wait.taskId || !wait.started || this.options.session?.(wait.pid)) return false;
+    if (!wait.taskId || !wait.started) return false;
     const asked = [...wait.requests].flatMap((id) => this.requests.get(id)?.at ?? []);
     const since = wait.behind ? wait.behindSince : Math.min(...asked);
     if (since === undefined || this.now() - since < UNSEEN_END_MS) return false;
@@ -559,6 +564,25 @@ function isRunning(pid: number): boolean {
   }
 }
 
+/**
+ * Whether a program named as a task's is no command of its crewmate: its own
+ * model client, or one the app runs for itself, such as its git, which only
+ * the working copy it works in names. The app starts every command of a crewmate
+ * through something it registers, so an unregistered program below the app is
+ * the app's own. One whose parents cannot be read may be, so it counts as one.
+ */
+export function onlyShown(
+  pid: number,
+  rows: readonly ProcessReading[],
+  self: number,
+  started: Pick<ProcessRoots, "read" | "readGroups" | "sessions">,
+  shells: Pick<ShellGroups, "of">,
+): boolean {
+  if (started.sessions().has(pid)) return true;
+  if (ownerIn(pid, rows, started.read(), started.readGroups(), shells)) return false;
+  return descendsFrom(pid, self, new Map(rows.map((row) => [row.pid, row]))) !== false;
+}
+
 export type RunningQuestionWatch = Pick<QuestionWatch, "reading" | "stopCommand" | "stop">;
 
 /** The question watch of one computer, over the log every watch there hears. */
@@ -581,7 +605,10 @@ export function startQuestionWatch(options: {
     },
     held: heldInOpen,
     someoneUsing: options.someoneUsing,
-    session: (pid) => processRoots.protected().has(pid),
+    onlyShown: async (pid) => {
+      const rows = await readProcesses();
+      return !rows || onlyShown(pid, rows, process.pid, processRoots, options.shellGroups);
+    },
     ...(options.changed ? { changed: options.changed } : {}),
   });
   const running = options.log({ line: (text) => watch.heard(text), ended: () => watch.unheard() });

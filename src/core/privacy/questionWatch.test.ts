@@ -84,6 +84,7 @@ function watching(
     },
     end: (pid) => ended.add(pid),
     someoneUsing,
+    onlyShown: async () => false,
     changed: () => {
       changes += 1;
     },
@@ -388,6 +389,19 @@ it("ends a held command once the person leaves the Mac, and keeps its question s
   await vi.advanceTimersByTimeAsync(PRIVACY_WAIT_KEEP_MS + ENDED_CHECK_MS);
   await hear(requests(FOLDERS, "154.52").filter(isResult));
   expect(told()).toEqual([]);
+  watch.stop();
+});
+
+it("ends it at two minutes, the time the approved plan names", async () => {
+  const { watch, hear, ended } = watching({
+    tasks: { 930: "tidy-notes" },
+    someoneUsing: () => false,
+  });
+  await hear(open("154.51", "154.52"));
+  await vi.advanceTimersByTimeAsync(118_000 - ANSWER_WAIT_MS);
+  expect([...ended]).toEqual([]);
+  await vi.advanceTimersByTimeAsync(4_000);
+  expect([...ended]).toEqual([930]);
   watch.stop();
 });
 
