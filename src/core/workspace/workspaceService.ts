@@ -13,6 +13,7 @@ import { type SaidPart, saidLine, saidPart } from "@shared/i18n/said";
 import type { ProjectFileChange, ProjectSettingChange } from "@shared/projectFiles";
 import { cutText } from "@shared/textCut";
 import { COMMITS_UNDER_READ, type SinceRead } from "@shared/work";
+import type { OwnEarlierAt } from "@shared/workCopies";
 import { retireCopy } from "../computers/copies";
 import { homeCopies } from "../computers/homeCopies";
 import { hostEnv } from "../hostEnv";
@@ -40,7 +41,7 @@ import {
   releaseTaskRemote,
   taskRemoteName,
 } from "./git";
-import { countChangeLines, type LineTotals } from "./lineCount";
+import { batchCountBase, countChangeLines, type LineTotals } from "./lineCount";
 import {
   checkLocalMergeTree,
   headLandedIn,
@@ -519,6 +520,8 @@ export class WorkspaceService {
     /** As `reviewChangedFiles`'s. */
     defaultBranch?: string,
     batchBases: readonly string[] = [],
+    /** Those of `batchBases` that carried the change's own earlier versions (`batchCountBase`). */
+    ownEarlier: readonly OwnEarlierAt[] = [],
   ): Promise<ChangeLineCount | null> {
     if (!(await resolveCommit(repoDir, headSha))) return null;
     try {
@@ -527,11 +530,12 @@ export class WorkspaceService {
         defaultBranch,
         this.options.workingBranch?.(repoDir),
       );
+      const batch = await nearestAncestor(repoDir, headSha, batchBases);
       const base = await stackedBase(repoDir, {
         head: headSha,
         main,
         fork: await git(repoDir, ["merge-base", main, headSha]),
-        batch: await nearestAncestor(repoDir, headSha, batchBases),
+        batch: batch && (await batchCountBase(repoDir, { batch, head: headSha, main, ownEarlier })),
         versions: typeof builtOn === "string" ? [{ head: builtOn }] : builtOn,
       });
       const lines = await countChangeLines(repoDir, base, headSha);

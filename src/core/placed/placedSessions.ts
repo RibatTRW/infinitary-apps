@@ -19,7 +19,7 @@ import {
   type WorkOrderResponse,
   workOrders,
 } from "@shared/work";
-import type { CheckedOut, Unpushed } from "@shared/workCopies";
+import type { CheckedOut, OwnEarlierAt, Unpushed } from "@shared/workCopies";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import type { WorkDeviceContact } from "../connection/connection";
 import {
@@ -684,6 +684,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     freshReading?: boolean,
     since?: string,
     countFrom?: readonly ApprovedVersion[],
+    ownEarlier?: readonly OwnEarlierAt[],
   ): Promise<WorkOrderResponse<"inf:working-copy:revision">> {
     return this.copies.revision(
       machine,
@@ -695,6 +696,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       since,
       undefined,
       countFrom,
+      ownEarlier,
     );
   }
 

@@ -4,7 +4,7 @@ import type { LeftoversReport } from "@shared/leftoverPrograms";
 import type { BrowserRuleValues } from "@shared/managedPolicy";
 import type { ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { placedTaskFolders, WorkingCopyBase, WorkOrderResponse } from "@shared/work";
-import type { CheckedOut, Unpushed } from "@shared/workCopies";
+import type { CheckedOut, OwnEarlierAt, Unpushed } from "@shared/workCopies";
 import { type ContractChangeName, contractChange } from "../connection/contractChanges";
 import type { JobExit } from "../jobs/jobManager";
 import type { SaveThere } from "../orchestrator/crewUpdates";
@@ -403,6 +403,8 @@ export type CrewMachines = {
     since?: string,
     /** Approved versions the change may be built on, for the line count alone (`findsReplays`). */
     countFrom?: readonly ApprovedVersion[],
+    /** Batch versions' own earlier versions of the change, for the line count alone. */
+    ownEarlier?: readonly OwnEarlierAt[],
   ): Promise<WorkOrderResponse<"inf:working-copy:revision">>;
   /**
    * Whether the computer finds approved versions a rebase replayed under a

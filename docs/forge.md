@@ -2049,10 +2049,21 @@ whose last batch goes through Bitbucket's merge queue.
 
 ### Line counts on merge cards
 
-The merge card measures a change rebuilt on a batch from the batch version it builds on, using the same recorded rebuild versions and Git ancestry as the batch.
-One built on a version no pass offers it is counted from where it meets the default branch until a batch carries it,
-so its count includes that version's other changes,
-which the batch leaves out ("A change rebuilt on an open batch").
+The merge card measures a change built on a batch from the version the combine reads it from,
+using the same recorded versions and Git ancestry as the batch (`changeCountFrom`,
+`src/core/batches/countFrom.ts`).
+A change no mark covers is counted from the nearest version the record names that its branch holds and that carried another change,
+or whose changes the record cannot say,
+also one no pass offers it any more,
+or from an ended batch's version whose changes all merged,
+so its count leaves out that version's other changes,
+as the batch does ("A change rebuilt on an open batch").
+Where that version carried an earlier version of the change itself that did not merge there,
+the count first takes that earlier version's commit out of it,
+as the combine does (`ownWork`),
+so the earlier version's files count as the change's own.
+Where those commits cannot be told apart, the combine leaves the change out, and the count reads from the version as it stands.
+A change on another computer is counted the same way there; one whose computer predates this (`own-earlier-line-count.md`) counts from the version as it stands.
 The count is the net diff from that version, not a sum of each commit's edits or of the batch's changes.
 
 A repair of a captain-approved Careful change goes through builder validation and lineage, without a routine reread of code or proof.
