@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PERSONAL_ID_MAX_LENGTH, PERSONAL_ID_PATTERN } from "./personal/manifest";
+import { PERSONAL_ID_MAX_LENGTH, PERSONAL_ID_PATTERN } from "./personal/storeRequest";
 
 /**
  * One panel or runbook in the public registry: the one owner of what its

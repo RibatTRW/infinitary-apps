@@ -2,18 +2,17 @@ import {
   CARD_QUESTIONS_MAX_BYTES,
   type CardAnswer,
   type CardQuestionsGap,
-  type CardWidth,
   cardQuestionsBytes,
   cardQuestionsSchema,
-} from "@shared/cards";
+} from "@shared/cardAnswers";
+import type { CardWidth } from "@shared/cardWidth";
 import type { MoveKey } from "@shared/keyboard";
+import type { PersonalStoreChange, PersonalStoreResponse } from "@shared/personal/manifest";
 import {
   PERSONAL_STORE_VALUE_MAX_BYTES,
-  type PersonalStoreChange,
   type PersonalStoreRequest,
-  type PersonalStoreResponse,
   personalStoreRequestSchema,
-} from "@shared/personal/manifest";
+} from "@shared/personal/storeRequest";
 import type { FrameAnnotationTarget } from "@shared/plugins/bridge";
 import {
   ACTION_VALUE_MAX_BYTES,
@@ -37,7 +36,7 @@ import {
 } from "@shared/plugins/bridge";
 import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
-import type { ReadGrant } from "@shared/reads";
+import type { ReadGrant } from "@shared/plugins/frameReads";
 import type { ReadExecutor } from "../reads/executor";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";

@@ -1,4 +1,5 @@
-import { type Card, mergeEffectOf, requestWriteEffectOf, settleEffectOf } from "@shared/cards";
+import { mergeEffectOf, settleEffectOf } from "@shared/cardActionEffects";
+import { type Card, requestWriteEffectOf } from "@shared/cards";
 import {
   standingGap,
   VALIDATION_GAPS_FIELD,

@@ -1,4 +1,4 @@
-import type { RecordBarInput } from "./recordBar";
+import type { RecordBarInput } from "./recordBarRule";
 import { taskStatusOf } from "./taskPresentation";
 
 /**

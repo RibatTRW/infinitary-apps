@@ -31,6 +31,7 @@ import {
 } from "../preferences";
 import { projectPanelViewSchema } from "../projectPanels";
 import { runbookViewSchema } from "../runbooks";
+import { settingsShowSchema } from "../settingsShow";
 import {
   phoneDiagnosticSchema,
   sharingAskAnswerSchema,
@@ -38,7 +39,6 @@ import {
   sharingPreviewSchema,
   sharingViewSchema,
 } from "../sharing";
-import { settingsShowSchema } from "../showActions";
 import { summaryPointSchema, summaryPointViewSchema } from "../summaryPoint";
 import { tagCheckChangeSchema, tagCheckReadSchema, tagCheckViewSchema } from "../tagCheck";
 import { tagSuggestionRequestSchema, tagSuggestionResultSchema } from "../tagSuggestion";

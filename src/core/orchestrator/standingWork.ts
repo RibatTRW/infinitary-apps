@@ -1,5 +1,5 @@
 import type { BatchChange, BatchRecord } from "@shared/batches";
-import { formatDurationShort } from "@shared/quotaSignals";
+import { formatDurationShort } from "@shared/durationWords";
 import { encode } from "@toon-format/toon";
 import { receiptAt, standing } from "../batches/line";
 import type { InboxStore } from "../storage/inboxStore";
