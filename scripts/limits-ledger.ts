@@ -968,6 +968,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     STILL_HELD_CHECK_MAX_MS: physical(
       "looks at a program held behind a question grow no further apart than two minutes, so its line closes within about that of its going on",
     ),
+    UNSEEN_END_MS: physical(
+      "a crewmate's command macOS has held for two minutes on a Mac nobody is using is ended there; its line and its crewmate's wake say what and why, and macOS's question stays on the screen",
+    ),
   },
   "src/core/program/programRunner.ts": {
     PROGRAM_PARTS_CAP: physical("a call past it waits until one of the program's open parts closes"),
