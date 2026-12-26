@@ -6,7 +6,8 @@ import { fixture, HOUR, T0 } from "./standingWork.fixture";
  * The rule, from the approved plan for "how can we treat that task as not progressing, and let
  * first mate figure out this solution by itself, especially during heartbeat?": a due row is
  * either answered or due again at the next look. An answered row returns when its standing time
- * doubles or at the first mate's own time if that is sooner, never later.
+ * doubles or at the first mate's own time if that is sooner, never later. Its doubling shows it
+ * again and takes a new answer, so a time given before that has no more to say.
  *
  * Bound: a task that stands still alone, and one another task began to wait on an hour later, over
  * every beat of 20 hours. The first three times a beat shows a row, the first mate gives nothing, a
@@ -41,7 +42,8 @@ function play(waiting: boolean, answers: readonly Answer[]): string | undefined 
     const now = f.now();
     for (const clock of clocks) {
       const turn = turnOf(clock, now);
-      if (turn !== clock.turn) Object.assign(clock, { turn, settled: false, seen: false });
+      if (turn !== clock.turn)
+        Object.assign(clock, { turn, settled: false, seen: false, again: undefined });
       if (clock.again !== undefined && now >= clock.again)
         Object.assign(clock, { settled: false, again: undefined });
     }

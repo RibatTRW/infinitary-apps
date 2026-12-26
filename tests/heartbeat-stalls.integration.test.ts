@@ -141,7 +141,7 @@ it("brings the credits row back on the next beat until the first mate answers it
           ],
         });
         expect(nextDue()).toBeGreaterThan(55);
-        await call("close_card", { card_id: "heartbeat" });
+        await call("close_card", { card_id: "card-fm-heartbeat" });
         expect(nextDue()).toBe(55);
       }
     } finally {
