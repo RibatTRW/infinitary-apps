@@ -1090,7 +1090,11 @@ The home's `CrewSupervisor` delegates adoption, reopen and lane recovery to `Cre
   Asked again for the prompt that started it, this Mac answers that turn's number and starts nothing.
 - **Closed** is for good: a closed conversation opens no more.
   A week after the task closes, the home asks `inf:session:clean-files` to remove its evidence and other leftovers here, unless live work holds them (`docs/task-retention.md`, "A closed task's leftover files").
-  When the task closes, the home asks `inf:session:clean-temp` to remove only the provisioned temporary folder, after this conversation is closed, and waits for the answer (`docs/task-retention.md`, "A task's temporary folder").
+  When the task closes,
+  the home asks `inf:session:clean-temp` to remove the temporary folder and the Antigravity program's own (`docs/helper/antigravity-store-goes.md`),
+  after this conversation is closed,
+  and waits for the answer (`docs/task-retention.md`,
+  "A task's temporary folder").
   A computer older than protocol 7.1 is not reported as cleaned.
   The conversation, card bodies and copies, and protocol state stay; an open conversation refuses cleanup.
 - **Words from outside.**
@@ -1112,7 +1116,10 @@ The home's `CrewSupervisor` delegates adoption, reopen and lane recovery to `Cre
   as the home's own pass does,
   because this computer answers a task's orders one at a time,
   so no open reaches the conversation while the pass runs.
-  A home that asks `holdReopen` (`reattach-only-open.md`) opens it again itself, routed first: this computer answers `reopen` and opens nothing.
+  A home that asks `holdReopen` (`reattach-only-open.md`) opens it again itself,
+  routed first:
+  this computer answers `reopen` and opens nothing;
+  one whose Antigravity store went is opened anew by its next words instead (`docs/helper/antigravity-store-goes.md`).
   A computer without that change opens it again by itself with what the home opened it with, from its record (`state`); its home lets go of its own session for that conversation before it asks, reads no `state` from the answer, and the next words open the conversation through an ordinary open, checked as new (`PlacedSessions.deleteOutside`).
   The home asks for a conversation's words neither while an open of that conversation there is still unanswered,
   or answered but not yet accepted by the home's check,
@@ -1296,7 +1303,13 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   For Claude on a computer that supports record refresh (protocol 8.15 or later), the same throttled copy keeps checking while any call is open for a client transcript written after the call was announced, even if no further event arrives.
   A call that ended stays open for this check while this Mac's copy holds the call but not its result, because the client can write a result to its transcript after it reported the call finished, even after its next request started (`RecordCopy.awaitsAnyResult`).
   Each check reads the record's own transcripts at the top of its folder once, however many calls the turn has ended, and never the skills a session staged beside them.
-  A computer that runs work never sends the Antigravity sign-in its task's `antigravity/antigravity-cli` folder may hold, by name whatever kind of file stands there, since a Windows hard link reads as an ordinary file (`isCrewSignIn`); this Mac never writes one a computer without that still sends, so it cannot keep the account's token or write it through the link a run here made, and removes one an earlier copy wrote at the task's close (`removeCrewSignIns`, `docs/task-retention.md`, "A closed task's leftover files").
+  A computer that runs work never sends the Antigravity program's own folder in its task's record (`isCrewStore`;
+  `docs/task-retention.md`,
+  "The Antigravity program's own conversations");
+  a computer from before that sends it,
+  and this Mac never writes the sign-in one may hold,
+  by name whatever kind of file stands there,
+  since a Windows hard link reads as an ordinary file (`isCrewSignIn`).
   Pi and older computers keep event-driven copies without this repeating check.
   The loop stops once every call has ended with its result copied, at a turn's or continuation's end or session release, and while its computer is out of reach; reconnect resumes it only for refresh-capable Claude calls still open.
   A continuation's end keeps one final coalesced copy for its completed text or the tail left by a client exit, without repeating afterward.

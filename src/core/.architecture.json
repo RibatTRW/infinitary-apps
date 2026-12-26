@@ -917,6 +917,11 @@
     },
     {
       "from": "integrations",
+      "to": "antigravity",
+      "why": "removes the program's own store of a conversation whose words from outside are due"
+    },
+    {
+      "from": "integrations",
       "to": "axi",
       "why": "checks the task channel's key and names the first mate's tools in wakes"
     },
@@ -2853,7 +2858,7 @@
     {
       "from": "homeMove",
       "to": "antigravity",
-      "why": "removes the sign-ins left in set-aside task folders"
+      "why": "removes the program's own folders left in set-aside task folders and by an earlier first mate"
     },
     {
       "from": "homeMove",

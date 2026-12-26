@@ -346,6 +346,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     this.outsideReach = {
       devices: options.devices,
       now: () => this.options.now(),
+      log: this.log,
       computers: () => this.computers(),
       knowsComputers: () => this.options.knowsComputers?.() ?? true,
       nameOf: (deviceId) => this.nameOf(deviceId),
@@ -1403,7 +1404,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return this.closes.removeClosedTaskFiles(record, keep);
   }
 
-  /** Removes only the provisioned temporary folder there (`PlacedCloses`). */
+  /** Removes the provisioned temporary folder and the Antigravity program's own folder there (`PlacedCloses`). */
   removeClosedTaskTemp(
     record: TaskRetentionFields,
     keep?: KeptFilesKeep,
@@ -1414,7 +1415,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   /** The words from outside a task's conversation there holds, once due (`placedOutside.ts`). */
   deleteOutside(
     record: TaskRecord,
-    due: OutsideDue,
+    due: OutsideDue & { store?: boolean },
     files: readonly string[] = [],
     filesOnly = false,
   ): Promise<PlacedOutsideVisit> {
