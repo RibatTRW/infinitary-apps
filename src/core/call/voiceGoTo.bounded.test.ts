@@ -148,9 +148,7 @@ function weighedOf(
     if (other && !brought.has(other))
       brought.set(other, TITLES[OPENING[Number(handle.slice(1)) - 1] as Id]);
   }
-  return brought.size > 1
-    ? { result: GO_TO_REFUSALS.severalFit([...brought.values()]) }
-    : { card };
+  return brought.size > 1 ? { result: GO_TO_REFUSALS.severalFit([...brought.values()]) } : { card };
 }
 
 /** What the rule says a press of `said` does on `stack`: the card it brings forward, or nothing. */
