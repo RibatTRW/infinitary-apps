@@ -25,6 +25,7 @@ import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { TaskDelivery } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import type { TaskService } from "../tasks/taskService";
+import type { CardService } from "./cardService";
 import { discardedText } from "./settleWords";
 
 fakeCrewTimersEachTest();
@@ -56,6 +57,15 @@ const cardOn = (taskId: string, patch: Partial<Card> = {}): Card => ({
   createdAt: Date.now(),
   ...patch,
 });
+
+/** The captain's "Not until I ask" on a card: off the stack, and kept for its return. */
+const putOff = (cards: CardService, cardId: string) => {
+  const card = cards.get(cardId);
+  if (!card) throw new Error("No card to put off");
+  cards.resolve(card, "later", "later", undefined, "captain", undefined, () =>
+    cards.putOffs.keep(card, "later", { kind: "word" }),
+  );
+};
 
 /** A crewmate at rest on its task, its question up. */
 async function asking() {
@@ -138,6 +148,67 @@ describe("a close that takes an unanswered question down", () => {
     expect(h.supervisor.hostOps.runTaskOp(waiting.id, "drop-task", review)).toBeUndefined();
     expect(activity(h.tasks, waiting.id)).toEqual([LINE]);
   });
+
+  it("names a question the captain had put off, which the close lets go too", async () => {
+    const h = await asking();
+    putOff(h.supervisor.cards, h.cardId);
+    expect(h.supervisor.cards.get(h.cardId)).toBeUndefined();
+
+    const outcome = await h.supervisor.settling.settle.reportCardSettle(h.taskId, "discard");
+    await tick();
+
+    expect(outcome.text).toBe(`${discardedText()} ${told(h.cardId)}`);
+    expect(activity(h.tasks, h.taskId)).toEqual([LINE]);
+    expect(h.supervisor.cards.putOffs.kept(h.cardId)).toBeUndefined();
+  });
+
+  it("hands a put-off question to the crewmate a stronger model starts", async () => {
+    const h = await asking();
+    putOff(h.supervisor.cards, h.cardId);
+    const previous = h.tasks.get(h.taskId);
+    const before = h.crewmate.promptCalls.length;
+    await h.supervisor.intake.commission({
+      title: "Publish the charts",
+      intent: intentOf("try again with a stronger model"),
+      shape: { escalate_from: previous?.key },
+    });
+    await tick();
+
+    const brief = h.crewmate.promptCalls.slice(before).join("\n");
+    expect(brief).toContain(`- "${TITLE}" (choices: "Make it public", "Keep it private")`);
+    const file = /Its card is saved whole in (.+); open it/.exec(brief)?.[1];
+    expect(readFileSync(file ?? "", "utf8")).toContain("The charts are ready to share.");
+  });
+
+  // A reviewer's open question stays up after its review ends as done, until
+  // the work it reviews closes (`CardService.retireTaskCards`).
+  it.each([
+    ["done", "finished", "open", []],
+    ["dropped", "cancelled", "open", [LINE]],
+    ["done", "finished", "put off", [LINE]],
+  ] as const)(
+    "closes a review as %s (%s) with its question %s",
+    async (status, reason, kept, lines) => {
+      const h = await asking();
+      const { cards, settling } = h.supervisor;
+      const review = seedTask(h.tasks, {
+        id: "review",
+        title: "Review the charts",
+        status: "idle",
+        parentId: h.taskId,
+      });
+      cards.put(cardOn(review.id, { reviewTaskId: review.id }));
+      if (kept === "put off") putOff(cards, "card-review");
+
+      settling.closing.closeAndPurge([review.id], () =>
+        h.tasks.close(review.id, { status, reason, actor: "host" }),
+      );
+      cards.retireTaskCards(review.id, reason, { keepNotes: status === "done" });
+
+      expect(activity(h.tasks, review.id)).toEqual(lines);
+      expect(cards.get("card-review") !== undefined).toBe(lines.length === 0);
+    },
+  );
 
   it("keeps quiet about a note, a step only the captain can do and a question already answered", async () => {
     const h = await asking();
@@ -246,5 +317,37 @@ describe("the first mate's own close, told which question it took down", () => {
     expect(answer).toContain(told("card-charts"));
     expect(["done", "dropped"]).toContain(f.tasks.get(task.id)?.status);
     expect(activity(f.tasks, task.id)).toEqual([LINE]);
+  });
+
+  // The stopping program's answer reads every task under it, and a reviewer's
+  // question belongs both to its review and to the part it reviews.
+  it("names a reviewer's question once when a dropped program takes its started part along", async () => {
+    const { f } = await seat();
+    const program = seedTask(f.tasks, {
+      id: "program",
+      title: "Publish every chart",
+      status: "queued",
+      shape: { program: { script: "return 1", bound: 1 } },
+    });
+    const part = seedTask(f.tasks, {
+      id: "part",
+      title: "Publish the harbour chart",
+      status: "idle",
+      parentId: program.id,
+    });
+    const review = seedTask(f.tasks, {
+      id: "review",
+      title: "Review the harbour chart",
+      status: "idle",
+      parentId: part.id,
+    });
+    f.supervisor.cards.put(cardOn(review.id, { reviewTaskId: review.id }));
+
+    const answer = f.supervisor.intake.dropTask(program.key, { reason: "Not wanted." });
+
+    expect(answer).toContain("its program stopped");
+    expect(answer.split(told("card-review"))).toHaveLength(2);
+    expect(answer.split("(card card-review;")).toHaveLength(2);
+    await firstmate.tick();
   });
 });

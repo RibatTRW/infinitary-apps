@@ -881,7 +881,9 @@ A task's cards leave with it, so a close can take down a question nobody answere
 
 - **What counts.**
   A crewmate's or the first mate's card with choices, a reviewer's question about the task, and an approval card that still holds something to send.
+  A card the captain put off counts like one still up, since the close lets it go (`docs/card-authoring.md`, "Not until").
   A merge card counts when the task stops without merging, never after a merge.
+  A reviewer's open question stays up when its review ends as done, so that close names nothing.
   A note, a step only the captain can do, a page to open and a call that only reads do not count, and a card the captain answered has already left the stack.
 - **What the record keeps.**
   `TaskClosing.closeAndPurge` reads the open questions before the close, since the close strips the asks an approval card listed, and writes one news `note` for each in the same commit.
@@ -890,12 +892,13 @@ A task's cards leave with it, so a close can take down a question nobody answere
 - **What the first mate is told.**
   The answers of `settle_task`,
   `interrupt_crewmate` cancel and `update_task drop`,
-  the wake of a Discard click and the notice of a failed task name each question with its card and choices,
+  the wake of a Discard click, the notice of a failed task and the notice of an ended program name each question with its card and choices,
   and say to ask it again if it still matters.
+  The first mate hears of a program's lost question even when the crewmate that started it waits on it, since that wait's end names none.
 - **What a stronger-model retry gets.**
   Its brief names each question the earlier attempt left, with the card saved as a file, and asks for it again only if it still applies (`CrewBrief.leftQuestions`).
 - **What the captain sees first.**
-  `TaskDetail.openQuestions` lists the open ones while the task is open, and Drop task's confirm line names each on the record, the task board and both phone apps.
+  `TaskDetail.openQuestions` lists them, open and put off, while the task is open, and Drop task's confirm line names each on the record, the task board and both phone apps.
 
 ## Work carried on by another task
 

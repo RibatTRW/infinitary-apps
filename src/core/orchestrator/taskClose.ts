@@ -891,7 +891,7 @@ export class TaskClosing {
       const asking = taskIds.flatMap((id) => {
         const record = tasks.get(id);
         if (!record || TaskService.isClosed(record)) return [];
-        return [{ id, open: openQuestionsOf(cards.values(), id, tasks) }];
+        return [{ id, open: openQuestionsOf(cards.asking, id, tasks) }];
       });
       for (const id of taskIds) this.host.inbox.purgeTask(id);
       const result = close();

@@ -934,7 +934,7 @@ export class CrewBrief {
     const { cards } = this.host;
     const questions = TaskService.isClosed(previous)
       ? questionsLostBy(tasks, previous.id)
-      : questionsAtRisk(cards.values(), previous.id, tasks);
+      : questionsAtRisk(cards.asking, previous.id, tasks);
     if (questions.length === 0) return undefined;
     const left: LeftQuestionFacts[] = [];
     for (const { cardId, title, choices } of questions) {

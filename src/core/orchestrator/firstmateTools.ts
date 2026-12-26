@@ -386,7 +386,7 @@ export function buildFirstmateTools(
       // Read before the cancel, whose close can wait behind a move and take them down later.
       const lost =
         mode === "cancel" && record && !TaskService.isClosed(record)
-          ? questionsAtRisk(supervisor.cards.values(), record.id, host.options.tasks)
+          ? questionsAtRisk(supervisor.cards.asking, record.id, host.options.tasks)
           : [];
       const refused = clicked.length
         ? cancelWhyRefusal(closingSentence, clicked, "closing_sentence")

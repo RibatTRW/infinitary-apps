@@ -235,7 +235,7 @@ export function* taskDetailParts(
   const pullRequests = taskPullRequestsOf(tasks.changesFor(id), finishingChange(options, record));
   const openQuestions = TaskService.isClosed(record)
     ? []
-    : openQuestionsOf(options.cards.listOpen(), id, tasks).map((card) => ({
+    : openQuestionsOf(options.cards, id, tasks).map(({ card }) => ({
         id: card.id,
         title: card.title,
       }));

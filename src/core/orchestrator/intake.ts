@@ -1391,7 +1391,7 @@ export class TaskIntake {
       .filter((child) => child.status === "active");
     const { cards } = this.host;
     const risk = (ids: readonly string[]) =>
-      ids.flatMap((id) => questionsAtRisk(cards.values(), id, this.options.tasks));
+      ids.flatMap((id) => questionsAtRisk(cards.asking, id, this.options.tasks));
     if (record.shape?.program) {
       // With no part started, the close below may refuse for its open parts: then the program runs on.
       const refusal =

@@ -1,5 +1,6 @@
 import { type Card, mergeEffectOf } from "@shared/cards";
 import { said } from "@shared/i18n/said";
+import type { KeptPutOff } from "@shared/putOff";
 import { z } from "zod";
 import { mergingClose } from "../storage/changeProjection";
 import { TaskService } from "../tasks/taskService";
@@ -23,24 +24,36 @@ export type LostQuestion = z.infer<typeof lostQuestionSchema>;
 
 type Tasks = Pick<TaskService, "get">;
 
+/** Where a question can wait: on the stack, or put off with its card kept off it (`PutOffs`). */
+export type AskingCards = {
+  listOpen(): Iterable<Card>;
+  listPutOff?(): Iterable<{ card: Card; putOff: Pick<KeptPutOff, "task"> }>;
+};
+
+export type OpenQuestion = { card: Card; putOff: boolean };
+
 /**
- * The open cards that ask about a task and would go down with it, oldest
- * first: a crewmate's or the first mate's card with choices, its reviewer's
- * question about it, and an approval card that still holds something to
- * send. A note asks nothing, and a record of a step only the captain can do
- * keeps its own way back (docs/required-actions.md).
+ * The questions that ask about a task and would go with it, oldest first: a
+ * crewmate's or the first mate's card with choices, its reviewer's question
+ * about it, and an approval card that still holds something to send. A
+ * put-off card still waits for its answer, and its task's close lets it go
+ * (`PutOffs.letGo`), so it counts as an open one does. A note asks nothing,
+ * and a record of a step only the captain can do keeps its own way back
+ * (docs/required-actions.md).
  */
-export function openQuestionsOf(cards: Iterable<Card>, taskId: string, tasks: Tasks): Card[] {
+export function openQuestionsOf(cards: AskingCards, taskId: string, tasks: Tasks): OpenQuestion[] {
   const record = tasks.get(taskId);
   if (!record || record.delivery?.captainAction) return [];
-  return [...cards]
-    .filter(
-      (card) =>
-        (card.taskId === taskId || reviewedTaskOf(card, tasks) === taskId) &&
-        card.actions.length > 0 &&
-        (card.author !== "host" || asksForAction(record.delivery?.writeAsks, card.id)),
-    )
-    .sort((a, b) => a.createdAt - b.createdAt);
+  const asks = (card: Card, on = card.taskId) =>
+    (on === taskId || reviewedTaskOf(card, tasks) === taskId) &&
+    card.actions.length > 0 &&
+    (card.author !== "host" || asksForAction(record.delivery?.writeAsks, card.id));
+  return [
+    ...[...cards.listOpen()].filter((card) => asks(card)).map((card) => ({ card, putOff: false })),
+    ...[...(cards.listPutOff?.() ?? [])]
+      .filter(({ card, putOff }) => asks(card, putOff.task))
+      .map(({ card }) => ({ card, putOff: true })),
+  ].sort((a, b) => a.card.createdAt - b.card.createdAt);
 }
 
 function questionOf(card: Card, tasks: Tasks): LostQuestion {
@@ -52,12 +65,8 @@ function questionOf(card: Card, tasks: Tasks): LostQuestion {
 }
 
 /** The questions a close still to come would take down, as its answer names them. */
-export function questionsAtRisk(
-  cards: Iterable<Card>,
-  taskId: string,
-  tasks: Tasks,
-): LostQuestion[] {
-  return openQuestionsOf(cards, taskId, tasks).map((card) => questionOf(card, tasks));
+export function questionsAtRisk(cards: AskingCards, taskId: string, tasks: Tasks): LostQuestion[] {
+  return openQuestionsOf(cards, taskId, tasks).map(({ card }) => questionOf(card, tasks));
 }
 
 /**
@@ -65,15 +74,26 @@ export function questionsAtRisk(
  * runs inside the close's own write, with the cards read before it: the
  * close strips the asks an approval card listed, which say whether it held
  * an action. A merge answers its merge card, and a reviewer's own question
- * outlives a done close (`CardService.retireTaskCards`), so neither is lost.
+ * still on the stack outlives a done close (`CardService.retireTaskCards`),
+ * so neither is lost; one put off is let go by any close.
  */
-export function keepLostQuestions(tasks: TaskService, taskId: string, open: readonly Card[]): void {
+export function keepLostQuestions(
+  tasks: TaskService,
+  taskId: string,
+  open: readonly OpenQuestion[],
+): void {
   const closed = tasks.get(taskId);
   if (!closed || !TaskService.isClosed(closed)) return;
-  for (const card of open) {
+  for (const { card, putOff } of open) {
     if (mergingClose(closed.closedReason) && card.actions.some((action) => mergeEffectOf(action)))
       continue;
-    if (closed.status === "done" && card.taskId === taskId && reviewedTaskOf(card, tasks)) continue;
+    if (
+      closed.status === "done" &&
+      !putOff &&
+      card.taskId === taskId &&
+      reviewedTaskOf(card, tasks)
+    )
+      continue;
     const lostQuestion = questionOf(card, tasks);
     tasks.note(taskId, said("recordNoteQuestionLost", { title: lostQuestion.title }), {
       news: true,
@@ -99,8 +119,13 @@ export function questionsLostBy(
   });
 }
 
-/** What a close's answer adds about the questions it takes down; empty when it takes none. */
-export function lostQuestionsText(questions: readonly LostQuestion[]): string {
+/**
+ * What a close's answer adds about the questions it takes down; empty when it
+ * takes none. A close of several tasks reads a reviewer's question from both
+ * its review and the work it reviews, so each card is told once.
+ */
+export function lostQuestionsText(lost: readonly LostQuestion[]): string {
+  const questions = [...new Map(lost.map((question) => [question.cardId, question])).values()];
   if (questions.length === 0) return "";
   const one = questions.length === 1;
   const named = questions
