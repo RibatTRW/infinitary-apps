@@ -546,6 +546,7 @@ async function buildServices(
   const windowsAllowed = () => remoteAllowed(policy.current().effective, "computer-windows");
   const pairedBrowsers = new HomeBrowserDoor({
     dir: join(paths.userData, "browsers"),
+    computer: homeDevices.computer,
     tailscaleCommand: tailscaleAppCommand(host.app.packaged, process.env),
     ...(standIns.browserDoorPort !== undefined ? { port: standIns.browserDoorPort } : {}),
     ...(standIns.browserPushService ? { pushService: standIns.browserPushService } : {}),
