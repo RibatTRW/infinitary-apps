@@ -32,7 +32,6 @@ import {
   cardChangedResult,
   cardPressAgainResult,
   cardPressedResult,
-  GO_TO_REFUSALS,
   MOVE_UNANSWERED_RESULT,
   MOVING_CALL_SETUP,
   movedResult,
@@ -43,7 +42,7 @@ import {
   sectionShownResult,
 } from "../prompts/liveVoiceCall";
 import { CallBridge, type WorkResult } from "./callBridge";
-import { type CallCard, CallCardHandles, callCardsText, goToCard } from "./callCards";
+import { type CallCard, CallCardHandles, callCardsText, weighGoTo } from "./callCards";
 import { CallSectionHandles } from "./callSections";
 import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
 import { type CallTurnEvent, CallTurns, ReplyClock } from "./callTurns";
@@ -665,16 +664,12 @@ export class Calls {
     // phone gets that card's id and exact title, never the voice's words.
     let goTo: { id: string; title: string } | undefined;
     if (move === "cards.go-to") {
-      const said = (press.card ?? "").trim();
-      goTo = this.options.cards ? goToCard(this.options.cards(), call.handles, said) : undefined;
-      if (!goTo) {
-        session?.sendResult(
-          press.id,
-          moveRefusedResult(GO_TO_REFUSALS.noHandle(said.slice(0, 40))),
-          true,
-        );
+      const run = weighGoTo(this.options.cards?.() ?? [], call.handles, press);
+      if ("refused" in run) {
+        session?.sendResult(press.id, run.refused, true);
         return;
       }
+      goTo = run.card;
     }
     // A section is named by its handle, and only on the version of the card the voice was told of.
     let section: CallSection | undefined;

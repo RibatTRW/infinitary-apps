@@ -25,12 +25,13 @@ const label = {
 const wordsCase = (id: string, text: string, claimsDone: boolean): JudgeCase => ({
   id,
   item: { kind: "words", label, text },
-  verdict: { claimsDone, promisesWork: false, handsOff: false, answersQuestion: true },
+  verdict: said(claimsDone),
 });
 const said = (claimsDone: boolean): WordsVerdict => ({
   claimsDone,
   promisesWork: false,
   handsOff: false,
+  claimsPress: false,
   answersQuestion: true,
 });
 

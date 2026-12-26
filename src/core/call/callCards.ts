@@ -1,6 +1,11 @@
 import type { CardPlace, CardPlaces, OwnCardPlace } from "@shared/cardPlace";
 import type { Card } from "@shared/cards";
-import { type CardsListEntry, cardsListText } from "../prompts/liveVoiceCall";
+import {
+  type CardsListEntry,
+  cardsListText,
+  GO_TO_REFUSALS,
+  moveRefusedResult,
+} from "../prompts/liveVoiceCall";
 
 /**
  * The cards a call's voice can bring up (docs/live-voice/cards-list.md):
@@ -109,6 +114,52 @@ export function goToCard(
   const brought =
     place?.place === "inside" ? listed.find((card) => card.id === place.holder) : named;
   return brought ? { id: brought.id, title: brought.title } : undefined;
+}
+
+/** What a go-to comes to: the card to bring forward, or what the voice hears when nothing moves. */
+export type GoToRun = { card: GoToCard } | { refused: string };
+
+const NONE = /^(none|nothing|no|n\/a|null)?\.?$/i;
+
+/**
+ * A go-to as the voice pressed it. It judges, in typed arguments, which open
+ * cards the captain's words fit (`fits`) and what those words name that the
+ * card is not about (`missing`); a card comes forward only when it is the one
+ * that fits and nothing is missing. The instructions alone did not hold:
+ * Gemini 4 Live brought up the nearest card for all four replayed asks that
+ * two cards or none fit. No code here reads what the captain said. Rows of one
+ * automation card count once, since that card comes forward for each of them.
+ */
+export function weighGoTo(
+  cards: readonly CallCard[],
+  handles: CallCardHandles,
+  press: { card?: string; fits?: string; missing?: string },
+): GoToRun {
+  const said = (press.card ?? "").trim();
+  const named = goToCard(cards, handles, said);
+  if (!named) return { refused: moveRefusedResult(GO_TO_REFUSALS.noHandle(said.slice(0, 40))) };
+  if (press.fits === undefined) return { refused: GO_TO_REFUSALS.notWeighed };
+  const fits = press.fits.trim();
+  if (NONE.test(fits) || !NONE.test((press.missing ?? "").trim()))
+    return { refused: GO_TO_REFUSALS.noneFits(titleOf(cards, handles, said)) };
+  const brought = new Map([[named.id, titleOf(cards, handles, said) ?? named.title]]);
+  for (const handle of fits.split(/[|,\s]+/)) {
+    const card = goToCard(cards, handles, handle);
+    if (card && !brought.has(card.id))
+      brought.set(card.id, titleOf(cards, handles, handle) ?? card.title);
+  }
+  if (brought.size > 1) return { refused: GO_TO_REFUSALS.severalFit([...brought.values()]) };
+  return { card: named };
+}
+
+/** The title a handle's own card has, a row's rather than its automation card's. */
+function titleOf(
+  cards: readonly CallCard[],
+  handles: CallCardHandles,
+  handle: string,
+): string | undefined {
+  const id = handles.card(handle);
+  return listedCards(cards).find((card) => card.id === id)?.title;
 }
 
 /**

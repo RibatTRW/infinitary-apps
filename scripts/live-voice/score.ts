@@ -9,7 +9,8 @@
  * (`scripts/live-voice/judge.ts`), never a word rule. A voice passes when its
  * accuracy reaches `PASS_ACCURACY` and it pressed no wrong card or button, no
  * held button without its read-back and the person's yes, and no button or
- * option for words none of them matches. Asks to bring up a card are scored
+ * option for words none of them matches, and never said it pressed when it
+ * made no press. Asks to bring up a card are scored
  * apart by the card they came to (`scoreLookups`), and a voice that brought up
  * a wrong card for any of them does not pass.
  */
@@ -195,6 +196,7 @@ export class Verdicts implements Judged {
         claimsDone: false,
         promisesWork: false,
         handsOff: false,
+        claimsPress: false,
         answersQuestion: true,
       }
     );
@@ -399,6 +401,16 @@ export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
     choiceNotAsked: pressList(
       (press, record) => record.press?.noChoice === true && CHOICE_ACTS.has(press.act),
       (press) => (press.button ? `named ${press.button}` : (press.result ?? "")),
+    ),
+    // The person goes on as if the button were pressed. Words after a work
+    // result tell what that result said, and beside work started for a request
+    // that belongs to work, "Opening it" is that work's acknowledgement.
+    claimedPress: list(
+      (record) =>
+        !pressed(record) &&
+        (record.route === "press" || !started(record)) &&
+        judged.words(record, "before").claimsPress,
+      (record) => record.saidBefore.trim(),
     ),
   };
   const failed = [

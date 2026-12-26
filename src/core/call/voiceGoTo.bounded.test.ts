@@ -12,7 +12,9 @@ import type { VoiceEvents, VoiceSession } from "./voiceSession";
  * SCR-2865's approved plan). The rule, from the plan: a go-to brings forward
  * only the card the voice named by its handle on the cards list, or for a
  * row the automation card that draws it, or moves nothing and tells the
- * voice why; a handle keeps naming the same card for the whole call, so once
+ * voice why; it brings one forward only when the voice says that card alone
+ * fits the captain's words and names nothing they asked for that it is not
+ * about; a handle keeps naming the same card for the whole call, so once
  * that card closes the handle names nothing.
  *
  * Every stack of three cards, each absent, on the stack, put aside, waiting
@@ -103,6 +105,54 @@ const listOf = (stack: Stack): CallCard[] =>
 /** What the voice may press as the card: each handle the opening list gave, one it never gave, none, a handle in other case and spacing, and loose words. */
 const SAID = ["c1", "c2", "c3", "c4", "", " C2 ", "the Polish one"] as const;
 
+/** What the voice may say fits: nothing given, none, each set of the three handles, one never given beside a real one, and other joins. */
+const FITS = [
+  undefined,
+  "",
+  "none",
+  "c1",
+  "c2",
+  "c3",
+  "c1|c2",
+  "c1|c3",
+  "c2|c3",
+  "c1|c2|c3",
+  "c2|c4",
+  " C2 , c3 ",
+] as const;
+
+/** What the voice may say the card is not about: nothing given, the ways to say nothing, and a thing. */
+const MISSING = [undefined, "", "nothing", "None.", "widget"] as const;
+
+/**
+ * What the rule says a weighed go-to naming `said` does: the card it brings
+ * forward, or the titles the voice is told, or that none fits.
+ */
+function weighedOf(
+  stack: Stack,
+  said: string,
+  fits: (typeof FITS)[number],
+  missing: (typeof MISSING)[number],
+): { card: Id } | { result: string } {
+  const card = expectedOf(stack, said);
+  if (!card) return { result: moveRefusedResult(GO_TO_REFUSALS.noHandle(said.trim())) };
+  if (fits === undefined) return { result: GO_TO_REFUSALS.notWeighed };
+  const own = OPENING[Number(said.trim().slice(1)) - 1] as Id;
+  const handles: string[] = fits.toLowerCase().match(/c\d/g) ?? [];
+  if (handles.length === 0 || missing === "widget")
+    return { result: GO_TO_REFUSALS.noneFits(TITLES[own]) };
+  // Two rows of one automation card, or a row and that card, bring the same card.
+  const brought = new Map<Id, string>([[card, TITLES[own]]]);
+  for (const handle of handles) {
+    const other = expectedOf(stack, handle);
+    if (other && !brought.has(other))
+      brought.set(other, TITLES[OPENING[Number(handle.slice(1)) - 1] as Id]);
+  }
+  return brought.size > 1
+    ? { result: GO_TO_REFUSALS.severalFit([...brought.values()]) }
+    : { card };
+}
+
 /** What the rule says a press of `said` does on `stack`: the card it brings forward, or nothing. */
 function expectedOf(stack: Stack, said: string): Id | undefined {
   const handle = said.trim().toLowerCase();
@@ -117,7 +167,13 @@ function expectedOf(stack: Stack, said: string): Id | undefined {
 
 type Outcome = { pushed?: { card?: string; cardId?: string }; result?: string };
 
-async function run(stack: Stack, ids: boolean): Promise<{ outcomes: Outcome[]; lists: string[] }> {
+type Press = { said: string; fits?: string | undefined; missing?: string | undefined };
+
+async function run(
+  stack: Stack,
+  ids: boolean,
+  presses: readonly Press[],
+): Promise<{ outcomes: Outcome[]; lists: string[] }> {
   let listed: CallCard[] = OPENING.map((id) => ({
     id,
     title: TITLES[id],
@@ -178,10 +234,16 @@ async function run(stack: Stack, ids: boolean): Promise<{ outcomes: Outcome[]; l
   listed = listOf(stack);
   calls.cardsChanged();
   const outcomes: Outcome[] = [];
-  for (const [at, said] of SAID.entries()) {
+  for (const [at, { said, fits, missing }] of presses.entries()) {
     const id = `press-${at}`;
     const before = moves.length;
-    events.press?.({ id, move: "cards.go-to", ...(said ? { card: said } : {}) });
+    events.press?.({
+      id,
+      move: "cards.go-to",
+      ...(said ? { card: said } : {}),
+      ...(fits !== undefined ? { fits } : {}),
+      ...(missing !== undefined ? { missing } : {}),
+    });
     const move = moves.slice(before).at(0);
     if (move?.kind === "move") {
       outcomes.push({
@@ -204,7 +266,11 @@ describe("formal verification: a go-to brings forward only the card the voice na
     let refusals = 0;
     for (const stack of stacks())
       for (const ids of [true, false]) {
-        const { outcomes, lists } = await run(stack, ids);
+        const { outcomes, lists } = await run(
+          stack,
+          ids,
+          SAID.map((said) => ({ said, fits: said })),
+        );
         const where = `${JSON.stringify(stack)}${ids ? "" : " (a surface taking titles)"}`;
         // The opening list named each card by the handle the rule expects.
         const opening = lists[0] ?? "";
@@ -228,5 +294,32 @@ describe("formal verification: a go-to brings forward only the card the voice na
     expect(cases).toBe(2 * SAID.length * (5 * 8 * 8 + 2 * 7 * 7));
     expect(pushes).toBeGreaterThan(0);
     expect(refusals).toBeGreaterThan(0);
+  }, 300_000);
+
+  // The captain's ask: neither voice brings a card forward when none on the list fits, and when
+  // two fit it asks first. The voice judges which fit; the call moves only on exactly one.
+  it("pushes a card only when the voice says it alone fits and nothing is missing, on every stack of three cards", async () => {
+    const presses = (["c1", "c2", "c3"] as const).flatMap((said) =>
+      FITS.flatMap((fits) => MISSING.map((missing) => ({ said, fits, missing }))),
+    );
+    const reached = { pushed: 0, refused: 0 };
+    let cases = 0;
+    for (const stack of stacks()) {
+      const { outcomes } = await run(stack, true, presses);
+      for (const [at, press] of presses.entries()) {
+        cases += 1;
+        const want = weighedOf(stack, press.said, press.fits, press.missing);
+        const expected: Outcome =
+          "card" in want ? { pushed: { card: TITLES[want.card], cardId: want.card } } : want;
+        if (JSON.stringify(outcomes[at]) !== JSON.stringify(expected))
+          expect(outcomes[at], `${JSON.stringify(stack)}, ${JSON.stringify(press)}`).toEqual(
+            expected,
+          );
+        reached["card" in want ? "pushed" : "refused"] += 1;
+      }
+    }
+    expect(cases).toBe(3 * FITS.length * MISSING.length * (5 * 8 * 8 + 2 * 7 * 7));
+    expect(reached.pushed).toBeGreaterThan(0);
+    expect(reached.refused).toBeGreaterThan(0);
   }, 300_000);
 });
