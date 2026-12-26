@@ -17,12 +17,16 @@ export function createLetWaitTool(save: (waits: LetWait[]) => string) {
     parameters: Type.Object({
       rows: Type.Array(
         Type.Object({
-          row: Type.String({ description: "The row's task, or its row" }),
-          weighed: Type.String({ description: "The other way you weighed" }),
-          why: Type.String({ description: "Why waiting wins" }),
-          look_again: Type.Optional(Type.String({ description: "ISO time" })),
+          row: Type.String(),
+          weighed: Type.String(),
+          why: Type.String(),
+          look_again: Type.Optional(Type.String()),
         }),
-        { minItems: 1 },
+        {
+          minItems: 1,
+          description:
+            "row: its task, or its row. weighed: the other way. why: why waiting wins. look_again: ISO time.",
+        },
       ),
     }),
     run: async ({ rows }) => ({

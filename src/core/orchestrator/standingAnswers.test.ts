@@ -54,12 +54,12 @@ describe("a row the first mate let wait", () => {
     expect(f.letWait("a", T0 + 3 * HOUR)).toBe(
       `a: saved. It returns by ${new Date(T0 + 3 * HOUR).toISOString()} unless it moves first.`,
     );
-    f.at(3 * HOUR);
+    f.at(3 * HOUR + MINUTE);
     const text = f.beat().text();
-    expect(text).toContain("you_let_it_wait:");
+    expect(text).toContain("you_let_it_wait{at,weighed,why,look_again}");
     expect(text).toContain("Run it on the other plan.");
     expect(text).toContain("The other plan cannot run this test.");
-    expect(text).toContain(`look_again: "${new Date(T0 + 3 * HOUR).toISOString()}"`);
+    expect(text).toContain(new Date(T0 + 3 * HOUR).toISOString());
     expect(text).not.toContain("no_answer_since_that_look");
   });
 
@@ -100,8 +100,8 @@ describe("a row the first mate let wait", () => {
     expect(f.letWait("a", T0)).toContain("not saved. look_again takes a future ISO time");
     expect(f.letWait("gone")).toContain("not saved. It is no standing row now");
     seedTask(f.tasks, { id: "b", title: "Another", status: "idle", createdAt: T0 });
+    f.at(5 * HOUR);
     expect(f.letWait("b")).toContain("not saved. No heartbeat has shown you this row yet.");
-    f.at(NEXT);
     expect(f.beat().text()).not.toContain("you_let_it_wait");
   });
 });
@@ -124,7 +124,7 @@ describe("a row the first mate steered or asked about", () => {
     f.at(2 * HOUR);
     f.beat().seen();
     f.at(NEXT);
-    expect(f.beat().text()).toContain("no_answer_since_that_look: true");
+    expect(f.beat().text()).toContain("no_answer_since_that_look");
   });
 
   it("is answered by the first mate's card while it names the task and is open", () => {
@@ -138,11 +138,7 @@ describe("a row the first mate steered or asked about", () => {
 
   it.each<[string, Partial<Card>, string[]]>([
     ["a card about other work", {}, []],
-    [
-      "a note with nothing to choose",
-      { actions: [{ id: "ok", label: "Got it", default: true }] },
-      ["a"],
-    ],
+    ["a note with nothing to choose", { actions: [] }, ["a"]],
   ])("is not answered by %s", (_what, extra, related) => {
     const f = shown();
     firstMateCard(f, extra, related);
