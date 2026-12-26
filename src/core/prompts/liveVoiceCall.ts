@@ -150,7 +150,7 @@ const pressTool = (moves: readonly VoiceMove[], sections: boolean): VoiceTool =>
     },
     missing: {
       description:
-        "For cards.go-to, always: the thing the captain's words name that the closest card is not about, such as printer when they asked for the printer card and it is about scanning; nothing when the card is about what they named, however loosely they word it.",
+        "For cards.go-to, always: the thing the captain's words name that the closest card is not about, such as printer when they asked for the printer card and it is about scanning; nothing when the card is about what they named, however loosely they word it. The same thing in other words is not missing: for the screen going dark and a card about sleep mode, give the word nothing.",
       optional: true,
     },
     card: {
