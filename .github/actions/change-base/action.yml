@@ -73,10 +73,29 @@ runs:
             fi
           done
         fi
+        # The app deletes a practice version's ref once no told rebuild names
+        # it, while a change started on that rebuild's version still holds it.
+        # The check of the rebuild, or of a change between the two, named the
+        # version in its notice below while the ref stood, and GitHub keeps it
+        # (other-branches.py --deleted-practice). Like the versions above, it
+        # counts only on the branch's own first-parent line, holding the commit
+        # found so far, and never for a pull request.
+        started_on=
+        if [ "$EVENT" != pull_request ] && ! printf '%s\n' "$practice" | grep -qx "$base"; then
+          if deleted=$(git log --first-parent --date=format:%z --format='%H %cd' "$base..HEAD" | tail -n +2 | python3 -I "$GITHUB_ACTION_PATH/other-branches.py" --deleted-practice) &&
+            [ -n "$deleted" ] && git merge-base --is-ancestor "$base" "${deleted%% *}"; then
+            base=${deleted%% *}
+            started_on=${deleted#* }
+          fi
+        fi
         echo "CHANGE_BASE=$base" >> "$GITHUB_ENV"
         in_batch=
         if [ "$base" != "$left" ]; then
-          if printf '%s\n' "$practice" | grep -qx "$base"; then
+          # Later checks read "built on the practice version <id>" back from
+          # this notice, so other-branches.py's PRACTICE_NOTICE follows it.
+          if [ -n "$started_on" ]; then
+            kind="the practice version $base, whose ref the app has deleted since"
+          elif printf '%s\n' "$practice" | grep -qx "$base"; then
             kind="the practice version $base, which carries the changes ahead of it in line"
           else
             kind="the batch version $base"
@@ -86,9 +105,11 @@ runs:
           # commits over it. A change started on another change's approved
           # version above it carries that change's commits, which another
           # branch's check named, and is checked here before anyone approves
-          # it, still measured from the version (other-branches.py). A read
-          # that fails runs every step too.
-          if others=$(git rev-list "$base..HEAD" | python3 -I "$GITHUB_ACTION_PATH/other-branches.py"); then
+          # it, still measured from the version (other-branches.py). A deleted
+          # practice version was found through such a commit, so it never
+          # skips a step. A read that fails runs every step too.
+          others=$started_on
+          if [ -n "$others" ] || others=$(git rev-list "$base..HEAD" | python3 -I "$GITHUB_ACTION_PATH/other-branches.py"); then
             if [ -z "$others" ]; then
               in_batch=true
               echo "batch=$base" >> "$GITHUB_OUTPUT"
@@ -97,6 +118,8 @@ runs:
               first=$(printf '%s\n' "$others" | head -n1)
               echo "::notice title=Checked on its own::This branch is built on $kind, and carries commit ${first%% *}, which branch ${first#* } pushed, so it is no held batch's fix or told rebuild: this check runs every step, measured from that version."
             fi
+          else
+            echo "::notice title=Checked on its own::This branch is built on $kind. Whose commits it carries could not be read, so this check runs every step, measured from that version."
           fi
         fi
         # The size headroom alone starts nearer: at the newest version of
