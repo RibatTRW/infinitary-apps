@@ -72,23 +72,38 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
   }, [invite, linked, now]);
 
   // A certificate that came after the link was made: the link at the Tailscale name replaces it.
+  // The new link opens before the old one stops: with no browser paired and no link open the home
+  // drops its Tailscale reading, and the next link would again be for this computer alone.
   const tailscaleReady = view?.tailscale.state === "ready";
   const stale = invite !== null && !invite.tailscale && tailscaleReady;
+  // Once each time Tailscale turns ready: where another program holds the door's port at the
+  // Tailscale address, no new link has one there either.
+  const renewed = useRef(false);
   useEffect(() => {
-    if (!stale || !invite) return;
-    void browsersApi()
-      .stop(invite.handle)
-      .catch(() => undefined);
+    if (!tailscaleReady) renewed.current = false;
+    if (!stale || !invite || renewed.current) return;
+    renewed.current = true;
+    const stop = (handle: string) =>
+      void browsersApi()
+        .stop(handle)
+        .catch(() => undefined);
+    let replaces = true;
     void browsersApi()
       .invite()
       .then(
         (made) => {
+          // The panel closed while the new link was made, so that link must open nothing.
+          if (!replaces) return stop(made.handle);
           setNow(Date.now());
           setInvite(made);
+          stop(invite.handle);
         },
         () => undefined,
       );
-  }, [stale, invite]);
+    return () => {
+      replaces = false;
+    };
+  }, [stale, tailscaleReady, invite]);
 
   const ids = view?.browsers.map((browser) => browser.id) ?? [];
   const stop = stopAt !== null && ids.includes(stopAt) ? stopAt : (ids[0] ?? null);

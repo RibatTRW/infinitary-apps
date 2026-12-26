@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { generateKeyPairSync } from "node:crypto";
 import { chmodSync, existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -203,5 +204,31 @@ describe.skipIf(process.platform === "win32")("the browser door at the Tailscale
     expect(restarted.tailscale()).toEqual({ state: "ready", name: NAME });
     expect(certAsks()).toEqual([`cert ${NAME}`]);
     restarted.close();
+  });
+
+  it("replaces the only open link with one at the Tailscale name, and the old code opens nothing", async () => {
+    const { command } = tailscaleApp();
+    const home = door(command, scratchDir("browser-door-home-"));
+    const first = await home.invite();
+    await home.read();
+    await home.fetchTailscaleCertificate();
+    // The order Settings replaces a link in: the new link opens, then the old one stops.
+    const second = await home.invite();
+    home.pairing.stop(first.handle);
+    await home.read();
+    expect(home.tailscale()).toEqual({ state: "ready", name: NAME });
+    expect(second.tailscale).toMatch(new RegExp(`^https://${NAME.replaceAll(".", "\\.")}:47624/`));
+
+    const claim = (link: string | undefined) =>
+      home.pairing.claim({
+        code: new URL(link as string).hash.slice(1),
+        publicKey: generateKeyPairSync("ec", { namedCurve: "prime256v1" })
+          .publicKey.export({ format: "der", type: "spki" })
+          .toString("base64url"),
+        name: "Safari on an iPad",
+      });
+    expect(claim(first.here)).toEqual({ ok: false, refused: "unknown" });
+    expect(claim(second.tailscale)).toMatchObject({ ok: true });
+    home.close();
   });
 });
