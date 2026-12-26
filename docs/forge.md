@@ -1842,7 +1842,13 @@ Merge anyway never stands beside a failed batch check, since no checks override 
 `Batches` (`src/core/batches/batches.ts`) is the one writer of a project's line and its one open batch, kept on the project's row (`RepoRegistry.recordBatch`) and shown as `batch` on the project's view.
 A held batch's record runs to hundreds of kilobytes and the app reads projects many times a minute, so a read parses the saved record again only once its saved text changed, and every reader shares that one frozen copy.
 `line.ts` holds the rules as pure steps over that record, `combine.ts` the git work, and `merge.ts` the end of a batch: its merge, a merge the host did not confirm, and the receipts once it merged (`BatchMerges`).
-A batch forms when the line holds a change, no batch of this home's is open and the project's batch gap has passed (`forms`, "The batch gap"), and takes the whole line in approval order, each rebuilt change behind every one that waited when it came back ("A change rebuilt while it waits").
+A batch forms when the line holds a change,
+no batch of this home's is open and the project's batch gap has passed (`forms`,
+"The batch gap"),
+and takes the changes in line that fit,
+in the order they joined the waiting batch's tip ("The waiting batch's tip");
+one not tried yet waits for the next batch.
+They are tried in approval order, each rebuilt change behind every one that waited when it came back ("A change rebuilt while it waits").
 The order is the approvals' own: each change stands in line at the time its kept approval was given (`MergeGuard.approvedAt`), never at the time its merge run reached the line.
 Each change in line also keeps when its version joined the line (`BatchChange.admitted`), timed inside the line's one writer, so a version repaired under its kept approval that joins hours after that approval, after a batch formed, reads as joined after that batch (INF-16005).
 Putting the same version in line again keeps that time; a new version, or one coming back after it left the line, takes the time it joins; an entry saved before join times were kept has none.
@@ -2473,17 +2479,30 @@ If so, one that fits moves the tip on, and one that clashes is told to rebuild; 
 A told change is tried again only at a new version, or once what it clashes with leaves.
 Every step makes a new tip and never writes to the old one, so a reader tells by identity that the tip moved.
 
-When a change on the tip leaves, moves or loses its approval, the tip is cut before it and each change behind it is tried again, one per short turn, since their commits carry its work (`standingTip`).
+When a change on the tip leaves,
+moves or loses its approval,
+those behind it are carried over the place it had in one git process (`standingTip`,
+`carriedOver`),
+up to the first that no longer goes along.
+That one and those behind it are tried again, one per short turn.
+Each carried change is read once more against its own version (`wholeVersions`), since two changes that made one same edit hold it once, in the first one's commit.
+One built on another change's version, one whose generated files were left out and an outside pull request are not carried over such a place: their own try reads them.
 When the version beneath moves, `movedOnto` decides:
 
 - a batch that formed from the tip holds its first commits, so the rest stand on it as they are;
 - a default branch with the same files as before, as when that batch merged, has the commits written again on it with nothing merged;
-- any other move carries all of them over in one git process (`carriedTrees`, `merge-tree --stdin`), up to the first that no longer goes along, and that one and those behind it are tried again.
-  One built on another change's version is carried only while the new version holds the old one, since a batch that lost a change may have lost what it was built on.
+- any other move carries all of them over the same way (`carriedTrees`, `merge-tree --stdin`).
+  While the new version holds the old one, the kinds named above are carried too.
 
 A batch forms from the tip: the tip's changes with approvals that stand, combined with nothing again (`BatchPractice.form`), so a due time or Start now takes a fetch, a push and the pull request.
 Pressed while a change is tried or the tip is built again, it takes what the tip holds then, and the rest wait for the next batch.
 After the default branch moved it takes the changes up to the first that no longer goes along.
+A change its last try left out for a reason other than a clash,
+such as a branch that moved,
+one that adds nothing or an outside pull request the project no longer merges,
+is read again as the batch forms,
+and the batch says why it stays out,
+as the plain combine does.
 Only while the tip holds nothing are the waiting changes tried as the batch forms, up to 30 seconds once one fits (`FIRST_TRIES_MS`).
 A batch with a declared fix, one combined again, and Try again on a paused project keep the plain combine ("Batches of your own").
 
@@ -2501,6 +2520,8 @@ no approved change is lost,
 and only versions that stand are told),
 `tip.test.ts` (real git:
 a tip read back after a restart,
+the changes behind one that left carried over with none tried again,
+a batch that says why a change that cannot go stays out,
 a batch started from it while another change is tried,
 one started after the default branch moved,
 and an approval, a withdrawal and Pause saved while a change is tried),
@@ -2816,7 +2837,7 @@ Settings offers at most every 1, 2, 3, 4 or 6 hours (`BATCH_GAP_CHOICES`); the f
 The gap is the project's `batchGap` in minutes (`RepoView`, the `batch_gap_minutes` column), and `RepoRegistry` is its only writer.
 
 The gap counts from when the project's last batch formed from the line, kept as the record's `formed` (`BatchRecord`, set by `combined`).
-A batch still takes the whole line, so every change approved during the gap goes up in the next batch together.
+A batch takes every change in line that fits by then, so those approved during the gap go up in the next batch together, and one not tried yet waits for the batch after it ("The waiting batch's tip").
 The pass on the tick forms it on its first run once the gap has passed (`forms`, `nextBatchAt`), and the first change after a quiet stretch longer than the gap forms one at once.
 A held batch's repair never waits for the gap: a declared fix, Try again and a send-back each combine the open batch again with its held changes and approved fixes alone, which forms no new batch and moves no `formed`.
 A held batch leaves every change waiting in line there, however it merges, and they form the next batch once the gap has passed since the held batch formed ("A held batch").
@@ -3035,7 +3056,7 @@ The captain controls a batched project's batches by hand from the Batches panel 
 An app panel may call the actions its manifest names (`appPanelChangeGrant`), and the Batches panel names `project-batch-control` and `project-batch-answer`, so its controls work from a window on another computer as well (`docs/ui-plugins.md`, "Changing settings").
 Each control's feed line names who did it.
 
-- **Start now** forms the next batch from the waiting line without waiting for the gap, clearing a pause, and moves `formed` to when the batch forms.
+- **Start now** forms the next batch from the changes in line that fit without waiting for the gap, clearing a pause, and moves `formed` to when the batch forms.
   It is refused at once while a batch is open or when nothing in line can go;
   while other work holds the project's record,
   whether the line's changes can go is read at the start's own turn,

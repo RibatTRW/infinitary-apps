@@ -699,7 +699,7 @@ export function resumed(record: BatchRecord): BatchRecord {
 }
 
 /**
- * The changes the next combine carries, in order. A new batch takes the
+ * The changes the next combine carries, in order. A new batch is offered the
  * whole line in approval order, each rebuilt change behind every one that
  * waited when it came back (`placed`). An open batch that has never held
  * combines its own members again (`none`), or with the line (`line`). Once a batch has held, `join`

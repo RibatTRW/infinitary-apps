@@ -416,7 +416,7 @@ export type BatchesOptions = {
  * writer of a project's line of approved changes and its one open batch.
  * An approved change is a pushed branch with no pull request of its own.
  * When the line holds a change and no batch of this home's is open, the
- * whole line is combined at home, one commit per change, pushed to a
+ * changes that fit are combined at home, one commit per change, pushed to a
  * branch the app owns and opened as one pull request with the captain's
  * sign-in. The host's own reading decides what happens next: checks passed
  * and mergeable merges it; behind or conflicting combines it again; failed
@@ -1444,7 +1444,7 @@ export class Batches {
 
   /**
    * Combine onto the freshly fetched default branch and push the batch
-   * branch: a new batch from the whole line, or the open batch again, alone,
+   * branch: a new batch from the line, or the open batch again, alone,
    * with its approved fixes (`carried`'s `fixes`), or with the line behind it.
    * A declared fix that did not join stays declared, so it joins once approved
    * or once the batch holds again.
