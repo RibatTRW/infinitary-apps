@@ -1,10 +1,14 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { processesFromPs } from "../placed/processResources";
+import { ProcessRoots } from "../placed/processRoots";
+import { ShellGroups } from "../placed/shellGroups";
 import { ANSWER_WAIT_MS } from "./captureWatch";
 import {
   ENDED_CHECK_MS,
   HELD_AFTER_MS,
+  onlyShown,
   QuestionWatch,
   STILL_HELD_CHECK_MAX_MS,
   UNSEEN_END_MS,
@@ -53,6 +57,7 @@ it("stops only a live, unanswered request belonging to this task and process", a
                 running: () => running,
                 held: async () => undefined,
                 someoneUsing: () => true,
+                onlyShown: async () => false,
                 end: (pid) => stopped.push(pid),
               });
               for (const line of lines) if (!line.includes("AUTHREQ_RESULT")) watch.heard(line);
@@ -100,6 +105,7 @@ it("never ends Infinitary itself, whose own read macOS may hold", async () => {
     running: () => true,
     held: async () => true,
     someoneUsing: () => false,
+    onlyShown: async () => false,
     end: (pid) => stopped.push(pid),
   });
   // macOS names nobody as responsible for a program that reached the data for itself.
@@ -124,7 +130,9 @@ it("never ends Infinitary itself, whose own read macOS may hold", async () => {
  * in use. Every mix below runs with the question the program raised itself
  * and with one it is held behind, whose own stack must show it held. Each
  * thing that forbids the end holds from the start or comes only while the
- * last look at the program runs, right before the kill.
+ * last look at the program runs, right before the kill. And "a read by the
+ * app itself is never ended": a program the app runs for itself is named as
+ * the task's only by the working copy it works in.
  */
 const FOLDERS = readFileSync(
   join(__dirname, "../../../tests/fixtures/privacy-log/folder-questions.ndjson"),
@@ -145,22 +153,84 @@ const FORBIDS = [
   "someone came",
 ] as const;
 
-it("ends by itself only a held command of its task, two minutes unanswered, while nobody uses the Mac", async () => {
+const TASK = "tidy-notes";
+const APP_PID = 919;
+/** macOS's process table for a program held at a question, `parent` and `group` its own. */
+const row = (pid: number, parent: number, group: number) =>
+  `${pid} ${parent} ${group} 0:00.01 1216 Thu Nov 12 09:25:58 2026 S`;
+const SHELL = 59297;
+const CLIENT = 40010;
+const GIT = 40100;
+type Program = {
+  ends: boolean;
+  table: (pid: number) => string[];
+  roots?: (roots: ProcessRoots, pid: number) => void;
+  shells?: (shells: ShellGroups) => void;
+};
+/** Everything that can be named as a task's program, and whether it is a command of its crewmate. */
+const PROGRAMS: Record<string, Program> = {
+  "a command in a crewmate's shell": {
+    ends: true,
+    table: (pid) => [row(SHELL, APP_PID, SHELL), row(pid, SHELL, SHELL)],
+    shells: (shells) => shells.add(SHELL, TASK),
+  },
+  "a command its ended shell left running": {
+    ends: true,
+    table: (pid) => [row(pid, 1, SHELL)],
+    shells: (shells) => shells.add(SHELL, TASK)(),
+  },
+  "a command left running in a group of its own": {
+    ends: true,
+    table: (pid) => [row(pid, 1, pid)],
+  },
+  "a command the model client runs": {
+    ends: true,
+    table: (pid) => [row(CLIENT, APP_PID, APP_PID), row(pid, CLIENT, pid)],
+    roots: (roots) => roots.add(CLIENT, TASK, "session"),
+  },
+  "a page's saved start command": {
+    ends: true,
+    table: (pid) => [row(pid, APP_PID, pid)],
+    roots: (roots, pid) => roots.add(pid, TASK, true),
+  },
+  "the model client": {
+    ends: false,
+    table: (pid) => [row(pid, APP_PID, APP_PID)],
+    roots: (roots, pid) => roots.add(pid, TASK, "session"),
+  },
+  "the app's own git": { ends: false, table: (pid) => [row(pid, APP_PID, APP_PID)] },
+  "a program the app's own git runs": {
+    ends: false,
+    table: (pid) => [row(GIT, APP_PID, APP_PID), row(pid, GIT, APP_PID)],
+  },
+  "a program whose parents cannot be read": { ends: false, table: (pid) => [row(pid, GIT, pid)] },
+};
+
+it("ends by itself only a held command of its task, two minutes unanswered, while nobody uses the Mac", {
+  timeout: 60_000,
+}, async () => {
   let reached = 0;
   for (const behind of [false, true])
     for (const [presence, someone] of Object.entries(PRESENCE))
-      for (const session of [false, true])
+      for (const [name, program] of Object.entries(PROGRAMS))
         for (const stack of [true, false, undefined])
           for (const forbids of FORBIDS)
             for (const late of [false, true]) {
               const target = behind ? BEHIND : ASKER;
               const ended: { pid: number; after: number }[] = [];
-              let owner = "tidy-notes";
+              let owner = TASK;
+              const roots = new ProcessRoots();
+              program.roots?.(roots, target);
+              const shells = new ShellGroups();
+              program.shells?.(shells);
+              const table = [row(1, 0, 1), row(APP_PID, 1, APP_PID), ...program.table(target)];
+              const rows = processesFromPs(table.join("\n"));
+              if (rows?.length !== table.length) throw new Error("The process table does not read");
               let birth = "first";
               let there = someone;
               let looked: (() => void) | undefined;
               const watch = new QuestionWatch({
-                self: 919,
+                self: APP_PID,
                 ownBundle: undefined,
                 // The program ahead of the held one belongs to no task, so nothing ends it.
                 taskOf: async (pid) => {
@@ -176,7 +246,7 @@ it("ends by itself only a held command of its task, two minutes unanswered, whil
                   if (there === "fails") throw new Error("No presence here");
                   return there as boolean | undefined;
                 },
-                session: () => session,
+                onlyShown: async (pid) => onlyShown(pid, rows, APP_PID, roots, shells),
                 end: (pid) => ended.push({ pid, after: Date.now() - from }),
               });
               let from = Date.now();
@@ -199,10 +269,10 @@ it("ends by itself only a held command of its task, two minutes unanswered, whil
               if (late) looked = forbid;
               else forbid();
               await vi.advanceTimersByTimeAsync(UNSEEN_END_MS + STILL_HELD_CHECK_MAX_MS);
-              const at = JSON.stringify({ behind, presence, session, stack, forbids, late });
+              const at = JSON.stringify({ behind, presence, name, stack, forbids, late });
               const expected =
                 presence !== "in use" &&
-                !session &&
+                program.ends &&
                 (!behind || stack === true) &&
                 forbids === "nothing";
               expect(
@@ -214,10 +284,10 @@ it("ends by itself only a held command of its task, two minutes unanswered, whil
                 expect(ended[0]?.after, at).toBeGreaterThanOrEqual(UNSEEN_END_MS);
                 if (!behind)
                   expect(ended[0]?.after, at).toBeLessThanOrEqual(UNSEEN_END_MS + ENDED_CHECK_MS);
-                const wait = watch.reading().find(({ taskId }) => taskId === "tidy-notes");
+                const wait = watch.reading().find(({ taskId }) => taskId === TASK);
                 expect(wait?.state, at).toBe("ended");
               }
               watch.stop();
             }
-  expect(reached).toBe(3 * 2 * (3 + 1));
+  expect(reached).toBe(5 * 3 * 2 * (3 + 1));
 });

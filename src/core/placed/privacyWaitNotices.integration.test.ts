@@ -6,7 +6,6 @@ import { InboxStore } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { attachComputerNotices } from "./computerNotices";
-import { QUESTION_ENDED_AGAIN_MS } from "./privacyWaitNotices";
 
 // #922, by INF-18541's approved plan: a question macOS asks on any Mac shows on
 // its task, and a restart of the home neither repeats a line nor leaves one open.
@@ -212,7 +211,7 @@ it("wakes the crewmate once in ten minutes for one program and question, over a 
     return steered.length;
   };
   expect(end(1)).toBe(1);
-  vi.advanceTimersByTime(QUESTION_ENDED_AGAIN_MS - 1);
+  vi.advanceTimersByTime(10 * 60_000 - 1);
   expect(end(2)).toBe(0);
   expect(end(3, { question: "desktop" })).toBe(1);
   expect(end(4, { program: "find" })).toBe(1);

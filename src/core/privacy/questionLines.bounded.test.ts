@@ -89,6 +89,7 @@ function world() {
       running: (pid) => !ended.has(pid),
       held: async () => held,
       someoneUsing: () => someone,
+      onlyShown: async () => false,
       end: (pid) => ended.add(pid),
     });
   const newNotices = () =>
