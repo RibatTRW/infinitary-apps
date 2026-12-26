@@ -89,7 +89,7 @@ import { pointSenderAtRelay, startPhonePushRelay } from "./phonePushRelay";
 import { CARD_RECORDINGS } from "./phoneRecordings";
 import { removeEveryDevice } from "./phoneRemove";
 import { raiseRevisedCard, reviseRevisedCard } from "./phoneRevisedCard";
-import { seedRowMoves, seedTalkFixture, seedTalkTags } from "./phoneRowMoves";
+import { seedEarlierReport, seedRowMoves, seedTalkFixture, seedTalkTags } from "./phoneRowMoves";
 import { phoneRunCardControls, phoneRunCardCrew } from "./phoneRunCard";
 import { phoneSceneFixture } from "./phoneScene";
 import { phoneSceneDrift } from "./phoneSceneDrift";
@@ -3012,6 +3012,9 @@ export async function startPhoneHome(
           break;
         case "POST tags-fixture":
           result = seedTalkTags(core.services.tasks, "phone-work");
+          break;
+        case "POST earlier-report-fixture":
+          result = seedEarlierReport(core.services.tasks);
           break;
         case "POST task-list-seed":
           result = seedTaskList(core.services.tasks, await controlBody(request));

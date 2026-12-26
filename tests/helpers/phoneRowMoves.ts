@@ -13,6 +13,7 @@ import {
   RETRY_SILENT_MARKER,
   SILENT_ANSWER_MARKER,
 } from "../e2e/mockProvider";
+import { EARLIER_WORD, EARLIER_WORK } from "./earlierWork";
 
 /** The board as the phone reads it: each row with the moves its record's rule allows. */
 type BoardRead = {
@@ -128,4 +129,17 @@ export function seedTalkTags(tasks: TaskService, taskId: string) {
     tasks.changeProjectTags({ op: "add", projectId, name, description });
   tasks.replaceTags(taskId, { names: ["feature"] }, "captain");
   return { tags: tasks.tagsOf(taskId) };
+}
+
+/**
+ * INF-8383's plan, part 2: a dropped task whose report alone holds a word, so the phone's Tasks search lists it under
+ * Earlier with where the word matched. Dropped, because the search leaves work finished in the last seven days to the
+ * board. Answers its id, the word and its title.
+ */
+export function seedEarlierReport(tasks: TaskService) {
+  const { id, title, words } = EARLIER_WORK.report;
+  seedTask(tasks, { id, title, status: "idle" });
+  tasks.turns.recordReport(id, { text: words, summary: "Compared the formats" });
+  tasks.close(id, { status: "dropped", reason: "cancelled", actor: "captain" });
+  return { id, title, word: EARLIER_WORD };
 }
