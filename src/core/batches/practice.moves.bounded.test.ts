@@ -433,7 +433,8 @@ async function practiced(
   await last;
   await practice.run(repo);
 
-  const tip = steps.kept;
+  // `keepTip` above wrote it since this run cleared it, which the compiler cannot see.
+  const tip = steps.kept as WaitingTip | undefined;
   if (tip && !record.open?.stale) {
     const head = tip.members.at(-1)?.member.commit ?? tip.onto;
     const onTip = tip.members.map(({ member }) => member);

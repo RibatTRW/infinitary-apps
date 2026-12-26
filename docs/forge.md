@@ -2337,15 +2337,41 @@ and a change still at its told version told to bring it up to date once its batc
 
 ### A change rebuilt while it waits
 
-While approved changes wait in line, the app tries each one against the others at home, so a clash is answered before the batch forms rather than by leaving the change out (INF-7484, INF-19268; `BatchPractice`, `src/core/batches/practice.ts`).
-Each is tried once, when it is approved, on the waiting batch's tip ("The waiting batch's tip" below), with no declared fix and the project's merge setting (`mergeCommits`); a try pushes and checks nothing.
-A change whose approval does not stand, such as one still being checked, is not tried, nor are the changes that wait for it (`without`, `src/core/batches/lineBehind.ts`), and the rest of the line goes on as if they were not there; an approved stacked change left out with it reads as waiting, with nothing to recover.
+While approved changes wait in line,
+the app tries each one against the others at home,
+so a clash is answered before the batch forms rather than by leaving the change out (INF-7484,
+INF-19268;
+`BatchPractice`,
+`src/core/batches/practice.ts`).
+Each is tried once,
+when it is approved,
+on the waiting batch's tip ("The waiting batch's tip" below),
+with no declared fix and the project's merge setting (`mergeCommits`);
+a try pushes and checks nothing.
+A change whose approval does not stand,
+such as one still being checked,
+is not tried,
+nor are the changes that wait for it (`without`,
+`src/core/batches/lineBehind.ts`),
+and the rest of the line goes on as if they were not there;
+an approved stacked change left out with it reads as waiting,
+with nothing to recover.
 Each change is told only while it and every change its new version carries stand as they were tried, approved (`BatchPractice.stands`, INF-17168), so a replaced version is never told.
 A change already told keeps that instruction, and is not told again, while the approval of one its new version carries is read again (`practiceTold`).
 Whether two changes' own edits clash is kept in memory by both versions and the versions their own edits start from (`OwnEdits`), since commits never change.
-While the open batch is stale the line is tried only on the early run with the held batch's fix, while that run stands (`trialStands`): on the run's commit, after the run's own members, which records which changes fit and which clash there (`clashes`), but tells no rebuild, publishes no practice version and decides no stacked change, since that commit is not the batch's version until `promoted` makes it so; the line is then tried as usual.
+While the open batch is stale the line is tried only on the early run with the held batch's fix,
+while that run stands (`trialStands`):
+on the run's commit,
+after the run's own members,
+which records which changes fit and which clash there (`clashes`),
+but tells no rebuild,
+publishes no practice version and decides no stacked change,
+since that commit is not the batch's version until `promoted` makes it so;
+the line is then tried as usual.
 With no early run nothing is tried while the open batch is stale.
-While the open batch is held with its hold at its current version and every member still approved, the line is tried on that verified held snapshot without mixing waiting changes into the held batch or its repair trial, and its repair target is always published under an immutable practice ref rather than the held batch's branch.
+While the open batch is held with its hold at its current version and every member still approved,
+the line is tried on that verified held snapshot without mixing waiting changes into the held batch or its repair trial,
+and its repair target is always published under an immutable practice ref rather than the held batch's branch.
 It needs `rebuild`, as `tryLine` does, and the app turns it on (`BatchesOptions.practice`).
 Practice tells each clashing change's crewmate with the `batch-rebuild` wake, including an approved child whose unmerged parent is already carried ahead of it (and separating a mixed-base child's own parent range from its older-batch carrier constraints when Git proves the older batch precedes that parent and that parent precedes the child), except a stacked pull request (`!after && base`) whose stacked branch's work the default branch does not hold yet, or a clashing child on an unmerged parent without a verified `stackFrom` range.
 Once the default branch holds the stacked branch's version, a rewritten copy of it included, its base merged and practice tries it as an ordinary change (`stackLanded` on its left-out entry, rebuilt or not, so a rebuilt version whose own difference clashes again is told again), so it is not left untried until a batch forms.
@@ -2362,7 +2388,11 @@ Once its base merged:
 That practice version is published only then, at a ref that is no branch or tag (`refs/infinitary/practice/…`, `PRACTICE_REF_PREFIX`), the captain's choice: a host's push triggers watch branches and tags alone, so it starts no check run on any project and shows in no branch list.
 The crewmate fetches it by that ref; a host that refuses the push tells nothing, and the change is left out as the batch forms.
 The record keeps each published ref (`BatchRecord.practiced`), and a pass deletes it with a push once no told rebuild names it, a ref already gone counting as deleted, so a task that closes or is told again leaves none behind.
-Every clashing change is told as soon as its own try ends, so several crewmates rebuild at the same time, each on the tip as it is; one whose rebuilt version clashes with another that came back first is tried and told again (INF-19268, which ends INF-7484's rule that the second waits for the first).
+Every clashing change is told as soon as its own try ends,
+so several crewmates rebuild at the same time,
+each on the tip as it is;
+one whose rebuilt version clashes with another that came back first is tried and told again (INF-19268,
+which ends INF-7484's rule that the second waits for the first).
 What a clash is with is found by halving over the commits of the open batch and the tip, so naming it among 60 changes takes about six reads (`clashPartner`, `halved`).
 Where the change clashes with what those commits stand on too, or was itself rebuilt on some of them, whole versions name every change alike, so its own edits are read instead.
 Own edits are what a version changed since the newest commit it shares with the branch work goes into, or since the batch or practice version it was rebuilt on (`OwnEdits`, `src/core/batches/ownEdits.ts`), and they clash where both changed the same lines, in a file batches do not write again ("A clash only in generated files").
@@ -2429,7 +2459,14 @@ and an approved change's instruction kept once its batch merged),
 
 ### The waiting batch's tip
 
-Per project the app keeps the waiting batch's tip: the open batch's version, or the default branch's with none, and on it each approved waiting change that fits, one commit each, in the order they joined (`WaitingTip`, `src/core/batches/tip.ts`; INF-19268).
+Per project the app keeps the waiting batch's tip:
+the open batch's version,
+or the default branch's with none,
+and on it each approved waiting change that fits,
+one commit each,
+in the order they joined (`WaitingTip`,
+`src/core/batches/tip.ts`;
+INF-19268).
 An approval tries that one change on the tip with the batch's own combine, outside the project's turn, so approvals, Pause, Start now and a due batch never wait for a try.
 Its answer is taken in a short turn that reads the record again (`BatchPractice.try`): the change and every change on the tip still approved at the versions tried, on the same tip.
 If so, one that fits moves the tip on, and one that clashes is told to rebuild; otherwise the change is tried again on the tip as it then is.
@@ -2450,7 +2487,8 @@ After the default branch moved it takes the changes up to the first that no long
 Only while the tip holds nothing are the waiting changes tried as the batch forms, up to 30 seconds once one fits (`FIRST_TRIES_MS`).
 A batch with a declared fix, one combined again, and Try again on a paused project keep the plain combine ("Batches of your own").
 
-The clone keeps the tip under `refs/infinitary/practice/tip` with its commits under `refs/infinitary/practice/head`, so a restart tries nothing again ([saved-data note](saved-data/waiting-batch-tip.md)).
+The clone keeps the tip under `refs/infinitary/practice/tip` with its commits under `refs/infinitary/practice/head`,
+so a restart tries nothing again ([saved-data note](saved-data/waiting-batch-tip.md)).
 A tip git cannot read is made again, and a batch forming meanwhile combines its line as if there were none.
 
 Evidence:

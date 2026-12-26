@@ -89,14 +89,16 @@ const FIRST_TRIES_MS = 30_000;
  * `clashes-branch`: an outside pull request that clashes with the branch work goes into, which
  * no rebuild is told for. `moved`: its pushed branch is no longer at the approved version.
  */
-export type PracticeLineState =
-  | "fits"
-  | "rebuilding"
-  | "waiting-repair"
-  | "waiting-base"
-  | "clashes"
-  | "clashes-branch"
-  | "moved";
+const PRACTICE_LINE_STATES = [
+  "fits",
+  "rebuilding",
+  "waiting-repair",
+  "waiting-base",
+  "clashes",
+  "clashes-branch",
+  "moved",
+] as const;
+export type PracticeLineState = (typeof PRACTICE_LINE_STATES)[number];
 
 export type BatchPracticeSnapshot = {
   /** The open batch head practiced against, or null when practiced against the default branch alone. */
@@ -1025,9 +1027,13 @@ export class BatchPractice {
         // While the tip is built again, a change keeps its last answer until its own next try.
         if (state.verdicts.has(change.taskId) && this.verdictOf(state, plan, ground, change))
           return [];
-        return (known?.entries ?? []).filter(
-          (last) => last.taskId === change.taskId && last.head === change.head,
-        );
+        return (known?.entries ?? []).flatMap((last) => {
+          // A newer version of the app may have saved a state this one does not know.
+          const state = PRACTICE_LINE_STATES.find((each) => each === last.state);
+          return state && last.taskId === change.taskId && last.head === change.head
+            ? [{ ...last, state }]
+            : [];
+        });
       }),
     ];
     const shown = {

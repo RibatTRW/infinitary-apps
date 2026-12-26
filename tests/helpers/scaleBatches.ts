@@ -237,7 +237,8 @@ export async function measureBatches(line: number, gitStarts: () => number): Pro
     // The line arrives while that pass runs, each change with the pass its arrival asks for,
     // and then a crewmate's write is asked behind all of them.
     const asked: Promise<unknown>[] = [held];
-    for (const change of changes.slice(HELD, HELD + line)) asked.push(approve(change), batches.pass(REPO));
+    for (const change of changes.slice(HELD, HELD + line))
+      asked.push(approve(change), batches.pass(REPO));
     const startedAtAsk = passes.mock.calls.length;
     let ahead: number | undefined;
     const record = repos.recordBatch.bind(repos);
