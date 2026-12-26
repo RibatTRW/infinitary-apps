@@ -40,12 +40,14 @@ interface StandingWorkFixture {
   /** The first mate's three answers to a row: it steers a task, asks on a card, or lets the row wait. */
   steer(id: string): void;
   ask(id: string, taskId: string): void;
-  letWait(row: string, again?: number): string;
+  letWait(row: string, again?: number, why?: string): string;
   /** A decision the first mate asks on one card of its own, naming the tasks it is about in `related`. */
   askOnCard(
     related: string[],
     extra?: Partial<Card>,
   ): {
+    /** The first mate revises the card, which now names these tasks. */
+    revise(related: string[]): void;
     /** The captain chooses to wait for the reset. */
     answer(): void;
     /** The first mate takes its card back. */
@@ -179,6 +181,13 @@ export function fixture(ladder: Partial<IdleLadderHost> = {}): StandingWorkFixtu
     tasks.capture.fileDecision({ id: rowId, title: credits.title, cardId, related });
     linkRelated(tasks, rowId, related);
     return {
+      revise: (names) =>
+        tasks.capture.recordCardRaised(rowId, {
+          cardId,
+          kind: "decision",
+          title: credits.title,
+          related: names,
+        }),
       answer: () => {
         cards.resolve(cardId, "wait");
         tasks.close(rowId, {
@@ -204,14 +213,14 @@ export function fixture(ladder: Partial<IdleLadderHost> = {}): StandingWorkFixtu
     };
   };
   // i18n-exempt: a test's words
-  const letWait = (row: string, again?: number) =>
+  const letWait = (row: string, again?: number, why = "The other plan cannot run this test.") =>
     letRowsWait(
       host,
       [
         {
           row,
           weighed: "Run it on the other plan.",
-          why: "The other plan cannot run this test.",
+          why,
           ...(again === undefined ? {} : { lookAgain: new Date(again).toISOString() }),
         },
       ],

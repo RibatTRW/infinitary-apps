@@ -74,6 +74,7 @@ describe("a row the first mate let wait", () => {
   it("is refused without a reason, for a past time, for a row no beat showed and for no row", () => {
     const f = shown();
     expect(f.letWait("a", T0)).toContain("not saved. look_again takes a future ISO time");
+    expect(f.letWait("a", undefined, "")).toContain("not saved. Say both what you weighed and why");
     expect(f.letWait("gone")).toContain("not saved. It is no standing row now");
     seedTask(f.tasks, { id: "b", title: "Another", status: "idle", createdAt: T0 });
     f.at(5 * HOUR);
@@ -165,6 +166,22 @@ describe("a row the captain answered about on a card the first mate asked on", (
     const f = shown();
     seedTask(f.tasks, { id: "b", title: "Another", status: "idle", createdAt: T0 });
     f.askOnCard(["b"]).answer();
+    f.at(NEXT);
+    expect(
+      f
+        .read()
+        .rows.filter((row) => f.due(row))
+        .map(({ id }) => id),
+    ).toEqual(["a"]);
+  });
+
+  // A revision keeps the card's links, so only its newest version says what the captain answered about.
+  it("takes no answer from a card that no longer named it when the captain answered", () => {
+    const f = shown();
+    seedTask(f.tasks, { id: "b", title: "Another", status: "idle", createdAt: T0 });
+    const card = f.askOnCard(["a", "b"]);
+    card.revise(["b"]);
+    card.answer();
     f.at(NEXT);
     expect(
       f
