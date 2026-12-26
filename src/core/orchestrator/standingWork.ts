@@ -12,6 +12,7 @@ import { liveFirstmateTask } from "../tasks/firstmateTasks";
 import { failedStartOf } from "../tasks/roomRetry";
 import { TaskService } from "../tasks/taskService";
 import type { AskEnding } from "./askEnding";
+import { latestCaptainAnswer } from "./captainAnswers";
 import type { HeartbeatWaits } from "./idleLadder";
 import { FIRST_LOOK_MS, lastRealStep, type RealStep, type StepHost } from "./standstill";
 import type { WorkCapacityHost, WorkComputer } from "./workCapacity";
@@ -322,7 +323,7 @@ function releasedAt(
   const closed = tasks.graph.latestBlockerClose(record.id);
   const parked = (stopped ? tasks.starts.latestStopAt(record.id) : undefined) ?? record.createdAt;
   // A card about it, up or answered since that close, already asked them.
-  const asked = Math.max(parked, tasks.turns.latestCardAnswer(record.id)?.at ?? 0);
+  const asked = Math.max(parked, latestCaptainAnswer(tasks, record.id)?.at ?? 0);
   if (closed === undefined || closed <= asked) return undefined;
   return waits.witnesses(record.id, now).decisionCardOpen ? undefined : closed;
 }

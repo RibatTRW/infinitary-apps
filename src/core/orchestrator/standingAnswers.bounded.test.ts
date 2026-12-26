@@ -11,10 +11,19 @@ import { fixture, HOUR, T0 } from "./standingWork.fixture";
  *
  * Bound: a task that stands still alone, and one another task began to wait on an hour later, over
  * every beat of 20 hours. The first three times a beat shows a row, the first mate gives nothing, a
- * steer, a card that asks, a wait, a wait with a sooner time or a wait with a later one, in every
- * order. When each is due is worked out below from the answers given, never from the saved looks.
+ * steer, a card that asks, a card the captain then answers, a wait, a wait with a sooner time or a
+ * wait with a later one, in every order. The captain's answer is a real step, so both tasks stand
+ * from it on. When each is due is worked out below from the answers given, never from the saved looks.
  */
-const ANSWERS = ["none", "steer", "ask", "wait", "wait, sooner", "wait, later"] as const;
+const ANSWERS = [
+  "none",
+  "steer",
+  "ask",
+  "ask, answered",
+  "wait",
+  "wait, sooner",
+  "wait, later",
+] as const;
 type Answer = (typeof ANSWERS)[number];
 const SHOWN = 3;
 const BEAT = 55 * 60_000;
@@ -61,6 +70,11 @@ function play(waiting: boolean, answers: readonly Answer[]): string | undefined 
     else if (answer === "ask") {
       f.ask("proof", "end");
       asked = true;
+    } else if (answer === "ask, answered") {
+      f.askOnCard(["end"]).answer();
+      for (const clock of clocks)
+        Object.assign(clock, { began: f.now(), turn: undefined, again: undefined, seen: false });
+      continue;
     } else if (answer !== "none")
       f.letWait(
         row,
@@ -95,6 +109,6 @@ it("shows a row on every beat until it is answered, and an answered one again by
     }
   };
   every([]);
-  expect(cases).toBe(2 * 6 ** SHOWN);
+  expect(cases).toBe(2 * 7 ** SHOWN);
   expect({ count: broken.length, first: broken.slice(0, 5) }).toEqual({ count: 0, first: [] });
 }, 120_000);

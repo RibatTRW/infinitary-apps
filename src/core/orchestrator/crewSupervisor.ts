@@ -961,6 +961,7 @@ export class CrewSupervisor {
       putOffAwaits: (taskId) => this.cards.putOffs.awaits(taskId),
       cardPutOff: (cardId) => this.cards.putOffs.kept(cardId) !== undefined,
       putOffsOnTasks: () => this.cards.putOffs.onTasks(),
+      putOffCards: () => this.cards.putOffs.cards(),
       ...(options.readCheckWatch || options.readRunWatch
         ? {
             checksWatched: (record: TaskRecord) =>

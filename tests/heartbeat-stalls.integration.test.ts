@@ -106,14 +106,14 @@ it("shows the first mate the credits a ready run could start on, and records a c
 }, 30_000);
 
 // The approved plan: "a due row is either answered or due again at the next look".
-it("brings the credits row back on the next beat until the first mate answers it, and again if its card goes away", async () => {
+it("brings the credits row back on the next beat until the first mate answers it, again if its card goes away, and from the captain's answer on once they give one", async () => {
   const today = await open(FIRST_CASE, "today");
   try {
     expect(today.spec.tools.map((tool) => tool.name)).not.toContain("let_wait");
   } finally {
     await today.close();
   }
-  for (const answer of ["let_wait", "emit_card"]) {
+  for (const answer of ["let_wait", "withdrawn card", "answered card"]) {
     const host = await open(FIRST_CASE, "next");
     const call = async (name: string, args: unknown) =>
       (await host.spec.tools.find((tool) => tool.name === name)!.run(args)).text;
@@ -141,8 +141,14 @@ it("brings the credits row back on the next beat until the first mate answers it
           ],
         });
         expect(nextDue()).toBeGreaterThan(55);
-        await call("close_card", { card_id: "card-fm-heartbeat" });
-        expect(nextDue()).toBe(55);
+        if (answer === "withdrawn card") {
+          await call("close_card", { card_id: "card-fm-heartbeat" });
+          expect(nextDue()).toBe(55);
+        } else {
+          host.supervisor.cardActions.act("card-fm-heartbeat", "wait", "chrome");
+          // Beats go every 55 minutes, so the first past 2 hours is the third.
+          expect(nextDue()).toBe(165);
+        }
       }
     } finally {
       await host.close();
