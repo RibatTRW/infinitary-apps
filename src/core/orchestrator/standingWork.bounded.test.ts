@@ -113,9 +113,10 @@ it("lists every standing task on a due row, itself or through what it waits for,
         if (states.includes("looked at")) {
           const at = T0 + NOW - 5 * HOUR;
           const row = id(world, task);
-          f.inbox.noteInspection(row, at);
-          for (const other of states.keys()) f.inbox.noteInspection(id(world, other), at, row);
-          f.inbox.noteWait(row, { at, weighed: "Start it.", why: "Its base lands first." });
+          f.inbox.looks.noteInspection(row, at);
+          for (const other of states.keys())
+            f.inbox.looks.noteInspection(id(world, other), at, row);
+          f.inbox.looks.noteWait(row, { at, weighed: "Start it.", why: "Its base lands first." });
         }
       }
       f.at(NOW - 30 * HOUR);

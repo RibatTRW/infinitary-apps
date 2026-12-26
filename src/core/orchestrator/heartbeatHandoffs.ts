@@ -10,10 +10,7 @@ import {
 import { standingWorkText } from "./standingWorkText";
 
 export type HandoffHost = StandingWorkHost & {
-  inbox: Pick<
-    InboxStore,
-    "inspectionAt" | "lastInspection" | "noteInspection" | "waitOn" | "noteWait"
-  >;
+  inbox: Pick<InboxStore, "looks">;
 };
 
 /** At most this many rows on one beat; the rest stay due and are counted. */
@@ -25,17 +22,18 @@ export const STANDING_ROW_CAP = 12;
  * nothing.
  */
 export function heartbeatInventory(host: HandoffHost, now: number) {
-  const { tasks, inbox } = host;
+  const { tasks } = host;
+  const { looks } = host.inbox;
   return tasks.readProjection(() => {
     const work = standingInventory(host, now);
     const answers = new RowAnswers(host, now);
     const due = work.rows.filter((row) => answers.rowDue(row));
-    const { page, more } = duePage(due.map((row) => ({ row, last: inbox.inspectionAt(row.id) })));
+    const { page, more } = duePage(due.map((row) => ({ row, last: looks.inspectionAt(row.id) })));
     const shown = page.map(({ row, last }) => {
       // The clocks that owe a look come first, the longest unseen of them ahead, so a long shared
       // row works through its tasks.
       const owed = new Map(
-        answers.due(row).map(({ task }) => [task.id, inbox.inspectionAt(task.id, row.id) ?? 0]),
+        answers.due(row).map(({ task }) => [task.id, looks.inspectionAt(task.id, row.id) ?? 0]),
       );
       const seen = (one: Standing) => owed.get(one.task.id) ?? Infinity;
       const behind = [...row.behind].sort((a, b) => seen(a) - seen(b) || a.step.at - b.step.at);
@@ -47,11 +45,11 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
         tasks.readProjection(() => standingWorkText(host, work, shown, more, now, answers)),
       seen: () => {
         for (const { row, owed, behind } of shown) {
-          inbox.noteInspection(row.id, now);
-          if (row.ask) inbox.noteInspection(row.id, now, row.id);
+          looks.noteInspection(row.id, now);
+          if (row.ask) looks.noteInspection(row.id, now, row.id);
           // An answered clock keeps the look its answer came after.
           for (const id of [row.id, ...behind.map(({ task }) => task.id)])
-            if (owed.has(id)) inbox.noteInspection(id, now, row.id);
+            if (owed.has(id)) looks.noteInspection(id, now, row.id);
         }
       },
     };
@@ -84,7 +82,7 @@ export function letRowsWait(host: HandoffHost, waits: readonly LetWait[], now: n
     const row = rows.find((one) => one.id === id);
     if (!row) return WAIT_SAID.noRow;
     const wait = { at: now, weighed, why, ...(again === undefined ? {} : { again }) };
-    if (!host.inbox.noteWait(row.id, wait)) return WAIT_SAID.unseen;
+    if (!host.inbox.looks.noteWait(row.id, wait)) return WAIT_SAID.unseen;
     // The word covers what the row had shown; a clock that came due since is still owed its look.
     if (answers.rowDue(row)) return WAIT_SAID.more;
     const back = Math.min(again ?? Infinity, answers.returnsAt(row) ?? Infinity);

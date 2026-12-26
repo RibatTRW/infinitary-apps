@@ -1,4 +1,5 @@
-import type { DeclaredWait, InboxStore } from "../storage/inboxStore";
+import type { DeclaredWait } from "../storage/heartbeatLooks";
+import type { InboxStore } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import type { Standing, StandingRow, StandingWorkHost } from "./standingWork";
@@ -12,7 +13,7 @@ import { newestLook, nextLook } from "./standstill";
  */
 
 export type AnswerHost = Pick<StandingWorkHost, "tasks" | "waits"> & {
-  inbox: Pick<InboxStore, "inspectionAt" | "lastInspection" | "waitOn">;
+  inbox: Pick<InboxStore, "looks">;
 };
 
 /**
@@ -70,7 +71,7 @@ export class RowAnswers {
     const turn = this.turnOf(row, clock);
     if (turn === undefined) return undefined;
     const look = this.lookSince(clock.id, row.id, turn);
-    const wait = look === undefined ? undefined : this.host.inbox.waitOn(row.id);
+    const wait = look === undefined ? undefined : this.host.inbox.looks.waitOn(row.id);
     // Its own earlier time brings the row back; a later one never holds it past `turn`.
     if (look !== undefined && wait && wait.at >= look)
       return wait.again !== undefined && this.now >= wait.again ? "again" : undefined;
@@ -79,7 +80,7 @@ export class RowAnswers {
   }
 
   private lookSince(id: string, rowId: string, turn: number): number | undefined {
-    const look = this.host.inbox.inspectionAt(id, rowId);
+    const look = this.host.inbox.looks.inspectionAt(id, rowId);
     return look !== undefined && look >= turn ? look : undefined;
   }
 
@@ -89,7 +90,7 @@ export class RowAnswers {
    */
   private answeredOnTask(row: StandingRow, { id, task }: Clock, turn: number): boolean {
     if (!task) return false;
-    const look = this.host.inbox.lastInspection(id);
+    const look = this.host.inbox.looks.lastInspection(id);
     if (look === undefined || look < turn) return false;
     if (this.steered(task, look) || this.asks(id)) return true;
     return (
@@ -126,7 +127,7 @@ export class RowAnswers {
     steer?: { at: number; text: string };
     cards: string[];
   } {
-    const wait = this.host.inbox.waitOn(row.id);
+    const wait = this.host.inbox.looks.waitOn(row.id);
     const own = row.clocks.find(({ task }) => task.id === row.id);
     const steer = row.task && own ? this.steer(row.task, own.step.at) : undefined;
     const ids = new Set([
