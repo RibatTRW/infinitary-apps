@@ -43,7 +43,14 @@ const ADDRESSES = [
   { url: "http://app.localhost:9000/", lets: () => false },
 ] as const;
 const ORIGINS = [ALLOWED, OTHER, "http://127.0.0.1:1455", "null", undefined] as const;
-const MARKS = ["its own", "none", "one used before", "another address's", "a made-up one"] as const;
+const MARKS = [
+  "its own",
+  "none",
+  "one used before",
+  "another address's",
+  "a service worker's",
+  "a made-up one",
+] as const;
 const FRAMES = [
   { id: OPEN_FRAME, page: true },
   { id: CLOSED_FRAME, page: true },
@@ -117,7 +124,10 @@ describe("a call to a program on this computer, at Chrome's browser", () => {
                     ? {}
                     : marked === "a made-up one"
                       ? { [name]: "0".repeat(32) }
-                      : mark(marked === "another address's" ? `${url}?other` : url, id);
+                      : mark(
+                          marked === "another address's" ? `${url}?other` : url,
+                          marked === "a service worker's" ? SERVICE_WORKER : id,
+                        );
                 if (marked === "one used before") paused(url, put, id);
                 const answer = paused(
                   url,
@@ -132,7 +142,8 @@ describe("a call to a program on this computer, at Chrome's browser", () => {
                 );
                 const goes =
                   marked === "its own" ||
-                  (id === SERVICE_WORKER && marked === "one used before") ||
+                  (id === SERVICE_WORKER &&
+                    (marked === "one used before" || marked === "a service worker's")) ||
                   id === EXTENSION_FRAME ||
                   (script && !origin) ||
                   (page && lets(origin, frame));
@@ -153,7 +164,7 @@ describe("a call to a program on this computer, at Chrome's browser", () => {
       }
     }
     expect(wrong).toEqual([]);
-    expect(ran).toBe(2_500);
+    expect(ran).toBe(3_000);
   });
 
   it("sends a marked call on with every header the page's session gave it but the mark, leaving its referrer to Chrome", () => {
