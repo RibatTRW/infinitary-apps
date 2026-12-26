@@ -143,16 +143,35 @@ export function weighGoTo(
   if (NONE.test(fits) || !NONE.test((press.missing ?? "").trim()))
     return { refused: GO_TO_REFUSALS.noneFits(titleOf(cards, handles, said)) };
   const brought = new Map([[named.id, titleOf(cards, handles, said) ?? named.title]]);
-  for (const handle of fits.split(/[|,\s]+/)) {
+  for (const handle of handlesIn(cards, handles, fits)) {
     const card = goToCard(cards, handles, handle);
     if (card && !brought.has(card.id))
       brought.set(card.id, titleOf(cards, handles, handle) ?? card.title);
   }
   if (brought.size > 1) return { refused: GO_TO_REFUSALS.severalFit([...brought.values()]) };
-  // Gemini 3.8 Live left missing out of each go-to, the two for cards nobody had included.
+  // Gemini 3.8 Live left missing out, and so brought up the nearest card for asks no card fits.
   if (press.missing === undefined)
     return { refused: GO_TO_REFUSALS.missingUnsaid(titleOf(cards, handles, said) ?? named.title) };
   return { card: named };
+}
+
+/**
+ * The handles `fits` names, in its order: written as handles, or as cards'
+ * whole titles, which Gemini 3.8 Live gives instead. Each title found is
+ * blanked, longest first, so no word or shorter title inside it counts again.
+ */
+function handlesIn(cards: readonly CallCard[], handles: CallCardHandles, fits: string): string[] {
+  const found: { at: number; handle: string }[] = [];
+  let left = fits;
+  for (const { id, title } of listedCards(cards).sort((a, b) => b.title.length - a.title.length)) {
+    const handle = handles.has(id);
+    const at = title && handle ? left.indexOf(title) : -1;
+    if (!handle || at < 0) continue;
+    found.push({ at, handle });
+    left = left.slice(0, at) + " ".repeat(title.length) + left.slice(at + title.length);
+  }
+  for (const word of left.matchAll(/[^|,\s]+/g)) found.push({ at: word.index, handle: word[0] });
+  return found.sort((a, b) => a.at - b.at).map((one) => one.handle);
 }
 
 /** The title a handle's own card has, a row's rather than its automation card's. */

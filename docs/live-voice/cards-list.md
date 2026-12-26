@@ -28,7 +28,7 @@ it moves nothing and asks which,
 naming the two or three closest titles;
 since titles often share most of their words,
 the served words have it look down the whole list for a second card that fits as well before it goes to one.
-With each `cards.go-to` it says which open cards the words fit, by their handles (`fits`),
+With each `cards.go-to` it says which open cards the words fit, by their handles or, as Gemini 3.8 Live gives them, their whole titles (`fits`),
 and what the person named that the card is not about (`missing`),
 and the call moves only when the card it names is the one card that fits and nothing is missing (`weighGoTo`,
 `src/core/call/callCards.ts`):

@@ -105,7 +105,7 @@ const listOf = (stack: Stack): CallCard[] =>
 /** What the voice may press as the card: each handle the opening list gave, one it never gave, none, a handle in other case and spacing, and loose words. */
 const SAID = ["c1", "c2", "c3", "c4", "", " C2 ", "the Polish one"] as const;
 
-/** What the voice may say fits: nothing given, none, each set of the three handles, one never given beside a real one, and other joins. */
+/** What the voice may say fits: nothing given, none, each set of the three handles, one never given beside a real one, other joins, and whole titles in place of handles. */
 const FITS = [
   undefined,
   "",
@@ -119,6 +119,10 @@ const FITS = [
   "c1|c2|c3",
   "c2|c4",
   " C2 , c3 ",
+  // Gemini 3.8 Live gave whole titles in place of handles.
+  "Translate the new words into Polish",
+  "Translate the new words into Polish | Merge the button wrapping fix?",
+  "Merge the button wrapping fix?, c1",
 ] as const;
 
 /** What the voice may say the card is not about: nothing given, the ways to say nothing, and a thing. */
@@ -138,7 +142,10 @@ function weighedOf(
   if (!card) return { result: moveRefusedResult(GO_TO_REFUSALS.noHandle(said.trim())) };
   if (fits === undefined) return { result: GO_TO_REFUSALS.notWeighed };
   const own = OPENING[Number(said.trim().slice(1)) - 1] as Id;
-  const handles: string[] = fits.toLowerCase().match(/c\d/g) ?? [];
+  const handles =
+    OPENING.reduce((left, id, at) => left.replace(TITLES[id], `c${at + 1}`), fits as string)
+      .toLowerCase()
+      .match(/c\d/g) ?? [];
   if (handles.length === 0 || missing === "widget")
     return { result: GO_TO_REFUSALS.noneFits(TITLES[own]) };
   // Two rows of one automation card, or a row and that card, bring the same card.
