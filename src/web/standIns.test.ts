@@ -45,6 +45,11 @@ describe("the project's page opened from a paired browser", () => {
       appVersion: "0.0.0",
       leave: () => {},
       ask: async (channel) => asked.push(channel),
+      takeNotified: () => null,
+      notifications: {
+        state: async () => ({ state: "unsupported" }),
+        turnOn: async () => ({ state: "unsupported" }),
+      },
     };
     answerHere("inf:app:open-external", ["https://docs.example.com/tides"], context);
     expect(asked).toEqual([]);

@@ -15,6 +15,7 @@ import { initAttachmentsDir } from "./attachments";
 import { afterDueTimers, recoverAtBoot, sweepAtBoot } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
+import { BrowserPushes } from "./browsers/browserPushes";
 import { HomeBrowserDoor } from "./browsers/homeBrowserDoor";
 import { tailscaleAppCommand } from "./browsers/tailscaleApp";
 import { openHomeCalls } from "./call/homeCalls";
@@ -547,6 +548,7 @@ async function buildServices(
     dir: join(paths.userData, "browsers"),
     tailscaleCommand: tailscaleAppCommand(host.app.packaged, process.env),
     ...(standIns.browserDoorPort !== undefined ? { port: standIns.browserDoorPort } : {}),
+    ...(standIns.browserPushService ? { pushService: standIns.browserPushService } : {}),
     allows: windowsAllowed,
     emit: (view) => emit("inf:browsers", view),
     onProblem: (text) => console.warn(`[browsers] ${text}`),
@@ -631,12 +633,21 @@ async function buildServices(
     });
   taskFacts.cost = usage.taskCostOf;
   const homeName = (): string => devices.names.own() ?? sourceComputer;
+  const browserPushes = new BrowserPushes({
+    records: pairedBrowsers.pushes,
+    // A browser that lost the yes at this computer reads no card on its page, so none is sent to it.
+    allowed: (browserId) => windowsAllowed() && yesAtHome.localYes.holds(browserId),
+    signal: () => policy.remoteAccessSignal(["computer-windows"]),
+    ...(standIns.browserPushService ? { standIn: standIns.browserPushService } : {}),
+    onProblem: (text) => console.warn(`[browser push] ${text}`),
+  });
   const { notifier, someoneHere } = startHomeNotifier({
     host,
     settings,
     devices,
     relayUrl: standIns.pushRelayUrl,
     remoteAccessSignal: () => policy.remoteAccessSignal(["phones"]),
+    browsers: browserPushes,
     tasks,
     repos,
     cardStore,
@@ -1619,7 +1630,8 @@ async function buildServices(
       stopBrowsersPolicy();
       // A removal changes the list at once and its file after; the quit and a home move wait for it,
       // so a removed browser never comes back paired.
-      const browsersSaved = pairedBrowsers.pairing.saved();
+      browserPushes.close();
+      const browsersSaved = pairedBrowsers.saved();
       pairedBrowsers.close();
       yesAtHome.stop();
       stopTailscalePolicy();
