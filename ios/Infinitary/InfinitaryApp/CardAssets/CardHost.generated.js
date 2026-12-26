@@ -321950,6 +321950,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Dictation needs about 2.5 GB of graphics card memory, more than this computer has free. You can still type.`;
   }
+  function shellTranscribeGraphicsUnsupported() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن تشغيل الإملاء على بطاقة الرسومات في هذا الحاسوب. لا يزال بإمكانك الكتابة.`;
+      case "cs":
+        return `Diktování na grafické kartě tohoto počítače nemůže běžet. Psát můžete i tak.`;
+      case "de":
+        return `Das Diktat läuft auf der Grafikkarte dieses Computers nicht. Du kannst trotzdem tippen.`;
+      case "es":
+        return `El dictado no puede funcionar en la tarjeta gráfica de esta computadora. Puedes seguir escribiendo.`;
+      case "fr":
+        return `La dictée ne peut pas fonctionner sur la carte graphique de cet ordinateur. Vous pouvez toujours taper.`;
+      case "ja":
+        return `このコンピューターのグラフィックカードでは音声入力を使えません。入力はできます。`;
+      case "ko":
+        return `이 컴퓨터의 그래픽 카드로는 받아쓰기를 실행할 수 없어요. 그래도 입력할 수 있어요.`;
+      case "pl":
+        return `Dyktowanie nie może działać na karcie graficznej tego komputera. Nadal możesz pisać.`;
+      case "pt-BR":
+        return `O ditado não funciona na placa de vídeo deste computador. Você ainda pode digitar.`;
+      case "ru":
+        return `Диктовка не может работать на видеокарте этого компьютера. Вы по-прежнему можете печатать.`;
+      case "vi":
+        return `Card đồ họa của máy tính này không chạy được tính năng đọc chính tả. Bạn vẫn có thể gõ.`;
+      case "zh-Hans":
+        return `这台电脑的显卡无法运行听写。你仍然可以打字。`;
+      case "zh-Hant":
+        return `這台電腦的顯示卡無法執行聽寫。你仍然可以用打字的。`;
+      case "en-XA":
+        return `[Ðîçţáţîöñ çáññöţ ŕûñ öñ ţĥîš çöɱþûţéŕ'š ĝŕáþĥîçš çáŕð. Ýöû çáñ šţîļļ ţýþé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Dictation cannot run on this computer's graphics card. You can still type.‬`;
+    }
+    return `Dictation cannot run on this computer's graphics card. You can still type.`;
+  }
   function shellUpdateAlpha() {
     switch (currentLanguage()) {
       case "ar":
@@ -359958,6 +359993,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellTopBarWrapped,
     shellTranscribeFailed,
     shellTranscribeGraphicsMemory,
+    shellTranscribeGraphicsUnsupported,
     shellUpdateAlpha,
     shellUpdateAvailable,
     shellUpdateInstall,
@@ -368921,6 +368957,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellTopBarWrapped": ["year"],
     "shellTranscribeFailed": [],
     "shellTranscribeGraphicsMemory": [],
+    "shellTranscribeGraphicsUnsupported": [],
     "shellUpdateAlpha": [],
     "shellUpdateAvailable": ["version"],
     "shellUpdateInstall": [],

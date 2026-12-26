@@ -504,7 +504,16 @@ Persistence:
   or none in 10 s,
   leaves the answer to the library as before.
   With none the answer is `none`, and dictation hides as on a Mac without WebGPU: the captain's answer was hide, not a slower processor path.
-  Otherwise a helper started for this one question loads the library, answers the providers it lists (`listSupportedBackends`), opens no graphics device and ends (`askSpeechAbility`); a listed graphics provider (`SPEECH_GPU_PROVIDERS`: WebGPU, on Metal for Apple silicon and Vulkan for Linux x64) puts the recognizer in the helper, and anything else puts it in the window, whose own adapter then decides.
+  Otherwise a helper started for these questions alone loads the library,
+  answers the providers it lists (`listSupportedBackends`) and,
+  where one is a graphics provider,
+  whether the card can run the model ("A graphics card without 16-bit shaders" below),
+  then ends (`askSpeechAbility`).
+  A listed graphics provider (`SPEECH_GPU_PROVIDERS`:
+  WebGPU,
+  on Metal for Apple silicon and Vulkan for Linux x64) on such a card puts the recognizer in the helper,
+  and no listed one puts it in the window,
+  whose own adapter then decides.
   Today that is the helper on Apple silicon and Linux x64, and the window on an Intel Mac, where the library ships no build, and on Linux arm64, whose build carries no graphics provider.
   Windows' build also carries DirectML (`dml`), which a Windows plan may add to `SPEECH_GPU_PROVIDERS`.
   The library's Windows build imports the Visual C++ v14 runtime,
@@ -515,6 +524,7 @@ Persistence:
   without them the library failed to load and dictation hid (#1517).
   The main process keeps the answer,
   what it read to decide,
+  whether each card asked does 16-bit shader work,
   a library that failed to load,
   the helper's unexpected exit,
   its move to another graphics card with the error that moved it,
@@ -542,6 +552,19 @@ Persistence:
   or on the other card too,
   the window says the graphics card lacks the memory (`shellTranscribeGraphicsMemory`) instead of that the recording could not be transcribed;
   `inf:voice:transcribe` answers that reason as `{ failure: "graphics-memory" }`.
+- **A graphics card without 16-bit shaders** (#1366, #1545): the fp16 encoder needs WebGPU's `shader-f16`, which some cards with WebGPU lack (both reports name an NVIDIA GTX 10 series card).
+  ONNX Runtime makes the session on such a card and fails at the first pass, so dictation would be offered and then fail on every try.
+  So before anything is offered or downloaded,
+  the helper that lists the providers runs the encoder's first step alone on the card,
+  a 118-byte model that casts four numbers to float16 and back (`src/main/voice/halfPrecisionProbe.ts`).
+  Where the card refuses and Linux has another (`otherCardEnv`), the main process asks the same of that one and, if it runs the step, starts the voice helper there for the run.
+  With no other card, or one that refuses or cannot be checked, the place is `none` and dictation hides.
+  The window's recognizer needs the same feature of its own adapter (`detectVoiceSupport`), and moves to no other: transformers.js checks the adapter the browser gives by default.
+  A check that fails for another reason, or takes over 10 s, leaves speech in the helper;
+  a warm-up or recording that then meets the refusal carries its own reason,
+  `graphics-f16`,
+  moves to the other card as above,
+  and where there is none the window says dictation cannot run on this graphics card (`shellTranscribeGraphicsUnsupported`).
 - **Capture**: `getUserMedia` with browser DSP on (AEC/NS/AGC) → AudioWorklet, 1024-sample mono Float32 chunks transferred zero-copy → 300 ms pre-roll ring buffer → pieces of at most 120 s, each cut at a pause past 100 s and transcribed while capture goes on, under a 20-minute recording guard (`docs/composer.md`, "Talking for a long time") → AnalyserNode waveform → linear resample to 16 kHz and silence check in a separate PCM worker.
   One no-output AudioContext and its worklet module live for the window session; each recording still releases its microphone tracks and graph on stop.
   The PCM worker starts during microphone setup and terminates after transferring the recording's last piece, or on abandon before preparation.
@@ -567,7 +590,9 @@ Persistence:
   no slow card has been measured against it.
   Past it the recognizer is ended as Dictation off ends it, so every pending request fails, the window says it could not transcribe, and the next press starts a fresh one (#1517, #1686).
 - **Quality guards**: RMS silence gate (0.006), 0.4 s minimum clip for holds (not toggled or explicitly accepted recordings), whole-transcript stock-hallucination filter (letters of every script count, so a transcript in another script is never read as empty), warm-up inference, capture-before-warm-up ordering.
-- **Graphics gate**: no graphics card or WebGPU where the model runs → the voice affordance hides entirely (the captain's answer for Linux too).
+- **Graphics gate**:
+  no graphics card or WebGPU where the model runs,
+  or a card without `shader-f16` and no other card that has it → the voice affordance hides entirely (the captain's answer for Linux too).
   The window asks for its own adapter only when its worker runs the model; the voice helper brings its own.
 - **Keybind (decision D-10, revised)**: **focused-window tap-to-toggle and hold-to-talk.**
   A quick press of the saved key (right ⌥ by default; right ⌘ or right ⌃ also offered) starts talking; the next press stops it.

@@ -450,11 +450,17 @@ except to a window while it holds a call with the first mate (`docs/live-voice.m
 "Audio").
 While a call is on, the dictation key dictates nothing: it mutes and unmutes the call (`docs/live-voice.md`, "Mute").
 The downloaded model stays; an already-running download finishes quietly. macOS retains any permission previously given.
-A computer with no graphics card its speech library can run on has no dictation: the hint reads "message your first mate" and the key does nothing, as on a Mac without WebGPU (`docs/architecture.md` section 8, "Where speech runs").
+A computer with no graphics card that can run the speech model,
+one without 16-bit shader work included,
+has no dictation:
+the hint reads "message your first mate" and the key does nothing,
+as on a Mac without WebGPU (`docs/architecture.md` section 8,
+"Where speech runs" and "A graphics card without 16-bit shaders").
 A recording the graphics card has no memory for says so under the input,
 that dictation needs about 2.5 GB of graphics card memory and you can still type,
 after the voice helper has tried another card where the computer has one (`docs/architecture.md` section 8,
-"A graphics card too small for the model");
+"A graphics card too small for the model").
+Where only a recording shows that the card cannot run the model, the line says dictation cannot run on this computer's graphics card;
 any other failed recording says it could not be transcribed.
 A transcription that outlasts its time limit ends the speech model and shows the could-not-transcribe line (`shellTranscribeFailed`);
 the next press starts a fresh one (`docs/architecture.md` section 8,

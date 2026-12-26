@@ -9628,6 +9628,7 @@ shellTopBarSettings
 shellTopBarWrapped	year	
 shellTranscribeFailed		
 shellTranscribeGraphicsMemory		
+shellTranscribeGraphicsUnsupported		
 shellUpdateAlpha		
 shellUpdateAvailable	version	
 shellUpdateInstall		

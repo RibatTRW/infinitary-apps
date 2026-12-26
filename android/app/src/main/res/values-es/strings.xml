@@ -10940,6 +10940,7 @@
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
     <string name="shellTranscribeFailed">No se pudo transcribir. Puedes seguir escribiendo.</string>
     <string name="shellTranscribeGraphicsMemory">El dictado necesita unos 2,5 GB de memoria de la tarjeta gráfica, más de lo que esta computadora tiene libre. Puedes seguir escribiendo.</string>
+    <string name="shellTranscribeGraphicsUnsupported">El dictado no puede funcionar en la tarjeta gráfica de esta computadora. Puedes seguir escribiendo.</string>
     <string name="shellUpdateAlpha">Actualizaciones alfa</string>
     <string name="shellUpdateAvailable">Actualización disponible: %1$s</string>
     <string name="shellUpdateInstall">Instalar</string>

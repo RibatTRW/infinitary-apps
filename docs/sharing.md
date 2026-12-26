@@ -145,7 +145,7 @@ Each Claude sign-in renewal leaves one line in `logs/claude-renewals.jsonl` in t
 Each failed try at a direct Mac copy's update leaves one line in `logs/update-failures.jsonl` in the app's data folder on that computer, newest 200 kept and never sent: typed facts, both versions and the error's own words with the updater's loopback address, any address's sign-in and query, the home folder, secrets and email addresses removed; a followed version's report to its home carries only the typed words (`docs/mac-installation.md`, "When an update does not go through").
 The voice log,
 `logs/voice.log` in the app's data folder on the computer that dictates,
-keeps where speech runs and the adapters and speech library providers that decided it,
+keeps where speech runs and the adapters, speech library providers and graphics card check that decided it,
 and each failure of the speech library,
 the voice helper's move to another graphics card,
 the voice helper or a transcription with its error's own words,
