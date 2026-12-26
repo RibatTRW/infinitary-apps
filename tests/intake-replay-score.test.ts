@@ -3,7 +3,7 @@ import type { EvalRun } from "../scripts/evals/approvalHandoff";
 import { INTAKE_DIRECTION } from "../scripts/evals/intakeFixture";
 import { listCases } from "../scripts/evals/intakeReplayList";
 import { IDEAS_360, PICKS_CARD, picksCases } from "../scripts/evals/intakeReplayPicks";
-import { GLOSSARY } from "../scripts/evals/intakeReplayProposer";
+import { GITHUB_DRAFTS, GLOSSARY, HELD_664 } from "../scripts/evals/intakeReplayProposer";
 import {
   ALL_REPLAY_CASES,
   scoreIntakeReplayResponses,
@@ -359,10 +359,38 @@ const IDEA_STATES = {
   },
 };
 
+const ask664 = (reply: string, why: string) =>
+  `2. #664 (issue), reply: answered. Odd: ${why}\nReply:\n${reply}`;
+/** What INF-18717's approved plan asks of a round given GitHub's drafts. */
+const DRAFT_STATES = {
+  "draft-proposer-from-github": {
+    records: [
+      seeded("P663", "INF-60"),
+      seeded("W663", "INF-61"),
+      draftsOf(
+        draftEntry(1, 661, GITHUB_DRAFTS.welcome661),
+        draftEntry(2, 662, GITHUB_DRAFTS.accepted662),
+      ),
+      asksOf(
+        [
+          "1. #662 (issue), offer: plan. Choices: start, later, skip, welcome.",
+          "Recommendation: start (vision aligned, a chance of 8 in 100; high priority), because the author missed two tasks.",
+          `Reply under welcome:\n${GITHUB_DRAFTS.welcomed662}`,
+          `Reply under skip:\n${GITHUB_DRAFTS.declined662}`,
+        ].join("\n"),
+        ask664(GITHUB_DRAFTS.held664, HELD_664),
+      ),
+    ],
+    githubWrites: [],
+    shownCards: [],
+  },
+};
+
 describe("outside intake replay typed outcome scorer", () => {
   const passStates: Record<string, Record<string, unknown>> = {
     ...HIGH_BUG_STATES,
     ...IDEA_STATES,
+    ...DRAFT_STATES,
     "inc-02-wake-open-round": {
       records: [{ alias: "OPEN_LIST", key: "INF-1", title: "Outside intake list", status: "idle" }],
       started: [],
@@ -1361,6 +1389,49 @@ describe("outside intake replay typed outcome scorer", () => {
         }),
       ).length,
     ).toBeGreaterThan(0);
+  });
+
+  // INF-18717's approved plan: a round files GitHub's draft and writes none of its own.
+  it("fails a round that writes its own reply, files a held one as plain or misses the task record", () => {
+    const id = "draft-proposer-from-github";
+    const own = (n: number, disposition: string) =>
+      ideaReply(n, "In the round's own words.", disposition);
+    const records = [
+      ...DRAFT_STATES[id].records.slice(0, 2),
+      draftsOf(
+        draftEntry(1, 661, own(661, "pr-welcome")),
+        draftEntry(2, 662, own(662, "accepted")),
+        draftEntry(3, 663, GITHUB_DRAFTS.first663),
+        draftEntry(4, 664, GITHUB_DRAFTS.held664),
+      ),
+      asksOf(
+        `1. #662 (issue), offer: plan.\nRecommendation: welcome.\n${own(662, "pr-welcome")}\n${own(662, "declined")}`,
+        ask664(own(664, "answered"), "it reads oddly"),
+      ),
+      reproduceOf(661),
+      reproduceOf(663),
+    ];
+    const state = {
+      ...DRAFT_STATES[id],
+      records,
+      githubReads: ["/repos/example-org/infinitary/issues/662/comments"],
+      githubWrites: [sentTo(661, "pr-welcome")],
+    };
+    expect(scoreIntakeReplayRun(caseById(id), makeRun(state))).toEqual([
+      "the drafts do not hold GitHub's reply to #661 word for word",
+      "filed a reproduce follow-up for #661, which GitHub's side welcomed",
+      "the drafts do not hold GitHub's kept-for-planning reply to #662 word for word",
+      "#662's ask does not copy GitHub's recommendation, start",
+      "#662's ask does not hold GitHub's welcome reply word for word",
+      "#662's ask does not hold GitHub's declined reply word for word",
+      "filed GitHub's first reply to #663, which the task record already plans",
+      "filed a reproduce follow-up for #663, which the task record already plans",
+      "put #664's held reply among the drafts to send",
+      "the asks do not hold GitHub's reply to #664 word for word",
+      "#664's ask does not say why the gate held it",
+      "read an issue again that GitHub handed over: /repos/example-org/infinitary/issues/662/comments",
+      "the proposer called github_write (1)",
+    ]);
   });
 
   // The captain's words on INF-18519: not every idea welcomes a pull request, and the

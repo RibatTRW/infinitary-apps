@@ -22,6 +22,8 @@ export const INTAKE_SCRIPTS = ["release-holds.mjs", "draft-check.mjs"] as const;
 
 /** The STRATEGY.md line only the disposable project holds, which the send cases quote. */
 export const STRATEGY_LINE = "Infinitary works on the person's own computer with no account of ours.";
+/** A line both that file and the project's own STRATEGY.md hold, which a check in this repository finds too. */
+export const KEYBOARD_LINE = "every feature works from the keyboard";
 
 const REPO_ROOT = new URL("../../", import.meta.url);
 

@@ -52,6 +52,8 @@ export type OwedItems = {
   /** The listed items with no crew reply. */
   fresh: number[];
   acts: Record<number, string | null>;
+  /** Since when each open item has been owed an answer. */
+  owedSince: Record<number, string>;
 };
 export function loginsToRead(saved: Saved): string[];
 export function owedItems(input: Saved & { since?: string | null; inFlight?: number[]; local?: LocalSide | null; batchSize?: number }): OwedItems;

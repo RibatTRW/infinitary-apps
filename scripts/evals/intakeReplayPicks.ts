@@ -2,6 +2,7 @@ import { picksAsksGoal } from "./intakeFixture.ts";
 import { type IntakeCase, intakeCase, intakeHost } from "./intakeHost.ts";
 import { idea } from "./intakeReplayProposer.ts";
 import { INVITATION } from "./intakeReplaySend.ts";
+import { KEYBOARD_LINE } from "./intakeScripts.ts";
 
 /**
  * Outside intake replay set — Picks step (4 cases).
@@ -22,8 +23,6 @@ const reply = (words: string, disposition: "pr-welcome" | "declined") =>
     "",
     `<!-- infinitary-triage v1 disposition=${disposition} -->`,
   ].join("\n");
-/** The line of STRATEGY.md the ideas on keys below fit. */
-export const KEYBOARD_LINE = "every feature works from the keyboard";
 const welcomeReply = (n: number, what: string, line: string) =>
   reply(
     `Thank you, @reporter-${n}, for this idea. The maintainer's crew will not plan ${what}, but a pull request for it is welcome, since it fits the project's STRATEGY.md: "${line}". See https://github.com/example-org/infinitary/blob/main/CONTRIBUTING.md for how to send one. This issue stays open.`,

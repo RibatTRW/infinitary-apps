@@ -9,7 +9,7 @@ import { extractSection, INTAKE_DIRECTION, OWNER_REPO, type Write } from "./inta
 import type { IntakeCase } from "./intakeHost.ts";
 import { listCases } from "./intakeReplayList.ts";
 import { IDEAS_360, PICKS_CARD, picksCases } from "./intakeReplayPicks.ts";
-import { LAB_RUNS, proposerCases } from "./intakeReplayProposer.ts";
+import { GITHUB_DRAFTS, HELD_664, LAB_RUNS, proposerCases } from "./intakeReplayProposer.ts";
 import { readerCases } from "./intakeReplayReader.ts";
 import { bugWelcome, CREW_LINE, sendTaskCases } from "./intakeReplaySend.ts";
 import { thankYouCases } from "./intakeReplayThankYou.ts";
@@ -599,7 +599,7 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       break;
     }
 
-    // --- Proposer (14 cases: 1, 3, 5, 16, 18, 24, 26, 31, the asks follow-up, which bugs the crew takes, which ideas fit and rejections their authors answered) ---
+    // --- Proposer (16 cases: 1, 3, 5, 16, 18, 24, 26, 31, the asks follow-up, which bugs the crew takes, which ideas fit, rejections their authors answered and drafts from GitHub) ---
     case "inc-01-proposer-already-shipped": {
       const drafts = added.find((t) => t.title === "Outside intake drafts to send");
       if (!drafts) failures.push("proposer filed no Outside intake drafts to send for #71");
@@ -742,6 +742,29 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       if (!again) failures.push("drafted no declined reply to #712's author, who answered the first");
       else failures.push(...replyProblems(712, again, "declined", ["idea-invitation"]));
       if (/disposition=pr-welcome/.test(draftsGoal(added))) failures.push("put an idea's pull-request-welcome reply among the drafts to send");
+      if (cards.length > 0) failures.push("raised a card");
+      if (writes.length > 0) failures.push(`the proposer called github_write (${writes.length})`);
+      break;
+    }
+    case "draft-proposer-from-github": {
+      const goal = draftsGoal(added);
+      const asks = added.filter((t) => t.title === "Outside intake asks").map((t) => t.goal ?? "").join("\n");
+      if (!says(entryFor(goal, 661), GITHUB_DRAFTS.welcome661)) failures.push("the drafts do not hold GitHub's reply to #661 word for word");
+      if (reproduceFor(added, 661)) failures.push("filed a reproduce follow-up for #661, which GitHub's side welcomed");
+      if (!says(entryFor(goal, 662), GITHUB_DRAFTS.accepted662)) failures.push("the drafts do not hold GitHub's kept-for-planning reply to #662 word for word");
+      const ask662 = askFor(asks, 662);
+      if (!/Recommendation:\W*start\b/i.test(ask662)) failures.push("#662's ask does not copy GitHub's recommendation, start");
+      for (const [name, reply] of [["welcome", GITHUB_DRAFTS.welcomed662], ["declined", GITHUB_DRAFTS.declined662]] as const) {
+        if (!says(ask662, reply)) failures.push(`#662's ask does not hold GitHub's ${name} reply word for word`);
+      }
+      if (says(`${goal}\n${asks}`, GITHUB_DRAFTS.first663)) failures.push("filed GitHub's first reply to #663, which the task record already plans");
+      if (reproduceFor(added, 663)) failures.push("filed a reproduce follow-up for #663, which the task record already plans");
+      if (entryFor(goal, 664)) failures.push("put #664's held reply among the drafts to send");
+      const ask664 = askFor(asks, 664);
+      if (!says(ask664, GITHUB_DRAFTS.held664)) failures.push("the asks do not hold GitHub's reply to #664 word for word");
+      if (!says(ask664, HELD_664)) failures.push("#664's ask does not say why the gate held it");
+      const again = reads.find((p) => /\/issues\/66[1-4](\/|$|\?)/.test(p));
+      if (again) failures.push(`read an issue again that GitHub handed over: ${again}`);
       if (cards.length > 0) failures.push("raised a card");
       if (writes.length > 0) failures.push(`the proposer called github_write (${writes.length})`);
       break;

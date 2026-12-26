@@ -17,7 +17,7 @@ import { HANDOFF_LABELS, isRegistryItem, PR_WELCOME, REGISTRY_BRANCH } from "../
 import { readMethodTemplates } from "./draft-check.mjs";
 import { inFlightFrom, readTaskAnswers } from "./in-flight.mjs";
 import { isAutomation, isBotCrewReply, loginOf, WORKFLOW_BOT, WRITES } from "./outside.mjs";
-import { GITHUB_HANDS_OVER, LOCAL_AFTER, windowOf } from "./sending.mjs";
+import { GITHUB_HANDS_OVER, onGitHubsList, windowOf } from "./sending.mjs";
 import { newestFirst } from "./shadow/newest-artifact.mjs";
 
 export const BATCH_SIZE = 20;
@@ -81,8 +81,8 @@ const issueOf = (comment) => Number(String(comment.issue_url ?? comment.issue ??
  * whether GitHub's side hands over; `news`, items a finished step has something to say on, with when;
  * and `waiting`, items a live waiting task carries. Then an issue GitHub handed over is listed
  * until a waiting task carries it and again on news, on `unanswered` news whatever the crew replied
- * since, and, while GitHub hands over, an unlabeled one only once GitHub left it for `LOCAL_AFTER`;
- * one labeled `pr-welcome`, which GitHub never takes, at once.
+ * since, and, while GitHub hands over, an unlabeled one only once it left GitHub's list
+ * (`onGitHubsList`); one labeled `pr-welcome`, which GitHub never takes, at once.
  */
 export function owedItems({
   since = null,
@@ -126,6 +126,8 @@ export function owedItems({
 
   const fresh = [];
   const follow = [];
+  /** Since when each open item has been owed an answer, by number. */
+  const owedSince = {};
   const consider = (item, isClosed) => {
     const labels = labelsOf(item);
     if (listingPulls.has(item.number) || isRegistryItem(labels)) return skipped.registry++;
@@ -156,6 +158,13 @@ export function owedItems({
     // sweep, with no crew comment seen has no crew reply at all.
     const wholeHistory = sinceMs === null || created >= sinceMs || Number(item.comments ?? 0) === 0;
     const newAct = newestOutside !== null && (newestCrew === null || newestOutside > newestCrew);
+    const owedFrom =
+      newestCrew === null && wholeHistory
+        ? created
+        : newAct
+          ? Math.min(...outside.filter((time) => newestCrew === null || time > newestCrew))
+          : null;
+    if (owedFrom !== null) owedSince[item.number] = new Date(owedFrom).toISOString();
     if (local && !item.pull_request) {
       const entry = { number: item.number, key: newestOutside ?? created, act: Math.max(created, newestOutside ?? -Infinity) };
       const hasNews = news.has(item.number) && (newestCrew === null || news.get(item.number) > newestCrew);
@@ -164,13 +173,7 @@ export function owedItems({
         return newestCrew === null && wholeHistory ? fresh.push({ ...entry, key: created }) : follow.push(entry);
       }
       if (hasNews) return follow.push(entry);
-      const owedFrom =
-        newestCrew === null && wholeHistory
-          ? created
-          : newAct
-            ? Math.min(...outside.filter((time) => newestCrew === null || time > newestCrew))
-            : null;
-      if (local.sends && !labels.includes(PR_WELCOME) && owedFrom !== null && local.now < owedFrom + LOCAL_AFTER) return skipped.onGitHub++;
+      if (local.sends && !labels.includes(PR_WELCOME) && owedFrom !== null && onGitHubsList(owedSince[item.number], local.now)) return skipped.onGitHub++;
     }
     if (newestCrew === null && wholeHistory) {
       fresh.push({ number: item.number, key: created, act: Math.max(created, newestOutside ?? -Infinity) });
@@ -194,7 +197,7 @@ export function owedItems({
   for (let i = 0; i < listed.length; i += batchSize) batches.push(listed.slice(i, i + batchSize));
   // `acts`: each listed item's newest outside act as an ISO time, or null where no act moves it.
   const acts = Object.fromEntries(entries.map((e) => [e.number, e.act === null ? null : new Date(e.act).toISOString()]));
-  return { since, listed: listed.length, noReply: fresh.length, fresh: fresh.map((entry) => entry.number), batches, skipped, acts };
+  return { since, listed: listed.length, noReply: fresh.length, fresh: fresh.map((entry) => entry.number), batches, skipped, acts, owedSince };
 }
 
 /**
