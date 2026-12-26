@@ -1546,6 +1546,14 @@ export class CrewSupervisor {
     return this.placedSessions.appToolWordsOf(taskId);
   }
 
+  reportHeard(taskId: string): number | undefined {
+    return this.placedSessions.reportHeard(taskId);
+  }
+
+  reportReplayed(taskId: string, heard: number | undefined): void {
+    this.placedSessions.reportReplayed(taskId, heard);
+  }
+
   toolsNow(taskId: string): readonly string[] | undefined {
     return this.placedSessions.toolsNow(taskId);
   }

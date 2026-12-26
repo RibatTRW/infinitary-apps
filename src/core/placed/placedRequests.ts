@@ -224,7 +224,7 @@ export class PlacedRequests {
           channel,
           after: placed.through,
           answer,
-          ...reportOf(channel, request),
+          ...reportOf(channel, request, () => this.reach.host()?.reportHeard?.(placed.task)),
         });
         return answer as InvokeResponse<C>;
       } catch (caught) {
@@ -360,7 +360,7 @@ export class PlacedRequests {
         await this.savePlace(placed);
       }
       for (const line of placed.replays.filter((replay) => replay.after === placed.through))
-        await replayReport(session, line);
+        await replayReport(session, line, placed.task, this.reach.host());
     }
     if (!placed.released) this.reach.release(placed.deviceId);
     // What the computer forgets once told it was kept is in every copy in reach first.
