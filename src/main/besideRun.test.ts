@@ -67,6 +67,18 @@ describe("what a window says once its command stops", () => {
     expect(runEnd(unrecorded, JOINED)).toEqual(crashed);
   });
 
+  // The approved plan for a stop signal nobody asked for: the third stop's window "says why", also
+  // when the run it ended was too young for the window to have joined it.
+  it("reads the end of a run that started after the joined one from that run's own record", () => {
+    const later = { pid: 42, startedAt: "2026-11-01T08:30:00.000Z" };
+    expect(runEnd(recorded("signal", 0, later), JOINED)).toEqual({
+      ending: "signal",
+      exitCode: 0,
+      of: later,
+      at: STOPPED_AT,
+    });
+  });
+
   it("knows which ends each start entry starts the command again after", () => {
     const end = (exitCode: number | null) =>
       ({ ending: exitCode === null ? "crashed" : "quit", exitCode, of: JOINED, at: null }) as const;

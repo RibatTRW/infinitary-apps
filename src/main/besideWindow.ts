@@ -1595,6 +1595,7 @@ export class BesideWindow {
       JSON.stringify(was?.start) === JSON.stringify(notice?.start) &&
       was?.state === notice?.state &&
       was?.ending === notice?.ending &&
+      was?.held === notice?.held &&
       was?.byWindow === notice?.byWindow &&
       was?.retries === notice?.retries &&
       JSON.stringify(was?.macStartDiagnostic) === JSON.stringify(notice?.macStartDiagnostic)

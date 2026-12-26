@@ -416,7 +416,13 @@ Once the command no longer runs, the window says so over itself and never starts
 While the first mate is out of reach the window reads the command's own records once a second (`readRunStatus`, `src/main/runStatus.ts`): a note that names a live command means the window is only connecting again, and records it cannot read are never a stop.
 
 - **How it ended.**
-  The command records why it stopped only on a clean stop, so a stop record that names another command than the one the window joined, by its process and start time, means the joined one left none: it crashed (`runEnd`, `src/main/besideRun.ts`).
+  The command records why it stopped only on a clean stop,
+  so a stop record that names an earlier command than the one the window joined,
+  by its process and start time,
+  means the joined one left none:
+  it crashed (`runEnd`,
+  `src/main/besideRun.ts`).
+  A record of a command that started after the joined one says how that later one ended, though it ended before the window joined it.
 - **Waiting for the start entry.**
   Where the start entry the app wrote is in place - the user's systemd service on Linux,
   the agent the window loaded or `start-at-boot` wrote on a Mac,

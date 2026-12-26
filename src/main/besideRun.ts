@@ -78,7 +78,7 @@ export function startsOverOnStop(
 /**
  * How the command ended, or null while one runs or none ever did. The
  * command records why it stopped only on a clean stop, so a record that
- * names another command than the one the window joined means the joined
+ * names an earlier command than the one the window joined means the joined
  * one left none: it crashed.
  */
 export function runEnd(
@@ -95,7 +95,9 @@ export function runEnd(
   });
   const stop = status.lastStop;
   if (!stop) return joined ? crashed(joined) : null;
-  if (joined && !sameRun(stop, joined)) return crashed(joined);
+  // A run that ended before the window joined it is still the last one here, and its record says how.
+  const later = (run: JoinedRun) => Date.parse(stop.startedAt) > Date.parse(run.startedAt);
+  if (joined && !sameRun(stop, joined) && !later(joined)) return crashed(joined);
   const of = { pid: stop.pid, startedAt: stop.startedAt };
   if (stop.reason === "unrecorded") return crashed(of);
   const at = Date.parse(stop.stoppedAt);
