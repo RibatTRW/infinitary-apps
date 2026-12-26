@@ -41,7 +41,7 @@ a go-to that leaves `fits` out hears to look down the list and press again.
 A go-to whose words the line lacks, or that gives none, moves nothing and hears the line, the words it lacks and the question whether the card is about the very thing the person named.
 The next go-to to that card answers it in `same`: yes brings the card forward, anything else does not, and an answer given before that question counts for nothing.
 So a loosely worded ask takes the voice one more press, and a voice that answers yes for the wrong card still moves it.
-Words match whole, whatever their case.
+Words match whole, whatever their case, with letters and digits apart, since the Gemini voices write INF-15733 as INF15733.
 Words the person was not heard saying take the second look too,
 since Gemini 3.8 Live gave a card's title as theirs;
 a provider that writes out nothing the person says leaves that unchecked,
