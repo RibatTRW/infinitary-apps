@@ -17,7 +17,7 @@ The host keeps what was declared and never judges it.
 A beat permits nothing new, and nothing new shows on screen.
 
 Homes: when a row returns and what counts as an answer are in the Heartbeat runbook's guide and the `standing_work` note, served only while the runbook is on; how to declare a wait is in the `let_wait` description.
-The fixed context grows by about 153 tokens, the `let_wait` tool, on every seat.
+The fixed context grows by about 231 tokens, the `let_wait` tool, on every seat.
 
 Served sentences altered (`node scripts/served-sentences.ts` lists none, since the guide and the wake are served only while the runbook is on):
 

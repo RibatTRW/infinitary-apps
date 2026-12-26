@@ -1,6 +1,6 @@
 # Heartbeat looks and answers
 
-A heartbeat's looks are rows of `inbox_once` that `InboxStore` alone writes (`noteInspection`).
+A heartbeat's looks are rows of `inbox_once` that `HeartbeatLooks` alone writes (`src/core/storage/heartbeatLooks.ts`, `noteInspection`).
 `heartbeat-inspection` on a row's id is when that row was last shown,
 and `heartbeat-inspection:<row id>` on a task's id is when that task's own clock was last shown on it (`docs/automation.md`,
 "The standstill clock").

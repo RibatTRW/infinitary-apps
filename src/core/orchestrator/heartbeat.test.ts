@@ -206,7 +206,11 @@ function fixture(seat: string = CLAUDE_PROVIDER_ID) {
   /** The first mate lets a task's row wait, saying what else it weighed. */
   const letWait = (id: string) =>
     expect(
-      inbox.noteWait(id, { at: now(), weighed: "Start it now.", why: "Its base lands first." }),
+      inbox.looks.noteWait(id, {
+        at: now(),
+        weighed: "Start it now.",
+        why: "Its base lands first.",
+      }),
     ).toBe(true);
   return {
     keep,
@@ -356,7 +360,7 @@ describe("when a beat goes out", () => {
     expect(row.facts.prompt.startsWith(`${HEARTBEAT_LINE}\n\n`)).toBe(true);
     expect(row.facts.prompt).toContain(task.key);
     expect(row.facts.captainRequested).toBe(true);
-    expect(f.inbox.inspectionAt("p4")).toBe(first);
+    expect(f.inbox.looks.inspectionAt("p4")).toBe(first);
     f.inbox.ack([row.id]);
     f.letWait("p4");
     f.scheduler.noteDecision(turn(first, first + MINUTE, [row.id]));
@@ -407,7 +411,7 @@ describe("when a beat goes out", () => {
     expect(f.run(T0 + 3 * 60 * MINUTE, WARM, answer)).toEqual([T0 + 2 * 60 * MINUTE]);
     batch.formed = T0 + 3 * 60 * MINUTE;
     expect(f.run(T0 + 5 * 60 * MINUTE, WARM, answer)).toEqual([T0 + 4 * 60 * MINUTE]);
-    expect(f.inbox.inspectionAt(task.id)).toBe(T0 + 4 * 60 * MINUTE);
+    expect(f.inbox.looks.inspectionAt(task.id)).toBe(T0 + 4 * 60 * MINUTE);
   });
 
   it("drops a beat due while the app was closed, sends none once the cache's hour ended, and none while one still waits", () => {
