@@ -576,7 +576,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     for (const backend of [undefined, "pi", "claude"] as const) {
       const prompt = buildCrewmateSystemPrompt(backend);
       expect(prompt, `${backend}`).toContain(
-        "When you meet a missing tool or a defect in the way, file it with file_followup, blocks_me when you cannot deliver without it; report a sign-in or access only the captain can give as a blocker.",
+        "When you meet a gap only someone else can close, file a missing tool or a defect in the way with file_followup, blocks_me when you cannot deliver without it; report a sign-in or access only the captain can give as a blocker.",
       );
       expect(prompt, `${backend}`).not.toContain("confirm you can deliver and prove your work");
       expect(prompt, `${backend}`).not.toContain("git push --dry-run");
