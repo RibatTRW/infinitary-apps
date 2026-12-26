@@ -1263,6 +1263,8 @@ describe("the home's connection", () => {
     );
     expect(await closed).toBe(CONNECTION_CLOSE.unpaired);
     expect(browsers.list()).toEqual([]);
+    // The list's last save would otherwise make the scratch folder again after the test removed it.
+    await browsers.saved();
   });
 
   it("does not cut a device when the named address still binds the same set", async () => {
