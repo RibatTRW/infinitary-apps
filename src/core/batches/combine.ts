@@ -178,8 +178,11 @@ export type CombineInput = {
    * once and would read each other's branch from a shared one.
    */
   scratch?: string;
-  /** Asked before each change: true leaves it and every later one untried, so each waits in line. */
-  enough?: () => boolean;
+  /**
+   * Asked before each change with how many fit so far: true leaves it and every later one untried,
+   * so each waits in line.
+   */
+  enough?: (fitting: number) => boolean;
 };
 
 export type Combined = {
@@ -271,7 +274,7 @@ export async function combine(input: CombineInput): Promise<Combined> {
   const defaultTip = input.defaultTip ?? (input.onto === undefined ? base : undefined);
   const regenerates = input.regenerates;
   for (let change of input.changes) {
-    if (input.enough?.()) break;
+    if (input.enough?.(members.length)) break;
     if (
       change.onBatch &&
       defaultTip &&

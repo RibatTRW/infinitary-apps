@@ -6,8 +6,8 @@ import {
 } from "@shared/batches";
 import { z } from "zod";
 import { git } from "../workspace/git";
-import { type Combined, readable } from "./combine";
-import { recommitted, sameFiles } from "./recommitted";
+import { type Combined, contains, readable } from "./combine";
+import { carriedTrees, recommitted, sameFiles } from "./recommitted";
 
 /**
  * The waiting batch's tip (docs/forge.md, "The waiting batch's tip"): `onto`, the open batch's
@@ -109,23 +109,41 @@ export function standingTip(
 }
 
 /**
- * `tip` standing on `onto`. A batch that formed from the tip holds its first changes, so the rest
- * stand on it as they are, and one that merged left the default branch holding the same files, so
- * the changes are committed again there with none tried again. Undefined for any other move, which
- * starts the tip afresh.
+ * `tip` standing on `onto`, and whether what lies beneath its changes reads otherwise now, so one
+ * that clashed may fit. A batch that formed from the tip holds its first changes, so the rest stand
+ * on it as they are, and one that merged alone left the default branch with the same files. Any
+ * other move carries the changes over in one git process, up to the first that no longer goes
+ * along: that one and those behind it are tried again. Undefined where git misses the old version.
  */
 export async function movedOnto(
   repoDir: string,
   tip: WaitingTip,
   onto: string,
   at: number,
-): Promise<WaitingTip | undefined> {
-  if (tip.onto === onto) return tip;
+): Promise<{ tip: WaitingTip; changed: boolean } | undefined> {
+  if (tip.onto === onto) return { tip, changed: false };
   const formed = tip.members.findIndex(({ member }) => member.commit === onto);
-  if (formed >= 0) return { onto, members: tip.members.slice(formed + 1) };
-  if (!(await readable(repoDir, tip.onto)) || !(await sameFiles(repoDir, tip.onto, onto)))
-    return undefined;
-  return tip.members.length ? again(repoDir, { ...tip, onto }, 0, at) : { onto, members: [] };
+  if (formed >= 0) return { tip: { onto, members: tip.members.slice(formed + 1) }, changed: false };
+  if (!(await readable(repoDir, tip.onto))) return undefined;
+  const same = await sameFiles(repoDir, tip.onto, onto);
+  if (!tip.members.length) return { tip: { onto, members: [] }, changed: !same };
+  if (same) return { tip: await again(repoDir, { ...tip, onto }, 0, at), changed: false };
+  // One built on another change's version is carried only onto a branch that moved forward: a
+  // batch that lost a change may have lost the one it holds, which only its own try reads.
+  const ahead = await contains(repoDir, onto, tip.onto);
+  const leaning = tip.members.findIndex(
+    ({ member }) => member.onBatch ?? member.after ?? member.base ?? member.heldBase,
+  );
+  const carried = ahead || leaning < 0 ? tip.members : tip.members.slice(0, leaning);
+  const trees = await carriedTrees(
+    repoDir,
+    tip.onto,
+    onto,
+    carried.map(({ member }) => member.commit),
+  );
+  const members = carried.slice(0, trees.length);
+  if (!members.length) return { tip: { onto, members }, changed: true };
+  return { tip: await again(repoDir, { onto, members }, 0, at, trees), changed: true };
 }
 
 /** `tip` with each change's commit carrying the story words the line holds now. */
@@ -161,12 +179,14 @@ async function again(
   tip: WaitingTip,
   from: number,
   at: number,
+  trees?: readonly string[],
 ): Promise<WaitingTip> {
   const before = tip.members.slice(0, from);
   const written = await recommitted({
     repoDir,
     onto: before.at(-1)?.member.commit ?? tip.onto,
     members: membersOf(tip).slice(from),
+    ...(trees ? { trees } : {}),
     at,
     keep: TIP_HEAD_REF,
   });

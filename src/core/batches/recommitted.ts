@@ -3,14 +3,15 @@ import { git } from "../workspace/git";
 import { commit, outsideMerge } from "./combine";
 
 /**
- * `members`' commits written again in order on `onto`, each keeping the files it holds: `onto`
- * holds the files they stood on before, as the default branch does once the batch beneath them
- * merged, or a member's story words changed. No change is merged again.
+ * `members`' commits written again in order on `onto`, with none merged again: each with the tree
+ * `trees` names for it (`carriedTrees`), or else the files it holds, where `onto` holds the files
+ * they stood on before or only a member's story words changed.
  */
 export async function recommitted(input: {
   repoDir: string;
   onto: string;
   members: readonly BatchMember[];
+  trees?: readonly string[];
   /** The commits' date (epoch ms). */
   at: number;
   /** The ref that keeps the last one. */
@@ -19,8 +20,8 @@ export async function recommitted(input: {
   const { repoDir, at } = input;
   let head = input.onto;
   const written: BatchMember[] = [];
-  for (const member of input.members) {
-    const tree = `${member.commit}^{tree}`;
+  for (const [index, member] of input.members.entries()) {
+    const tree = input.trees?.[index] ?? `${member.commit}^{tree}`;
     head =
       member.fork !== undefined
         ? await outsideMerge(repoDir, tree, head, member, at)
@@ -29,6 +30,37 @@ export async function recommitted(input: {
   }
   await git(repoDir, ["update-ref", input.keep, head]);
   return written;
+}
+
+/**
+ * The tree of each of `commits`, which stand on `from` one on the other, carried onto `onto`: what
+ * it changed since `from`, merged there, all in one git process. They end before the first that
+ * clashes there or that adds nothing any more, and are none where git cannot answer, as one older
+ * than 2.40 cannot, so the caller tries those changes one at a time instead.
+ */
+export async function carriedTrees(
+  repoDir: string,
+  from: string,
+  onto: string,
+  commits: readonly string[],
+): Promise<string[]> {
+  const [first, output] = await Promise.all([
+    git(repoDir, ["rev-parse", `${onto}^{tree}`]),
+    git(repoDir, ["merge-tree", "--stdin", "--name-only", "--no-messages"], {
+      input: commits.map((commit) => `${from} -- ${onto} ${commit}\n`).join(""),
+      trim: false,
+    }).catch(() => ""),
+  ]);
+  // Each merge reads `status NUL tree NUL`, a clash's paths each ending in NUL, then one NUL. The
+  // walk ends at the first clash, so only that shape without paths is ever read past.
+  const fields = output.split("\0");
+  const trees: string[] = [];
+  for (let at = 0; trees.length < commits.length; at += 3) {
+    const [status, tree] = [fields[at], fields[at + 1]];
+    if (status !== "1" || !tree || tree === (trees.at(-1) ?? first)) break;
+    trees.push(tree);
+  }
+  return trees;
 }
 
 /** Whether two versions this clone holds have the same files. */

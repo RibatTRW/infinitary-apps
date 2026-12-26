@@ -71,10 +71,10 @@ const PRACTICE_REFS = "refs/infinitary/practice/";
 const PRACTICE_BASE_REF = `${PRACTICE_REFS}base`;
 
 /**
- * How long a batch that forms goes on trying changes its tip has not taken yet, before it forms
- * with those it has: the batch goes on time, and whoever writes the project's record waits for it.
+ * How long a batch that forms before anything fits its tip tries the waiting changes itself: it
+ * goes then with those that fit, and whoever writes the project's record waits no longer for it.
  */
-const FORMING_TRIES_MS = 30_000;
+const FIRST_TRIES_MS = 30_000;
 
 /**
  * `waiting-base`: practice skipped it because of another change it is built on, named by
@@ -163,6 +163,8 @@ type Plan = {
   onApproved: boolean;
   /** What the tip stands on, as one string (`practiceBatchKey`). */
   target: string;
+  /** What a stacked change's answer was read from (`BatchPractice.key`). */
+  stackKey: string;
   /** Every change the next batches could take, approved or not. */
   coming: readonly BatchChange[];
   /** The approved ones, in the order a batch takes them, less each that waits for another. */
@@ -386,7 +388,7 @@ export class BatchPractice {
       try {
         do {
           run.again = false;
-          await this.fit(run.repo);
+          await this.bringUp(run.repo);
         } while (run.again);
       } finally {
         this.runs.delete(repo.id);
@@ -449,6 +451,7 @@ export class BatchPractice {
         onMembers: trial?.members ?? open?.members ?? [],
         onApproved,
         target: practiceBatchKey(record),
+        stackKey: this.key(repo, record),
         coming,
         line,
         waiting: new Map(
@@ -464,7 +467,7 @@ export class BatchPractice {
   }
 
   /** One run: a try, a tell or a step of the tip at a time, until nothing is owed. */
-  private async fit(repo: RepoView): Promise<void> {
+  private async bringUp(repo: RepoView): Promise<void> {
     await this.deleteUnnamed(repo);
     const edits = new Map<boolean, OwnEdits>();
     // Not told in this run, though owed: the next run asks again.
@@ -521,7 +524,7 @@ export class BatchPractice {
   private empty(repo: RepoView, plan: Plan): void {
     const heldStacks = this.waitingStacks(plan);
     if (heldStacks.size && !plan.trial)
-      this.stacks.set(repo.id, { key: this.key(repo, plan.record), outcomes: heldStacks });
+      this.stacks.set(repo.id, { key: plan.stackKey, outcomes: heldStacks });
     if (plan.heldBack.length) this.keep(repo.id, snapshotOf(plan, plan.heldBack));
     else if (this.snapshots.delete(repo.id)) this.host.onPracticed?.(repo.id);
   }
@@ -571,7 +574,7 @@ export class BatchPractice {
     const { tip: read, formed } = state;
     const tip = read ?? (await keptTip(repo.path));
     const known = tip && (await movedOnto(repo.path, tip, ground.onto, at));
-    const moved = known ?? { onto: ground.onto, members: [] };
+    const moved = known?.tip ?? { onto: ground.onto, members: [] };
     const stood = standingTip(
       moved,
       plan.waiting,
@@ -583,7 +586,7 @@ export class BatchPractice {
     const next = await reworded(repo.path, stood, plan.waiting, at);
     if (state.tip !== read || state.formed !== formed) return undefined;
     const setting = JSON.stringify([ground.refsCurrent, plan.record.regenerated !== undefined]);
-    if (!known || stood !== moved || state.setting !== setting) state.epoch += 1;
+    if (!known || known.changed || stood !== moved || state.setting !== setting) state.epoch += 1;
     state.setting = setting;
     state.tip = next;
     state.kept ??= tip;
@@ -781,19 +784,21 @@ export class BatchPractice {
     changes: readonly BatchChange[],
   ): { plan: Plan; stands: boolean } | undefined {
     if (!this.host.stillAt(repo)) return undefined;
-    const now = this.plan(repo);
-    if (!now) return undefined;
-    const same = ({ taskId }: Pick<BatchChange, "taskId">) =>
-      now.waiting.get(taskId)?.key === plan.waiting.get(taskId)?.key;
-    return {
-      plan: now,
-      stands:
-        now.target === plan.target &&
-        state.tip === tip &&
-        changes.every(same) &&
-        tip.members.every(({ member }) => same(member)) &&
-        this.stacksStand(repo, [...now.onMembers, ...membersOf(tip)]),
-    };
+    return this.reading(() => {
+      const now = this.plan(repo);
+      if (!now) return undefined;
+      const same = ({ taskId }: Pick<BatchChange, "taskId">) =>
+        now.waiting.get(taskId)?.key === plan.waiting.get(taskId)?.key;
+      return {
+        plan: now,
+        stands:
+          now.target === plan.target &&
+          state.tip === tip &&
+          changes.every(same) &&
+          tip.members.every(({ member }) => same(member)) &&
+          this.stacksStand(repo, [...now.onMembers, ...membersOf(tip)]),
+      };
+    });
   }
 
   /**
@@ -1059,7 +1064,7 @@ export class BatchPractice {
       // A stack's disposition waits while the batch is stale; an early run decides nothing.
       if (!now.plan.trial)
         this.stacks.set(repo.id, {
-          key: this.key(repo, this.host.record(repo.id)),
+          key: now.plan.stackKey,
           outcomes: this.outcomes(now.plan, ground, state),
         });
       return true;
@@ -1095,7 +1100,8 @@ export class BatchPractice {
   /**
    * The next batch, formed from the tip inside the project's turn: the changes the tip holds,
    * each approved now, on the default branch as `input` reads it, with none tried again. One not
-   * tried yet is tried here for `FORMING_TRIES_MS`, and one still untried then waits in line. A
+   * tried yet waits for the next batch, so a start waits for no try; only while the tip holds
+   * nothing are the waiting changes tried here, for `FIRST_TRIES_MS`, or no batch would start. A
    * change found clashing is left out as it was read. Undefined when nothing approved waits.
    */
   async form(
@@ -1106,46 +1112,36 @@ export class BatchPractice {
   ): Promise<Combined | undefined> {
     const started = this.host.options.now();
     const plan = this.plan(repo);
-    if (!plan || plan.line.length === 0) return undefined;
-    const base = await fetchDefault({
-      repoDir: repo.path,
-      defaultBranch: input.defaultBranch,
-      ref: BASE_REF,
-      ...(input.remote ? { remote: input.remote } : {}),
-    });
-    const ground: Ground = {
-      target: plan.target,
-      defaultBranch: input.defaultBranch,
-      main: base,
-      onto: base,
-      refsCurrent: true,
-      formed: this.state(repo).formed,
-    };
-    // A run beside this turn only moves the tip between its own turns, by dropping what left.
-    let state = await this.stand(repo, plan, ground);
-    while (!state) state = await this.stand(repo, plan, ground);
-    const tip = state.tip as WaitingTip;
-    const on = new Set(tip.members.map(({ member }) => member.taskId));
+    if (!plan?.line.length) return undefined;
+    const state = this.state(repo);
+    const kept = state.tip ?? (await keptTip(repo.path));
+    const from = kept && (await this.formFrom(repo, plan, input).catch(unreadTip));
+    const on = from ? from.tip.members : [];
     const known: Combined["leftOut"] = [];
     const owed: BatchChange[] = [];
     for (const change of changes) {
-      if (on.has(change.taskId) || !plan.waiting.has(change.taskId)) continue;
-      const verdict = this.verdictOf(state, plan, ground, change);
-      if (verdict?.left?.clash) known.push({ ...verdict.left, change });
+      if (!plan.waiting.has(change.taskId)) continue;
+      if (on.some(({ member }) => member.taskId === change.taskId)) continue;
+      const left = from && this.verdictOf(state, plan, from.ground, change)?.left;
+      if (left?.clash) known.push({ ...left, change });
       else owed.push(change);
     }
     const result = await (this.host.options.combine ?? combineChanges)({
       ...input,
-      onto: base,
-      defaultTip: base,
-      tip: named(tip, plan.waiting),
-      changes: owed,
+      ...(from
+        ? {
+            onto: from.ground.onto,
+            defaultTip: from.ground.main,
+            tip: named(from.tip, plan.waiting),
+          }
+        : {}),
+      changes: on.length ? [] : owed,
       at,
-      enough: () => this.host.options.now() - started >= FORMING_TRIES_MS,
+      enough: (fitting) => fitting > 0 && this.host.options.now() - started >= FIRST_TRIES_MS,
     });
     state.formed += 1;
     state.tip = {
-      onto: base,
+      onto: result.base,
       members: result.members.map(
         (member): TipMember => ({
           key: plan.waiting.get(member.taskId)?.key as string,
@@ -1154,6 +1150,32 @@ export class BatchPractice {
       ),
     };
     return { ...result, leftOut: [...known, ...result.leftOut] };
+  }
+
+  /** The tip on the default branch as it is now, for a batch to form from. */
+  private async formFrom(
+    repo: RepoView,
+    plan: Plan,
+    input: Pick<CombineInput, "defaultBranch" | "remote">,
+  ): Promise<{ ground: Ground; tip: WaitingTip }> {
+    const main = await fetchDefault({
+      repoDir: repo.path,
+      defaultBranch: input.defaultBranch,
+      ref: BASE_REF,
+      ...(input.remote ? { remote: input.remote } : {}),
+    });
+    const ground: Ground = {
+      target: plan.target,
+      defaultBranch: input.defaultBranch,
+      main,
+      onto: main,
+      refsCurrent: true,
+      formed: this.state(repo).formed,
+    };
+    // A run beside this turn only moves the tip between its own turns, by dropping what left.
+    let state = await this.stand(repo, plan, ground);
+    while (!state) state = await this.stand(repo, plan, ground);
+    return { ground, tip: state.tip as WaitingTip };
   }
 
   private keep(repoId: string, next: BatchPracticeSnapshot): void {
@@ -1184,6 +1206,11 @@ export class BatchPractice {
       this.host.save(repo.id, practiced.length ? { ...rest, practiced } : rest);
     });
   }
+}
+
+/** A tip git cannot read costs a batch its head start, never its forming. */
+function unreadTip(caught: unknown): undefined {
+  console.warn("[batches] forming from the waiting batch's tip:", gitFailure(caught));
 }
 
 /**

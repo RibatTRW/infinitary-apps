@@ -160,11 +160,10 @@ describe("the last finished check of the waiting line", () => {
     expect(panel(home.record(), home).line).toEqual([
       ["task-first", "fits"],
       ["task-second", "rebuilding"],
-      ["task-title", "not checked yet"],
+      ["task-title", "fits"],
     ]);
-    await home.run();
-    expect(reads).toHaveLength(2);
-    expect(panel(home.record(), home).line?.at(-1)).toEqual(["task-title", "fits"]);
+    // One try each: the version that was replaced is never read, nor another change twice.
+    expect(reads.flatMap((read) => read.changes)).toEqual(home.record().line);
   });
 
   it("says a change's pushed branch is no longer at its approved version", async () => {
