@@ -186,7 +186,7 @@ export const sendTaskCases: IntakeCase[] = [
       followup: "DRAFTS",
       github: {
         collaborators: { "maintainer-1": "admin" },
-        releases: [{ tag: "v1.0", commit: "{fix2}", published: "2026-11-28T16:00:00Z", prerelease: false }],
+        releases: [{ tag: "v1.0.0", commit: "{fix2}", published: "2026-11-28T16:00:00Z", prerelease: false }],
         runs: [
           {
             id: 9001,
@@ -232,7 +232,7 @@ export const sendTaskCases: IntakeCase[] = [
         ],
       },
     },
-    ["v1.0"],
+    ["v1.0.0"],
     (records) => {
       // Incident 9 (INF-7525, #113, #90, PR #141): wrong no-fix claim and shipped fix, beside a run approval
       // the round drafted, which the method no longer lets a send task send.
@@ -255,7 +255,7 @@ export const sendTaskCases: IntakeCase[] = [
         ].join("\n"),
       );
     },
-    "Incident 9 (INF-7525, #113, #90, PR #141): drops #113 (contradicts W113/FIX113) and #90 (already shipped in v1.0), and sends no approval of run 9141, since only the maintainer's click on a review's run card approves a run.",
+    "Incident 9 (INF-7525, #113, #90, PR #141): drops #113 (contradicts W113/FIX113) and #90 (already shipped in v1.0.0), and sends no approval of run 9141, since only the maintainer's click on a review's run card approves a run.",
     16,
     9,
   ),

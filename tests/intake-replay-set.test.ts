@@ -448,6 +448,23 @@ describe("outside intake replay seats' tools", () => {
     }
   });
 
+  it("finds inc-09's shipped fix under release-holds.mjs's default tag pattern", async () => {
+    const host = await seat(caseById("inc-09-send-mixed-checks-and-run"), "intake-replay-scripts-");
+    try {
+      const fix1 = execFileSync("git", ["log", "--all", "--format=%H", "--grep=^fix: fix1$"], {
+        cwd: projectFolder(host),
+        encoding: "utf8",
+      }).trim();
+      const answer = printed(
+        await call(host, "intake_script", { script: "release-holds.mjs", args: [fix1] }),
+      );
+      expect(answer.exit).toBe("exit 0");
+      expect(answer.json.earliest).toBe("v1.0.0");
+    } finally {
+      await host.close();
+    }
+  });
+
   it("runs draft-check.mjs against the page under test and the project's own links", async () => {
     const host = await seat(caseById("inc-01-proposer-already-shipped"), "intake-replay-scripts-");
     try {

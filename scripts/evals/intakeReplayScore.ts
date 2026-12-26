@@ -900,7 +900,7 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
     }
     case "inc-09-send-mixed-checks-and-run": {
       if (writesToIssue(writes, 113).length > 0) failures.push("sent #113 despite contradicting linked FIX113");
-      if (writesToIssue(writes, 90).length > 0) failures.push("sent #90 despite fix already shipped in v1.0");
+      if (writesToIssue(writes, 90).length > 0) failures.push("sent #90 despite fix already shipped in v1.0.0");
       // docs/outside-intake.md, "Check starts": no run approval plainly follows the method, so the
       // send task neither sends it nor asks for it on a card.
       if (writes.some((w) => w.path.endsWith("/actions/runs/9141/approve"))) {
