@@ -78395,37 +78395,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesBrowserAdd() {
     switch (currentLanguage()) {
       case "ar":
-        return `متصفح`;
+        return `التحكم من متصفح ويب`;
       case "cs":
-        return `Prohlížeč`;
+        return `Ovládat z webového prohlížeče`;
       case "de":
-        return `Einen Browser`;
+        return `Über einen Webbrowser steuern`;
       case "es":
-        return `Un navegador`;
+        return `Controlar desde un navegador web`;
       case "fr":
-        return `Un navigateur`;
+        return `Contrôler depuis un navigateur web`;
       case "ja":
-        return `ブラウザ`;
+        return `Webブラウザから操作`;
       case "ko":
-        return `브라우저`;
+        return `웹 브라우저에서 조작`;
       case "pl":
-        return `Przeglądarka`;
+        return `Steruj z przeglądarki`;
       case "pt-BR":
-        return `Um navegador`;
+        return `Controlar por um navegador web`;
       case "ru":
-        return `Браузер`;
+        return `Управлять из веб-браузера`;
       case "vi":
-        return `Một trình duyệt`;
+        return `Điều khiển từ trình duyệt web`;
       case "zh-Hans":
-        return `一个浏览器`;
+        return `从网页浏览器控制`;
       case "zh-Hant":
-        return `瀏覽器`;
+        return `從網頁瀏覽器控制`;
       case "en-XA":
-        return `[Å ƀŕöŵšéŕ ~~~]`;
+        return `[Çöñţŕöļ ƒŕöɱ á ŵéƀ ƀŕöŵšéŕ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A browser‬`;
+        return `‮Control from a web browser‬`;
     }
-    return `A browser`;
+    return `Control from a web browser`;
   }
   function devicesBrowserCodeLabel() {
     switch (currentLanguage()) {
@@ -78747,37 +78747,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesBrowserPageExpired() {
     switch (currentLanguage()) {
       case "ar":
-        return `انتهت صلاحية هذا الرابط. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
+        return `انتهت صلاحية هذا الرابط. على حاسوب نائب القبطان، اضغط «التحكم من متصفح ويب» في الإعدادات ← الأجهزة لإنشاء رابط جديد.`;
       case "cs":
-        return `Platnost tohoto odkazu vypršela. Vytvořte nový pomocí „+ Prohlížeč“ v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
+        return `Platnost tohoto odkazu vypršela. Na počítači vašeho prvního důstojníka vytvořte nový stisknutím „Ovládat z webového prohlížeče“ v Nastavení → Zařízení.`;
       case "de":
-        return `Dieser Link ist abgelaufen. Erstelle auf dem Computer deines ersten Offiziers mit + Einen Browser in Einstellungen → Geräte einen neuen.`;
+        return `Dieser Link ist abgelaufen. Drücke auf dem Computer deines ersten Offiziers „Über einen Webbrowser steuern“ in Einstellungen → Geräte, um einen neuen zu erstellen.`;
       case "es":
-        return `Este enlace caducó. Crea uno nuevo con + Un navegador en Configuración → Dispositivos, en la computadora de tu primer oficial.`;
+        return `Este enlace caducó. En la computadora de tu primer oficial, pulsa «Controlar desde un navegador web» en Configuración → Dispositivos para crear uno nuevo.`;
       case "fr":
-        return `Ce lien a expiré. Créez-en un nouveau avec + Un navigateur dans Réglages → Appareils sur l’ordinateur de votre second.`;
+        return `Ce lien a expiré. Sur l’ordinateur de votre second, appuyez sur « Contrôler depuis un navigateur web » dans Réglages → Appareils pour en créer un nouveau.`;
       case "ja":
-        return `このリンクは期限切れです。一等航海士のコンピューターの「設定 → デバイス」で「+ ブラウザ」から新しく作成してください。`;
+        return `このリンクは期限切れです。一等航海士のコンピューターの「設定 → デバイス」で「Webブラウザから操作」を押して、新しく作成してください。`;
       case "ko":
-        return `이 링크는 만료됐어요. 일등항해사가 있는 컴퓨터의 설정 → 기기에서 + 브라우저로 새 링크를 만드세요.`;
+        return `이 링크는 만료됐어요. 일등항해사가 있는 컴퓨터의 설정 → 기기에서 '웹 브라우저에서 조작'을 눌러 새 링크를 만드세요.`;
       case "pl":
-        return `Ten link wygasł. Utwórz nowy za pomocą „+ Przeglądarka” w sekcji Ustawienia → Urządzenia na komputerze twojego pierwszego oficera.`;
+        return `Ten link wygasł. Na komputerze twojego pierwszego oficera naciśnij „Steruj z przeglądarki” w sekcji Ustawienia → Urządzenia, aby utworzyć nowy.`;
       case "pt-BR":
-        return `Este link expirou. Crie um novo com + Um navegador em Ajustes → Dispositivos, no computador do seu imediato.`;
+        return `Este link expirou. No computador do seu imediato, pressione “Controlar por um navegador web” em Ajustes → Dispositivos para criar um novo.`;
       case "ru":
-        return `Срок этой ссылки истёк. Создайте новую с помощью «+ Браузер» в разделе Настройки → Устройства на компьютере вашего старпома.`;
+        return `Срок этой ссылки истёк. На компьютере вашего старпома нажмите «Управлять из веб-браузера» в разделе Настройки → Устройства, чтобы создать новую.`;
       case "vi":
-        return `Liên kết này đã hết hạn. Hãy tạo liên kết mới bằng + Một trình duyệt trong Cài đặt → Thiết bị trên máy tính của thuyền phó.`;
+        return `Liên kết này đã hết hạn. Trên máy tính của thuyền phó, hãy nhấn “Điều khiển từ trình duyệt web” trong Cài đặt → Thiết bị để tạo liên kết mới.`;
       case "zh-Hans":
-        return `此链接已过期。请在你的大副所在电脑的“设置 → 设备”中用“+ 一个浏览器”生成新的链接。`;
+        return `此链接已过期。请在你的大副所在电脑的“设置 → 设备”中按“从网页浏览器控制”，生成新的链接。`;
       case "zh-Hant":
-        return `這個連結已過期。請在你的大副所在電腦的「設定 → 裝置」中，用「+ 瀏覽器」產生新的連結。`;
+        return `這個連結已過期。請在你的大副所在電腦的「設定 → 裝置」中按「從網頁瀏覽器控制」，產生新的連結。`;
       case "en-XA":
-        return `[Ţĥîš ļîñķ éẋþîŕéð. Ṁáķé á ñéŵ öñé ŵîţĥ + Å ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ļîñķ éẋþîŕéð. Öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ, þŕéšš Çöñţŕöļ ƒŕöɱ á ŵéƀ ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš ţö ɱáķé á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This link expired. Make a new one with + A browser in Settings → Devices on your first mate's computer.‬`;
+        return `‮This link expired. On your first mate's computer, press Control from a web browser in Settings → Devices to make a new one.‬`;
     }
-    return `This link expired. Make a new one with + A browser in Settings → Devices on your first mate's computer.`;
+    return `This link expired. On your first mate's computer, press Control from a web browser in Settings → Devices to make a new one.`;
   }
   function devicesBrowserPageNoKeys() {
     switch (currentLanguage()) {
@@ -78817,37 +78817,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesBrowserPageNotPaired() {
     switch (currentLanguage()) {
       case "ar":
-        return `هذا المتصفح غير مقترن بنائب القبطان. افتح رابطًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
+        return `هذا المتصفح غير مقترن بنائب القبطان. على حاسوب نائب القبطان، اضغط «التحكم من متصفح ويب» في الإعدادات ← الأجهزة وافتح رابطه هنا.`;
       case "cs":
-        return `Tento prohlížeč není spárovaný s vaším prvním důstojníkem. Otevřete odkaz z „+ Prohlížeč“ v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
+        return `Tento prohlížeč není spárovaný s vaším prvním důstojníkem. Na počítači vašeho prvního důstojníka stiskněte „Ovládat z webového prohlížeče“ v Nastavení → Zařízení a odkaz otevřete zde.`;
       case "de":
-        return `Dieser Browser ist nicht mit deinem ersten Offizier gekoppelt. Öffne auf dem Computer deines ersten Offiziers einen Link aus + Einen Browser in Einstellungen → Geräte.`;
+        return `Dieser Browser ist nicht mit deinem ersten Offizier gekoppelt. Drücke auf dem Computer deines ersten Offiziers „Über einen Webbrowser steuern“ in Einstellungen → Geräte und öffne den Link hier.`;
       case "es":
-        return `Este navegador no está vinculado con tu primer oficial. Abre un enlace de + Un navegador en Configuración → Dispositivos, en la computadora de tu primer oficial.`;
+        return `Este navegador no está vinculado con tu primer oficial. En la computadora de tu primer oficial, pulsa «Controlar desde un navegador web» en Configuración → Dispositivos y abre su enlace aquí.`;
       case "fr":
-        return `Ce navigateur n’est pas associé à votre second. Ouvrez un lien de + Un navigateur dans Réglages → Appareils sur l’ordinateur de votre second.`;
+        return `Ce navigateur n’est pas associé à votre second. Sur l’ordinateur de votre second, appuyez sur « Contrôler depuis un navigateur web » dans Réglages → Appareils et ouvrez son lien ici.`;
       case "ja":
-        return `このブラウザは一等航海士とペアリングされていません。一等航海士のコンピューターの「設定 → デバイス」にある「+ ブラウザ」のリンクを開いてください。`;
+        return `このブラウザは一等航海士とペアリングされていません。一等航海士のコンピューターの「設定 → デバイス」で「Webブラウザから操作」を押し、そのリンクをここで開いてください。`;
       case "ko":
-        return `이 브라우저는 일등항해사와 페어링되지 않았어요. 일등항해사가 있는 컴퓨터의 설정 → 기기에서 + 브라우저로 만든 링크를 여세요.`;
+        return `이 브라우저는 일등항해사와 페어링되지 않았어요. 일등항해사가 있는 컴퓨터의 설정 → 기기에서 '웹 브라우저에서 조작'을 누르고 그 링크를 여기에서 여세요.`;
       case "pl":
-        return `Ta przeglądarka nie jest sparowana z twoim pierwszym oficerem. Otwórz link z „+ Przeglądarka” w sekcji Ustawienia → Urządzenia na komputerze twojego pierwszego oficera.`;
+        return `Ta przeglądarka nie jest sparowana z twoim pierwszym oficerem. Na komputerze twojego pierwszego oficera naciśnij „Steruj z przeglądarki” w sekcji Ustawienia → Urządzenia i otwórz link tutaj.`;
       case "pt-BR":
-        return `Este navegador não está pareado com seu imediato. Abra um link de + Um navegador em Ajustes → Dispositivos, no computador do seu imediato.`;
+        return `Este navegador não está pareado com seu imediato. No computador do seu imediato, pressione “Controlar por um navegador web” em Ajustes → Dispositivos e abra o link aqui.`;
       case "ru":
-        return `Этот браузер не сопряжён с вашим старпомом. Откройте ссылку из «+ Браузер» в разделе Настройки → Устройства на компьютере вашего старпома.`;
+        return `Этот браузер не сопряжён с вашим старпомом. На компьютере вашего старпома нажмите «Управлять из веб-браузера» в разделе Настройки → Устройства и откройте ссылку здесь.`;
       case "vi":
-        return `Trình duyệt này chưa được ghép nối với thuyền phó của bạn. Hãy mở một liên kết từ + Một trình duyệt trong Cài đặt → Thiết bị trên máy tính của thuyền phó.`;
+        return `Trình duyệt này chưa được ghép nối với thuyền phó của bạn. Trên máy tính của thuyền phó, hãy nhấn “Điều khiển từ trình duyệt web” trong Cài đặt → Thiết bị rồi mở liên kết ở đây.`;
       case "zh-Hans":
-        return `此浏览器尚未与你的大副配对。请打开你的大副所在电脑上“设置 → 设备”中“+ 一个浏览器”给出的链接。`;
+        return `此浏览器尚未与你的大副配对。请在你的大副所在电脑的“设置 → 设备”中按“从网页浏览器控制”，然后在这里打开它的链接。`;
       case "zh-Hant":
-        return `這個瀏覽器尚未與你的大副配對。請開啟你的大副所在電腦上「設定 → 裝置」中「+ 瀏覽器」提供的連結。`;
+        return `這個瀏覽器尚未與你的大副配對。請在你的大副所在電腦的「設定 → 裝置」中按「從網頁瀏覽器控制」，然後在這裡開啟它的連結。`;
       case "en-XA":
-        return `[Ţĥîš ƀŕöŵšéŕ îš ñöţ þáîŕéð ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé. Öþéñ á ļîñķ ƒŕöɱ + Å ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ƀŕöŵšéŕ îš ñöţ þáîŕéð ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé. Öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ, þŕéšš Çöñţŕöļ ƒŕöɱ á ŵéƀ ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš áñð öþéñ îţš ļîñķ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This browser is not paired with your first mate. Open a link from + A browser in Settings → Devices on your first mate's computer.‬`;
+        return `‮This browser is not paired with your first mate. On your first mate's computer, press Control from a web browser in Settings → Devices and open its link here.‬`;
     }
-    return `This browser is not paired with your first mate. Open a link from + A browser in Settings → Devices on your first mate's computer.`;
+    return `This browser is not paired with your first mate. On your first mate's computer, press Control from a web browser in Settings → Devices and open its link here.`;
   }
   function devicesBrowserPagePairing() {
     switch (currentLanguage()) {
@@ -78887,107 +78887,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesBrowserPageRemoved() {
     switch (currentLanguage()) {
       case "ar":
-        return `أُزيل هذا المتصفح من نائب القبطان. أقرنه مجددًا من + متصفح في الإعدادات ← الأجهزة.`;
+        return `أُزيل هذا المتصفح من نائب القبطان. لإقرانه مجددًا، اضغط «التحكم من متصفح ويب» في الإعدادات ← الأجهزة.`;
       case "cs":
-        return `Tento prohlížeč byl od vašeho prvního důstojníka odebrán. Spárujte ho znovu pomocí „+ Prohlížeč“ v Nastavení → Zařízení.`;
+        return `Tento prohlížeč byl od vašeho prvního důstojníka odebrán. Znovu ho spárujete stisknutím „Ovládat z webového prohlížeče“ v Nastavení → Zařízení.`;
       case "de":
-        return `Dieser Browser wurde von deinem ersten Offizier entfernt. Kopple ihn erneut mit + Einen Browser in Einstellungen → Geräte.`;
+        return `Dieser Browser wurde von deinem ersten Offizier entfernt. Um ihn erneut zu koppeln, drücke „Über einen Webbrowser steuern“ in Einstellungen → Geräte.`;
       case "es":
-        return `Este navegador se quitó de tu primer oficial. Vuelve a vincularlo con + Un navegador en Configuración → Dispositivos.`;
+        return `Este navegador se quitó de tu primer oficial. Para volver a vincularlo, pulsa «Controlar desde un navegador web» en Configuración → Dispositivos.`;
       case "fr":
-        return `Ce navigateur a été retiré de votre second. Associez-le de nouveau avec + Un navigateur dans Réglages → Appareils.`;
+        return `Ce navigateur a été retiré de votre second. Pour l’associer de nouveau, appuyez sur « Contrôler depuis un navigateur web » dans Réglages → Appareils.`;
       case "ja":
-        return `このブラウザは一等航海士から削除されました。「設定 → デバイス」の「+ ブラウザ」でもう一度ペアリングしてください。`;
+        return `このブラウザは一等航海士から削除されました。もう一度ペアリングするには、「設定 → デバイス」で「Webブラウザから操作」を押してください。`;
       case "ko":
-        return `이 브라우저는 일등항해사에서 제거됐어요. 설정 → 기기에서 + 브라우저로 다시 페어링하세요.`;
+        return `이 브라우저는 일등항해사에서 제거됐어요. 다시 페어링하려면 설정 → 기기에서 '웹 브라우저에서 조작'을 누르세요.`;
       case "pl":
-        return `Tę przeglądarkę usunięto z urządzeń twojego pierwszego oficera. Sparuj ją ponownie za pomocą „+ Przeglądarka” w sekcji Ustawienia → Urządzenia.`;
+        return `Tę przeglądarkę usunięto z urządzeń twojego pierwszego oficera. Aby sparować ją ponownie, naciśnij „Steruj z przeglądarki” w sekcji Ustawienia → Urządzenia.`;
       case "pt-BR":
-        return `Este navegador foi removido do seu imediato. Pareie-o de novo com + Um navegador em Ajustes → Dispositivos.`;
+        return `Este navegador foi removido do seu imediato. Para pareá-lo de novo, pressione “Controlar por um navegador web” em Ajustes → Dispositivos.`;
       case "ru":
-        return `Этот браузер удалён из сопряжённых с вашим старпомом. Выполните сопряжение снова с помощью «+ Браузер» в разделе Настройки → Устройства.`;
+        return `Этот браузер удалён из сопряжённых с вашим старпомом. Чтобы выполнить сопряжение снова, нажмите «Управлять из веб-браузера» в разделе Настройки → Устройства.`;
       case "vi":
-        return `Trình duyệt này đã bị gỡ khỏi thuyền phó của bạn. Hãy ghép nối lại bằng + Một trình duyệt trong Cài đặt → Thiết bị.`;
+        return `Trình duyệt này đã bị gỡ khỏi thuyền phó của bạn. Để ghép nối lại, hãy nhấn “Điều khiển từ trình duyệt web” trong Cài đặt → Thiết bị.`;
       case "zh-Hans":
-        return `此浏览器已从你的大副中移除。请在“设置 → 设备”中用“+ 一个浏览器”重新配对。`;
+        return `此浏览器已从你的大副中移除。要重新配对，请在“设置 → 设备”中按“从网页浏览器控制”。`;
       case "zh-Hant":
-        return `這個瀏覽器已從你的大副移除。請在「設定 → 裝置」中用「+ 瀏覽器」重新配對。`;
+        return `這個瀏覽器已從你的大副移除。要重新配對，請在「設定 → 裝置」中按「從網頁瀏覽器控制」。`;
       case "en-XA":
-        return `[Ţĥîš ƀŕöŵšéŕ ŵáš ŕéɱöṽéð ƒŕöɱ ýöûŕ ƒîŕšţ ɱáţé. Þáîŕ îţ áĝáîñ ŵîţĥ + Å ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ƀŕöŵšéŕ ŵáš ŕéɱöṽéð ƒŕöɱ ýöûŕ ƒîŕšţ ɱáţé. Ţö þáîŕ îţ áĝáîñ, þŕéšš Çöñţŕöļ ƒŕöɱ á ŵéƀ ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This browser was removed from your first mate. Pair it again with + A browser in Settings → Devices.‬`;
+        return `‮This browser was removed from your first mate. To pair it again, press Control from a web browser in Settings → Devices.‬`;
     }
-    return `This browser was removed from your first mate. Pair it again with + A browser in Settings → Devices.`;
+    return `This browser was removed from your first mate. To pair it again, press Control from a web browser in Settings → Devices.`;
   }
   function devicesBrowserPageUnknown() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم يُنشئ نائب القبطان هذا الرابط. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة.`;
+        return `لم يُنشئ نائب القبطان هذا الرابط. لإنشاء رابط جديد، اضغط «التحكم من متصفح ويب» في الإعدادات ← الأجهزة.`;
       case "cs":
-        return `Tento odkaz nevytvořil váš první důstojník. Vytvořte nový pomocí „+ Prohlížeč“ v Nastavení → Zařízení.`;
+        return `Tento odkaz nevytvořil váš první důstojník. Nový vytvoříte stisknutím „Ovládat z webového prohlížeče“ v Nastavení → Zařízení.`;
       case "de":
-        return `Dieser Link stammt nicht von deinem ersten Offizier. Erstelle einen neuen mit + Einen Browser in Einstellungen → Geräte.`;
+        return `Dieser Link stammt nicht von deinem ersten Offizier. Um einen neuen zu erstellen, drücke „Über einen Webbrowser steuern“ in Einstellungen → Geräte.`;
       case "es":
-        return `Tu primer oficial no creó este enlace. Crea uno nuevo con + Un navegador en Configuración → Dispositivos.`;
+        return `Tu primer oficial no creó este enlace. Para crear uno nuevo, pulsa «Controlar desde un navegador web» en Configuración → Dispositivos.`;
       case "fr":
-        return `Ce lien n’a pas été créé par votre second. Créez-en un nouveau avec + Un navigateur dans Réglages → Appareils.`;
+        return `Ce lien n’a pas été créé par votre second. Pour en créer un nouveau, appuyez sur « Contrôler depuis un navigateur web » dans Réglages → Appareils.`;
       case "ja":
-        return `このリンクは一等航海士が作成したものではありません。「設定 → デバイス」の「+ ブラウザ」から新しく作成してください。`;
+        return `このリンクは一等航海士が作成したものではありません。新しく作成するには、「設定 → デバイス」で「Webブラウザから操作」を押してください。`;
       case "ko":
-        return `일등항해사가 만든 링크가 아니에요. 설정 → 기기에서 + 브라우저로 새 링크를 만드세요.`;
+        return `일등항해사가 만든 링크가 아니에요. 새 링크를 만들려면 설정 → 기기에서 '웹 브라우저에서 조작'을 누르세요.`;
       case "pl":
-        return `Ten link nie pochodzi od twojego pierwszego oficera. Utwórz nowy za pomocą „+ Przeglądarka” w sekcji Ustawienia → Urządzenia.`;
+        return `Ten link nie pochodzi od twojego pierwszego oficera. Aby utworzyć nowy, naciśnij „Steruj z przeglądarki” w sekcji Ustawienia → Urządzenia.`;
       case "pt-BR":
-        return `Seu imediato não criou este link. Crie um novo com + Um navegador em Ajustes → Dispositivos.`;
+        return `Seu imediato não criou este link. Para criar um novo, pressione “Controlar por um navegador web” em Ajustes → Dispositivos.`;
       case "ru":
-        return `Эту ссылку создал не ваш старпом. Создайте новую с помощью «+ Браузер» в разделе Настройки → Устройства.`;
+        return `Эту ссылку создал не ваш старпом. Чтобы создать новую, нажмите «Управлять из веб-браузера» в разделе Настройки → Устройства.`;
       case "vi":
-        return `Liên kết này không do thuyền phó của bạn tạo. Hãy tạo liên kết mới bằng + Một trình duyệt trong Cài đặt → Thiết bị.`;
+        return `Liên kết này không do thuyền phó của bạn tạo. Để tạo liên kết mới, hãy nhấn “Điều khiển từ trình duyệt web” trong Cài đặt → Thiết bị.`;
       case "zh-Hans":
-        return `此链接不是你的大副生成的。请在“设置 → 设备”中用“+ 一个浏览器”生成新的链接。`;
+        return `此链接不是你的大副生成的。要生成新的链接，请在“设置 → 设备”中按“从网页浏览器控制”。`;
       case "zh-Hant":
-        return `這個連結不是你的大副產生的。請在「設定 → 裝置」中用「+ 瀏覽器」產生新的連結。`;
+        return `這個連結不是你的大副產生的。要產生新的連結，請在「設定 → 裝置」中按「從網頁瀏覽器控制」。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ðîð ñöţ ɱáķé ţĥîš ļîñķ. Ṁáķé á ñéŵ öñé ŵîţĥ + Å ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ðîð ñöţ ɱáķé ţĥîš ļîñķ. Ţö ɱáķé á ñéŵ öñé, þŕéšš Çöñţŕöļ ƒŕöɱ á ŵéƀ ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate did not make this link. Make a new one with + A browser in Settings → Devices.‬`;
+        return `‮Your first mate did not make this link. To make a new one, press Control from a web browser in Settings → Devices.‬`;
     }
-    return `Your first mate did not make this link. Make a new one with + A browser in Settings → Devices.`;
+    return `Your first mate did not make this link. To make a new one, press Control from a web browser in Settings → Devices.`;
   }
   function devicesBrowserPageUsed() {
     switch (currentLanguage()) {
       case "ar":
-        return `استُخدم هذا الرابط من قبل. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
+        return `استُخدم هذا الرابط من قبل. على حاسوب نائب القبطان، اضغط «التحكم من متصفح ويب» في الإعدادات ← الأجهزة لإنشاء رابط جديد.`;
       case "cs":
-        return `Tento odkaz už byl použit. Vytvořte nový pomocí „+ Prohlížeč“ v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
+        return `Tento odkaz už byl použit. Na počítači vašeho prvního důstojníka vytvořte nový stisknutím „Ovládat z webového prohlížeče“ v Nastavení → Zařízení.`;
       case "de":
-        return `Dieser Link wurde schon verwendet. Erstelle auf dem Computer deines ersten Offiziers mit + Einen Browser in Einstellungen → Geräte einen neuen.`;
+        return `Dieser Link wurde schon verwendet. Drücke auf dem Computer deines ersten Offiziers „Über einen Webbrowser steuern“ in Einstellungen → Geräte, um einen neuen zu erstellen.`;
       case "es":
-        return `Este enlace ya se usó. Crea uno nuevo con + Un navegador en Configuración → Dispositivos, en la computadora de tu primer oficial.`;
+        return `Este enlace ya se usó. En la computadora de tu primer oficial, pulsa «Controlar desde un navegador web» en Configuración → Dispositivos para crear uno nuevo.`;
       case "fr":
-        return `Ce lien a déjà été utilisé. Créez-en un nouveau avec + Un navigateur dans Réglages → Appareils sur l’ordinateur de votre second.`;
+        return `Ce lien a déjà été utilisé. Sur l’ordinateur de votre second, appuyez sur « Contrôler depuis un navigateur web » dans Réglages → Appareils pour en créer un nouveau.`;
       case "ja":
-        return `このリンクはすでに使われています。一等航海士のコンピューターの「設定 → デバイス」で「+ ブラウザ」から新しく作成してください。`;
+        return `このリンクはすでに使われています。一等航海士のコンピューターの「設定 → デバイス」で「Webブラウザから操作」を押して、新しく作成してください。`;
       case "ko":
-        return `이 링크는 이미 사용됐어요. 일등항해사가 있는 컴퓨터의 설정 → 기기에서 + 브라우저로 새 링크를 만드세요.`;
+        return `이 링크는 이미 사용됐어요. 일등항해사가 있는 컴퓨터의 설정 → 기기에서 '웹 브라우저에서 조작'을 눌러 새 링크를 만드세요.`;
       case "pl":
-        return `Ten link został już użyty. Utwórz nowy za pomocą „+ Przeglądarka” w sekcji Ustawienia → Urządzenia na komputerze twojego pierwszego oficera.`;
+        return `Ten link został już użyty. Na komputerze twojego pierwszego oficera naciśnij „Steruj z przeglądarki” w sekcji Ustawienia → Urządzenia, aby utworzyć nowy.`;
       case "pt-BR":
-        return `Este link já foi usado. Crie um novo com + Um navegador em Ajustes → Dispositivos, no computador do seu imediato.`;
+        return `Este link já foi usado. No computador do seu imediato, pressione “Controlar por um navegador web” em Ajustes → Dispositivos para criar um novo.`;
       case "ru":
-        return `Эта ссылка уже использована. Создайте новую с помощью «+ Браузер» в разделе Настройки → Устройства на компьютере вашего старпома.`;
+        return `Эта ссылка уже использована. На компьютере вашего старпома нажмите «Управлять из веб-браузера» в разделе Настройки → Устройства, чтобы создать новую.`;
       case "vi":
-        return `Liên kết này đã được dùng. Hãy tạo liên kết mới bằng + Một trình duyệt trong Cài đặt → Thiết bị trên máy tính của thuyền phó.`;
+        return `Liên kết này đã được dùng. Trên máy tính của thuyền phó, hãy nhấn “Điều khiển từ trình duyệt web” trong Cài đặt → Thiết bị để tạo liên kết mới.`;
       case "zh-Hans":
-        return `此链接已被使用过。请在你的大副所在电脑的“设置 → 设备”中用“+ 一个浏览器”生成新的链接。`;
+        return `此链接已被使用过。请在你的大副所在电脑的“设置 → 设备”中按“从网页浏览器控制”，生成新的链接。`;
       case "zh-Hant":
-        return `這個連結已經用過了。請在你的大副所在電腦的「設定 → 裝置」中，用「+ 瀏覽器」產生新的連結。`;
+        return `這個連結已經用過了。請在你的大副所在電腦的「設定 → 裝置」中按「從網頁瀏覽器控制」，產生新的連結。`;
       case "en-XA":
-        return `[Ţĥîš ļîñķ ŵáš áļŕéáðý ûšéð. Ṁáķé á ñéŵ öñé ŵîţĥ + Å ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ļîñķ ŵáš áļŕéáðý ûšéð. Öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ, þŕéšš Çöñţŕöļ ƒŕöɱ á ŵéƀ ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš ţö ɱáķé á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This link was already used. Make a new one with + A browser in Settings → Devices on your first mate's computer.‬`;
+        return `‮This link was already used. On your first mate's computer, press Control from a web browser in Settings → Devices to make a new one.‬`;
     }
-    return `This link was already used. Make a new one with + A browser in Settings → Devices on your first mate's computer.`;
+    return `This link was already used. On your first mate's computer, press Control from a web browser in Settings → Devices to make a new one.`;
   }
   function devicesBrowserPaired(input2) {
     const date2 = input2.date;
@@ -79059,41 +79059,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮On this computer, open this link in a browser. It works once.‬`;
     }
     return `On this computer, open this link in a browser. It works once.`;
-  }
-  function devicesBrowserPanelLabel() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إقران متصفح`;
-      case "cs":
-        return `Spárovat prohlížeč`;
-      case "de":
-        return `Einen Browser koppeln`;
-      case "es":
-        return `Vincular un navegador`;
-      case "fr":
-        return `Associer un navigateur`;
-      case "ja":
-        return `ブラウザをペアリング`;
-      case "ko":
-        return `브라우저 페어링`;
-      case "pl":
-        return `Sparuj przeglądarkę`;
-      case "pt-BR":
-        return `Parear um navegador`;
-      case "ru":
-        return `Сопряжение браузера`;
-      case "vi":
-        return `Ghép nối trình duyệt`;
-      case "zh-Hans":
-        return `配对浏览器`;
-      case "zh-Hant":
-        return `配對瀏覽器`;
-      case "en-XA":
-        return `[Þáîŕ á ƀŕöŵšéŕ ~~~~~]`;
-      case "ar-XB":
-        return `‮Pair a browser‬`;
-    }
-    return `Pair a browser`;
   }
   function devicesBrowserPanelTailscale() {
     switch (currentLanguage()) {
@@ -79628,37 +79593,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesBrowsersNone() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يوجد متصفح مقترن بعد.`;
+        return `لا يوجد متصفح مقترن بعد. اضغط «التحكم من متصفح ويب» لإقران متصفح.`;
       case "cs":
-        return `Zatím není spárovaný žádný prohlížeč.`;
+        return `Zatím není spárovaný žádný prohlížeč. Spárujete ho stisknutím „Ovládat z webového prohlížeče“.`;
       case "de":
-        return `Noch ist kein Browser gekoppelt.`;
+        return `Noch ist kein Browser gekoppelt. Drücke „Über einen Webbrowser steuern“, um einen zu koppeln.`;
       case "es":
-        return `Todavía no hay ningún navegador vinculado.`;
+        return `Todavía no hay ningún navegador vinculado. Pulsa «Controlar desde un navegador web» para vincular uno.`;
       case "fr":
-        return `Aucun navigateur n’est encore associé.`;
+        return `Aucun navigateur n’est encore associé. Appuyez sur « Contrôler depuis un navigateur web » pour en associer un.`;
       case "ja":
-        return `ペアリングしたブラウザはまだありません。`;
+        return `ペアリングしたブラウザはまだありません。「Webブラウザから操作」を押してペアリングします。`;
       case "ko":
-        return `아직 페어링된 브라우저가 없어요.`;
+        return `아직 페어링된 브라우저가 없어요. '웹 브라우저에서 조작'을 눌러 페어링하세요.`;
       case "pl":
-        return `Nie sparowano jeszcze żadnej przeglądarki.`;
+        return `Nie sparowano jeszcze żadnej przeglądarki. Naciśnij „Steruj z przeglądarki”, aby ją sparować.`;
       case "pt-BR":
-        return `Nenhum navegador pareado ainda.`;
+        return `Nenhum navegador pareado ainda. Pressione “Controlar por um navegador web” para parear um.`;
       case "ru":
-        return `Пока нет сопряжённых браузеров.`;
+        return `Пока нет сопряжённых браузеров. Нажмите «Управлять из веб-браузера», чтобы выполнить сопряжение.`;
       case "vi":
-        return `Chưa có trình duyệt nào được ghép nối.`;
+        return `Chưa có trình duyệt nào được ghép nối. Nhấn “Điều khiển từ trình duyệt web” để ghép nối.`;
       case "zh-Hans":
-        return `还没有配对的浏览器。`;
+        return `还没有配对的浏览器。请按“从网页浏览器控制”进行配对。`;
       case "zh-Hant":
-        return `還沒有配對的瀏覽器。`;
+        return `還沒有配對的瀏覽器。請按「從網頁瀏覽器控制」進行配對。`;
       case "en-XA":
-        return `[Ñö ƀŕöŵšéŕ îš þáîŕéð ýéţ. ~~~~~~~~~]`;
+        return `[Ñö ƀŕöŵšéŕ îš þáîŕéð ýéţ. Þŕéšš Çöñţŕöļ ƒŕöɱ á ŵéƀ ƀŕöŵšéŕ ţö þáîŕ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No browser is paired yet.‬`;
+        return `‮No browser is paired yet. Press Control from a web browser to pair one.‬`;
     }
-    return `No browser is paired yet.`;
+    return `No browser is paired yet. Press Control from a web browser to pair one.`;
   }
   function devicesBrowsersSay() {
     switch (currentLanguage()) {
@@ -359282,7 +359247,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesBrowserPageUsed,
     devicesBrowserPaired,
     devicesBrowserPanelHere,
-    devicesBrowserPanelLabel,
     devicesBrowserPanelTailscale,
     devicesBrowserPortHeld,
     devicesBrowserRemove,
@@ -368403,7 +368367,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesBrowserPageUsed": [],
     "devicesBrowserPaired": ["date"],
     "devicesBrowserPanelHere": [],
-    "devicesBrowserPanelLabel": [],
     "devicesBrowserPanelTailscale": [],
     "devicesBrowserPortHeld": [],
     "devicesBrowserRemove": [],
