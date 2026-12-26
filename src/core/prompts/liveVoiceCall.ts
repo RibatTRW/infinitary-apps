@@ -148,9 +148,14 @@ const pressTool = (moves: readonly VoiceMove[], sections: boolean): VoiceTool =>
         "For cards.go-to, always: look down the whole cards list first, then give the handle of every card the captain's words fit, joined by |, such as c4 or c4|c9. Titles share most of their words, so give both cards when the words leave out what tells them apart. Give none when no card is about what they named.",
       optional: true,
     },
-    quotes: {
+    asked: {
       description:
-        "For cards.go-to, always: each thing the captain's words name, then =, then the words copied from that card's own line on the cards list that say the same thing, in its title, task, key or place; join several by |, such as screen going dark = sleep mode | laptop = MacBook. Write none after = for a thing no words on that line say, such as desk printer = none for a card about a desk scanner. Something of the same kind, for the same device or in the same place is another thing, so it is none. Keep a thing's whole name together, and leave out words that only ask, such as show me or card.",
+        "For cards.go-to, always: the captain's own words for the card, exactly as they just said them, such as desk printer when they said show me the desk printer card. Never the card's title or task: the app compares these words with the card's.",
+      optional: true,
+    },
+    same: {
+      description:
+        "For cards.go-to only, once its result asked whether the card is about the very thing the captain named: yes when it is, only said in other words; no when it is about something else.",
       optional: true,
     },
     card: {
@@ -248,7 +253,7 @@ export const SECTION_PRESS_TOOL: VoiceTool = pressTool(VOICE_MOVES, true);
  */
 export const PRESS_INSTRUCTIONS = `Moving through the cards:
 - These moves come before rule 1: to move through the cards on the captain's screen, call press, never work, even when the captain says show or open: show the next, previous or next new card, go to a card on the cards list, even one put aside, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside, only when they ask for all of them: to bring back one card they name, go to it. Its result comes at once.
-- To go to a card, pick the one the captain means from the cards list by its title, its task, its key or where it is, however loosely they word it, and call press with cards.go-to and that card's handle. Never say a handle aloud; say the card's title. Give every card their words fit in fits, and in quotes the card's own words for each thing they named, or none: the card comes forward only when it is the one card that fits and its own words say everything they named. When their words fit two or more cards about as well, move nothing: ask which they mean, naming the two or three closest titles. Titles often share most of their words, so before you go to a card, look down the whole list for another card their words fit as well: words that leave out what tells two cards apart fit both. When no card on the list fits, move nothing: say so and name the closest title. A card not on the list is closed, so call work for it.
+- To go to a card, pick the one the captain means from the cards list by its title, its task, its key or where it is, however loosely they word it, and call press with cards.go-to and that card's handle. Never say a handle aloud; say the card's title. Give every card their words fit in fits, and the captain's own words for the card in asked. When those words are not on the card, the result asks you to look again: press with same as yes only when the card is about the very thing they named. When their words fit two or more cards about as well, move nothing: ask which they mean, naming the two or three closest titles. Titles often share most of their words, so before you go to a card, look down the whole list for another card their words fit as well: words that leave out what tells two cards apart fit both. When no card on the list fits, move nothing: say so and name the closest title. A card not on the list is closed, so call work for it.
 - Switching views also comes before rule 1. To show the list, stack or conversation, call press, never work, with move cards.view and value list, stack or conversation. Saying "Showing the list" does not switch views. Wait for the press result before saying what is on screen.
 - After a press, say in a few words what moved, such as "Here's the next one: the release notes card." If its result says it did not happen, say why in a few words. If it says where the card was, such as put aside, say that too.
 
@@ -491,11 +496,14 @@ export const GO_TO_REFUSALS = {
       ? `no card on the cards list has the handle "${said}". Pick the card from the cards list and press cards.go-to with its handle, such as c4; a card not on the list is closed, so call work for it`
       : "say which card: press cards.go-to with the handle of a card on the cards list, such as c4",
   notWeighed:
-    "Nothing moved: that go-to left out fits. Look down the whole cards list, then press cards.go-to again with every card the captain's words fit in fits, and in quotes the card's own words for each thing they named, or none.",
-  quotesUnsaid: (line: string) =>
-    `Nothing moved yet: that go-to did not give quotes as thing = words. The card's line is: ${line}. Compare each thing the captain's words name with it, then press cards.go-to again with quotes, writing none after = for a thing the line does not say.`,
-  notQuoted: (quote: string, line: string) =>
-    `Nothing moved yet: "${quote}" is not on that card's line, which is: ${line}. Press cards.go-to again with quotes copied from that line, writing none after = for a thing the line does not say.`,
+    "Nothing moved: that go-to left out fits. Look down the whole cards list, then press cards.go-to again with every card the captain's words fit in fits, and in asked the captain's own words for the card.",
+  /** `unsaid` are the asked words the card's line lacks; `asked` is left out when the captain was not heard saying it. */
+  lookAgain: (line: string, asked: string | undefined, unsaid: readonly string[]) =>
+    `Nothing moved yet. ${
+      asked
+        ? `The captain asked for "${asked}", and that card's line does not say ${unsaid.map((word) => `"${word}"`).join(", ")}.`
+        : "Go by the captain's own words, not the card's."
+    } Its line is: ${line}. Is it about the very thing they named, only said in other words? If so, press cards.go-to again with the same card and same as yes. If it is about something else, such as another thing on the same device or another fault of the same kind, it is not their card: do not press again, tell them no open card is about that, and name the closest.`,
   noneFits: (closest: string | undefined) =>
     `Nothing moved: no open card fits the captain's words.${closest ? ` The closest is "${closest}", which is not what they asked for.` : ""} Tell them no open card is about that${closest ? ", and name the closest" : ""}.`,
   severalFit: (titles: readonly string[]) =>

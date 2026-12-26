@@ -209,8 +209,10 @@ export type VoicePressArgs = {
   card?: string;
   /** For a go-to: the handles of every card the captain's words fit, joined by |, or none. */
   fits?: string;
-  /** For a go-to: `thing = words | thing = words`, each thing the captain named and the card's own words for it, or none. */
-  quotes?: string;
+  /** For a go-to: the captain's own words for the card. */
+  asked?: string;
+  /** For a go-to whose last result asked the voice to look again: whether the card is the very thing asked for. */
+  same?: string;
   section?: string;
   question?: string;
   value?: string;
@@ -222,7 +224,8 @@ export type VoicePressArgs = {
 const PRESS_ARGS = [
   "card",
   "fits",
-  "quotes",
+  "asked",
+  "same",
   "section",
   "question",
   "value",

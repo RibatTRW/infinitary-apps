@@ -323,7 +323,7 @@ It names one move by its keyboard command's id, from `VOICE_MOVES` (`src/shared/
   previous or next new card,
   and Go to a card,
   with the card's handle from the cards list in `card`,
-  every card the person's words fit in `fits` and the card's own words for each thing they named in `quotes` (`docs/live-voice/cards-list.md`).
+  every card the person's words fit in `fits`, their own words for the card in `asked` and, once asked to look again, whether it is the one in `same` (`docs/live-voice/cards-list.md`).
 - Scrolling the card in front up or down, or, on a desktop window alone, showing one section of it (`docs/live-voice/sections.md`).
 - Maximizing or restoring it, showing or hiding its thread, and a task card's tabs.
 - Putting the card in front aside, and bringing back every card put aside.

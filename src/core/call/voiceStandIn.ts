@@ -160,7 +160,7 @@ export class VoiceStandIn {
 
   /**
    * The captain asked aloud for a move on the card stack: the voice presses it, as a realtime voice does.
-   * A go-to names its own card as the only one that fits and quotes its whole title, unless `more` says otherwise.
+   * A go-to names its own card as the only one that fits and asks for it by its whole title, unless `more` says otherwise.
    */
   press(move: string, card?: string, more: Readonly<Record<string, string>> = {}): string {
     const callId = `call-${++this.calls}`;
@@ -174,7 +174,7 @@ export class VoiceStandIn {
           move,
           ...(card ? { card } : {}),
           ...(card && move === "cards.go-to"
-            ? { fits: card, quotes: `it = ${this.listedTitle(card) ?? "none"}` }
+            ? { fits: card, asked: this.listedTitle(card) ?? card }
             : {}),
           ...more,
         }),

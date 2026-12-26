@@ -117,28 +117,40 @@ export function goToCard(
   return brought ? { id: brought.id, title: brought.title } : undefined;
 }
 
-/** What a go-to comes to: the card to bring forward, or what the voice hears when nothing moves. */
-export type GoToRun = { card: GoToCard } | { refused: string };
+/**
+ * What a go-to comes to: the card to bring forward, or what the voice hears
+ * when nothing moves, with the id of the card it was asked to look at again.
+ */
+export type GoToRun = { card: GoToCard } | { refused: string; looking?: string };
 
 const NONE = /^(none|nothing|no|n\/a|null)?\.?$/i;
+const YES = /^(yes|true|same)\.?$/i;
 
 /**
  * A go-to as the voice pressed it. It judges, in typed arguments, which open
- * cards the captain's words fit (`fits`) and, for each thing those words name,
- * which words of the card's own line on the list say it (`quotes`). A card
- * comes forward only when it is the one that fits, no thing is quoted as none
- * and every quote is on its line. The instructions alone did not hold: Gemini
- * 4 Live brought up the nearest card for all four replayed asks that two cards
- * or none fit. Asked only what the card was not about, Gemini 3.8 Live said
- * "nothing" of a card about something else, so it must show the words instead.
- * No code here reads what the captain said, so a voice that leaves a thing out
- * or quotes words that say something else still moves the card. Rows of one
- * automation card count once, since that card comes forward for each of them.
+ * cards the captain's words fit (`fits`), and gives those words (`asked`). A
+ * card comes forward at once only when it is the one that fits and its line on
+ * the list holds every word asked. Otherwise the voice hears the line and what
+ * it lacks, and the card comes forward only when its next go-to there says it
+ * is the very thing asked for (`same`), read only after that look (`looking`).
+ *
+ * The instructions alone did not hold: Gemini 4 Live brought up the nearest
+ * card for all four replayed asks that two cards or none fit. Judging once did
+ * not either: asked what the card was not about, Gemini 3.8 Live said
+ * "nothing" of a card about something else, and asked to quote the card for
+ * each thing named, it gave the title for both sides. So words the captain was
+ * not heard saying (`heard`) never bring a card forward at once; a provider
+ * that writes out nothing leaves that unchecked.
+ *
+ * Comparing words decides only whether the voice looks again, never which card
+ * was meant. Rows of one automation card count once, since that card comes
+ * forward for each of them.
  */
 export function weighGoTo(
   cards: readonly CallCard[],
   handles: CallCardHandles,
-  press: { card?: string; fits?: string; quotes?: string },
+  press: { card?: string; fits?: string; asked?: string; same?: string },
+  call: { heard?: string | undefined; looking?: string | undefined } = {},
 ): GoToRun {
   const said = (press.card ?? "").trim();
   const named = goToCard(cards, handles, said);
@@ -155,31 +167,27 @@ export function weighGoTo(
       brought.set(card.id, titleOf(cards, handles, handle) ?? card.title);
   }
   if (brought.size > 1) return { refused: GO_TO_REFUSALS.severalFit([...brought.values()]) };
-  const line = cardsListLine(entryOf(own, handles));
-  const quotes = quotesIn(press.quotes ?? "");
-  if (!quotes) return { refused: GO_TO_REFUSALS.quotesUnsaid(line) };
-  if (quotes.some((quote) => NONE.test(quote)))
+  if (call.looking === own.id && press.same !== undefined) {
+    if (YES.test(press.same.trim())) return { card: named };
     return { refused: GO_TO_REFUSALS.noneFits(own.title) };
-  const absent = quotes.find((quote) => !holdsWords(line, quote));
-  if (absent !== undefined) return { refused: GO_TO_REFUSALS.notQuoted(absent.slice(0, 80), line) };
-  return { card: named };
+  }
+  const line = cardsListLine(entryOf(own, handles));
+  const asked = wordsOf(press.asked ?? "");
+  const unsaid = lacking(line, asked);
+  const ownWords = call.heard === undefined || lacking(call.heard, asked).length === 0;
+  if (asked.length > 0 && unsaid.length === 0 && ownWords) return { card: named };
+  const quoted = unsaid.length > 0 && ownWords ? press.asked?.trim().slice(0, 120) : undefined;
+  return { refused: GO_TO_REFUSALS.lookAgain(line, quoted, unsaid.slice(0, 8)), looking: own.id };
 }
 
-/** The words after each `=` of `thing = words | thing = words`; none when any part is not of that shape. */
-function quotesIn(quotes: string): string[] | undefined {
-  const pairs = quotes
-    .split("|")
-    .filter((pair) => pair.trim())
-    .map((pair) => pair.match(/^[^=]*[^=\s][^=]*=(.*)$/s)?.[1]?.trim());
-  return pairs.length > 0 && pairs.every((quote) => quote !== undefined) ? pairs : undefined;
-}
+const wordsOf = (text: string) => [
+  ...new Set(text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []),
+];
 
-const wordsOf = (text: string) => text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
-
-/** Whether `line` holds the words of `quote` in a row, whatever their case and punctuation, which voices copy loosely. */
-function holdsWords(line: string, quote: string): boolean {
-  const words = wordsOf(quote);
-  return words.length > 0 && ` ${wordsOf(line).join(" ")} `.includes(` ${words.join(" ")} `);
+/** The words `text` does not hold, as whole words whatever their case. */
+function lacking(text: string, words: readonly string[]): string[] {
+  const held = new Set(wordsOf(text));
+  return words.filter((word) => !held.has(word));
 }
 
 /**
