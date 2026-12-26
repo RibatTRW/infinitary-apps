@@ -1020,7 +1020,7 @@ It also counts, per arm, briefs recorded before the first edit, Before pictures 
 ### Paired Infinitary and plain Claude Code comparison
 
 `--module scripts/evals/claudeCodeCompare.ts --arm commands` compares two development runs on the same local base, with the existing run sheet, account lease, isolated host and usage artifacts.
-Fetch `origin/main` and start the round on its exact clean head.
+Fetch `origin/main` and start the round on its exact clean head; a filtered sheet (`only`, below) runs from any clean commit, so a change can be measured before it merges.
 Continue later shards from that same commit after fetching again; it must still be in the live default branch’s history.
 Every sheet binds that source and the manifest's Claude client: the executable every seat runs and the version it reports.
 Name the same Claude account and `claude-opus-5-5` for both roles.
@@ -1055,12 +1055,22 @@ The manifest has:
   Name the version's own file, such as `~/.local/share/claude/versions/2.1.356` written out in full, rather than a link the client's updater moves.
   The sheet, its live run and each seat check that the file is there and reports that version: a sheet or run that fails is refused, and a seat that fails does not open, so the run stops and its pair reads interrupted (`Claude client changed`).
 - `cases`: entries with opaque `id` (`t01`, `t02`, …), `source` (`public` or `infinitary`), `language` (`python`, `typescript`, `go` or `rust`), `size` (`small`, `medium` or `multi-file`), `project` (the name the case's repository goes by, in letters, digits, dots, dashes and underscores), absolute local `mirror`, full `base` hash, offline shell `install`, `delivery` (`queue-pr` or `direct-pr`), verbatim `words`, builder `goal`, boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
-- Optional `pairs`: `{ "skip": 0, "take": 3 }` selects a contiguous portion of the run-major schedule.
+- Optional `only`: `{ "seats": ["firstmate"], "tasks": ["t01", "t05"], "repeats": [1] }` keeps those seats, tasks and repeats of the schedule; a field left out keeps everything.
+  The seats are `firstmate`, `infinitary` (the builder) and `plain`, and a task or repeat the round does not have is refused.
+- Optional `pairs`: `{ "skip": 0, "take": 3 }` selects a contiguous portion of the run-major schedule, counted after `only`.
   Use this to check the first three pairs before continuing; approve the exact remaining budget before exceeding the allowance.
   Later sheets must use the same case list, version and client.
   The scorer excludes interrupted pairs before checking duplicates.
   Replacement shards can rerun those pairs; earlier spend stays in the recorded total.
   An incomplete round cannot produce a verdict.
+
+The sheet's `comparison` says what its runs can be compared with.
+`computer` is the kind of computer they are timed on (processor, cores and memory, never its name), and `timing` says that their times compare only with runs on that kind.
+`ceiling` says whether `inputCeiling` holds the scheduled trials at their highest recorded input and one web search besides.
+One web search reserves 9 million tokens,
+a whole 1-million window for the request and for each of its eight searches,
+so a ceiling below that sum can stop the round at a search;
+the sheet then names the ceiling to set.
 
 The full list uses eight public tasks covering four languages and four Infinitary tasks, with four small, five medium and three multi-file tasks.
 Select work merged after the model's cutoff, with a runnable acceptance patch that rejects the unmodified base and passes the merged solution.
@@ -1089,7 +1099,7 @@ Each trial has an input gate before model dispatch.
 The first mate and builder share Infinitary's limit: 250 Messages requests, 40 million input tokens and 90 minutes of model/tool work; the plain trial has the same limits.
 The gate holds the smaller of the trial's input ceiling and the round's remaining budget, retains the counted input on early stops, and cuts a trial at its first refusal.
 Hitting a trial limit counts as unsolved even when the tests pass.
-Hitting the round’s remaining input limit interrupts the pair instead: its spend is kept, and a replacement pair can supply the result.
+Hitting the round’s remaining input limit interrupts the pair instead: the trial scores as stopped, never as a failed task, its spend is kept, and a replacement pair can supply the result.
 The client remains on the first-party API address: substituting a gateway changes its prompt and fallback behavior.
 Model request receipts and timestamps come from the gate, tool events from the client and app calls from the isolated host.
 The receipt reader checks transcript message IDs against admitted requests; unmeasured usage stays unknown.
@@ -1105,7 +1115,63 @@ The weighted input, cache-read, five-minute cache-write, one-hour cache-write an
 API-equivalent dollars normalize the counted usage to the pinned Opus list price, not actual charges or subscription allowance.
 A ratio is worse above 1.25 with its lower bound above one, or when Infinitary solves fewer tasks.
 Missing usage or incomplete admissions cannot establish parity.
+`--seats`, `--tasks` and `--repeats` score part of a round, such as `--tasks t01,t05`; a part of a round reads inconclusive.
+Runs on different kinds of computer give no time ratio.
 The real account meter, time lanes and verdict are measured separately, not by the no-cost checks.
+
+#### Measuring one change
+
+A recorded round keeps the last full comparison: each trial's usage per seat, its time and outcome, the kind of computer it ran on and each task's identity.
+It is a private file, never committed: `CLAUDE_COMPARE_RECORDED` names its absolute path, and a path inside the repository is refused.
+Without it, `eval:compare-change` still scores the version after against the version before, but leaves out plain Claude Code and reads chance only from the repeats of the version before.
+A change is scored from a few new Infinitary runs against it, so neither the plain runs nor the other Infinitary runs are paid for again.
+The recorded runs stand only while the client, the model and the task are the same.
+A task's identity is what it asks and how it is judged; its folders and install command differ between computers and are left out.
+
+`pnpm eval:compare-change` runs the version before beside the version after on one computer:
+
+```sh
+pnpm eval:compare-change --manifest FILE --out DIR --account ID --tasks t01,t05 --repeats 1,2 --ceiling 40000000
+pnpm eval:compare-change --out DIR --account ID --live --approved-hash HASH
+```
+
+The first command is free:
+it checks the version before out into a disposable worktree,
+writes a run sheet for each version and repeat,
+and prints the most input they may read together and one hash for them all.
+The second runs exactly those sheets from a Claude crewmate's own shell, removes the worktree and writes `score.json`.
+`--out` and the manifest's `root` sit outside the repository and the app's data folder, a crewmate's own task folder included, so use a scratch folder and copy the records you keep.
+The version after runs from the working copy itself, so commit first and leave it alone until the runs end.
+Both versions must be committed and hold these filters; the version before is where the branch left `origin/main`, unless `--before` names another.
+Which version goes first alternates with each repeat, so a slow hour weighs on both alike.
+`--seats` keeps one seat: `firstmate` for a change to filing, `infinitary` for one to the builder.
+
+`node scripts/evals/claude-code-compare-score.ts --after DIR [--before DIR]` gives the same score from records already on disk; without `--before` it reads the recorded round as the version before.
+For the first mate,
+the builder and the whole trial it gives the median of each task's runs,
+the after-over-before ratio of each task,
+and their geometric mean (`change`),
+for weighted tokens,
+input tokens,
+requests and time.
+`spread` beside it is where an unchanged version would score 95 times in 100 with as many runs of each task on either side.
+It is resampled from how the unchanged runs of each task differ, over every recorded task, since three runs of one task can agree by luck.
+A change inside that band (`beyondSpread` false) shows nothing.
+Time varies more than tokens, so it needs more runs.
+The free run prints how far chance alone can move tokens and time for the runs it plans, so name enough tasks and repeats for the change you expect.
+`againstPlain` places the whole trial before and after beside the recorded plain runs;
+where the change ran one seat alone,
+the other seat's medians come from the runs before it,
+and `measuredApart` says so.
+A run stopped by the round's input limit is listed under `leftOut`, and `notes` says what was not compared and why.
+
+Tokens compare across computers: the provider counts them, and the served prompt, tools, task and client that set them are the same on each.
+Time does not, since the processor, the memory and the network set how long tools and the client take, so a time ratio is given only between runs on one kind of computer.
+
+A second verdict on a later version runs the full manifest with `"only": { "seats": ["firstmate", "infinitary"] }` from main on the kind of computer the recorded round used,
+then `--run DIR`:
+the recorded plain runs take the other side of each pair.
+`--run DIR --record FILE` writes a new recorded round from a whole one that ran both sides, which a new client or model needs.
 
 ### Antigravity crewmate evaluation
 
