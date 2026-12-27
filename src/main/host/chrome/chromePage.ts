@@ -1,4 +1,4 @@
-import { BROWSER_SCHEMES, opensAnotherApp } from "@core/browser/destinations";
+import { BROWSER_SCHEMES, makerDecides, opensAnotherApp } from "@core/browser/destinations";
 import {
   FORM_RESEND,
   type HostBrowserCookies,
@@ -28,6 +28,7 @@ import {
 } from "../pageProtocol";
 import type { CdpPipe } from "./cdpPipe";
 import { PageFrameIds } from "./pageFrameIds";
+import { RequestMakers } from "./requestMakers";
 
 /**
  * One task page in Google Chrome (docs/task-browser.md, "Installed browser engines"): a tab of the task's own empty Chrome context, driven over
@@ -228,21 +229,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
   // Whether Chrome tells the page of a certificate error before it ends the request.
   let certificatesHeard = false;
   const frames = new PageFrameIds(targetId);
-  const frameOrigins = new Map<string, string>();
-  const sessionFrames = new Map<string, string>();
-  const workerOrigins = new Map<string, string>();
-  const originOf = (address: string | undefined): string | undefined => {
-    const origin = URL.parse(address ?? "")?.origin;
-    return origin && origin !== "null" ? origin : undefined;
-  };
-  const requesterOf = (params: Record<string, unknown>, from: string): string | undefined => {
-    if (workerOrigins.has(from)) return workerOrigins.get(from);
-    const frameId =
-      String(params.frameId ?? "") ||
-      sessionFrames.get(from) ||
-      (from === sessionId ? targetId : "");
-    return frameId === targetId ? url : frameOrigins.get(frameId);
-  };
+  const makers = new RequestMakers(targetId);
   const documents = new Set<string>();
   const requestUrls = new Map<string, string>();
   const loadWaits = new Set<LoadWait>();
@@ -281,11 +268,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
 
   /** A request of this page, a frame or a worker under it: the core's `allow`, then on or refused. */
   const paused = (params: Record<string, unknown>, from: string): void => {
-    const request = params.request as {
-      url: string;
-      method: string;
-      headers?: Record<string, string>;
-    };
+    const request = params.request as { url: string };
     const top = params.resourceType === "Document" && params.frameId === targetId;
     const frame = params.resourceType === "Document" && !top;
     const requestId = String(params.requestId);
@@ -293,14 +276,37 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
       answered(params, request.url, top, requestId, from);
       return;
     }
-    const page = top || frame ? url : requesterOf(params, from);
-    if (!open.allow({ url: request.url, topLevel: top, frame, ...(page ? { page } : {}) })) {
+    if (top || !makerDecides(request.url)) {
+      decide(params, from, { url: request.url, topLevel: top, frame });
+      return;
+    }
+    makers.judge(params, from, (page) =>
+      decide(params, from, {
+        url: request.url,
+        topLevel: false,
+        frame,
+        ...(page ? { page } : {}),
+      }),
+    );
+  };
+  const decide = (
+    params: Record<string, unknown>,
+    from: string,
+    asked: Parameters<HostBrowserOpen["allow"]>[0],
+  ): void => {
+    const request = params.request as {
+      url: string;
+      method: string;
+      headers?: Record<string, string>;
+    };
+    const requestId = String(params.requestId);
+    if (!open.allow(asked)) {
       void pipe
         .send("Fetch.failRequest", { requestId, errorReason: "BlockedByClient" }, from)
         .catch(() => undefined);
       return;
     }
-    if (top) documentMethod = request.method;
+    if (asked.topLevel) documentMethod = request.method;
     const added = open.headers?.(request.url) ?? [];
     void pipe
       .send(
@@ -477,7 +483,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
    * frame that started it, since Chrome pauses none in the worker itself.
    */
   const hold = (worker: string, dedicated = false): Promise<unknown> =>
-    (dedicated ? Promise.resolve() : intercept(worker))
+    (dedicated ? hearRequests(worker) : intercept(worker))
       .then(() =>
         pipe.send(
           "Target.setAutoAttach",
@@ -486,6 +492,22 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
         ),
       )
       .then(() => pipe.send("Runtime.runIfWaitingForDebugger", {}, worker));
+
+  /**
+   * Hear a frame or worker tell of the requests it makes, which names their
+   * maker (`requestMakers.ts`). One that cannot tell still runs: its requests
+   * are then judged by the origin Chrome sends with them. No body is ever
+   * read: one byte is the least a request's can be (`prepareProtocolPage`),
+   * and without a limit of none Chrome keeps up to 200 MB of answers for each.
+   */
+  const hearRequests = (from: string): Promise<unknown> =>
+    pipe
+      .send(
+        "Network.enable",
+        { maxPostDataSize: 1, maxTotalBufferSize: 0, maxResourceBufferSize: 0 },
+        from,
+      )
+      .catch(() => undefined);
 
   /** Hear a session's requests and sign-ins: this page's own, or a frame's or worker's under it. */
   const intercept = (from: string): Promise<unknown> =>
@@ -517,14 +539,10 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
     }
     const frame = from === sessionId ? undefined : from;
     frames.onEvent(method, params);
-    if (method === "Page.frameNavigated") {
-      const navigated = params.frame as { id: string; securityOrigin?: string };
-      const origin = originOf(navigated.securityOrigin);
-      if (origin) frameOrigins.set(navigated.id, origin);
-      else frameOrigins.delete(navigated.id);
-    } else if (method === "Page.frameDetached" && params.reason !== "swap") {
-      frameOrigins.delete(String(params.frameId));
-    }
+    makers.onEvent(method, params, from);
+    // A frame's or worker's own requests are told only so their maker is known.
+    // i18n-exempt: the domain of Chrome's protocol, never shown
+    if (frame && method.startsWith("Network.")) return;
     if (method === "Target.attachedToTarget") {
       // A frame in another process, or a worker: its requests are asked of
       // the core too, before it runs. A frame is then prepared as the page
@@ -535,14 +553,13 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
       const info = params.targetInfo as
         | { type?: string; targetId?: string; url?: string }
         | undefined;
-      if (info?.type === "iframe" && info.targetId) sessionFrames.set(child, info.targetId);
-      const origin = originOf(info?.url);
-      if (info?.type !== "iframe" && origin) workerOrigins.set(child, origin);
       if (info?.type === "iframe") {
         void intercept(child)
+          .then(() => hearRequests(child))
           .then(() => state.frames.onEvent(method, params, frame))
           .catch(() => undefined);
       } else {
+        makers.worker(child, info?.url);
         void hold(child, info?.type === "worker").catch(() => undefined);
       }
       return;
@@ -669,6 +686,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
   const gone = (reason: string): void => {
     if (closed) return;
     closed = true;
+    makers.close();
     state.watcher = undefined;
     endAsks(state);
     stopped();
@@ -677,6 +695,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
   const closedItself = (): void => {
     if (closed) return;
     closed = true;
+    makers.close();
     state.watcher = undefined;
     endAsks(state);
     stopped();
@@ -837,6 +856,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
     close: () => {
       if (closed) return;
       closed = true;
+      makers.close();
       state.watcher = undefined;
       endAsks(state);
       stopped();
@@ -848,8 +868,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
     page,
     message,
     adopt: (worker, address) => {
-      const origin = originOf(address);
-      if (origin) workerOrigins.set(worker, origin);
+      makers.worker(worker, address);
       void hold(worker).catch(() => undefined);
     },
     info: (next) => {
