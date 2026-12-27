@@ -355,7 +355,6 @@ describe("ipc contract", () => {
       // INF-17658's approved plan: a card's camera and microphone, opened by the window
       // whose Allow was pressed (docs/live-prototype-security.md, "Camera and microphone").
       "inf:capture:begin",
-      "inf:capture:camera",
       "inf:capture:end",
       "inf:cards:open-saved-file",
       "inf:cards:open-task-folder",

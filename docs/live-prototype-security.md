@@ -455,8 +455,15 @@ The window reads nothing from the pictures or the sound but how loud the microph
 - A card gets 640 by 480 pictures at 30 a second unless it asks for more, up to 1280 by 720.
   The next picture is taken only once the card took the last, so a slow card misses pictures and never falls behind.
 - A card reads names of its own for the devices, and their labels only once the captain allowed them, as on the web.
-- A Mac offers a card the microphone alone; Windows and Linux offer both.
-  A card that asks a Mac for both gets `NotFoundError`, the standard's answer for a device that is not there.
+- On a Mac, Infinitary itself holds the camera permission. macOS asks a person for it once, and Infinitary itself asks only at the first Allow on a card that wants the camera:
+  opening the app or a card,
+  listing devices and drawing the row only read the answer (`src/main/cameraAccess.ts`).
+  A site the captain allowed the camera in the crew's browser, or a crewmate's program that asks for it, can bring up the same question first.
+  No device opens until a person answers macOS,
+  and after a no the card gets `NotAllowedError` and the row says why. macOS counts a crewmate's program as Infinitary,
+  so the app stops one that opens the camera,
+  just after it opened (`docs/macos-privacy.md`,
+  "A crewmate's program, the microphone and the camera").
 
 **Who may ask.**
 An open card in front in the main window, from the first mate or a crewmate.
@@ -476,6 +483,7 @@ the window being hidden or loading again,
 and the computer locking or sleeping.
 Each closes the devices and fires `ended` on the tracks, and nothing but another press on Allow opens them again: no yes is kept.
 Linux sends no word of a lock, so there `Captures` asks once a second while a capture runs.
+The same endings end an Allow that still waits for macOS's answer, so a later yes to macOS opens nothing.
 A call or dictation takes the microphone alone, at once, which mutes the card's track; when it ends the row offers the microphone and waits for a press (`docs/live-voice/who-has-the-microphone.md`).
 
 **What may leave.**
@@ -496,10 +504,13 @@ One way stays open, and only between two frames written to meet there:
 a frame can write to a frame another card made inside itself, which runs no bridge,
 or signal by how many such frames it holds.
 
-A development or test run on Chromium's stand-in devices (`--use-fake-device-for-media-stream`) offers a Mac's stand-in camera with `INFINITARY_CAPTURE_CAMERA=stand-in`; a packaged app ignores it.
+A development or test run on Chromium's stand-in devices (`--use-fake-device-for-media-stream`) names the system's answer about the camera with `INFINITARY_CAMERA_ACCESS`,
+and `not-determined` waits, as macOS's question does, until the variable changes;
+a packaged app ignores it.
 `src/renderer/src/capture/captureDesk.bounded.test.ts` checks the first three rules - a device open only for the card in front after its Allow,
 every ending closing it,
 and one user of the microphone - in every order of up to 12 events, going on once from each distinct state they reach,
+`src/main/capture.bounded.test.ts` checks when macOS is asked and what may open after its answer in every order of up to 5 events,
 and `tests/e2e/card-capture.spec.ts` compares one file as a website and as a card and tries what may leave.
 
 ## Cards shared as links

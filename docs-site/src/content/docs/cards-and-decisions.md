@@ -261,7 +261,11 @@ A call with your first mate, or dictation, takes the microphone from the card, a
 Infinitary keeps no pictures or sound from a card.
 Once you have allowed it, the card sends something only when you press something in it.
 
-On Windows and Linux a card can use both, and on a Mac the microphone only.
+On a Mac, macOS also asks once whether Infinitary may use the camera, the first time you pick **Allow** for a card that wants it.
+A website you allow the camera in the [crew's browser](/the-crews-browser/) can bring up the same question.
+That yes covers every program Infinitary starts, so Infinitary stops a crewmate's program that opens the camera or microphone and names it in the task's Activity.
+It acts just after the program opened it, not before, and only on an administrator account.
+
 A card on your phone, a past card and a card shared as a link can use neither.
 
 ## Sharing a card

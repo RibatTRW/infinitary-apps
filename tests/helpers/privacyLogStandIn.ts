@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { shellWord } from "../../src/core/devices/shellWord";
+import { CAPTURE_DEVICES, type CaptureDevice } from "../../src/shared/captureDevices";
 import { captureAttribution, captureContext, captureResult } from "./captureLogLines";
 import { scratchDir } from "./scratchDirs";
 
@@ -77,11 +78,11 @@ export function standInPrivacyLog(): {
 /**
  * A stand-in for macOS's log reader that starts a program in `dir` on
  * `record(dir)`, as a crewmate's command would, and prints the lines macOS
- * logs when a program opens the microphone on the app's permission. Nothing
+ * logs when a program opens `device` on the app's permission. Nothing
  * opens a real device. `ended` answers the program's exit status once it is
  * gone, 137 when it was killed.
  */
-export function standInRecorderLog(): {
+export function standInRecorderLog(device: CaptureDevice = "microphone"): {
   program: string;
   record: (dir: string) => Promise<void>;
   ended: () => string | undefined;
@@ -92,7 +93,14 @@ export function standInRecorderLog(): {
   const status = join(dir, "status");
   execFileSync("/usr/bin/mkfifo", [asked]);
   // Numbers no process has, which the script replaces with the app's and the program's.
-  const opened = { responsible: 7_000_001, accessing: 7_000_002, program: "/opt/example/recorder" };
+  const opened = {
+    service: CAPTURE_DEVICES[device].service,
+    // macOS logs a camera's opening as its own service's state check (`camera-opening.ndjson`).
+    preflight: device === "camera",
+    responsible: 7_000_001,
+    accessing: 7_000_002,
+    program: "/opt/example/recorder",
+  };
   const request = "210.7";
   const [before, rest] = captureAttribution({ request, ...opened }).split(`${opened.responsible}`);
   const [middle, after] = (rest ?? "").split(`${opened.accessing}`);

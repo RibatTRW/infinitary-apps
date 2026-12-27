@@ -20,7 +20,6 @@ import { cardBody, frameGesturesDecided } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { clickInBody, pushCards, showCard, shownCard, shownEntry } from "./stack";
-import { MAC_ONLY_TAG } from "./tags";
 import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -32,9 +31,9 @@ import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
  * website, following web standard?".
  *
  * The devices are Chromium's stand-ins: a moving picture and a beep. No real
- * camera or microphone opens, and a Mac offers its stand-in camera only with
- * the setting below, so this shows nothing of a real device or of the
- * system's own question.
+ * camera or microphone opens, and `INFINITARY_CAMERA_ACCESS` answers for
+ * macOS, so this shows nothing of a real device or of the system's own
+ * question.
  */
 
 /** Standard web code, served as a website and carried as a card's body, byte for byte. */
@@ -110,12 +109,13 @@ async function open(
   cards: Card[],
   {
     voiceUrl,
-    camera = "stand-in",
+    cameraAccess = "granted",
     ended,
     userDataDir = scratchDir("infinitary-card-capture-"),
   }: {
     voiceUrl?: string;
-    camera?: "stand-in" | "real";
+    /** What the system answers about the camera. */
+    cameraAccess?: "granted" | "not-determined";
     ended?: CardEnded;
     userDataDir?: string;
   } = {},
@@ -144,7 +144,7 @@ async function open(
     withMockProvider: true,
     useAppMediaPermissions: true,
     env: {
-      ...(camera === "stand-in" ? { INFINITARY_CAPTURE_CAMERA: camera } : {}),
+      INFINITARY_CAMERA_ACCESS: cameraAccess,
       ...(voiceUrl ? { INFINITARY_LIVE_VOICE_GROK_URL: voiceUrl } : {}),
     },
   });
@@ -300,6 +300,20 @@ test("one unchanged file of standard web code says the same as a website and in 
   await saysOf(page, "ready").toBe("yes");
   await start(page);
   await saysOf(page, "checks").toBe("done");
+  // The approved plan (INF-17658): pictures "up to 1280x720". The stand-in camera has a larger size.
+  expect(
+    await cardBody(page, GAME)
+      .locator("video")
+      .evaluate((video: HTMLVideoElement) =>
+        (video.srcObject as MediaStream)
+          .getVideoTracks()[0]
+          ?.applyConstraints({ width: { exact: 1920 }, height: { exact: 1080 } })
+          .then(
+            () => "ok",
+            (error) => error.name,
+          ),
+      ),
+  ).toBe("OverconstrainedError");
   await clickInBody(cardBody(page, GAME).locator("#end"));
   await saysOf(page, "after stop()").toBe("ended");
   // The stand-in website's permissions answer only yes or no, where a browser and a card say prompt first.
@@ -577,15 +591,68 @@ test("a card its author ends stops its capture and is offered no camera or micro
   expect(await devicesOn(again.page)).toEqual([]);
 });
 
-test("a Mac offers a card its microphone and no camera", { tag: MAC_ONLY_TAG }, async () => {
-  test.skip(process.platform !== "darwin", "Windows and Linux offer a card both devices");
-  const { page } = await open([card("card-game", GAME, PAGE, 30)], { camera: "real" });
+/**
+ * The approved plan (INF-17658, "Infinitary itself"): "have macOS ask at the
+ * first Allow, never before". The person's answer to macOS is the stand-in
+ * setting changing, as it does when they press a button in its question.
+ */
+test("the system is asked for the camera at the first Allow, and its answer decides", async () => {
+  const { app, page } = await open([card("card-game", GAME, PAGE, 30)], {
+    cameraAccess: "not-determined",
+  });
+  const answer = (access: "granted" | "denied" | "not-determined") =>
+    app.evaluate((_electron, said) => {
+      process.env.INFINITARY_CAMERA_ACCESS = said;
+    }, access);
+  const waits = async () => {
+    await expect(async () => {
+      if (await allow(page).isVisible()) await pressKey(allow(page), "Enter");
+      await expect(row(page)).toContainText(m.captureOpening(), { timeout: 300 });
+    }).toPass();
+    await frameGesturesDecided(page);
+    expect(await devicesOn(page)).toEqual([]);
+  };
+
+  // Stop while the system still asks: a yes that comes later turns nothing on.
   await clickInBody(cardBody(page, GAME).locator("#both"));
-  await saysOf(page, "start").toBe("NotFoundError");
+  await expect(row(page)).toHaveAttribute("data-card-capture", "asking");
+  await waits();
+  await pressKey(row(page).locator("[data-capture-stop]"), "Enter");
+  await saysOf(page, "start").toBe("NotAllowedError");
+  await answer("granted");
+  await frameGesturesDecided(page);
+  expect(await devicesOn(page)).toEqual([]);
   await expect(row(page)).toHaveCount(0);
-  await start(page, "#sound");
-  await saysOf(page, "start").toBe("audio live");
-  expect(await devicesOn(page)).toEqual(["audio"]);
+
+  // Don't Allow, answered while the system asks.
+  await answer("not-determined");
+  await clickInBody(cardBody(page, GAME).locator("#both"));
+  await expect(row(page)).toHaveAttribute("data-card-capture", "asking");
+  await waits();
+  await saysOf(page, "start").toBe("asked");
+  await answer("denied");
+  await expect(row(page)).toContainText(m.captureShutOff());
+  await saysOf(page, "start").toBe("NotAllowedError");
+  expect(await devicesOn(page)).toEqual([]);
+
+  // Off already in the system's settings, so nobody is asked.
+  await clickInBody(cardBody(page, GAME).locator("#both"));
+  await expect(row(page)).toHaveAttribute("data-card-capture", "asking");
+  await expect(async () => {
+    if (await allow(page).isVisible()) await pressKey(allow(page), "Enter");
+    await expect(row(page)).toContainText(m.captureShutOff(), { timeout: 300 });
+  }).toPass();
+  await saysOf(page, "start").toBe("NotAllowedError");
+  expect(await devicesOn(page)).toEqual([]);
+
+  // Turned on again in the system's settings, and asked anew.
+  await answer("not-determined");
+  await clickInBody(cardBody(page, GAME).locator("#both"));
+  await expect(row(page)).toHaveAttribute("data-card-capture", "asking");
+  await waits();
+  await answer("granted");
+  await saysOf(page, "start").toBe("audio live, video live");
+  expect(await devicesOn(page)).toEqual(["audio", "video"]);
 });
 
 test("Allow and Stop work from the keyboard, and a card too short to show its row keeps Stop in the top bar", async () => {

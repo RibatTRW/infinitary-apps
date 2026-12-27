@@ -2447,6 +2447,8 @@
 "feedByCaptain" = "Kapitán · ";
 "feedByCaptainInPanel" = "Kapitán, v panelu %1$@ · ";
 "feedByFirstMate" = "První důstojník · ";
+"feedCameraStopped" = "Infinitary zastavil program %1$@: pokusil se použít kameru";
+"feedCameraStoppedAny" = "Infinitary zastavil program: pokusil se použít kameru";
 "feedCaptainImage" = "Kapitán: obrázek";
 "feedCaptainSaid" = "Kapitán: %1$@";
 "feedCaptainSet" = "Kapitán · %1$@";

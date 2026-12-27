@@ -261,7 +261,11 @@ Ein Anruf mit deinem ersten Offizier oder das Diktat nimmt der Karte das Mikrofo
 Infinitary behält keine Bilder und keinen Ton aus einer Karte.
 Sobald du es erlaubt hast, sendet die Karte nur etwas, wenn du etwas in ihr drückst.
 
-Unter Windows und Linux kann eine Karte beides verwenden, auf einem Mac nur das Mikrofon.
+Auf einem Mac fragt zusätzlich macOS einmal, ob Infinitary die Kamera verwenden darf, wenn du zum ersten Mal **Erlauben** für eine Karte wählst, die sie braucht.
+Dieselbe Frage kann erscheinen, wenn du einer Website im [Browser der Crew](/de/the-crews-browser/) die Kamera erlaubst.
+Dieses Ja gilt für jedes Programm, das Infinitary startet. Deshalb beendet Infinitary ein Programm eines Crewmitglieds, das Kamera oder Mikrofon öffnet, und nennt es in der Aktivität der Aufgabe.
+Das geschieht kurz nach dem Öffnen, nicht davor, und nur in einem Administratorkonto.
+
 Eine Karte auf deinem Telefon, eine frühere Karte und eine als Link geteilte Karte können keines von beiden verwenden.
 
 ## Eine Karte teilen {#sharing-a-card}

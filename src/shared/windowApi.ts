@@ -1404,9 +1404,9 @@ export type FirstmateApi = {
   };
   /** A card's camera and microphone, in this window (docs/live-prototype-security.md). */
   capture: {
-    camera: () => Promise<{ offered: boolean }>;
     begin: (kinds: CaptureKinds) => Promise<CaptureStarted>;
-    end: (id: number) => Promise<{ ok: true }>;
+    /** Ends this window's capture, or its wait for a person's answer to macOS. */
+    end: () => Promise<{ ok: true }>;
     onEnded: (listener: (ended: { id: number }) => void) => () => void;
   };
   voice: {

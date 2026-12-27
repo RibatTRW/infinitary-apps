@@ -69,6 +69,8 @@
   "feedByCaptain": "Thuyền trưởng · ",
   "feedByCaptainInPanel": "Thuyền trưởng, trong bảng {panel} · ",
   "feedByFirstMate": "Thuyền phó · ",
+  "feedCameraStopped": "Infinitary đã dừng {program}: chương trình đã cố dùng camera",
+  "feedCameraStoppedAny": "Infinitary đã dừng một chương trình: chương trình đã cố dùng camera",
   "feedCaptainImage": "Thuyền trưởng: ảnh",
   "feedCaptainSaid": "Thuyền trưởng: {preview}",
   "feedCaptainSet": "Thuyền trưởng · {text}",

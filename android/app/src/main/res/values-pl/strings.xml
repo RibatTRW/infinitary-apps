@@ -3032,6 +3032,8 @@
     <string name="feedByCaptain">Kapitan ·\u0020</string>
     <string name="feedByCaptainInPanel">Kapitan, w panelu %1$s ·\u0020</string>
     <string name="feedByFirstMate">Pierwszy oficer ·\u0020</string>
+    <string name="feedCameraStopped">Infinitary zatrzymał %1$s: program próbował użyć kamery</string>
+    <string name="feedCameraStoppedAny">Infinitary zatrzymał program: próbował użyć kamery</string>
     <string name="feedCaptainImage">Kapitan: obraz</string>
     <string name="feedCaptainSaid">Kapitan: %1$s</string>
     <string name="feedCaptainSet">Kapitan · %1$s</string>

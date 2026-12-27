@@ -678,6 +678,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       // macOS's microphone answer is the spec's, never this Mac's own
       // (src/main/voice/micAccess.ts); a spec names another in `env`.
       INFINITARY_MIC_ACCESS: "granted",
+      INFINITARY_CAMERA_ACCESS: "granted",
       // So is whether this computer has a graphics card for speech
       // (src/main/voice/graphicsCard.ts): the hosted Linux runner has none.
       INFINITARY_GRAPHICS_CARD: "present",

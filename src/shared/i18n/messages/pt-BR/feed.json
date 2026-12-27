@@ -75,6 +75,8 @@
   "feedByCaptain": "Capitão · ",
   "feedByCaptainInPanel": "Capitão, no painel {panel} · ",
   "feedByFirstMate": "Imediato · ",
+  "feedCameraStopped": "O Infinitary parou {program}: tentou usar a câmera",
+  "feedCameraStoppedAny": "O Infinitary parou um programa: ele tentou usar a câmera",
   "feedCaptainImage": "Capitão: imagem",
   "feedCaptainSaid": "Capitão: {preview}",
   "feedCaptainSet": "Capitão · {text}",

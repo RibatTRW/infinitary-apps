@@ -78,6 +78,8 @@
   "feedByCaptain": "Kapitán · ",
   "feedByCaptainInPanel": "Kapitán, v panelu {panel} · ",
   "feedByFirstMate": "První důstojník · ",
+  "feedCameraStopped": "Infinitary zastavil program {program}: pokusil se použít kameru",
+  "feedCameraStoppedAny": "Infinitary zastavil program: pokusil se použít kameru",
   "feedCaptainImage": "Kapitán: obrázek",
   "feedCaptainSaid": "Kapitán: {preview}",
   "feedCaptainSet": "Kapitán · {text}",

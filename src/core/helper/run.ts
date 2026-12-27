@@ -353,7 +353,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     isolated: isolatedResources === true,
     crewFile: join(dataDir, "load", "crew-jobs.json"),
   });
-  // A task's program that opens the microphone is stopped here too (docs/macos-privacy.md).
+  // A task's program that opens the microphone or the camera is stopped here too (docs/macos-privacy.md).
   const privacyLog = privacyLogHere(privacyLogStandIn);
   // Read once a program is judged, long after `placedTasks` below is made.
   const places = (): TaskPlace[] =>

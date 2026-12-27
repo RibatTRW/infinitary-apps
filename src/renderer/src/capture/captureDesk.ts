@@ -63,10 +63,10 @@ export const NOTHING_CAPTURED: CaptureView = { asking: null, on: null, shut: nul
 export type CaptureDeps = {
   media: Pick<MediaDevices, "getUserMedia" | "enumerateDevices">;
   main: {
-    /** Whether this computer offers a card its camera. */
-    camera: () => Promise<boolean>;
+    /** Answers once the devices may open, or not: macOS may be asking a person until then. */
     begin: (kinds: Kinds) => Promise<CaptureStarted>;
-    end: (id: number) => void;
+    /** Ends this window's capture there, begun or still waiting for a person's answer. */
+    end: () => void;
   };
   microphone: Microphone;
   feed: StartFeed;
@@ -103,6 +103,8 @@ type Capture = {
   mainId: number | null;
   /** Its answer to the newest Allow, which every opening waits for. */
   started: Promise<CaptureRefusedWhy | "ended" | null>;
+  /** The main process has not answered the newest Allow it was sent. */
+  beginning: boolean;
   since: number | null;
   over: boolean;
   /** Openings under way; a capture with no track ends once none is left. */
@@ -301,6 +303,7 @@ export class CaptureDesk {
         granted: kinds,
         mainId: null,
         started: Promise.resolve(null),
+        beginning: false,
         since: null,
         over: false,
         opening: 0,
@@ -317,7 +320,11 @@ export class CaptureDesk {
     this.captured.add(door.cardId);
     capture.opening += 1;
     this.draw();
-    capture.started = this.begin(capture, before);
+    // One at a time: the main process answers only a window's newest ask, so a second one
+    // sent while macOS asks about the camera would end the capture the first one waits for.
+    capture.started = capture.beginning
+      ? capture.started.then(() => this.begin(capture, before))
+      : this.begin(capture, before);
     const started = await capture.started;
     if (started !== null) {
       for (const { settle } of asked) settle(refusal("NotAllowedError"));
@@ -354,7 +361,7 @@ export class CaptureDesk {
     for (const real of capture.unhanded) real.stop();
     capture.unhanded.clear();
     this.letMicrophoneGo(capture);
-    if (capture.mainId !== null) this.deps.main.end(capture.mainId);
+    this.deps.main.end();
     this.level = 0;
     this.draw();
     capture.door.tellPermissions();
@@ -454,13 +461,13 @@ export class CaptureDesk {
     capture: Capture,
     before: Kinds | null,
   ): Promise<CaptureRefusedWhy | "ended" | null> {
+    if (capture.over) return "ended";
+    capture.beginning = true;
     const started = await this.deps.main
       .begin(capture.granted)
       .catch((): CaptureStarted => ({ ok: false, why: "locked" }));
-    if (capture.over) {
-      if (started.ok) this.deps.main.end(started.id);
-      return "ended";
-    }
+    capture.beginning = false;
+    if (capture.over) return "ended";
     if (!started.ok) {
       if (before) {
         capture.granted = before;
@@ -705,19 +712,16 @@ export class CaptureDesk {
     };
   }
 
-  /** Which kinds of device this computer has and offers a card. */
+  /** Which kinds of device this computer has. */
   private async present(): Promise<Kinds> {
     const { camera, microphone } = await this.inputs();
     return { camera: camera.length > 0, microphone: microphone.length > 0 };
   }
 
   private async inputs(): Promise<Record<CaptureKind, MediaDeviceInfo[]>> {
-    const [offered, devices] = await Promise.all([
-      this.deps.main.camera().catch(() => false),
-      this.deps.media.enumerateDevices().catch(() => []),
-    ]);
+    const devices = await this.deps.media.enumerateDevices().catch(() => []);
     const of = (kind: CaptureKind) => devices.filter((device) => device.kind === inputOf(kind));
-    return { camera: offered ? of("camera") : [], microphone: of("microphone") };
+    return { camera: of("camera"), microphone: of("microphone") };
   }
 
   /**

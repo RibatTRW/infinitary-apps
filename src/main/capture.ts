@@ -1,8 +1,7 @@
-import type { CaptureKinds, CaptureStarted } from "@shared/capture";
-import { settingFrom } from "@shared/envSettings";
+import type { CaptureKinds, CaptureRefusedWhy, CaptureStarted } from "@shared/capture";
 import type { MicAccess } from "@shared/voice";
-import { app, powerMonitor, systemPreferences, type WebContents } from "electron";
-import { hostPlatform } from "../core/platform";
+import { powerMonitor, type WebContents } from "electron";
+import { askForCamera, cameraAccess } from "./cameraAccess";
 import { micAccess } from "./voice/micAccess";
 
 /**
@@ -11,6 +10,10 @@ import { micAccess } from "./voice/micAccess";
  * process lets them (`allows`, read by ./security/permissions.ts) only while
  * a capture it named runs, and ends it when the computer locks or sleeps, its
  * window goes or loads again, or another window starts one.
+ *
+ * macOS asks a person about the camera once, in the app's name, and may wait
+ * for them for as long as they like. Whatever would end a capture ends that
+ * wait too, so an answer that comes later starts nothing.
  */
 
 /** A window that captures, as this owner needs it. */
@@ -22,10 +25,10 @@ export type Captor = {
 };
 
 export type CapturesDeps = {
-  /** Whether a card may be offered this computer's camera at all. */
-  camera: () => boolean;
   /** What the system answers for a device, read without asking a person. */
   access: (kind: keyof CaptureKinds) => MicAccess;
+  /** Has the system ask a person for the camera, and answers whether they allowed it. */
+  askForCamera: () => Promise<boolean>;
   /** Whether the computer is locked now, where the system can be asked. */
   locked: () => boolean;
 };
@@ -42,31 +45,59 @@ export class Captures {
     stopHearing: () => void;
     lockAsked: ReturnType<typeof setInterval>;
   } | null = null;
+  /** The capture that waits for a person to answer the system about the camera. */
+  private asking: { window: object; end: () => void } | null = null;
   private lastId = 0;
   /** The screen is locked, or the computer sleeps, as its events said last: a computer wakes still locked. */
   private readonly away = { locked: false, asleep: false };
 
   constructor(private readonly deps: CapturesDeps) {}
 
-  offersCamera(): boolean {
-    return this.deps.camera();
-  }
-
   /** Whether the app's own page may open a camera or microphone for a card now. */
   allows(kind: keyof CaptureKinds): boolean {
     return this.running?.kinds[kind] === true;
   }
 
-  begin(key: object, captor: Captor, kinds: CaptureKinds): CaptureStarted {
-    if (this.away.locked || this.away.asleep || this.deps.locked())
-      return { ok: false, why: "locked" };
-    if (kinds.camera && !this.deps.camera()) return { ok: false, why: "off" };
+  /** A capture that runs goes on while a person is asked, and after they say no. */
+  async begin(key: object, captor: Captor, kinds: CaptureKinds): Promise<CaptureStarted> {
+    this.asking?.end();
+    let why = this.refusal(kinds);
+    if (!why && kinds.camera && this.deps.access("camera") === "not-determined")
+      why = await this.ask(key, captor, kinds);
+    return why ? { ok: false, why } : this.start(key, captor, kinds);
+  }
+
+  /** Why no device may open now, read without asking a person. */
+  private refusal(kinds: CaptureKinds): CaptureRefusedWhy | null {
+    if (this.away.locked || this.away.asleep || this.deps.locked()) return "locked";
     for (const kind of ["camera", "microphone"] as const) {
       if (!kinds[kind]) continue;
       const access = this.deps.access(kind);
-      if (access === "denied") return { ok: false, why: "off" };
-      if (access === "restricted") return { ok: false, why: "managed" };
+      if (access === "denied") return "off";
+      if (access === "restricted") return "managed";
     }
+    return null;
+  }
+
+  private ask(key: object, captor: Captor, kinds: CaptureKinds): Promise<CaptureRefusedWhy | null> {
+    return new Promise((settle) => {
+      const answered = (why: CaptureRefusedWhy | null) => {
+        if (this.asking !== asking) return;
+        this.asking = null;
+        stopHearing();
+        settle(why);
+      };
+      const asking = { window: key, end: () => answered("locked") };
+      this.asking = asking;
+      const stopHearing = captor.onGone(asking.end);
+      this.deps.askForCamera().then(
+        (allowed) => answered(this.refusal(kinds) ?? (allowed ? null : "off")),
+        () => answered("off"),
+      );
+    });
+  }
+
+  private start(key: object, captor: Captor, kinds: CaptureKinds): CaptureStarted {
     // The same window asking again widens its own capture, which it goes on holding.
     this.stop(this.running?.window !== key);
     this.lastId += 1;
@@ -87,15 +118,18 @@ export class Captures {
     return { ok: true, id };
   }
 
-  /** The window ended its own capture. */
-  end(key: object, id: number): void {
-    if (this.running?.id === id && this.running.window === key) this.stop(false);
+  /** The window ended its own capture, whether it runs or still waits for a person's answer. */
+  end(key: object): void {
+    if (this.asking?.window === key) this.asking.end();
+    if (this.running?.window === key) this.stop(false);
   }
 
   /** The screen locked or the computer went to sleep, or it is back. */
   setAway(why: "locked" | "asleep", away: boolean): void {
     this.away[why] = away;
-    if (away) this.stop(true);
+    if (!away) return;
+    this.asking?.end();
+    this.stop(true);
   }
 
   private stop(tell: boolean): void {
@@ -108,28 +142,9 @@ export class Captures {
   }
 }
 
-/**
- * Whether this computer offers a card its camera. A Mac asks a person for the
- * camera in the app's name, which the app does not ask yet, so there a card is
- * offered the microphone alone. An unpackaged run on Chromium's stand-in
- * devices offers its stand-in camera with INFINITARY_CAPTURE_CAMERA=stand-in.
- */
-function cameraOffered(): boolean {
-  if (hostPlatform() !== "darwin") return true;
-  return (
-    !app.isPackaged &&
-    app.commandLine.hasSwitch("use-fake-device-for-media-stream") &&
-    settingFrom(process.env, "CAPTURE_CAMERA")?.trim() === "stand-in"
-  );
-}
-
-function cameraAccess(): MicAccess {
-  return hostPlatform() === "win32" ? systemPreferences.getMediaAccessStatus("camera") : "unknown";
-}
-
 export const captures = new Captures({
-  camera: cameraOffered,
   access: (kind) => (kind === "camera" ? cameraAccess() : micAccess()),
+  askForCamera,
   locked: () => powerMonitor.getSystemIdleState(1) === "locked",
 });
 

@@ -2447,6 +2447,8 @@
 "feedByCaptain" = "船長 · ";
 "feedByCaptainInPanel" = "船長（%1$@ パネル）· ";
 "feedByFirstMate" = "一等航海士 · ";
+"feedCameraStopped" = "Infinitary が %1$@ を停止：カメラを使おうとしたため";
+"feedCameraStoppedAny" = "Infinitary がプログラムを停止：カメラを使おうとしたため";
 "feedCaptainImage" = "船長：画像";
 "feedCaptainSaid" = "船長：%1$@";
 "feedCaptainSet" = "船長 · %1$@";

@@ -2447,6 +2447,8 @@
 "feedByCaptain" = "Captain · ";
 "feedByCaptainInPanel" = "Captain, in the %1$@ panel · ";
 "feedByFirstMate" = "First mate · ";
+"feedCameraStopped" = "Infinitary stopped %1$@: it tried to use the camera";
+"feedCameraStoppedAny" = "Infinitary stopped a program: it tried to use the camera";
 "feedCaptainImage" = "Captain: image";
 "feedCaptainSaid" = "Captain: %1$@";
 "feedCaptainSet" = "Captain · %1$@";

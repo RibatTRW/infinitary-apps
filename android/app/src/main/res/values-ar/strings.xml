@@ -3226,6 +3226,8 @@
     <string name="feedByCaptain">القبطان ·\u0020</string>
     <string name="feedByCaptainInPanel">القبطان، في لوحة %1$s ·\u0020</string>
     <string name="feedByFirstMate">نائب القبطان ·\u0020</string>
+    <string name="feedCameraStopped">أوقف Infinitary %1$s: حاول استخدام الكاميرا</string>
+    <string name="feedCameraStoppedAny">أوقف Infinitary برنامجًا: حاول استخدام الكاميرا</string>
     <string name="feedCaptainImage">القبطان: صورة</string>
     <string name="feedCaptainSaid">القبطان: %1$s</string>
     <string name="feedCaptainSet">القبطان · %1$s</string>

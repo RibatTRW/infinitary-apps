@@ -2447,6 +2447,8 @@
 "feedByCaptain" = "القبطان · ";
 "feedByCaptainInPanel" = "القبطان، في لوحة %1$@ · ";
 "feedByFirstMate" = "نائب القبطان · ";
+"feedCameraStopped" = "أوقف Infinitary %1$@: حاول استخدام الكاميرا";
+"feedCameraStoppedAny" = "أوقف Infinitary برنامجًا: حاول استخدام الكاميرا";
 "feedCaptainImage" = "القبطان: صورة";
 "feedCaptainSaid" = "القبطان: %1$@";
 "feedCaptainSet" = "القبطان · %1$@";

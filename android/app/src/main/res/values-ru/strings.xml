@@ -3032,6 +3032,8 @@
     <string name="feedByCaptain">Капитан ·\u0020</string>
     <string name="feedByCaptainInPanel">Капитан, в панели %1$s ·\u0020</string>
     <string name="feedByFirstMate">Старпом ·\u0020</string>
+    <string name="feedCameraStopped">Infinitary остановил %1$s: программа пыталась использовать камеру</string>
+    <string name="feedCameraStoppedAny">Infinitary остановил программу: она пыталась использовать камеру</string>
     <string name="feedCaptainImage">Капитан: изображение</string>
     <string name="feedCaptainSaid">Капитан: %1$s</string>
     <string name="feedCaptainSet">Капитан · %1$s</string>

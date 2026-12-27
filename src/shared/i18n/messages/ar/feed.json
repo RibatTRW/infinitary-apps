@@ -84,6 +84,8 @@
   "feedByCaptain": "القبطان · ",
   "feedByCaptainInPanel": "القبطان، في لوحة {panel} · ",
   "feedByFirstMate": "نائب القبطان · ",
+  "feedCameraStopped": "أوقف Infinitary {program}: حاول استخدام الكاميرا",
+  "feedCameraStoppedAny": "أوقف Infinitary برنامجًا: حاول استخدام الكاميرا",
   "feedCaptainImage": "القبطان: صورة",
   "feedCaptainSaid": "القبطان: {preview}",
   "feedCaptainSet": "القبطان · {text}",

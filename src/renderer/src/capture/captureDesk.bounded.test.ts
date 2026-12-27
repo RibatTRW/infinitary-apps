@@ -226,8 +226,8 @@ class World {
         stage.hidden = false;
         return;
       case "the computer locks":
-        // An Allow the main process has not heard yet has nothing on to end; it is refused while locked.
-        if (stage.running !== null || stage.asked.length === 0) this.over();
+        // An Allow macOS still asks a person about is over too, whatever they answer after.
+        this.over();
         return stage.lock();
       case "the computer unlocks":
         stage.locked = false;
@@ -248,8 +248,14 @@ class World {
     if (!this.mayHear) expect(sound, `${order}: a microphone is open with no press`).toBe(0);
     if (sound > 0) expect(stage.microphone.user, `${order}: who has the microphone`).toBe("card");
     if (this.voice) expect(stage.microphone.user, order).toBe(this.voice.user);
-    // Every track a card was handed hears the end of a capture that ended.
     if (stage.view.on) return;
+    // The main process hears the end too, so macOS's answer to a capture that is over opens nothing.
+    expect(stage.running, `${order}: the main process still has a capture`).toBeNull();
+    expect(
+      stage.asked.filter(({ over }) => !over),
+      `${order}: the main process still waits for macOS`,
+    ).toEqual([]);
+    // Every track a card was handed hears the end of a capture that ended.
     expect(stage.microphone.user, `${order}: a card keeps no microphone`).not.toBe("card");
     for (const { answer } of this.answers) {
       if (!answer.ok || !("tracks" in answer)) continue;
@@ -287,7 +293,7 @@ class World {
       stage.locked,
       stage.running !== null,
       stage.microphone.user,
-      stage.asked.map(({ wanted }) => wanted()),
+      stage.asked.map(({ wanted, over }) => [wanted(), over]),
       stage.opening.map(({ kind, wanted }) => [kind, wanted()]),
       stage.tracks.filter(({ live }) => live).map(({ kind }) => kind),
       [this.doors.one.permissions(), this.doors.two.permissions()],

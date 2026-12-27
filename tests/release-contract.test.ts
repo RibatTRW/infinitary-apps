@@ -638,6 +638,21 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   });
 
   /**
+   * The approved plan for a card's camera (INF-17658, "Infinitary itself"):
+   * macOS asks in the app's name at the first Allow, and says what a card may
+   * do with the picture.
+   */
+  it("asks for the camera in our own words, naming cards and websites, in the release and the local app", () => {
+    const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
+    expect((release.extendInfo as Record<string, unknown>).NSCameraUsageDescription).toBe(
+      "Infinitary uses the camera only for a card or a website you allow. A card gets the picture on this computer, only while it is open in front of you, and sends what it sees only when you press something in it. A website you allow in your crew's browser gets the picture itself. Infinitary never keeps the picture.",
+    );
+    expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
+      "NSCameraUsageDescription",
+    );
+  });
+
+  /**
    * macOS shows this sentence if it asks about the local network, which
    * listing Macs nearby uses (docs/devices.md, "Macs nearby"). It is a
    * sentence, not a permission: no Bonjour service list comes with it.
@@ -1066,14 +1081,16 @@ describe("verify-app and the git helper", () => {
 });
 
 describe("entitlements", () => {
-  it("allows exactly jit and microphone, nothing else", () => {
+  // The camera is the approved plan's (INF-17658): without its entitlement macOS refuses unasked.
+  it("allows exactly jit, microphone and camera, nothing else", () => {
     const plist = read("packaging/entitlements.plist");
     const keys = [...plist.matchAll(/<key>([^<]+)<\/key>/g)].map((match) => match[1]);
     expect(keys.sort()).toEqual([
       "com.apple.security.cs.allow-jit",
       "com.apple.security.device.audio-input",
+      "com.apple.security.device.camera",
     ]);
-    expect(plist.match(/<true\/>/g)).toHaveLength(2);
+    expect(plist.match(/<true\/>/g)).toHaveLength(3);
     expect(plist).not.toContain("<false/>");
   });
 });

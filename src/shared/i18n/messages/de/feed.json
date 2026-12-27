@@ -72,6 +72,8 @@
   "feedByCaptain": "Kapitän · ",
   "feedByCaptainInPanel": "Kapitän, im Panel {panel} · ",
   "feedByFirstMate": "Erster Offizier · ",
+  "feedCameraStopped": "Infinitary hat {program} beendet: Zugriff auf die Kamera versucht",
+  "feedCameraStoppedAny": "Infinitary hat ein Programm beendet: Zugriff auf die Kamera versucht",
   "feedCaptainImage": "Kapitän: Bild",
   "feedCaptainSaid": "Kapitän: {preview}",
   "feedCaptainSet": "Kapitän · {text}",

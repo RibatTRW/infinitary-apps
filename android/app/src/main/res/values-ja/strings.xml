@@ -2741,6 +2741,8 @@
     <string name="feedByCaptain">船長 ·\u0020</string>
     <string name="feedByCaptainInPanel">船長（%1$s パネル）·\u0020</string>
     <string name="feedByFirstMate">一等航海士 ·\u0020</string>
+    <string name="feedCameraStopped">Infinitary が %1$s を停止：カメラを使おうとしたため</string>
+    <string name="feedCameraStoppedAny">Infinitary がプログラムを停止：カメラを使おうとしたため</string>
     <string name="feedCaptainImage">船長：画像</string>
     <string name="feedCaptainSaid">船長：%1$s</string>
     <string name="feedCaptainSet">船長 · %1$s</string>

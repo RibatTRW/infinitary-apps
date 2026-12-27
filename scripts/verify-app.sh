@@ -38,8 +38,9 @@ EXPECTED_EXECUTABLE="Infinitary"
 # docs/run.md, "Opened while it runs"), signed under the app's own identity.
 BACKGROUND_EXECUTABLE="$EXPECTED_EXECUTABLE Background"
 # The only entitlements any executable may carry (docs/architecture.md
-# section 10): JIT for V8 and microphone for hold-to-talk.
-ALLOWED_ENTITLEMENTS="com.apple.security.cs.allow-jit com.apple.security.device.audio-input"
+# section 10): JIT for V8, microphone for dictation, calls and cards, and
+# camera for cards.
+ALLOWED_ENTITLEMENTS="com.apple.security.cs.allow-jit com.apple.security.device.audio-input com.apple.security.device.camera"
 
 fail() {
   echo "verify-app: FAIL: $1" >&2

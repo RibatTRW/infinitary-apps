@@ -2741,6 +2741,8 @@
     <string name="feedByCaptain">Thuyền trưởng ·\u0020</string>
     <string name="feedByCaptainInPanel">Thuyền trưởng, trong bảng %1$s ·\u0020</string>
     <string name="feedByFirstMate">Thuyền phó ·\u0020</string>
+    <string name="feedCameraStopped">Infinitary đã dừng %1$s: chương trình đã cố dùng camera</string>
+    <string name="feedCameraStoppedAny">Infinitary đã dừng một chương trình: chương trình đã cố dùng camera</string>
     <string name="feedCaptainImage">Thuyền trưởng: ảnh</string>
     <string name="feedCaptainSaid">Thuyền trưởng: %1$s</string>
     <string name="feedCaptainSet">Thuyền trưởng · %1$s</string>

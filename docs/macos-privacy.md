@@ -29,7 +29,7 @@ On macOS the app reads macOS's own privacy log while it runs,
 on the home and on every Mac that runs work for it,
 with `/usr/bin/log stream --style ndjson` and a predicate on tccd's `AUTHREQ_` lines (`src/core/privacy/privacyLog.ts`).
 A live read needs no password on an administrator account; where it cannot start, nothing is watched.
-One reader serves the question watch below and the microphone's, and is begun again when it ends, after 5 seconds, doubling to 5 minutes (`sharedPrivacyLog`).
+One reader serves the question watch below and the microphone and camera watch, and is begun again when it ends, after 5 seconds, doubling to 5 minutes (`sharedPrivacyLog`).
 
 One request's lines share a `msgID`:
 
@@ -67,7 +67,7 @@ Another question is one more entry there and its catalog message.
 
 `QuestionWatch` (`src/core/privacy/questionWatch.ts`) is the same on the home and in a work computer's helper:
 
-1. It keeps a request whose program this app started, or the app itself, by the rule the microphone's watch uses (`startedHere`).
+1. It keeps a request whose program this app started, or the app itself, by the rule the microphone and camera watch uses (`startedHere`).
 2. A request with no answer after half a second (`ANSWER_WAIT_MS`) is a wait, the app's own read included; one whose prompting line comes first is a wait then.
    A request macOS answers from an earlier choice shows no question and is never told.
 3. It finds the program's task by what the app started, else by its working folder (`taskOfProgram`).
@@ -151,22 +151,32 @@ A path has one read at a time: a later ask joins the held read instead of holdin
 The question watch above sees these questions too.
 No task owns the app's own read, so its line is in the general Activity and in Settings → Devices.
 
-## A crewmate's program and the microphone
+## A crewmate's program, the microphone and the camera
 
 macOS gives a permission to a whole app and holds Infinitary responsible for every program it starts.
-So once a person allows Infinitary the microphone for dictation and calls, any program a crewmate runs could open it with no question.
-The app stops such a program as soon as macOS's log names it (`CaptureWatch`, `src/core/privacy/captureWatch.ts`), on the home and on every Mac that runs work for it.
+So once a person allows Infinitary the microphone for dictation and calls, or the camera for a card or a site in the crew's browser, any program a crewmate runs could open it with no question.
+**The app acts after the microphone or camera has opened, never before: a program can take in sound or pictures until it is paused.**
+It stops such a program as soon as macOS's log names it (`CaptureWatch`, `src/core/privacy/captureWatch.ts`), on the home and on every Mac that runs work for it.
 
 `CAPTURE_DEVICES` (`src/shared/captureDevices.ts`) is the one list of what is watched: macOS's name for the permission, the wake's word and the Activity lines.
-Another device is one more entry there and its two catalog messages.
+It holds the microphone and the camera; another device is one more entry there and its two catalog messages.
 
 1. A request's context line names its service and whether it is a state check.
    `preflight=yes` only asks whether the permission is held,
    as browsers and `say` do when they start,
-   and is passed over;
+   and is passed over, with one exception:
+   once the camera permission is held,
+   macOS logs a camera opening only as a state check its own camera service makes about the program,
+   written as the pictures start (`checkedAsItOpens`).
+   Reading the camera permission and preparing the camera log state checks the program makes itself, and listing cameras logs none;
+   those are left alone.
    `preflight=no` asks for the device. macOS logs a program's own question for access (`AVCaptureDevice.requestAccess`) the same way as an opening,
    so a program that only asks is stopped too.
-2. Its attribution line names the responsible process and the program.
+   Until a person has answered macOS about the camera, such an ask can put macOS's question on the screen in Infinitary's name;
+   the program is stopped, and the question may stay.
+2. Its attribution line names the responsible process and the program:
+   as `accessing` when a system service asks about it, as at an opening,
+   and as `requesting` alone when the program asks macOS itself.
    The watch acts only when the responsible process is this app's own background process and the program is another one.
    Once the background process that started a program has ended,
    as at an update,
@@ -175,16 +185,19 @@ Another device is one more entry there and its two catalog messages.
    the watch acts on that too,
    except for a program from the app's own bundle.
 3. The program is paused (`SIGSTOP`) before anything else is read.
-   A program whose file is in the app's own bundle is looked up first instead, so dictation never pauses.
+   A program whose file is in the app's own bundle is looked up first instead, so dictation and a card's camera never pause.
 4. It is let go when it is the app's own:
    a helper the app started directly for no task,
    or anything under the task browser's Chrome,
    where a site gets a device only on a person's yes (`ProcessRoots.addOwnBrowser`).
-   A program started with Chromium's switch for a made-up microphone, `--use-fake-device-for-media-stream`, with or without a value, is let go too, as the captain chose:
-   macOS logs a real request for it, but it takes in no sound, and a crewmate's test of a voice feature would fail without it.
+   A program started with Chromium's switch for a made-up microphone and camera, `--use-fake-device-for-media-stream`, with or without a value, is let go too, as the captain chose:
+   macOS logs a real request for it, but it takes in no sound or picture, and a crewmate's test of a voice feature would fail without it.
    A program that carries the switch on purpose is therefore not stopped.
    Where the process table cannot be read, the program's parents are read one at a time.
 5. It is let go when macOS refused the request.
+   One pause covers every device a program opens,
+   so a program refused one device stays paused while another is judged,
+   and goes on only once none of them is.
 6. Otherwise its task is found by what the app started, else by its working folder, and the program is ended (`SIGKILL`), named or not.
 
 The stop travels in that computer's load reading (`captureStops`) for ten minutes.
@@ -197,8 +210,8 @@ A program started again in a loop is stopped every time and named once in ten mi
 
 What it does not do:
 
-- It acts after the device has opened, never before: a program can take in sound until its request is read from the log and it is paused.
-  Only a signed helper of its own for the app's recording, so that macOS never gives the crew's programs the permission, would prevent the opening itself; it is not built.
+- It does not prevent the opening.
+  Only a signed helper of its own for the app's recording and for cards' pictures, so that macOS never gives the crew's programs the permission, would prevent the opening itself; it is not built.
 - `log stream` needs an administrator account.
   On a standard account nothing is watched.
 - A program that opens the device while the log reader is being begun again is not seen.

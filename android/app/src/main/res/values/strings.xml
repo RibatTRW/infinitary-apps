@@ -2838,6 +2838,8 @@
     <string name="feedByCaptain">Captain ·\u0020</string>
     <string name="feedByCaptainInPanel">Captain, in the %1$s panel ·\u0020</string>
     <string name="feedByFirstMate">First mate ·\u0020</string>
+    <string name="feedCameraStopped">Infinitary stopped %1$s: it tried to use the camera</string>
+    <string name="feedCameraStoppedAny">Infinitary stopped a program: it tried to use the camera</string>
     <string name="feedCaptainImage">Captain: image</string>
     <string name="feedCaptainSaid">Captain: %1$s</string>
     <string name="feedCaptainSet">Captain · %1$s</string>

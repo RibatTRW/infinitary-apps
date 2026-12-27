@@ -18,11 +18,27 @@ describe("openingConstraints", () => {
 
   it("keeps the card's own size, and never past 1280 by 720 at 30", () => {
     expect(
-      openingConstraints("camera", { width: { exact: 1920 }, height: 720, frameRate: { max: 60 } }),
+      openingConstraints("camera", {
+        width: { exact: 960 },
+        height: 720,
+        frameRate: { max: 60 },
+      }),
     ).toEqual({
-      width: { exact: 1920, max: 1280 },
+      width: { min: 960, max: 960 },
       height: { ideal: 720, max: 720 },
       frameRate: { max: 30 },
+    });
+  });
+
+  // INF-17695's real camera gave a card 1552 by 1552 pictures: Chromium follows
+  // an exact size past a max, and refuses a range that holds none.
+  it("asks for no exact size past the most a card gets", () => {
+    expect(
+      openingConstraints("camera", { width: { exact: 1552 }, height: { exact: 1552, max: 1600 } }),
+    ).toEqual({
+      width: { min: 1552, max: 1280 },
+      height: { min: 1552, max: 720 },
+      frameRate: { ideal: 30, max: 30 },
     });
   });
 

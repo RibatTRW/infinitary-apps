@@ -56,6 +56,7 @@ describe("reading macOS's privacy log", () => {
         responsible: APP,
         startedBy: "/Applications/Infinitary.app/Contents/MacOS/Infinitary",
         accessing: CREWMATE,
+        asksItself: false,
         program: "/Users/captain/.local/share/claude/versions/2.1.309",
       },
       // The subject line names no process and no answer.

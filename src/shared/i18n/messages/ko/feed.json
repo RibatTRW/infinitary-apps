@@ -69,6 +69,8 @@
   "feedByCaptain": "선장 · ",
   "feedByCaptainInPanel": "선장, {panel} 패널에서 · ",
   "feedByFirstMate": "일등항해사 · ",
+  "feedCameraStopped": "Infinitary가 {program} 중지: 카메라를 사용하려 했음",
+  "feedCameraStoppedAny": "Infinitary가 프로그램 중지: 카메라를 사용하려 했음",
   "feedCaptainImage": "선장: 이미지",
   "feedCaptainSaid": "선장: {preview}",
   "feedCaptainSet": "선장 · {text}",

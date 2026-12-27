@@ -30,7 +30,7 @@ it("opens a device for Allow's own key, and none for a call's voice or a script'
   vi.stubGlobal("document", Object.assign(new EventTarget(), { hidden: false }));
   vi.stubGlobal("window", {
     infinitary: {
-      capture: { camera: async () => ({ offered: true }), begin, end: vi.fn(), onEnded: vi.fn() },
+      capture: { begin, end: async () => ({ ok: true }), onEnded: vi.fn() },
       keyboard: {},
     },
   });

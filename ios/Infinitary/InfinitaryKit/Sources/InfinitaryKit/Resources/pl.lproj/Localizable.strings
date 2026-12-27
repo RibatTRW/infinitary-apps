@@ -2447,6 +2447,8 @@
 "feedByCaptain" = "Kapitan · ";
 "feedByCaptainInPanel" = "Kapitan, w panelu %1$@ · ";
 "feedByFirstMate" = "Pierwszy oficer · ";
+"feedCameraStopped" = "Infinitary zatrzymał %1$@: program próbował użyć kamery";
+"feedCameraStoppedAny" = "Infinitary zatrzymał program: próbował użyć kamery";
 "feedCaptainImage" = "Kapitan: obraz";
 "feedCaptainSaid" = "Kapitan: %1$@";
 "feedCaptainSet" = "Kapitan · %1$@";

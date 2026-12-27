@@ -732,7 +732,21 @@ The app's own release workflows and Homebrew cask distribution carry the release
   Each process loads only the message catalog's language it speaks (`docs/i18n.md`, "One language loaded at a time").
   The window's page holds no copy of the message contract (`src/shared/ipc.ts` and `src/shared/channels/`): only the preload checks answers and pushes against it, so the page reads the contract's version numbers from `src/shared/protocolVersion.ts` and a panel's setting places from the table in `src/shared/panelChangePlace.ts`.
   The page build fails, naming the imports that brought it in, when a page module imports the contract again; a type-only import passes (`scripts/page-bundle-fence.ts`, `tests/page-bundle-fence.test.ts`).
-- **Signing (decision from review pass 2)**: Developer ID Application identity of the team `packaging/release-identity.json` names (**Infinitary Labs, Inc., team Y44V95NP6K**; a source from before the move names the personal team 9T2J7MNUP9, `docs/alpha.md`, "Moving releases to another Apple team") - reuse that team's existing certificate, never create a new one; Apple caps them, hardened runtime, secure timestamps, inside-out signing of every nested Mach-O, **minimal entitlements**: `com.apple.security.cs.allow-jit` (V8) and `com.apple.security.device.audio-input` (microphone) only.
+- **Signing (decision from review pass 2)**:
+  Developer ID Application identity of the team `packaging/release-identity.json` names (**Infinitary Labs,
+  Inc.,
+  team Y44V95NP6K**;
+  a source from before the move names the personal team 9T2J7MNUP9,
+  `docs/alpha.md`,
+  "Moving releases to another Apple team") - reuse that team's existing certificate,
+  never create a new one;
+  Apple caps them,
+  hardened runtime,
+  secure timestamps,
+  inside-out signing of every nested Mach-O,
+  **minimal entitlements**:
+  `com.apple.security.cs.allow-jit` (V8),
+  `com.apple.security.device.audio-input` (microphone) and `com.apple.security.device.camera` (a card's camera) only.
   CI decodes the p12 into a throwaway keychain and validates the identity before signing.
   That keychain's search-list edits hold the same lock as local signing (`scripts/with-search-list-lock.mjs`), so they can run beside a journeys check.
   Both the release and the local signing hook sign through `@electron/osx-sign`, whose walk of the bundle checks each file for a binary before signing inside-out.

@@ -78,6 +78,8 @@
   "feedByCaptain": "Капитан · ",
   "feedByCaptainInPanel": "Капитан, в панели {panel} · ",
   "feedByFirstMate": "Старпом · ",
+  "feedCameraStopped": "Infinitary остановил {program}: программа пыталась использовать камеру",
+  "feedCameraStoppedAny": "Infinitary остановил программу: она пыталась использовать камеру",
   "feedCaptainImage": "Капитан: изображение",
   "feedCaptainSaid": "Капитан: {preview}",
   "feedCaptainSet": "Капитан · {text}",

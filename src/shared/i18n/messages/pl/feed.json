@@ -78,6 +78,8 @@
   "feedByCaptain": "Kapitan · ",
   "feedByCaptainInPanel": "Kapitan, w panelu {panel} · ",
   "feedByFirstMate": "Pierwszy oficer · ",
+  "feedCameraStopped": "Infinitary zatrzymał {program}: program próbował użyć kamery",
+  "feedCameraStoppedAny": "Infinitary zatrzymał program: próbował użyć kamery",
   "feedCaptainImage": "Kapitan: obraz",
   "feedCaptainSaid": "Kapitan: {preview}",
   "feedCaptainSet": "Kapitan · {text}",

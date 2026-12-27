@@ -11,10 +11,17 @@ type Numbers = { exact?: number; ideal?: number; min?: number; max?: number };
 const numbers = (value: CaptureConstraintSet["width"]): Numbers =>
   value === undefined ? {} : typeof value === "number" ? { ideal: value } : { ...value };
 
-/** The card's own words for a size or rate, held to the most a card gets. */
+/**
+ * The card's own words for a size or rate, held to the most a card gets.
+ * Chromium follows an exact size past the max beside it, so an exact one is
+ * said as the range that holds it alone.
+ */
 function capped(value: CaptureConstraintSet["width"], most: number): Numbers {
-  const said = numbers(value);
-  return { ...said, max: Math.min(said.max ?? most, most) };
+  const { exact, ...said } = numbers(value);
+  const max = Math.min(said.max ?? most, exact ?? most, most);
+  return exact === undefined
+    ? { ...said, max }
+    : { ...said, min: Math.max(said.min ?? exact, exact), max };
 }
 
 /**

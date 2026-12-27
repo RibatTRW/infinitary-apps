@@ -261,7 +261,11 @@ Una llamada con tu primer oficial, o el dictado, le quita el micrófono a la tar
 Infinitary no guarda imágenes ni sonido de una tarjeta.
 Una vez que lo permites, la tarjeta solo envía algo cuando presionas algo en ella.
 
-En Windows y Linux una tarjeta puede usar ambos, y en una Mac solo el micrófono.
+En una Mac, macOS también pregunta una vez si Infinitary puede usar la cámara, la primera vez que eliges **Permitir** para una tarjeta que la necesita.
+La misma pregunta puede aparecer cuando permites la cámara a un sitio web en el [navegador de la tripulación](/es/the-crews-browser/).
+Ese sí vale para todos los programas que inicia Infinitary, así que Infinitary detiene el programa de un tripulante que abre la cámara o el micrófono y lo nombra en la Actividad de la tarea.
+Actúa justo después de que el programa los abre, no antes, y solo en una cuenta de administrador.
+
 Una tarjeta en tu teléfono, una tarjeta anterior y una tarjeta compartida como enlace no pueden usar ninguno de los dos.
 
 ## Compartir una tarjeta {#sharing-a-card}

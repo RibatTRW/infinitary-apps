@@ -550,7 +550,7 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
       throw new ChromeUnavailable("would-not-start", String(error));
     }
     spawned.child = child;
-    // A site the person let use the microphone here is no crewmate's program (docs/macos-privacy.md).
+    // A site the person let use the microphone or camera here is no crewmate's program (docs/macos-privacy.md).
     if (child.pid) child.once("exit", processRoots.addOwnBrowser(child.pid));
     let stderr = "";
     child.stderr?.on("data", (chunk: Buffer) => {

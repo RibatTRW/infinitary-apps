@@ -192,6 +192,27 @@ describe("a capture that runs", () => {
     expect(stage.view.asking).toMatchObject({ camera: true });
   });
 
+  // INF-17695: macOS asks a person about the camera and may wait minutes for the answer.
+  it("keeps the camera macOS still asks about when the microphone is allowed meanwhile", async () => {
+    const { door } = doorOf();
+    const picture = door.ask({ op: "open", camera: {} });
+    await settled();
+    stage.allow();
+    const sound = door.ask({ op: "open", microphone: {} });
+    await settled();
+    stage.allow();
+    await settled();
+    stage.answer();
+    await settled();
+    stage.opening.shift()?.open();
+    await settled();
+    stage.answer();
+    await settled();
+    stage.opening.shift()?.open();
+    expect([(await picture).ok, (await sound).ok]).toEqual([true, true]);
+    expect([stage.live("camera"), stage.live("microphone")]).toEqual([1, 1]);
+  });
+
   it("ends every track on Stop, and an unplugged device's own alone", async () => {
     const { door } = doorOf();
     await captured(stage, door);

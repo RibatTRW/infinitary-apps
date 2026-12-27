@@ -2549,6 +2549,8 @@ public enum PhoneMessages {
     public static func `feedByCaptain`() -> String { PhoneWords.format("feedByCaptain", []) }
     public static func `feedByCaptainInPanel`(`panel`: String) -> String { PhoneWords.format("feedByCaptainInPanel", [`panel`]) }
     public static func `feedByFirstMate`() -> String { PhoneWords.format("feedByFirstMate", []) }
+    public static func `feedCameraStopped`(`program`: String) -> String { PhoneWords.format("feedCameraStopped", [`program`]) }
+    public static func `feedCameraStoppedAny`() -> String { PhoneWords.format("feedCameraStoppedAny", []) }
     public static func `feedCaptainImage`() -> String { PhoneWords.format("feedCaptainImage", []) }
     public static func `feedCaptainSaid`(`preview`: String) -> String { PhoneWords.format("feedCaptainSaid", [`preview`]) }
     public static func `feedCaptainSet`(`text`: String) -> String { PhoneWords.format("feedCaptainSet", [`text`]) }
@@ -13190,6 +13192,8 @@ extension PhoneWords {
         "feedByCaptain": [],
         "feedByCaptainInPanel": ["panel"],
         "feedByFirstMate": [],
+        "feedCameraStopped": ["program"],
+        "feedCameraStoppedAny": [],
         "feedCaptainImage": [],
         "feedCaptainSaid": ["preview"],
         "feedCaptainSet": ["text"],

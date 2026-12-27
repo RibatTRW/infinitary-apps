@@ -10,9 +10,10 @@ export const captureKindsSchema = z.object({ camera: z.boolean(), microphone: z.
 export type CaptureKinds = z.infer<typeof captureKindsSchema>;
 
 /**
- * Why no device opens: the system keeps the microphone from the app (`off`),
- * the computer's administrator does (`managed`), or the computer is locked or
- * asleep, or offers no camera (`locked`).
+ * Why no device opens: the system keeps the camera or microphone from the app,
+ * or a person just answered so (`off`), the computer's administrator does
+ * (`managed`), or the computer locked or slept or the capture ended before it
+ * began (`locked`).
  */
 export const captureRefusedWhySchema = z.enum(["off", "managed", "locked"]);
 export type CaptureRefusedWhy = z.infer<typeof captureRefusedWhySchema>;

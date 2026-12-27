@@ -2447,6 +2447,8 @@
 "feedByCaptain" = "船长 · ";
 "feedByCaptainInPanel" = "船长，在 %1$@ 面板中 · ";
 "feedByFirstMate" = "大副 · ";
+"feedCameraStopped" = "Infinitary 已停止 %1$@：它试图使用摄像头";
+"feedCameraStoppedAny" = "Infinitary 已停止一个程序：它试图使用摄像头";
 "feedCaptainImage" = "船长：图片";
 "feedCaptainSaid" = "船长：%1$@";
 "feedCaptainSet" = "船长 · %1$@";

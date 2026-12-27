@@ -2589,6 +2589,8 @@
   {"said":{"m":"feedByCaptain"},"words":"Captain · "},
   {"said":{"m":"feedByCaptainInPanel","a":{"panel":"‹panel›"}},"words":"Captain, in the ‹panel› panel · "},
   {"said":{"m":"feedByFirstMate"},"words":"First mate · "},
+  {"said":{"m":"feedCameraStopped","a":{"program":"‹program›"}},"words":"Infinitary stopped ‹program›: it tried to use the camera"},
+  {"said":{"m":"feedCameraStoppedAny"},"words":"Infinitary stopped a program: it tried to use the camera"},
   {"said":{"m":"feedCaptainImage"},"words":"Captain: image"},
   {"said":{"m":"feedCaptainSaid","a":{"preview":"‹preview›"}},"words":"Captain: ‹preview›"},
   {"said":{"m":"feedCaptainSet","a":{"text":"‹text›"}},"words":"Captain · ‹text›"},

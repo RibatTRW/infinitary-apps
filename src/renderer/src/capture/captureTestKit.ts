@@ -61,8 +61,15 @@ export class CaptureStage {
   tracks: StandInTrack[] = [];
   /** Devices being opened. */
   opening: Opening[] = [];
-  /** Captures the main process has not answered yet. */
-  asked: { settle: (started: CaptureStarted) => void; wanted: () => boolean }[] = [];
+  /**
+   * Captures the main process has not answered yet, as while macOS asks a
+   * person; one that is `over` starts nothing, whatever the person says.
+   */
+  asked: {
+    settle: (started: CaptureStarted) => void;
+    wanted: () => boolean;
+    over: boolean;
+  }[] = [];
   running: number | null = null;
   /** What each of a card's tracks was told, by its number. */
   told = new Map<number, string[]>();
@@ -122,11 +129,14 @@ export class CaptureStage {
           ] as MediaDeviceInfo[]),
       },
       main: {
-        camera: () => Promise.resolve(true),
         begin: () =>
-          new Promise((settle) => this.asked.push({ settle, wanted: this.sameCapture() })),
-        end: (id) => {
-          if (this.running === id) this.running = null;
+          new Promise((settle) => {
+            this.giveUpAsked();
+            this.asked.push({ settle, wanted: this.sameCapture(), over: false });
+          }),
+        end: () => {
+          this.running = null;
+          this.giveUpAsked();
         },
       },
       microphone: this.microphone,
@@ -154,13 +164,17 @@ export class CaptureStage {
   /** The main process answers the oldest capture asked for, as ../../../main/capture.ts does. */
   answer(): void {
     const asked = this.asked.shift();
-    if (this.locked) {
+    if (this.locked || asked?.over) {
       asked?.settle({ ok: false, why: "locked" });
       return;
     }
     this.captures += 1;
     this.running = this.captures;
     asked?.settle({ ok: true, id: this.captures });
+  }
+
+  private giveUpAsked(): void {
+    for (const asked of this.asked) asked.over = true;
   }
 
   /** The main process answers that the computer's settings keep a device off; a capture already running goes on. */
@@ -172,6 +186,7 @@ export class CaptureStage {
     this.locked = true;
     const { running } = this;
     this.running = null;
+    this.giveUpAsked();
     if (running !== null) this.desk.endedByMain(running);
   }
 

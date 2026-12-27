@@ -31,9 +31,8 @@ export function captureDesk(): CaptureDesk {
   const made = new CaptureDesk({
     media: mediaDevices,
     main: {
-      camera: async () => (await capture.camera()).offered,
       begin: (kinds) => capture.begin(kinds),
-      end: (id) => void capture.end(id).catch(() => {}),
+      end: () => void capture.end().catch(() => {}),
     },
     microphone,
     feed: startFeed,

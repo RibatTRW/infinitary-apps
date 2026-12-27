@@ -261,7 +261,11 @@ Un appel avec votre second, ou la dictée, prend le micro à la carte, et ensuit
 Infinitary ne garde ni images ni son d'une carte.
 Une fois que vous avez autorisé l'accès, la carte n'envoie quelque chose que lorsque vous appuyez sur un de ses éléments.
 
-Sous Windows et Linux, une carte peut utiliser les deux, et sur un Mac le micro seulement.
+Sur un Mac, macOS demande aussi une fois si Infinitary peut utiliser la caméra, la première fois que vous choisissez **Autoriser** pour une carte qui en a besoin.
+La même question peut apparaître quand vous autorisez la caméra à un site web dans le [navigateur de l’équipage](/fr/the-crews-browser/).
+Ce oui vaut pour tous les programmes que lance Infinitary : Infinitary arrête donc le programme d’un équipier qui ouvre la caméra ou le micro et le nomme dans l’Activité de la tâche.
+Il agit juste après l’ouverture, pas avant, et seulement sur un compte administrateur.
+
 Une carte sur votre téléphone, une carte passée et une carte partagée sous forme de lien ne peuvent utiliser ni l'un ni l'autre.
 
 ## Partager une carte {#sharing-a-card}

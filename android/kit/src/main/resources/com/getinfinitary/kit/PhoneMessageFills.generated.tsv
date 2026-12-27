@@ -2543,6 +2543,8 @@ feedBuiltInPlace
 feedByCaptain		
 feedByCaptainInPanel	panel	
 feedByFirstMate		
+feedCameraStopped	program	
+feedCameraStoppedAny		
 feedCaptainImage		
 feedCaptainSaid	preview	
 feedCaptainSet	text	

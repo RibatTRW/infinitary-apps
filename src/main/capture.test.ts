@@ -1,4 +1,4 @@
-import type { CaptureKinds, CaptureStarted } from "@shared/capture";
+import type { CaptureKinds } from "@shared/capture";
 import type { MicAccess } from "@shared/voice";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -15,7 +15,7 @@ import { type Captor, Captures, LOCK_ASKED_MS } from "./capture";
 const BOTH: CaptureKinds = { camera: true, microphone: true };
 const SOUND: CaptureKinds = { camera: false, microphone: true };
 
-const computer = { camera: true, access: "granted" as MicAccess, locked: false };
+const computer = { access: "granted" as MicAccess, locked: false };
 
 class Window implements Captor {
   told: number[] = [];
@@ -31,103 +31,101 @@ class Window implements Captor {
 }
 
 let captures: Captures;
-const begin = (window: Window, kinds = BOTH): number => {
-  const started: CaptureStarted = captures.begin(window, window, kinds);
+const begin = async (window: Window, kinds = BOTH): Promise<number> => {
+  const started = await captures.begin(window, window, kinds);
   if (!started.ok) throw new Error(`refused: ${started.why}`);
   return started.id;
 };
 
 beforeEach(() => {
   vi.useFakeTimers();
-  Object.assign(computer, { camera: true, access: "granted", locked: false });
+  Object.assign(computer, { access: "granted", locked: false });
   captures = new Captures({
-    camera: () => computer.camera,
     access: () => computer.access,
+    askForCamera: () => Promise.reject(new Error("a person was asked again")),
     locked: () => computer.locked,
   });
 });
 afterEach(() => vi.useRealTimers());
 
 describe("Captures", () => {
-  it("lets the page open only the devices of the capture that runs", () => {
+  it("lets the page open only the devices of the capture that runs", async () => {
     expect(captures.allows("camera")).toBe(false);
     expect(captures.allows("microphone")).toBe(false);
     const window = new Window();
-    const id = begin(window, SOUND);
+    await begin(window, SOUND);
     expect(captures.allows("microphone")).toBe(true);
     expect(captures.allows("camera")).toBe(false);
-    captures.end(window, id);
+    captures.end(window);
     expect(captures.allows("microphone")).toBe(false);
   });
 
   it.each(["locked", "asleep"] as const)(
     "ends when the computer is %s, and starts none until it is back",
-    (why) => {
+    async (why) => {
       const window = new Window();
-      const id = begin(window);
+      const id = await begin(window);
       captures.setAway(why, true);
       expect(captures.allows("camera")).toBe(false);
       expect(window.told).toEqual([id]);
-      expect(captures.begin(window, window, BOTH)).toEqual({ ok: false, why: "locked" });
+      expect(await captures.begin(window, window, BOTH)).toEqual({ ok: false, why: "locked" });
       captures.setAway(why, false);
       expect(captures.allows("camera")).toBe(false);
-      begin(window);
+      await begin(window);
       expect(captures.allows("camera")).toBe(true);
     },
   );
 
-  it("stays shut when the computer wakes still locked", () => {
+  it("stays shut when the computer wakes still locked", async () => {
     const window = new Window();
     captures.setAway("locked", true);
     captures.setAway("asleep", true);
     captures.setAway("asleep", false);
-    expect(captures.begin(window, window, BOTH)).toEqual({ ok: false, why: "locked" });
+    expect(await captures.begin(window, window, BOTH)).toEqual({ ok: false, why: "locked" });
   });
 
-  it("ends within a second of a lock no event names, as on Linux", () => {
+  it("ends within a second of a lock no event names, as on Linux", async () => {
     const window = new Window();
-    const id = begin(window);
+    const id = await begin(window);
     computer.locked = true;
     vi.advanceTimersByTime(LOCK_ASKED_MS);
     expect(captures.allows("microphone")).toBe(false);
     expect(window.told).toEqual([id]);
   });
 
-  it("ends when its window goes or loads again", () => {
+  it("ends when its window goes or loads again", async () => {
     const window = new Window();
-    begin(window);
+    await begin(window);
     window.go();
     expect(captures.allows("camera")).toBe(false);
     expect(window.listeners.size).toBe(0);
   });
 
-  it("runs one at a time: another window's capture ends the first and says so", () => {
+  it("runs one at a time: another window's capture ends the first and says so", async () => {
     const [first, second] = [new Window(), new Window()];
-    const id = begin(first);
-    begin(second, SOUND);
+    const id = await begin(first);
+    await begin(second, SOUND);
     expect(first.told).toEqual([id]);
     expect(captures.allows("camera")).toBe(false);
     // The first window's own late end, or its closing, leaves the second's running.
-    captures.end(first, id);
+    captures.end(first);
     first.go();
     expect(captures.allows("microphone")).toBe(true);
   });
 
-  it("lets no window end another's", () => {
+  it("lets no window end another's", async () => {
     const [mine, other] = [new Window(), new Window()];
-    const id = begin(mine);
-    captures.end(other, id);
+    await begin(mine);
+    captures.end(other);
     expect(captures.allows("camera")).toBe(true);
   });
 
-  it("refuses a camera this computer does not offer, and a device the system keeps shut", () => {
+  it("refuses a device the system keeps shut", async () => {
     const window = new Window();
-    computer.camera = false;
-    expect(captures.begin(window, window, BOTH)).toEqual({ ok: false, why: "off" });
     computer.access = "denied";
-    expect(captures.begin(window, window, SOUND)).toEqual({ ok: false, why: "off" });
+    expect(await captures.begin(window, window, SOUND)).toEqual({ ok: false, why: "off" });
     computer.access = "restricted";
-    expect(captures.begin(window, window, SOUND)).toEqual({ ok: false, why: "managed" });
+    expect(await captures.begin(window, window, SOUND)).toEqual({ ok: false, why: "managed" });
     expect(captures.allows("microphone")).toBe(false);
   });
 });

@@ -261,7 +261,11 @@ Cuộc gọi với thuyền phó của bạn, hoặc đọc chính tả, lấy m
 Infinitary không giữ hình ảnh hay âm thanh nào từ thẻ.
 Sau khi bạn cho phép, thẻ chỉ gửi đi khi bạn nhấn vào thứ gì đó trong thẻ.
 
-Trên Windows và Linux, thẻ có thể dùng cả hai, còn trên Mac chỉ dùng được micro.
+Trên Mac, macOS cũng hỏi một lần xem Infinitary có được dùng camera không, vào lần đầu bạn chọn **Cho phép** cho một thẻ cần camera.
+Câu hỏi này cũng có thể hiện ra khi bạn cho phép một trang web dùng camera trong [trình duyệt của thủy thủ đoàn](/vi/the-crews-browser/).
+Sự đồng ý đó áp dụng cho mọi chương trình Infinitary khởi chạy, nên Infinitary dừng chương trình của thủy thủ mở camera hoặc micro và nêu tên chương trình đó trong Hoạt động của tác vụ.
+Việc này diễn ra ngay sau khi chương trình mở thiết bị, không phải trước đó, và chỉ trên tài khoản quản trị viên.
+
 Thẻ trên điện thoại của bạn, thẻ đã qua và thẻ được chia sẻ dưới dạng liên kết không dùng được cả hai.
 
 ## Chia sẻ thẻ {#sharing-a-card}

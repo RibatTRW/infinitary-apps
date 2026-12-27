@@ -261,7 +261,11 @@ Uma ligação com seu imediato, ou o ditado, tira o microfone do cartão, e depo
 O Infinitary não guarda imagens nem som de um cartão.
 Depois que você permite, o cartão só envia algo quando você pressiona algo nele.
 
-No Windows e no Linux um cartão pode usar os dois, e no Mac só o microfone.
+No Mac, o macOS também pergunta uma vez se o Infinitary pode usar a câmera, na primeira vez que você escolhe **Permitir** para um cartão que precisa dela.
+A mesma pergunta pode aparecer quando você permite a câmera a um site no [navegador da tripulação](/pt-br/the-crews-browser/).
+Esse sim vale para todos os programas que o Infinitary inicia, então o Infinitary para o programa de um tripulante que abre a câmera ou o microfone e mostra o nome dele na Atividade da tarefa.
+Ele age logo depois que o programa os abre, não antes, e só em uma conta de administrador.
+
 Um cartão no seu celular, um cartão anterior e um cartão compartilhado como link não podem usar nenhum dos dois.
 
 ## Compartilhar um cartão {#sharing-a-card}

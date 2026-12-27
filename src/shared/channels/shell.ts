@@ -478,14 +478,9 @@ export const shellChannels = {
     response: z.object({ access: micAccessSchema }),
   },
   // A card's camera and microphone on the computer whose window the captain pressed Allow in
-  // (docs/live-prototype-security.md, "Camera and microphone"): whether this computer offers
-  // its camera, and the start and end of the one capture it lets the asking window open.
-  "inf:capture:camera": {
-    effect: "read",
-    surface: "host",
-    request: z.tuple([]),
-    response: z.object({ offered: z.boolean() }),
-  },
+  // (docs/live-prototype-security.md, "Camera and microphone"): the start and
+  // end of the one capture it lets the asking window open. The start's answer can wait for a
+  // person to answer macOS about the camera; an end from the same window ends that wait too.
   "inf:capture:begin": {
     effect: "change",
     surface: "host",
@@ -495,7 +490,7 @@ export const shellChannels = {
   "inf:capture:end": {
     effect: "change",
     surface: "host",
-    request: z.tuple([z.number().int().positive()]),
+    request: z.tuple([]),
     response: okSchema,
   },
   // The card a click on its notification asked this window to open, once:

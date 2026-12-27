@@ -2549,6 +2549,8 @@ object PhoneMessages {
     fun `feedByCaptain`(): String = PhoneWords.format("feedByCaptain", listOf())
     fun `feedByCaptainInPanel`(`panel`: String): String = PhoneWords.format("feedByCaptainInPanel", listOf(`panel`))
     fun `feedByFirstMate`(): String = PhoneWords.format("feedByFirstMate", listOf())
+    fun `feedCameraStopped`(`program`: String): String = PhoneWords.format("feedCameraStopped", listOf(`program`))
+    fun `feedCameraStoppedAny`(): String = PhoneWords.format("feedCameraStoppedAny", listOf())
     fun `feedCaptainImage`(): String = PhoneWords.format("feedCaptainImage", listOf())
     fun `feedCaptainSaid`(`preview`: String): String = PhoneWords.format("feedCaptainSaid", listOf(`preview`))
     fun `feedCaptainSet`(`text`: String): String = PhoneWords.format("feedCaptainSet", listOf(`text`))

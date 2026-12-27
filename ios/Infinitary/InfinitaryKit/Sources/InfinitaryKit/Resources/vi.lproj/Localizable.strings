@@ -2447,6 +2447,8 @@
 "feedByCaptain" = "Thuyền trưởng · ";
 "feedByCaptainInPanel" = "Thuyền trưởng, trong bảng %1$@ · ";
 "feedByFirstMate" = "Thuyền phó · ";
+"feedCameraStopped" = "Infinitary đã dừng %1$@: chương trình đã cố dùng camera";
+"feedCameraStoppedAny" = "Infinitary đã dừng một chương trình: chương trình đã cố dùng camera";
 "feedCaptainImage" = "Thuyền trưởng: ảnh";
 "feedCaptainSaid" = "Thuyền trưởng: %1$@";
 "feedCaptainSet" = "Thuyền trưởng · %1$@";

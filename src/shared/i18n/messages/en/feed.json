@@ -72,6 +72,8 @@
   "feedByCaptain": "Captain · ",
   "feedByCaptainInPanel": "Captain, in the {panel} panel · ",
   "feedByFirstMate": "First mate · ",
+  "feedCameraStopped": "Infinitary stopped {program}: it tried to use the camera",
+  "feedCameraStoppedAny": "Infinitary stopped a program: it tried to use the camera",
   "feedCaptainImage": "Captain: image",
   "feedCaptainSaid": "Captain: {preview}",
   "feedCaptainSet": "Captain · {text}",

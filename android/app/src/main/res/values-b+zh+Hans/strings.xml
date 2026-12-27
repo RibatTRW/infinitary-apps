@@ -2741,6 +2741,8 @@
     <string name="feedByCaptain">船长 ·\u0020</string>
     <string name="feedByCaptainInPanel">船长，在 %1$s 面板中 ·\u0020</string>
     <string name="feedByFirstMate">大副 ·\u0020</string>
+    <string name="feedCameraStopped">Infinitary 已停止 %1$s：它试图使用摄像头</string>
+    <string name="feedCameraStoppedAny">Infinitary 已停止一个程序：它试图使用摄像头</string>
     <string name="feedCaptainImage">船长：图片</string>
     <string name="feedCaptainSaid">船长：%1$s</string>
     <string name="feedCaptainSet">船长 · %1$s</string>

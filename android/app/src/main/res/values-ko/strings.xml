@@ -2741,6 +2741,8 @@
     <string name="feedByCaptain">선장 ·\u0020</string>
     <string name="feedByCaptainInPanel">선장, %1$s 패널에서 ·\u0020</string>
     <string name="feedByFirstMate">일등항해사 ·\u0020</string>
+    <string name="feedCameraStopped">Infinitary가 %1$s 중지: 카메라를 사용하려 했음</string>
+    <string name="feedCameraStoppedAny">Infinitary가 프로그램 중지: 카메라를 사용하려 했음</string>
     <string name="feedCaptainImage">선장: 이미지</string>
     <string name="feedCaptainSaid">선장: %1$s</string>
     <string name="feedCaptainSet">선장 · %1$s</string>
