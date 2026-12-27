@@ -7,7 +7,7 @@ import { pipeline } from "node:stream/promises";
 import { cutText } from "@shared/textCut";
 import { RENAMED_FROM_LIMIT, UNPUSHED_LIMIT, type Unpushed } from "@shared/workCopies";
 import { operationRefs } from "../forge/gitEndpoint/appOperation";
-import { bundledGit, gitOperationKey, gitRouteParameters, hostEnv } from "../hostEnv";
+import { bundledGit, gitOperationKey, gitRouteParameters, hostEnv, hostPath } from "../hostEnv";
 import { atUtilityQos } from "../utilityQos";
 import { fetchFailureKind } from "./fetchFailure";
 import {
@@ -16,6 +16,7 @@ import {
   packLeftLooseObjects,
   WITHOUT_WORKTREE_PRUNING,
 } from "./gitCleanup";
+import { HOOKS_OFF, searchPathHooksOff } from "./gitHooksOff";
 import { removeLeftOverLocks } from "./gitLeftOverLocks";
 import { runGitProcess } from "./gitProcess";
 import { gitStarts } from "./gitStarts";
@@ -489,7 +490,19 @@ function runGit(
   options: Parameters<typeof startGit>[2],
 ): Promise<string> {
   // The whole start waits its turn, the environment it builds included: that is half its cost.
-  return gitStarts.start(() => startGit(repoDir, args, options));
+  const start = (hooksOff: readonly string[]) =>
+    gitStarts.start(() => startGit(repoDir, args, options, hooksOff));
+  // The app's own git is newer than the one version that needs its hooks named
+  // (tests/release-contract.test.ts), so only the search path's git is asked.
+  if (bundledGit()) return start([]);
+  // Read as the command itself will read them: its folder, and its environment's settings.
+  const env = () => ({ ...hostEnv({ GIT_CONFIG_PARAMETERS: undefined }), ...options.env });
+  const { signal } = options;
+  return searchPathHooksOff(repoDir, {
+    path: options.env?.PATH ?? hostPath(),
+    env,
+    ...(signal ? { signal } : {}),
+  }).then(start);
 }
 
 async function startGit(
@@ -506,6 +519,7 @@ async function startGit(
     ownGroup?: boolean;
     onStart?: (pid: number) => void;
   },
+  hooksOff: readonly string[],
 ): Promise<string> {
   const app = bundledGit();
   // Checkouts and removals can touch tens of thousands of files: below the UI.
@@ -516,7 +530,8 @@ async function startGit(
   // and a host the app signs in to answers only through its git endpoint (`hostEnv.ts`).
   const parameters = [
     "'commit.gpgsign=false'",
-    "'core.hooksPath=/dev/null'",
+    ...HOOKS_OFF,
+    ...hooksOff,
     ...(options.noCleanup || cleanups.held ? ["'maintenance.auto=false'"] : []),
     ...gitRouteParameters(),
   ].join(" ");
