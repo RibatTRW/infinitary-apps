@@ -34,6 +34,7 @@ import { readSavedData } from "./savedData";
 import {
   ownBatch,
   ownBatchChanged,
+  ownBatchFitted,
   ownBatchPrompt,
   ownBatchRepaired,
   ownBatchTask,
@@ -265,6 +266,9 @@ test("approved changes of a batched project merge in batches of the captain's ow
       .poll(async () => (await meterlab())?.batch?.line.map((change) => change.title), {
         timeout: 20_000,
       })
+      .toEqual([ownBatchTitle("axis"), ownBatchTitle("grid")]);
+    await expect
+      .poll(async () => ownBatchFitted((await meterlab())?.batch), { timeout: 30_000 })
       .toEqual([ownBatchTitle("axis"), ownBatchTitle("grid")]);
     github.setPullChecks(101, PASSED);
     await expect
