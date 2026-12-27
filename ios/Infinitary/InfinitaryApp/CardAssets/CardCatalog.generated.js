@@ -34376,6 +34376,150 @@ var PhoneCardCatalog = (function(exports) {
         return `${count} votes from the link`;
     }
   }
+  function cardMemoryStopLimit(input) {
+    const computer = input.computer;
+    const time = input.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في ${time}، أوقف Linux تطبيق Infinitary على ${computer} لأن الذاكرة المتاحة له نفدت.`;
+      case "cs":
+        return `${time}: Linux zastavil Infinitary na počítači ${computer}, protože došla paměť, kterou smí používat.`;
+      case "de":
+        return `${time}: Linux hat Infinitary auf ${computer} angehalten, weil der Speicher, den es nutzen darf, aufgebraucht war.`;
+      case "es":
+        return `${time}: Linux detuvo Infinitary en ${computer} porque se agotó la memoria que puede usar.`;
+      case "fr":
+        return `${time} : Linux a arrêté Infinitary sur ${computer} parce que la mémoire qu’il peut utiliser était épuisée.`;
+      case "ja":
+        return `${time}、使用できるメモリがなくなったため、Linux が ${computer} の Infinitary を停止しました。`;
+      case "ko":
+        return `${time}, 사용할 수 있는 메모리가 바닥나 Linux가 ${computer}에서 Infinitary를 중지했습니다.`;
+      case "pl":
+        return `${time}: Linux zatrzymał Infinitary na komputerze ${computer}, bo skończyła się pamięć, której może używać.`;
+      case "pt-BR":
+        return `${time}: o Linux parou o Infinitary em ${computer} porque a memória que ele pode usar acabou.`;
+      case "ru":
+        return `${time}: Linux остановил Infinitary на компьютере ${computer}, потому что закончилась память, которую ему можно использовать.`;
+      case "vi":
+        return `${time}: Linux đã dừng Infinitary trên ${computer} vì đã hết phần bộ nhớ mà ứng dụng được dùng.`;
+      case "zh-Hans":
+        return `${time}，Linux 停止了 ${computer} 上的 Infinitary，因为它可用的内存已用完。`;
+      case "zh-Hant":
+        return `${time}，Linux 停止了 ${computer} 上的 Infinitary，因為它可用的記憶體已用完。`;
+      case "en-XA":
+        return `[Öñ ${time}, Ļîñûẋ šţöþþéð Îñƒîñîţáŕý öñ ${computer} ƀéçáûšé ţĥé ɱéɱöŕý îţ ɱáý ûšé ŕáñ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮On ‬${time}‮, Linux stopped Infinitary on ‬${computer}‮ because the memory it may use ran out.‬`;
+    }
+    return `On ${time}, Linux stopped Infinitary on ${computer} because the memory it may use ran out.`;
+  }
+  function cardMemoryStopNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسأل نائب القبطان عمّا استهلك الذاكرة. إغلاق البرامج التي لا تحتاج إليها، أو تشغيل مهام أقل في الوقت نفسه، يترك قدرًا أكبر منها متاحًا.`;
+      case "cs":
+        return `Zeptejte se svého prvního důstojníka, co paměť spotřebovalo. Víc jí zůstane volné, když zavřete programy, které nepotřebujete, nebo spustíte méně úkolů najednou.`;
+      case "de":
+        return `Frag deinen ersten Offizier, was den Speicher belegt hat. Es bleibt mehr davon frei, wenn du nicht benötigte Programme schließt oder weniger Aufgaben gleichzeitig laufen lässt.`;
+      case "es":
+        return `Pregunta a tu primer oficial qué usó la memoria. Cerrar los programas que no necesites, o ejecutar menos tareas a la vez, deja más memoria libre.`;
+      case "fr":
+        return `Demandez à votre second ce qui a utilisé la mémoire. Fermer les programmes dont vous n’avez pas besoin, ou exécuter moins de tâches à la fois, en laisse davantage de libre.`;
+      case "ja":
+        return `何がメモリを使ったかは、一等航海士に聞いてください。不要なプログラムを閉じるか、同時に実行するタスクを減らすと、空きメモリが増えます。`;
+      case "ko":
+        return `무엇이 메모리를 사용했는지 일등항해사에게 물어보세요. 필요 없는 프로그램을 닫거나 한 번에 실행하는 작업을 줄이면 여유 메모리가 늘어납니다.`;
+      case "pl":
+        return `Zapytaj swojego pierwszego oficera, co zużyło pamięć. Więcej pamięci pozostanie wolne, jeśli zamkniesz niepotrzebne programy lub uruchomisz mniej zadań naraz.`;
+      case "pt-BR":
+        return `Pergunte ao seu imediato o que usou a memória. Fechar os programas de que você não precisa, ou executar menos tarefas ao mesmo tempo, deixa mais memória livre.`;
+      case "ru":
+        return `Спросите старпома, что заняло память. Свободной памяти станет больше, если закрыть ненужные программы или выполнять меньше задач одновременно.`;
+      case "vi":
+        return `Hãy hỏi thuyền phó xem thứ gì đã dùng bộ nhớ. Đóng những chương trình bạn không cần, hoặc chạy ít tác vụ hơn cùng lúc, sẽ để trống nhiều bộ nhớ hơn.`;
+      case "zh-Hans":
+        return `问问你的大副是什么占用了内存。关闭不需要的程序，或减少同时运行的任务，可以留出更多内存。`;
+      case "zh-Hant":
+        return `問問你的大副是什麼占用了記憶體。關閉不需要的程式，或減少同時執行的任務，可以留出更多記憶體。`;
+      case "en-XA":
+        return `[Åšķ ýöûŕ ƒîŕšţ ɱáţé ŵĥáţ ûšéð ţĥé ɱéɱöŕý. Çļöšîñĝ þŕöĝŕáɱš ýöû ðö ñöţ ñééð, öŕ ŕûññîñĝ ƒéŵéŕ ţášķš áţ öñçé, ļéáṽéš ɱöŕé öƒ îţ ƒŕéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask your first mate what used the memory. Closing programs you do not need, or running fewer tasks at once, leaves more of it free.‬`;
+    }
+    return `Ask your first mate what used the memory. Closing programs you do not need, or running fewer tasks at once, leaves more of it free.`;
+  }
+  function cardMemoryStopPressure(input) {
+    const computer = input.computer;
+    const time = input.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في ${time}، أوقف systemd-oomd، وهو جزء Linux الذي يوقف البرامج عندما تقل الذاكرة، تطبيق Infinitary على ${computer}.`;
+      case "cs":
+        return `${time}: systemd-oomd, část Linuxu, která zastavuje programy, když dochází paměť, zastavila Infinitary na počítači ${computer}.`;
+      case "de":
+        return `${time}: systemd-oomd, der Teil von Linux, der bei knappem Speicher Programme anhält, hat Infinitary auf ${computer} angehalten.`;
+      case "es":
+        return `${time}: systemd-oomd, la parte de Linux que detiene programas cuando queda poca memoria, detuvo Infinitary en ${computer}.`;
+      case "fr":
+        return `${time} : systemd-oomd, la partie de Linux qui arrête des programmes quand la mémoire manque, a arrêté Infinitary sur ${computer}.`;
+      case "ja":
+        return `${time}、メモリが不足するとプログラムを停止する Linux の機能 systemd-oomd が、${computer} の Infinitary を停止しました。`;
+      case "ko":
+        return `${time}, 메모리가 부족하면 프로그램을 중지하는 Linux의 기능인 systemd-oomd가 ${computer}에서 Infinitary를 중지했습니다.`;
+      case "pl":
+        return `${time}: systemd-oomd, część Linuksa, która zatrzymuje programy, gdy brakuje pamięci, zatrzymała Infinitary na komputerze ${computer}.`;
+      case "pt-BR":
+        return `${time}: o systemd-oomd, a parte do Linux que para programas quando a memória fica escassa, parou o Infinitary em ${computer}.`;
+      case "ru":
+        return `${time}: systemd-oomd, часть Linux, которая останавливает программы при нехватке памяти, остановила Infinitary на компьютере ${computer}.`;
+      case "vi":
+        return `${time}: systemd-oomd, phần của Linux chuyên dừng các chương trình khi sắp hết bộ nhớ, đã dừng Infinitary trên ${computer}.`;
+      case "zh-Hans":
+        return `${time}，systemd-oomd（Linux 中在内存不足时停止程序的部分）停止了 ${computer} 上的 Infinitary。`;
+      case "zh-Hant":
+        return `${time}，systemd-oomd（Linux 中在記憶體不足時停止程式的部分）停止了 ${computer} 上的 Infinitary。`;
+      case "en-XA":
+        return `[Öñ ${time}, šýšţéɱð-ööɱð, ţĥé þáŕţ öƒ Ļîñûẋ ţĥáţ šţöþš þŕöĝŕáɱš ŵĥéñ ɱéɱöŕý ŕûñš šĥöŕţ, šţöþþéð Îñƒîñîţáŕý öñ ${computer}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮On ‬${time}‮, systemd-oomd, the part of Linux that stops programs when memory runs short, stopped Infinitary on ‬${computer}‮.‬`;
+    }
+    return `On ${time}, systemd-oomd, the part of Linux that stops programs when memory runs short, stopped Infinitary on ${computer}.`;
+  }
+  function cardMemoryStopTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقف Infinitary لأن الذاكرة أوشكت على النفاد`;
+      case "cs":
+        return `Infinitary bylo zastaveno, protože docházela paměť`;
+      case "de":
+        return `Infinitary wurde angehalten, weil der Speicher knapp wurde`;
+      case "es":
+        return `Infinitary se detuvo porque quedaba poca memoria`;
+      case "fr":
+        return `Infinitary a été arrêté parce que la mémoire manquait`;
+      case "ja":
+        return `メモリが不足したため Infinitary が停止されました`;
+      case "ko":
+        return `메모리가 부족해 Infinitary가 중지되었습니다`;
+      case "pl":
+        return `Infinitary zostało zatrzymane, bo zaczęło brakować pamięci`;
+      case "pt-BR":
+        return `O Infinitary foi parado porque a memória ficou escassa`;
+      case "ru":
+        return `Infinitary был остановлен из-за нехватки памяти`;
+      case "vi":
+        return `Infinitary đã bị dừng vì sắp hết bộ nhớ`;
+      case "zh-Hans":
+        return `Infinitary 因内存不足被停止`;
+      case "zh-Hant":
+        return `Infinitary 因記憶體不足而遭停止`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŵáš šţöþþéð ƀéçáûšé ɱéɱöŕý ŕáñ šĥöŕţ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary was stopped because memory ran short‬`;
+    }
+    return `Infinitary was stopped because memory ran short`;
+  }
   function cardMergeDiscard() {
     switch (currentLanguage()) {
       case "ar":
@@ -355501,6 +355645,10 @@ var PhoneCardCatalog = (function(exports) {
     cardLinkRefusedDismiss,
     cardLinkVoteCount,
     cardLinkVotesFromLink,
+    cardMemoryStopLimit,
+    cardMemoryStopNext,
+    cardMemoryStopPressure,
+    cardMemoryStopTitle,
     cardMergeDiscard,
     cardMergeDiscardConfirm,
     cardModelAndEffort,
@@ -364724,6 +364872,10 @@ var PhoneCardCatalog = (function(exports) {
     "cardLinkRefusedDismiss": [],
     "cardLinkVoteCount": ["count"],
     "cardLinkVotesFromLink": ["count"],
+    "cardMemoryStopLimit": ["computer", "time"],
+    "cardMemoryStopNext": [],
+    "cardMemoryStopPressure": ["computer", "time"],
+    "cardMemoryStopTitle": [],
     "cardMergeDiscard": [],
     "cardMergeDiscardConfirm": [],
     "cardModelAndEffort": ["level", "model"],
@@ -373952,6 +374104,10 @@ var PhoneCardCatalog = (function(exports) {
     cardLinkRefusedDismiss,
     cardLinkVoteCount,
     cardLinkVotesFromLink,
+    cardMemoryStopLimit,
+    cardMemoryStopNext,
+    cardMemoryStopPressure,
+    cardMemoryStopTitle,
     cardMergeDiscard,
     cardMergeDiscardConfirm,
     cardModelAndEffort,
