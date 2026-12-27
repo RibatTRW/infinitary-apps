@@ -51,6 +51,7 @@ import {
   type WakeBody,
   withoutFiles,
 } from "./wakes";
+import { ROUND_FAST_MS } from "./watchGate";
 import { mergesInOwnBatch } from "./workShape";
 
 /**
@@ -131,7 +132,7 @@ export class CrewWatch {
           ...(round
             ? {
                 ask: round.askRuns.bind(round),
-                held: round.runsHeld.bind(round),
+                joins: round.runsJoin.bind(round),
               }
             : {}),
           ...(options.othersRunning ? { othersRunning: options.othersRunning } : {}),
@@ -149,6 +150,7 @@ export class CrewWatch {
           ...(round
             ? {
                 ask: round.askVersions.bind(round),
+                joins: round.changeJoins.bind(round),
                 held: round.changeHeld.bind(round),
               }
             : {}),
@@ -498,6 +500,12 @@ export class CrewWatch {
       // clock a waiting client goes within a quarter minute of its time. It
       // reads the supervisor's clock, which stamped the turn's end it compares.
       repeat(IDLE_CLIENT_LOOK_MS, () => this.core.sessions.letGoIdleClients(this.core.now())),
+      // The ticker passes once a minute, and a round with room goes twice as often.
+      repeat(ROUND_FAST_MS, () =>
+        (this.core.options.step ?? unstepped)("watch-rounds", () =>
+          this.pollRounds(this.core.now()),
+        ),
+      ),
       ticker.register("in-place-folders", WATCHDOG_TICK_MS, () =>
         this.core.inPlaceWork.closeCurrentFolders(),
       ),
@@ -1332,6 +1340,20 @@ export class CrewWatch {
     // A hold whose end writes nothing - a failed read, a lane that can no
     // longer deliver - ends on the tick (INF-6241).
     step("held-recheck", () => this.core.cards.recheckHeld());
+  }
+
+  /**
+   * The standing watches' look between the minute's passes: a round whose
+   * time has come reads them (`WatchGate.joinsRound`), and nothing else is
+   * looked at.
+   */
+  async pollRounds(now: number): Promise<void> {
+    const [read] = await this.core.options.tasks.readProjection(() =>
+      Promise.all([this.checkWatch?.poll(now, "standing"), this.runWatch?.poll(now)]),
+    );
+    if (!read?.length) return;
+    this.core.cards.refreshSettleFacts(read);
+    this.core.cards.recheckHeld();
   }
 
   /**

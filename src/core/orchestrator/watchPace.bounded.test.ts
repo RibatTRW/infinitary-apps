@@ -1,0 +1,311 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { HourlyLimit } from "../../../tests/helpers/hourlyLimit";
+import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { watchedBitbucket } from "../../../tests/helpers/watchedBitbucket";
+import type { WatchedRunFixture } from "../../../tests/helpers/watchedGitHub";
+import {
+  FIRST_RUN,
+  MINUTE,
+  move,
+  START,
+  STEP,
+  type State,
+  watchWorld,
+} from "../../../tests/helpers/watchWorld";
+import { RUN_WATCH_BOUND_MS } from "./runWatch";
+
+/**
+ * INF-18500's approved plan, part 4: the watches look as often as the host's
+ * limit allows. Its rules, from the plan's words:
+ *
+ * 1. A round waits as long as needed for the hour to end at 80% of its
+ *    limit, from every 30 seconds with room to every 5 minutes near it.
+ * 2. No round begins while what the last one cost no longer fits before the
+ *    reset; from the reset on every watch is read again.
+ * 3. Every wake comes at any pace, and the bounds and the queue's waiting
+ *    time stay right to within one gap.
+ *
+ * Bounded checks on the real watchers, round, gate, count and forge clients
+ * against a stand-in host that counts an hour's calls: every load, limit,
+ * moment and use by others named below, over one to four hours of the clocks
+ * that bring the looks.
+ */
+
+const LOOK = 30_000;
+
+type World = ReturnType<typeof watchWorld>;
+type Round = { at: number; used: number; cost: number; refused: number };
+
+/**
+ * The home's two clocks: the rounds' every 30 seconds, whose timer comes up
+ * to a tenth of a second late, and the minute's tick between them. `before`
+ * runs before each look, with the seconds since the last.
+ */
+async function drive(
+  w: World,
+  hour: HourlyLimit,
+  minutes: number,
+  before: (minute: number, seconds: number) => void = () => {},
+): Promise<Round[]> {
+  const rounds: Round[] = [];
+  let last = START;
+  let spent = 0;
+  const look = async (at: number, by: "rounds" | "tick") => {
+    before((at - START) / MINUTE, (at - last) / 1000);
+    last = at;
+    const from = hour.calls;
+    const turnedAway = hour.refused;
+    await w.look(at, by);
+    const refused = hour.refused - turnedAway;
+    const cost = hour.calls - from;
+    if (cost > 0 || refused > 0) rounds.push({ at, used: hour.used, cost, refused });
+    spent += hour.calls - from;
+  };
+  for (let n = 0; n * LOOK < minutes * MINUTE; n++) {
+    await look(START + n * LOOK + ((n * 37) % 100), "rounds");
+    if (n % 2 === 0) await look(START + n * LOOK + 11_000, "tick");
+  }
+  expect(spent).toBeGreaterThan(0);
+  return rounds;
+}
+
+const now = () => Date.now();
+
+/** A world on GitHub whose round costs `points()`: one for the runs' request, the rest for the versions'. */
+function onGitHub(points: () => number, limit = 5000, count = 2) {
+  vi.setSystemTime(START);
+  const w = watchWorld(count, { since: START });
+  const hour = new HourlyLimit(limit, now, "graphql");
+  w.control.limits = {
+    rest: new HourlyLimit(limit, now, "core"),
+    graphql: hour,
+    points: (query) => (query.includes("object(") ? points() - 1 : 1),
+  };
+  return { w, hour };
+}
+
+function onBitbucket(count: number, limit: number | undefined) {
+  vi.setSystemTime(START);
+  const hour = new HourlyLimit(limit ?? 1_000_000, now, "api-repository", "bitbucket");
+  const w = watchWorld(count, {
+    since: START,
+    forge: (runs, hearing) =>
+      watchedBitbucket(
+        runs,
+        (fetcher) => hearing("bitbucket", "https://api.bitbucket.org/2.0", fetcher),
+        hour,
+        limit === undefined,
+      ),
+  });
+  return { w, hour };
+}
+
+const gapsOf = (rounds: readonly Round[]) =>
+  rounds.slice(1).map((round, at) => (round.at - (rounds[at]?.at ?? 0)) / 1000);
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"], now: START });
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
+
+describe("the pace of the watches (INF-18530)", () => {
+  // The plan's own numbers, for one person, the busiest record it measured, ten times that, and Bitbucket.
+  it.each([
+    { load: "2 points a round", cost: 2, limit: 5000, gap: [30, 30], share: [0.04, 0.06] },
+    { load: "13 points a round", cost: 13, limit: 5000, gap: [30, 30], share: [0.3, 0.32] },
+    { load: "130 points a round", cost: 130, limit: 5000, gap: [110, 130], share: [0.75, 0.8] },
+    // GitHub names some accounts 15,000, where `gh` still stops at 5,000.
+    {
+      load: "130 points a round of 15,000",
+      cost: 130,
+      limit: 15_000,
+      gap: [110, 130],
+      share: [0.25, 0.267],
+    },
+  ])("ends GitHub's hour where the plan says at $load", async ({ cost, limit, gap, share }) => {
+    const { w, hour } = onGitHub(() => cost, limit);
+    const rounds = await drive(w, hour, 60);
+    expect(3600 / rounds.length).toBeGreaterThanOrEqual(gap[0] as number);
+    expect(3600 / rounds.length).toBeLessThanOrEqual(gap[1] as number);
+    expect(hour.used / limit).toBeGreaterThanOrEqual(share[0] as number);
+    expect(hour.used / limit).toBeLessThanOrEqual(share[1] as number);
+    expect(hour.refused).toBe(0);
+  });
+
+  it("paces ten pipelines on Bitbucket, read one at a time, by its 1,000 an hour", async () => {
+    const { w, hour } = onBitbucket(10, 1000);
+    const rounds = await drive(w, hour, 60);
+    expect(3600 / rounds.length).toBeGreaterThanOrEqual(130);
+    expect(3600 / rounds.length).toBeLessThanOrEqual(150);
+    expect(hour.used).toBeGreaterThanOrEqual(750);
+    expect(hour.used).toBeLessThanOrEqual(800);
+  });
+
+  it("goes every 30 seconds all hour where the host names no limit", async () => {
+    const { w, hour } = onBitbucket(10, undefined);
+    expect(await drive(w, hour, 60)).toHaveLength(120);
+  });
+
+  const TRIPLES = [undefined, 5, 20, 30, 45, 55] as const;
+  const OTHERS: Record<string, (minute: number) => number> = {
+    "nothing else": () => 0,
+    "2,000 by others in minutes 20 to 30": (minute) =>
+      minute >= 20 && minute < 30 ? 2000 / 600 : 0,
+    "1,500 by others in minutes 40 to 50": (minute) =>
+      minute >= 40 && minute < 50 ? 1500 / 600 : 0,
+    "1,000 by others through the hour": () => 1000 / 3600,
+  };
+  it.each(
+    [1, 13, 60, 130].flatMap((cost) =>
+      Object.keys(OTHERS).map((others) => [cost, others] as const),
+    ),
+  )(
+    "never runs GitHub's hour out itself at %s points with %s, whenever the watches triple",
+    async (cost, others) => {
+      for (const triple of TRIPLES) {
+        let factor = 1;
+        const { w, hour } = onGitHub(() => Math.max(2, cost * factor));
+        const rounds = await drive(w, hour, 60, (minute, seconds) => {
+          if (triple !== undefined && minute >= triple) factor = 3;
+          hour.others((OTHERS[others]?.(minute) ?? 0) * seconds);
+        });
+        const said = `tripled at ${triple}`;
+        const turned = rounds.findIndex(({ refused }) => refused > 0);
+        if (others === "nothing else") {
+          expect(turned, said).toBe(-1);
+          expect(hour.used, said).toBeLessThan(5000);
+        } else if (turned !== -1) {
+          // Others spent the last of it after the answer before: by that answer a round fit, and none follows it.
+          const before = rounds[turned - 1] as Round;
+          expect(before.used + before.cost, said).toBeLessThanOrEqual(5000);
+          expect(rounds, said).toHaveLength(turned + 1);
+        }
+        // At least a round each five minutes, and the look that brings it.
+        expect(Math.max(...gapsOf(rounds)), said).toBeLessThanOrEqual(330);
+      }
+    },
+  );
+
+  it("never runs Bitbucket's hour out when ten pipelines become thirty midway", async () => {
+    const { w, hour } = onBitbucket(30, 1000);
+    const later = w.taskIds.slice(10).map((id) => {
+      const watches = w.tasks.get(id)?.delivery?.runWatches ?? [];
+      seedDelivery(w.tasks, id, { runWatches: [] });
+      return { id, watches };
+    });
+    await drive(w, hour, 60, (minute) => {
+      if (minute >= 30)
+        for (const { id, watches } of later.splice(0))
+          seedDelivery(w.tasks, id, { runWatches: watches });
+    });
+    expect(later).toEqual([]);
+    expect(hour.refused).toBe(0);
+    expect(hour.used).toBeLessThan(1000);
+  });
+
+  it.each([
+    [4_900, 130],
+    [4_990, 13],
+    [5_000, 2],
+  ])(
+    "asks nothing once an answer leaves no room for a round at %s used, then reads every watch from the reset",
+    async (used, cost) => {
+      const { w, hour } = onGitHub(() => cost);
+      const reset = hour.resetAt;
+      // The first round after the others' burst is the first the app can hear of it.
+      let heard = 0;
+      const rounds = await drive(w, hour, 70, (minute) => {
+        if (minute >= 25 && minute < 60) hour.others(Math.max(0, used - hour.used));
+        if (minute >= 28 && heard === 0) heard = w.requests.length;
+        if (minute >= 28 && Date.now() < reset - LOOK)
+          expect(w.requests, `asked in minute ${minute}`).toHaveLength(heard);
+      });
+      const back = rounds.find(({ at }) => at >= reset);
+      expect((back?.at ?? 0) - reset).toBeLessThanOrEqual(LOOK + 100);
+      for (const id of w.taskIds) {
+        const delivery = w.tasks.get(id)?.delivery;
+        expect(delivery?.ciWatch?.nextAt).toBeGreaterThan(reset + LOOK);
+        expect(delivery?.runWatches?.[0]?.nextAt).toBeGreaterThan(reset + LOOK);
+      }
+    },
+  );
+
+  /** What each pace is brought about by, and the longest gap it leaves in seconds. */
+  const PACES = [
+    { pace: "30 seconds", cost: 2, others: 0, gap: 31 },
+    { pace: "about 2 minutes", cost: 130, others: 0, gap: 181 },
+    { pace: "5 minutes", cost: 13, others: 4_200, gap: 330 },
+  ];
+  it.each(PACES)(
+    "sends every wake once at a pace of $pace, with the queue's wait and the bound right to a gap",
+    async ({ cost, others, gap }) => {
+      const { w, hour } = onGitHub(() => cost, 5000, 5);
+      const [passes, fails, queued, stands, neighbour] = w.runs as [
+        WatchedRunFixture,
+        WatchedRunFixture,
+        WatchedRunFixture,
+        WatchedRunFixture,
+        WatchedRunFixture,
+      ];
+      const steps: [number, WatchedRunFixture, State][] = [
+        [0, queued, "queued"],
+        [0, neighbour, "running"],
+        [14, fails, "failing"],
+        [23, passes, "passed"],
+        [31, fails, "failed"],
+        [47, queued, "running"],
+        [200, queued, "passed"],
+      ];
+      const bad = { downFrom: 33, downTo: 34 };
+      w.control.refuse = () => {
+        const minute = (Date.now() - START) / MINUTE;
+        return minute >= bad.downFrom && minute < bad.downTo
+          ? new Response("Bad Gateway", { status: 502 })
+          : undefined;
+      };
+      const waited: number[] = [];
+      const ends = new Map<string, number>();
+      await drive(w, hour, 240, (minute) => {
+        while ((steps[0]?.[0] ?? Number.POSITIVE_INFINITY) <= minute) {
+          const [at, run, state] = steps.shift() as [number, WatchedRunFixture, State];
+          move(run, state, at);
+        }
+        if (hour.used < others) hour.others(others - hour.used);
+        const watch = w.tasks.get(w.taskIds[2] as string)?.delivery?.runWatches?.[0];
+        if (minute > 60 && watch?.queue) waited.push(watch.queue.waitedMs);
+        for (const id of w.taskIds)
+          if (!ends.has(id) && !w.tasks.get(id)?.delivery?.runWatches?.length)
+            ends.set(id, minute * MINUTE);
+      });
+      const [first, second, third, fourth] = w.taskIds as [string, string, string, string];
+      const broken = [expect.objectContaining({ name: "unit-tests", failedAt: STEP })];
+      const failure = { name: "unit-tests", state: "failure" };
+      expect(w.woken(first, "run-watch")).toMatchObject([{ outcome: "passed", jobs: [] }]);
+      expect(w.woken(first, "checks-settled")).toMatchObject([
+        { outcome: "finished", checks: [{ name: "unit-tests", state: "success" }] },
+      ]);
+      expect(w.woken(second, "run-watch")).toMatchObject([
+        { outcome: "first-failure", jobs: broken },
+        { outcome: "failed", jobs: broken },
+      ]);
+      expect(w.woken(second, "checks-settled")).toMatchObject([
+        { outcome: "first-failure", checks: [failure] },
+        { outcome: "finished", checks: [failure] },
+      ]);
+      expect(w.woken(third, "run-watch")).toMatchObject([{ outcome: "passed" }]);
+      expect(w.woken(fourth, "run-watch")).toMatchObject([{ outcome: "timed-out" }]);
+      expect(w.runs[3]?.id).toBe(FIRST_RUN + 3);
+      expect(stands.conclusion).toBeNull();
+      // 47 minutes queued behind the neighbour's run, with a minute of failed reads in the middle.
+      expect(Math.abs((waited[0] ?? 0) - 47 * MINUTE)).toBeLessThanOrEqual(gap * 1000);
+      expect(new Set(waited).size).toBe(1);
+      const end = (ends.get(fourth) ?? 0) - RUN_WATCH_BOUND_MS;
+      expect(end).toBeGreaterThanOrEqual(0);
+      expect(end).toBeLessThanOrEqual((gap + 30) * 1000);
+    },
+  );
+});

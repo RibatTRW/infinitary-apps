@@ -23,6 +23,7 @@ import type { OfferAnswers } from "./offerAnswers";
 import { waitThroughAutomation } from "./putOffs";
 import { Scheduler, type SchedulerOptions } from "./scheduler";
 import { integrationEvents, withTaskEvents } from "./taskEvents";
+import type { WatchGate } from "./watchGate";
 
 /**
  * Home wiring for Automation (docs/automation.md): the one scheduler over
@@ -47,6 +48,7 @@ export function startHomeAutomation({
   repos,
   defaultBranchHead,
   offerAnswers,
+  watchGate,
 }: {
   db: AppDatabase;
   decisions: DecisionModels;
@@ -76,6 +78,8 @@ export function startHomeAutomation({
   /** A repository folder's default-branch commit, fetched first when asked. */
   defaultBranchHead: (repoDir: string, fetch: boolean) => Promise<string>;
   offerAnswers?: Pick<OfferAnswers, "isDeclined">;
+  /** The home's one gate, shared with the crew's run and check watches. */
+  watchGate: WatchGate;
 }) {
   const scheduleStore = new ScheduleStore(db);
   // A reader over the usage ledger, whose one writer is `homeUsage`'s store.
@@ -96,6 +100,7 @@ export function startHomeAutomation({
     inbox,
     broadcastEvent,
     now,
+    watchGate,
     events: withTaskEvents(tasks, integrationEvents(integrations), supervisor.inPlaceWork.tagWaits),
     raise: (cardId) => void supervisor.cards.putOffs.raiseCard(cardId),
     // A hold's event rule ends its task's hold (docs/automation.md, "A rule that ends a hold").

@@ -626,6 +626,13 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     API_RESPONSE_MAX_BYTES: physical("refused in words naming 256 KiB; ask a smaller page with per_page"),
     API_PER_PAGE_MAX: outside("refused in words: per_page must be 1 to 100; follow nextPath"),
   },
+  // The captain approved INF-18500's plan, whose pace aims no higher than the 5,000 an hour `gh` stops at
+  // (docs/forge.md, "The pace of the watches").
+  "src/core/orchestrator/watchGate.ts": {
+    ROUND_LIMIT: record(
+      "past four fifths of it the run and check watches read every 5 minutes; they go on until the host's own limit is spent, then from its reset, and a crewmate's own read is never held by it",
+    ),
+  },
   // The captain approved nine tenths for ordinary calls in INF-18500's plan
   // (docs/forge.md, "Sharing the calls that are left").
   "src/core/forge/hostCalls.ts": {

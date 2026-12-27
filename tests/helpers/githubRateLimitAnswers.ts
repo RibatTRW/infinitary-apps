@@ -62,7 +62,7 @@ export function githubLimitAnswer(kind: GithubLimitKind, now: number): Response 
   const headers: Record<string, string> = {
     ...SECONDARY_HEADERS,
     date: new Date(now).toUTCString(),
-    "x-ratelimit-reset": String(seconds + 3600),
+    "x-ratelimit-reset": String(seconds + 60),
   };
   if (kind === "retry-30") headers["retry-after"] = "30";
   if (kind === "retry-150") headers["retry-after"] = "150";

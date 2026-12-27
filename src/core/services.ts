@@ -72,6 +72,7 @@ import { OfferAnswers } from "./orchestrator/offerAnswers";
 import { printSlowPass } from "./orchestrator/ticker";
 import { waitingMovesOf } from "./orchestrator/waitingMovesHost";
 import type { TypedWake } from "./orchestrator/wakes";
+import { WatchGate } from "./orchestrator/watchGate";
 import { initOverflowDir } from "./overflow";
 import { appPathsFor } from "./paths";
 import { watchHomeLaunch } from "./personal/homeLaunchWatch";
@@ -909,7 +910,9 @@ async function buildServices(
   // rule by its file, and reading the scheduler itself would fail the start.
   let automationScheduler: ReturnType<typeof startHomeAutomation>["scheduler"] | undefined;
   actionGate = actionGateAtHome(tasks, crewApproval, crewRecords, decisions);
+  const watchGate = new WatchGate(forges.calls);
   const supervisor: CrewSupervisor = startHomeCrew({
+    watchGate,
     actionGate,
     webSearch,
     images,
@@ -1188,6 +1191,7 @@ async function buildServices(
     repos,
     defaultBranchHead: (repoDir, fetch) => workspace.projectFilesHead(repoDir, fetch),
     offerAnswers,
+    watchGate,
   });
   automationScheduler = scheduler;
   // Restored cards drew their project-files lines before the rules had names.
