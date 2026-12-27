@@ -250,6 +250,7 @@ export const ANDROID_LANE_FILES = [
   ".github/actions/replace-older-request/request-mark.mjs",
   "scripts/phone-last-pass.ts",
   "scripts/android-alignment.ts",
+  "scripts/android-play-handover.ts",
   "scripts/android-release-launch.ts",
   "scripts/build-android-tailscale.sh",
   ".github/actions/android-tailscale/action.yml",
