@@ -126,6 +126,7 @@ function home(computers: ReturnType<typeof computer>[] = []) {
           releaseConversation: async () => true,
           conversationHeld: () => false,
         },
+        cards: { scheduleBroadcast: () => {} },
       },
       placed: { deleteOutside: async () => "gone", cleaningOutputs: () => [] },
       jobs: { runningOutputs: () => [] },
@@ -150,8 +151,8 @@ function home(computers: ReturnType<typeof computer>[] = []) {
         (taskId) => tasks.get(taskId),
       ),
       scheduleStore: { rewriteRuns: () => 0 },
-      inbox: { rewritePending: () => 0 },
-      panelOutside: { sweep: () => 0, deleteAll: () => 0 },
+      inbox: { rewritePending: () => new Set() },
+      panelOutside: { sweep: async () => {}, deleteAll: async () => {} },
       ticker: {
         now: () => clock.now,
         register: (_name: string, _every: number, run: () => unknown) => {

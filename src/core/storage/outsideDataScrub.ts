@@ -1,5 +1,6 @@
-import { fencedSpans, fenceReminder } from "@shared/outsideData";
+import { fencedSpans, fenceReminder, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { EARLIER_DELETED_NOTES } from "@shared/savedOutsideData";
+import { X_DATA_FENCE } from "@shared/x";
 
 /**
  * Replacing the words from outside a saved record holds, once they are due
@@ -48,6 +49,24 @@ export function fenceMarks(rule: ScrubRule): string[] {
 }
 
 /**
+ * The labels whose words leave once their days pass, by which the app's
+ * database finds rows holding any: an integration that keeps words
+ * (`keptOutsideKinds`) keeps them under one of these.
+ */
+export const KEPT_LABELS = [GOOGLE_DATA_FENCE, X_DATA_FENCE] as const;
+
+/**
+ * Whether a column's text may hold a mark, an opening or a closing one, of
+ * a label whose words leave: the record also marks thousands of texts whose
+ * words stay. A partial index repeats it as its filter, and SQLite uses such
+ * an index only for a query holding that same term.
+ */
+export function outsideMarkIn(column: string): string {
+  // i18n-exempt: SQL, never shown to a person
+  return `(${KEPT_LABELS.map((label) => `instr(${column}, '${label} fence=') > 0`).join(" OR ")})`;
+}
+
+/**
  * The calls that fetched a label's words before they were fenced: any
  * integration name or id the label's integrations answered to, lowercased.
  */
@@ -67,6 +86,14 @@ const COMMAND_CALL = /infinitary-integrations-axi\s+call\s+(?:'([^']*)'|"([^"]*)
 
 /** What one rewrite did: the text after it, and how many spans and results it replaced. */
 export type Scrubbed<T> = { value: T; replaced: number };
+
+/** A saved row's value with what is due in it replaced, words whose opening mark was cut off dated `at`. */
+export type RowScrub = <T>(value: T, at: number) => Scrubbed<T>;
+
+/** How a store's rows are written again by `rule` (`scrubValue`). */
+export function rowScrub(rule: ScrubRule): RowScrub {
+  return <T>(value: T, at: number) => scrubValue(value, rule, at) as Scrubbed<T>;
+}
 
 /**
  * The text with every due span replaced by its label's note. A closing mark
