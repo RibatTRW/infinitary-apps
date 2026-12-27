@@ -2048,32 +2048,53 @@ which the batch still runs;
 
 ### The weekly audit of the pull request check
 
-An Automation rule (`docs/automation.md`) asks the first mate every week to start a task in the Infinitary project that repeats INF-2915's audit, at the captain's request, and since INF-4500 audits the failures that got past the pull request check too.
-The first mate saves the rule as a draft, and the captain turns it on in Settings → Automation:
+The read-only checks review answers on a card:
+what each check catches for its time,
+and which late failures pull request checks could catch sooner with minimal overhead (the captain's Nov 7 ask,
+INF-2915 and INF-4500).
 
-- Name: Weekly pull request check audit.
-- Schedule: every Monday at 5:00 AM, America/Los_Angeles.
-- Project: Infinitary.
-- Prompt: "Start a task in Infinitary that runs the weekly audit of the pull request check in docs/testing.md ("The weekly audit of the pull request check") for the week up to {{scheduled time}}.
-  It answers on a card and changes no code."
-
-The audit is an answer: its crewmate ships nothing, and its card is the deliverable.
-It runs five steps.
+| Place, in delivery order | Workflow file | GitHub workflow and run name |
+| --- | --- | --- |
+| Branch check or outside pull request | `ci.yml` | `ci`; push commit subject or pull request title; jobs start with `Branch push ·` or `Pull request ·`. |
+| Swept batch | `batch-pull-request.yml` calls `batch-checks.yml` | `batch`; batch pull request title, with `Merge batch · Batch checks`. Only this repository's `infinitary-batch/*` branches targeting `main` count. |
+| Main's desktop check | `main.yml` | `main`; push commit subject. `Main push · Covered by batch run N` is a job pointing to reused evidence, not another sweep. |
+| Alpha cut and stable desktop release | `release.yml` | `release`; `Alpha from main run N` for a rolling alpha, `release` otherwise. Use the dispatch channel and resolved version to identify stable. |
+| Android release | `android-release.yml` | `Infinitary to Google Play`; `Infinitary for Android <version>` followed by `— internal track`, `— build for a hand upload`, or `— move build <build> to <track>`. |
+| App Store submission | `app-store.yml` | `App Store`; use the dispatch version and failed mode (`verify`, `create-version`, `assemble`, `submit`) to distinguish runs. |
 
 1. **The runs.**
-   It lists `ci.yml`'s pull request and branch push runs of the week and their jobs and steps, from where the last audit task ended or seven days back, and the swept batch's, main's and the alpha cut's runs of the same week.
+   Use the requested window,
+   or start at the last audit's end or seven days back for a weekly comparison;
+   include hand requests in `journeys.yml` (`journeys`),
+   following [the run-reading notes](testing/check-review.md) for the 200-read limit,
+   retries and comparisons.
 2. **The catches.**
-   For each failed step it reads the failure and counts a catch when a later version of the same change passed it or failed it the same way; anything else is the runner's own failure, counted apart.
-   It counts, per step, its runs, its catches and its median and slow-tail minutes, and the wall time from a push to its last finished check.
+   Inspect failed steps and compare versions of the same change; count a distinct fault once, including faults inherited by part branches.
+   Keep composition faults, flakes, machine or host faults, release service faults, check defects, deliberate breaks, fork approval waits and unclear failures apart from change catches.
 3. **The escapes.**
-   It names each failure the swept batch or main found that a pull request step skipped by its paths would have caught, from the failed tests' paths and the change they came in.
+   Take the failing test and culprit change, not the entire batch, and use its branch check's recorded base and head.
+   Run `node scripts/unit-repeats.ts --reach --base <base> --head <sha>` and `node scripts/affected-journeys.ts --request --json --base <base> --head <sha>` without running tests.
+   Use the selector version from that check for what it could select, and today's selector separately for what it covers now; verify the actual run's jobs and logs for what ran.
 4. **The late failures.**
-   It reads the log of every failed run of the swept batch, main's check and the alpha cut, and gives each one cause: a change's own fault, a flake with its owner, the runner or the host, or something else.
-   For each change's own fault it names the earliest pull request check that could have seen it and the smallest addition there, with what that addition costs per change, and it names the savings other tasks already own rather than proposing them again.
+   Read failed logs and repair records to identify the owner;
+   for a change fault distinguish no eligible check,
+   not selected,
+   selected but not run,
+   and ran and passed;
+   name the earliest eligible check and price the smallest addition with recorded seconds in `tests/helpers/{reachTimings,shardTimings,journeyTimings}.json`.
 5. **The answer.**
-   Its card compares the counts with the last audit's report, names each step that caught nothing in the week, each escape and each late failure by its earliest catch, and offers any trim, any step to restore and any addition as a choice for the captain.
+   Compare with the previous audit on runs,
+   catches,
+   median and slow-tail time per step and push-to-last-check wall time;
+   name steps with no catch,
+   escapes and late failures by earliest catch,
+   and offer only worthwhile trims,
+   restores or additions without duplicating an owned fix.
 
-The week's runs outgrow the 200 reads a task may make where the project lives, so the audit lists runs by date in pages of 20 or fewer, and reads each failed log through the run reader, which counts no reads against that limit.
+Do not reoffer the merge-click recheck (INF-4490),
+emulator journeys on pull requests (INF-2139),
+or the options set aside in INF-13327 without clearly stronger evidence;
+the run-reading notes list those options.
 
 ## The critical path
 
