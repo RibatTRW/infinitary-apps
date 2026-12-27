@@ -50821,6 +50821,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Key or token`;
   }
+  function cardShareKindNamed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلمة مرور أو مفتاح محتمل`;
+      case "cs":
+        return `Možné heslo nebo klíč`;
+      case "de":
+        return `Mögliches Passwort oder Schlüssel`;
+      case "es":
+        return `Posible contraseña o clave`;
+      case "fr":
+        return `Mot de passe ou clé possible`;
+      case "ja":
+        return `パスワードまたはキーの可能性`;
+      case "ko":
+        return `비밀번호 또는 키일 수 있음`;
+      case "pl":
+        return `Możliwe hasło lub klucz`;
+      case "pt-BR":
+        return `Possível senha ou chave`;
+      case "ru":
+        return `Возможно, пароль или ключ`;
+      case "vi":
+        return `Có thể là mật khẩu hoặc khóa`;
+      case "zh-Hans":
+        return `可能是密码或密钥`;
+      case "zh-Hant":
+        return `可能是密碼或金鑰`;
+      case "en-XA":
+        return `[Þöššîƀļé þáššŵöŕð öŕ ķéý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Possible password or key‬`;
+    }
+    return `Possible password or key`;
+  }
   function cardShareKindPath() {
     switch (currentLanguage()) {
       case "ar":
@@ -352415,6 +352450,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardShareKindComputer,
     cardShareKindEmail,
     cardShareKindKey,
+    cardShareKindNamed,
     cardShareKindPath,
     cardShareLead,
     cardShareLinkUntil,
@@ -361359,6 +361395,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardShareKindComputer": [],
     "cardShareKindEmail": [],
     "cardShareKindKey": [],
+    "cardShareKindNamed": [],
     "cardShareKindPath": [],
     "cardShareLead": [],
     "cardShareLinkUntil": ["date"],

@@ -1664,6 +1664,7 @@
     <string name="cardShareKindComputer">Název počítače</string>
     <string name="cardShareKindEmail">E-mailová adresa</string>
     <string name="cardShareKindKey">Klíč nebo token</string>
+    <string name="cardShareKindNamed">Možné heslo nebo klíč</string>
     <string name="cardShareKindPath">Cesta k souboru</string>
     <string name="cardShareLead">Kdokoli s odkazem uvidí stránku níže. Dokud nestisknete „Vytvořit odkaz“, nic se neodešle.</string>
     <string name="cardShareLinkUntil">Platí do %1$s.</string>

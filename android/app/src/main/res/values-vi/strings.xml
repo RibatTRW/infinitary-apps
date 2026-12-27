@@ -1427,6 +1427,7 @@
     <string name="cardShareKindComputer">Tên máy tính</string>
     <string name="cardShareKindEmail">Địa chỉ email</string>
     <string name="cardShareKindKey">Khóa hoặc mã thông báo</string>
+    <string name="cardShareKindNamed">Có thể là mật khẩu hoặc khóa</string>
     <string name="cardShareKindPath">Đường dẫn tệp</string>
     <string name="cardShareLead">Ai có liên kết cũng xem được trang bên dưới. Chưa có gì được gửi cho đến khi bạn nhấn “Tạo liên kết”.</string>
     <string name="cardShareLinkUntil">Mở đến %1$s.</string>

@@ -728,6 +728,7 @@
   "cardShareKindComputer": "コンピューター名",
   "cardShareKindEmail": "メールアドレス",
   "cardShareKindKey": "キーまたはトークン",
+  "cardShareKindNamed": "パスワードまたはキーの可能性",
   "cardShareKindPath": "ファイルのパス",
   "cardShareLead": "リンクを知っている人は誰でも下のページを見られます。「リンクを作成」を押すまで何も送信されません。",
   "cardShareLinkUntil": "{date} まで有効です。",

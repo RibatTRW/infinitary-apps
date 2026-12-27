@@ -175,7 +175,14 @@ The panel shows, top to bottom:
    The page's wrapper is one marked part around the whole page, so words selected anywhere, the title and a plain-text card's words included, are reported.
    Tab or Enter on selected words moves focus to Hide selected words, and clearing the selection (`selection-cleared`) leaves nothing to hide.
 3. Private details found, each hidden until the author shows it: file paths, the names of the first mate's computers and of their user, email addresses and network addresses.
-   Keys and tokens are found by the formats the app knows (`KEY_FORMATS`, `src/shared/keyFormats.ts`) and are never shown.
+   Keys and tokens in a format the app knows (`KEY_FORMATS`, `src/shared/keyFormats.ts`) are never shown.
+   A value that follows a sensitive name,
+   as in `API_KEY=VALUE`,
+   `token: VALUE` or `--api-key VALUE`,
+   is listed as Possible password or key with its words,
+   and can be shown again,
+   since it may be ordinary text (`docs/private-details.md`,
+   "Values found by their name").
    A file path or a local network name is hidden whole even when part of it reads as a key; the panel lists it with that part as `•••••`, and showing it leaves that part hidden.
    Where a path starts and ends, and which signs its folders' names may hold, is in `docs/private-details.md`, "Where a path starts" and "Where a path ends".
    The finder is the app's one list of private details (`PrivateDetailFinder`, `docs/private-details.md`).

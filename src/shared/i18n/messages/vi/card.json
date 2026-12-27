@@ -728,6 +728,7 @@
   "cardShareKindComputer": "Tên máy tính",
   "cardShareKindEmail": "Địa chỉ email",
   "cardShareKindKey": "Khóa hoặc mã thông báo",
+  "cardShareKindNamed": "Có thể là mật khẩu hoặc khóa",
   "cardShareKindPath": "Đường dẫn tệp",
   "cardShareLead": "Ai có liên kết cũng xem được trang bên dưới. Chưa có gì được gửi cho đến khi bạn nhấn “Tạo liên kết”.",
   "cardShareLinkUntil": "Mở đến {date}.",

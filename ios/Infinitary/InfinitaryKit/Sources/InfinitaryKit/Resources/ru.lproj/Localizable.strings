@@ -1187,6 +1187,7 @@
 "cardShareKindComputer" = "Имя компьютера";
 "cardShareKindEmail" = "Адрес электронной почты";
 "cardShareKindKey" = "Ключ или токен";
+"cardShareKindNamed" = "Возможно, пароль или ключ";
 "cardShareKindPath" = "Путь к файлу";
 "cardShareLead" = "Страницу ниже увидит любой, у кого есть ссылка. Ничего не отправляется, пока вы не нажмёте «Создать ссылку».";
 "cardShareLinkUntil" = "Открыта до %1$@.";

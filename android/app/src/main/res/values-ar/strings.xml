@@ -1822,6 +1822,7 @@
     <string name="cardShareKindComputer">اسم الحاسوب</string>
     <string name="cardShareKindEmail">عنوان بريد إلكتروني</string>
     <string name="cardShareKindKey">مفتاح أو رمز وصول</string>
+    <string name="cardShareKindNamed">كلمة مرور أو مفتاح محتمل</string>
     <string name="cardShareKindPath">مسار ملف</string>
     <string name="cardShareLead">يستطيع كل من لديه الرابط رؤية الصفحة أدناه. لا يُرسَل شيء حتى تضغط «إنشاء الرابط».</string>
     <string name="cardShareLinkUntil">مفتوح حتى %1$s.</string>

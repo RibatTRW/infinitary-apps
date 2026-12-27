@@ -1585,6 +1585,7 @@
     <string name="cardShareKindComputer">Nome do computador</string>
     <string name="cardShareKindEmail">Endereço de e-mail</string>
     <string name="cardShareKindKey">Chave ou token</string>
+    <string name="cardShareKindNamed">Possível senha ou chave</string>
     <string name="cardShareKindPath">Caminho de arquivo</string>
     <string name="cardShareLead">Quem tiver o link pode ver a página abaixo. Nada é enviado até você clicar em “Criar link”.</string>
     <string name="cardShareLinkUntil">Aberto até %1$s.</string>

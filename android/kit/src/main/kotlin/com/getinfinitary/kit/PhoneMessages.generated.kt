@@ -1271,6 +1271,7 @@ object PhoneMessages {
     fun `cardShareKindComputer`(): String = PhoneWords.format("cardShareKindComputer", listOf())
     fun `cardShareKindEmail`(): String = PhoneWords.format("cardShareKindEmail", listOf())
     fun `cardShareKindKey`(): String = PhoneWords.format("cardShareKindKey", listOf())
+    fun `cardShareKindNamed`(): String = PhoneWords.format("cardShareKindNamed", listOf())
     fun `cardShareKindPath`(): String = PhoneWords.format("cardShareKindPath", listOf())
     fun `cardShareLead`(): String = PhoneWords.format("cardShareLead", listOf())
     fun `cardShareLinkUntil`(`date`: String): String = PhoneWords.format("cardShareLinkUntil", listOf(`date`))

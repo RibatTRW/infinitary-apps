@@ -866,6 +866,7 @@
   "cardShareKindComputer": "Název počítače",
   "cardShareKindEmail": "E-mailová adresa",
   "cardShareKindKey": "Klíč nebo token",
+  "cardShareKindNamed": "Možné heslo nebo klíč",
   "cardShareKindPath": "Cesta k souboru",
   "cardShareLead": "Kdokoli s odkazem uvidí stránku níže. Dokud nestisknete „Vytvořit odkaz“, nic se neodešle.",
   "cardShareLinkUntil": "Platí do {date}.",

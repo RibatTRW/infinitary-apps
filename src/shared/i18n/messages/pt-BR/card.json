@@ -820,6 +820,7 @@
   "cardShareKindComputer": "Nome do computador",
   "cardShareKindEmail": "Endereço de e-mail",
   "cardShareKindKey": "Chave ou token",
+  "cardShareKindNamed": "Possível senha ou chave",
   "cardShareKindPath": "Caminho de arquivo",
   "cardShareLead": "Quem tiver o link pode ver a página abaixo. Nada é enviado até você clicar em “Criar link”.",
   "cardShareLinkUntil": "Aberto até {date}.",

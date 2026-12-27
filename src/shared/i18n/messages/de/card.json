@@ -774,6 +774,7 @@
   "cardShareKindComputer": "Computername",
   "cardShareKindEmail": "E-Mail-Adresse",
   "cardShareKindKey": "Schlüssel oder Token",
+  "cardShareKindNamed": "Mögliches Passwort oder Schlüssel",
   "cardShareKindPath": "Dateipfad",
   "cardShareLead": "Wer den Link hat, kann die Seite unten sehen. Es wird nichts gesendet, bevor du auf „Link erstellen“ drückst.",
   "cardShareLinkUntil": "Offen bis zum {date}.",

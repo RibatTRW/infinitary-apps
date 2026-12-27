@@ -16,7 +16,7 @@ import { cardCarriesScripts } from "@shared/share/cardScripts";
 import type { SharedCard } from "@shared/share/sharedCard";
 import { ElementType, parseDocument } from "htmlparser2";
 import { withoutMetadata } from "./pictureMetadata";
-import { detailsIn, hideIn } from "./privateDetails";
+import { type CardText, detailsIn, hideIn } from "./privateDetails";
 
 /**
  * The copy of a card that leaves as a link (docs/card-links.md, "The copy"): the body's markup as the card frame draws
@@ -139,19 +139,22 @@ export type CopyOptions = {
   readFile: CardFileReader;
 };
 
+/** Whether an attribute holds a style or a script, which must still run once values in it are hidden. */
+const codeAttribute = (name: string) => name === "style" || name.startsWith("on");
+
 /** Every text a detail may hide in: the title, the buttons, each text and each attribute, but no `data:` picture. */
-function textsOf(card: Card, nodes: readonly Node[]): string[] {
-  const texts = [card.title, ...card.actions.map((action) => action.label)];
+function textsOf(card: Card, nodes: readonly Node[]): (string | CardText)[] {
+  const texts: (string | CardText)[] = [card.title, ...card.actions.map((action) => action.label)];
   const walk = (list: readonly Node[]) => {
     for (const node of list) {
       if (node.type === ElementType.Text && node.data) {
         const raw =
           node.parent?.type === ElementType.Script || node.parent?.type === ElementType.Style;
-        texts.push(raw ? node.data.replace(DATA_PICTURE, " ") : node.data);
+        texts.push(raw ? { text: node.data.replace(DATA_PICTURE, " "), code: true } : node.data);
       }
-      for (const value of Object.values(node.attribs ?? {}))
+      for (const [name, value] of Object.entries(node.attribs ?? {}))
         if (!value.startsWith("data:") && !value.startsWith(FRAME_PREFIX))
-          texts.push(value.replace(DATA_PICTURE, " "));
+          texts.push({ text: value.replace(DATA_PICTURE, " "), code: codeAttribute(name) });
       walk(node.children ?? []);
     }
   };
@@ -181,7 +184,7 @@ export function cardCopy(options: CopyOptions): CopyFacts {
     ...choices,
     show: choices.show.filter((id) => known.has(id)),
   };
-  const hide = (text: string) => hideIn(finder, text, shown, choices.hide);
+  const hide = (text: string, code = false) => hideIn(finder, text, shown, choices.hide, code);
   const pictures: CopyFacts["pictures"] = [];
   const shared: Edit[] = [];
   const preview: Edit[] = [];
@@ -201,7 +204,8 @@ export function cardCopy(options: CopyOptions): CopyFacts {
   /** A picture the markup carries as a `data:` address, listed and cleaned, or emptied when left out. */
   const dataPicture = (address: string): string =>
     listPicture(inlinePictureName(address), "") ? "" : cleanDataAddress(address);
-  const hideText = (text: string) => aroundDataPictures(text, hide, dataPicture);
+  const hideText = (text: string, code: boolean) =>
+    aroundDataPictures(text, (part) => hide(part, code), dataPicture);
 
   const pictureAddress = (file: string): string | undefined => {
     const parsed = parseCardPictureFileName(file);
@@ -230,7 +234,7 @@ export function cardCopy(options: CopyOptions): CopyFacts {
         const inRawText =
           node.parent?.type === ElementType.Script || node.parent?.type === ElementType.Style;
         if (inRawText) {
-          const hidden = hideText(raw);
+          const hidden = hideText(raw, true);
           const forShare = typefaces(hidden).replace(FRAME_ADDRESS, "");
           if (forShare !== raw) shared.push({ start, end, text: forShare });
           if (hidden !== raw) preview.push({ start, end, text: hidden });
@@ -327,7 +331,7 @@ function openingTag(
   start: number,
   end: number,
   node: Node,
-  hide: (text: string) => string,
+  hide: (text: string, code: boolean) => string,
   picture: (address: string) => string,
   src?: string,
 ): string | undefined {
@@ -339,7 +343,7 @@ function openingTag(
     else if (value.startsWith(FRAME_PREFIX)) next = "";
     else if (value.startsWith("data:"))
       next = /^data:image\//i.test(value) ? picture(value) : value;
-    else next = hide(value).replace(FRAME_ADDRESS, "");
+    else next = hide(value, codeAttribute(name)).replace(FRAME_ADDRESS, "");
     if (next !== value) changed = true;
     parts.push(`${name}="${attributeText(next)}"`);
   }

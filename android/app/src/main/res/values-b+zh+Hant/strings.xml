@@ -1427,6 +1427,7 @@
     <string name="cardShareKindComputer">電腦名稱</string>
     <string name="cardShareKindEmail">電子郵件地址</string>
     <string name="cardShareKindKey">金鑰或權杖</string>
+    <string name="cardShareKindNamed">可能是密碼或金鑰</string>
     <string name="cardShareKindPath">檔案路徑</string>
     <string name="cardShareLead">任何拿到連結的人都能看到下面的頁面。在你按下「建立連結」之前，不會送出任何內容。</string>
     <string name="cardShareLinkUntil">有效至 %1$s。</string>

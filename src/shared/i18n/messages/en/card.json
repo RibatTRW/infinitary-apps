@@ -774,6 +774,7 @@
   "cardShareKindComputer": "Computer name",
   "cardShareKindEmail": "Email address",
   "cardShareKindKey": "Key or token",
+  "cardShareKindNamed": "Possible password or key",
   "cardShareKindPath": "File path",
   "cardShareLead": "Whoever has the link can see the page below. Nothing is sent until you press Create link.",
   "cardShareLinkUntil": "Open until {date}.",

@@ -1427,6 +1427,7 @@
     <string name="cardShareKindComputer">コンピューター名</string>
     <string name="cardShareKindEmail">メールアドレス</string>
     <string name="cardShareKindKey">キーまたはトークン</string>
+    <string name="cardShareKindNamed">パスワードまたはキーの可能性</string>
     <string name="cardShareKindPath">ファイルのパス</string>
     <string name="cardShareLead">リンクを知っている人は誰でも下のページを見られます。「リンクを作成」を押すまで何も送信されません。</string>
     <string name="cardShareLinkUntil">%1$s まで有効です。</string>

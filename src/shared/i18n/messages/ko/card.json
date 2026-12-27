@@ -728,6 +728,7 @@
   "cardShareKindComputer": "컴퓨터 이름",
   "cardShareKindEmail": "이메일 주소",
   "cardShareKindKey": "키 또는 토큰",
+  "cardShareKindNamed": "비밀번호 또는 키일 수 있음",
   "cardShareKindPath": "파일 경로",
   "cardShareLead": "링크가 있는 사람은 누구나 아래 페이지를 볼 수 있어요. “링크 만들기”를 누르기 전에는 아무것도 보내지 않아요.",
   "cardShareLinkUntil": "{date}까지 열려 있어요.",

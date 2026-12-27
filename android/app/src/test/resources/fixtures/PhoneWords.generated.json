@@ -1257,6 +1257,7 @@
   {"said":{"m":"cardShareKindComputer"},"words":"Computer name"},
   {"said":{"m":"cardShareKindEmail"},"words":"Email address"},
   {"said":{"m":"cardShareKindKey"},"words":"Key or token"},
+  {"said":{"m":"cardShareKindNamed"},"words":"Possible password or key"},
   {"said":{"m":"cardShareKindPath"},"words":"File path"},
   {"said":{"m":"cardShareLead"},"words":"Whoever has the link can see the page below. Nothing is sent until you press Create link."},
   {"said":{"m":"cardShareLinkUntil","a":{"date":"‹date›"}},"words":"Open until ‹date›."},

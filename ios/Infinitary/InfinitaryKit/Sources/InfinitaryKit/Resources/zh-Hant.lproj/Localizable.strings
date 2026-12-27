@@ -1187,6 +1187,7 @@
 "cardShareKindComputer" = "電腦名稱";
 "cardShareKindEmail" = "電子郵件地址";
 "cardShareKindKey" = "金鑰或權杖";
+"cardShareKindNamed" = "可能是密碼或金鑰";
 "cardShareKindPath" = "檔案路徑";
 "cardShareLead" = "任何拿到連結的人都能看到下面的頁面。在你按下「建立連結」之前，不會送出任何內容。";
 "cardShareLinkUntil" = "有效至 %1$@。";

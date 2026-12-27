@@ -1187,6 +1187,7 @@
 "cardShareKindComputer" = "Nazwa komputera";
 "cardShareKindEmail" = "Adres e-mail";
 "cardShareKindKey" = "Klucz lub token";
+"cardShareKindNamed" = "Możliwe hasło lub klucz";
 "cardShareKindPath" = "Ścieżka pliku";
 "cardShareLead" = "Każdy, kto ma link, zobaczy stronę poniżej. Nic nie zostanie wysłane, dopóki nie naciśniesz „Utwórz link”.";
 "cardShareLinkUntil" = "Otwarty do %1$@.";

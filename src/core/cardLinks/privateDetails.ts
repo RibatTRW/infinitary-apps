@@ -9,8 +9,8 @@ import { plainQuotes } from "@shared/searchText";
 
 /**
  * The private details the Share panel finds in a card's words (docs/card-links.md, "The Share panel"), every kind
- * the one list holds (`@shared/privateDetails`). Each is hidden in the copy until the author shows it; a key is never
- * shown, nor is the part of a path that reads as one.
+ * the one list holds (`@shared/privateDetails`). Each is hidden in the copy until the author shows it; a key in a known
+ * format is never shown, nor is the part of another detail that reads as one.
  */
 
 /** What a hidden detail or word reads as in the copy. */
@@ -37,15 +37,22 @@ function showable(found: FoundDetail): string {
   return out + found.text.slice(at);
 }
 
+/** A key in a known format, which no one shows; one found by its name alone may be ordinary words. */
+const neverShown = (found: FoundDetail) => found.kind === "key" && !found.named;
+
+/** A card's text to search. `code` says it is a script or a style. */
+export type CardText = { text: string; code: boolean };
+
 /** The details found across texts, one entry per `detailId`, with how often each appears. */
 export function detailsIn(
   finder: PrivateDetailFinder,
-  texts: Iterable<string>,
+  texts: Iterable<string | CardText>,
   shown: ReadonlySet<string>,
 ): PrivateDetail[] {
   const byId = new Map<string, PrivateDetail>();
-  for (const text of texts)
-    for (const found of finder.find(text)) {
+  for (const each of texts) {
+    const { text, code } = typeof each === "string" ? { text: each, code: false } : each;
+    for (const found of finder.find(text, code)) {
       const words = showable(found);
       const id = detailId(found.kind, words);
       const known = byId.get(id);
@@ -54,11 +61,12 @@ export function detailsIn(
         byId.set(id, {
           id,
           kind: found.kind,
-          ...(found.kind === "key" ? {} : { text: words.slice(0, 400) }),
+          ...(neverShown(found) ? {} : { text: words.slice(0, 400) }),
           count: 1,
-          shown: found.kind !== "key" && shown.has(id),
+          shown: !neverShown(found) && shown.has(id),
         });
     }
+  }
   return [...byId.values()];
 }
 
@@ -71,12 +79,13 @@ export function hideIn(
   text: string,
   shown: ReadonlySet<string>,
   words: readonly string[],
+  code = false,
 ): string {
   let out = "";
   let at = 0;
-  for (const found of finder.find(text)) {
+  for (const found of finder.find(text, code)) {
     const words = showable(found);
-    const show = found.kind !== "key" && shown.has(detailId(found.kind, words));
+    const show = !neverShown(found) && shown.has(detailId(found.kind, words));
     out += text.slice(at, found.start) + (show ? words : HIDDEN_MARK);
     at = found.end;
   }

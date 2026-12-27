@@ -1187,6 +1187,7 @@
 "cardShareKindComputer" = "اسم الحاسوب";
 "cardShareKindEmail" = "عنوان بريد إلكتروني";
 "cardShareKindKey" = "مفتاح أو رمز وصول";
+"cardShareKindNamed" = "كلمة مرور أو مفتاح محتمل";
 "cardShareKindPath" = "مسار ملف";
 "cardShareLead" = "يستطيع كل من لديه الرابط رؤية الصفحة أدناه. لا يُرسَل شيء حتى تضغط «إنشاء الرابط».";
 "cardShareLinkUntil" = "مفتوح حتى %1$@.";

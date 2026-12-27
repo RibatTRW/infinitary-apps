@@ -214,6 +214,41 @@ describe("cards shared as links", () => {
     expect(again?.html).toContain(`>Update /Users/sam/${HIDDEN}/README.md tonight?</p>`);
   });
 
+  // The ask: a value that follows a sensitive name is listed and hidden before a card's link is created. The words may be
+  // ordinary ones, so the author can show each again.
+  it("sends no value that follows a sensitive name, until the author shows it", async () => {
+    const printer = card("card-printer", "The label printer needs a new sign-in");
+    const body =
+      "<p>I started it again.</p><pre><code>export PRINTER_API_KEY=plum-harbor-4471\n" +
+      "print-server --token cobalt-lantern-82 --port 631\npassword: maple-staircase-19</code></pre>";
+    const cards = new Map([["card-printer", { ...printer, body }]]);
+    const { links: shared } = links(cards);
+    const preview = shared.preview("card-printer", CHOICES, LOOK);
+    if (!preview.ok) throw new Error(`preview refused: ${preview.refusal}`);
+    const { details } = preview.preview;
+    expect(details.map(({ kind, text }) => [kind, text]).sort()).toEqual([
+      ["key", "cobalt-lantern-82"],
+      ["key", "maple-staircase-19"],
+      ["key", "plum-harbor-4471"],
+    ]);
+
+    const link = await created(shared, "card-printer");
+    const { card: copy } = await served(link.url);
+    expect(copy?.html).toContain(
+      `export PRINTER_API_KEY=${HIDDEN}\nprint-server --token ${HIDDEN} --port 631\npassword: ${HIDDEN}<`,
+    );
+    expect(JSON.stringify(copy)).not.toMatch(/4471|lantern|staircase/);
+
+    const token = details.find(({ text }) => text === "cobalt-lantern-82");
+    const show = { ...CHOICES, show: [token?.id ?? ""] };
+    const updated = await shared.update(link.id, show, seenLook(shared, "card-printer", show));
+    expect(updated.ok).toBe(true);
+    const { card: again } = await served(link.url);
+    expect(again?.html).toContain(
+      `export PRINTER_API_KEY=${HIDDEN}\nprint-server --token cobalt-lantern-82 --port 631\npassword: ${HIDDEN}<`,
+    );
+  });
+
   // The ask: sharing opens to alpha builds first, for trying it out, and stays off stable builds until the service opens
   // it there too. The status answers are the share service's own shapes: `{"open":true}` and `{"open":false}` as it
   // answers today, with `stable` added once sharing opens to stable builds.
