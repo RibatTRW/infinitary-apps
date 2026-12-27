@@ -213,6 +213,8 @@ export type OpenedVoice = {
    * click to the click (docs/live-voice.md, "Buttons held for the click").
    */
   namesTurns?: true;
+  /** It calls no tool, so it presses nothing (`talks`, `liveVoiceMoves`). */
+  talks?: true;
 };
 
 /** A session and how it sounds: Standard where the provider refused the style asked for. */
@@ -821,6 +823,7 @@ export class LiveVoiceModels {
       model: { provider: "openai", id: model },
       accountId,
       ...namesTurns({ source: "openai", model }),
+      ...(liveVoiceMoves({ source: "openai", model }) === "talks" ? { talks: true } : {}),
     };
   }
 

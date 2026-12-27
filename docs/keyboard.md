@@ -5,7 +5,7 @@ The captain chose complete keyboard access with conventional controls and custom
 
 | Piece | Where |
 | --- | --- |
-| The catalog: each command's id, words, default keys, scope, repeat and risk | `src/shared/keyboardCommands.ts` (`KEYBOARD_COMMANDS`, `KeyboardCommand`, `KeyBinding`), read through `src/shared/keyboard.ts` |
+| The catalog: each command's id, words, default keys, scope, repeat and risk | `src/shared/keyboardCommands.ts`, the message field's in `src/shared/keyboardMessageCommands.ts` (`KEYBOARD_COMMANDS`, `KeyboardCommand`, `KeyBinding`), read through `src/shared/keyboard.ts` |
 | Matching a press to a chord, scopes, the resolver, two-key shortcuts, menu accelerators and key hints | `src/shared/keyboard.ts` (`DEFAULT_BINDINGS`, `commandFor`, `chordMatches`, `startsTwoKeys`, `secondKeyCommand`, `menuAccelerator`, `keyHint`, `ariaKeyShortcuts`) |
 | The presets, their keys and which a profile is offered | `src/shared/keyPresets.ts` (`PRESET_IDS`, `presetKeys`, `presetsOffered`, `NEW_PROFILE_PRESET`) |
 | What is saved, which keys a command may take, clashes, the installed map and a refused change | `src/shared/keymap.ts` (`savedKeymapSchema`, `bindingProblem`, `clashesWith`, `resolveBindings`, `keymapRefusal`) |
@@ -167,6 +167,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `size.smaller` | window | ⌘- (and ⌃-) |
 | `size.reset` | window | ⌘0 (and ⌃0) |
 | `cards.go-to`, Go to a card | window, run by the shell page | none: chosen by name |
+| `cards.show-section`, Go to a section in this card | window, run by the shell page | none: chosen by name (scroll, jump, show, part, heading, fold, question and figure find it too) |
 | `settings.find`, Find a setting | window, run by the shell page | none: chosen by name (search, settings, preferences and options find it too), or the search field over Settings' section list |
 | `message.delete-to-line-start` | message field | ⌃U |
 | `message.delete-to-line-end` | message field | ⌃K |
@@ -915,6 +916,17 @@ Select a new result or change the query to continue.
 
 **Go to a card** opens the same dialog as **Search open cards**, with all open cards and no commands before you type; it has no default key and refuses if no cards are open.
 
+**Go to a section in this card** opens the same dialog over the shown card's sections:
+its headings,
+folded sections,
+questions and figures,
+in reading order,
+each with its kind (`sectionSearchRows.ts`,
+`docs/live-voice/sections.md`).
+Typed words narrow the list by a section's name and its kind.
+Enter or a click opens the folds holding the section, brings it to the top of the card and closes search; a section the card no longer shows says so in its row and search stays open.
+It has no default key, and refuses wherever Find in this card does and on a card without sections.
+
 With any words typed, the same search lists matching Settings rows under **Settings**, after the open cards (`settingSearchRows.ts`).
 They are the rows the shared list names (`src/shared/settingsPlaces.ts`), in Settings' own order, each with its title and its section on a second line.
 Each word can match the title, the section's name or the other words the list gives a row whose title lacks them, such as inbox for Infinitary command; in another language the English title, section and words find it too.
@@ -942,11 +954,21 @@ A main-process command chosen there (a size step) is asked of the main process b
 ## Commands a call's voice runs
 
 On a call from a desktop window, the voice runs some card commands with its `press` tool, with no first mate turn (`docs/live-voice.md`, "Moving through the cards").
-`VOICE_MOVES` (`src/shared/voiceMoves.ts`) lists them by their catalog ids: the next, previous and next new card, Go to a card, scrolling the card in front, maximizing it, its thread, a task card's tabs, putting the card in front aside and bringing every card back.
+`VOICE_MOVES` (`src/shared/voiceMoves.ts`) lists them by their catalog ids:
+the next,
+previous and next new card,
+Go to a card,
+showing a section of the card in front,
+scrolling the card in front,
+maximizing it,
+its thread,
+a task card's tabs,
+putting the card in front aside and bringing every card back.
 The window runs each through `runWindowCommand` with `CommandVia` `voice`, through the same refusals as its key, and says the refusal's words back to the voice.
-Three run differently from their keys:
+Four run differently from their keys:
 Go to a card brings forward the card the call names by its handle on the cards list (`docs/live-voice/cards-list.md`) instead of opening command search,
 even one put aside,
+showing a section goes to the one the call names by its handle in the card note (`docs/live-voice/sections.md`),
 the scroll commands reach the stage's own scroll outside a message field,
 and Put every card aside or bring them back only brings cards back.
 A command added to the list runs by voice in every window that holds a call, so a command that answers a card, starts work or changes a setting stays out of it.

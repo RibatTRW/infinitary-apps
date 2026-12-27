@@ -69,6 +69,7 @@ const MESSAGE_NEEDS: Record<Exclude<FrameMessage["type"], "request">, SendNeeds>
   revealed: "none",
   questioned: "none",
   found: "none",
+  "section-found": "none",
   // Words the window searches for the person's own find.
   "find-text": "none",
 };

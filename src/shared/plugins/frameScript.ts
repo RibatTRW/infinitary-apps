@@ -26,6 +26,7 @@ import { FRAME_LINK_SCRIPT } from "./frameLinkScript";
 import { FRAME_PICTURE_SCRIPT } from "./framePictureScript";
 import { FRAME_PRESS_SCRIPT } from "./framePressScript";
 import { FRAME_PRIVATE_SCRIPT } from "./framePrivateScript";
+import { FRAME_SECTION_SCRIPT } from "./frameSectionScript";
 import { FRAME_SOUND_SCRIPT } from "./frameSoundScript";
 import { FRAME_VISUAL_SCRIPT } from "./frameVisualScript";
 import { CLASSIC_WEBRTC_GUARD } from "./frameWebRtc";
@@ -233,6 +234,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var WRITTEN_COUNT_FROM = ${Math.ceil(COMPOSER_COUNT_FROM * CARD_WRITTEN_MAX)};
   ${FRAME_ANNOTATION_SCRIPT}
   ${FRAME_FIND_SCRIPT}
+  ${FRAME_SECTION_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   ${FRAME_PRIVATE_SCRIPT}
   var nextId = 1;
@@ -651,6 +653,9 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
+    } else if (data.type === "find-section") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || typeof data.key !== "string") return;
+      findSection(data);
     } else if (data.type === "question") {
       if (!Number.isSafeInteger(data.seq) || data.seq < 1) return;
       stepQuestion(data.step === -1 ? -1 : 1, data.unpicked === true, data.wrap === true, data.restart === true, data.keyboard === true, data.seq);
@@ -1109,4 +1114,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-G4ZTSOYxG2vtbSBbZ8ISpdnnJhXV7Lzy+QZzcAbYouY=";
+export const FRAME_BRIDGE_SHA256 = "sha256-HTWFTwUgTqJ8ALjVNUNh42FkbBi5ozJlLZGApXTjtrs=";
