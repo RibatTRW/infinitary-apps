@@ -814,7 +814,7 @@ class SettingsPagesJourney : TalkJourney() {
     /** What the computer holds at a dotted path of `settings-state`, null for nothing there, read once the page showed the change. */
     private fun keeps(path: String, expected: String?) {
         var kept: String? = null
-        requireSoon("The computer keeps $path = $kept, not $expected", 20_000) {
+        val same = soon(20_000) {
             var value: Any? = home("settings-state", method = "GET")
             for (part in path.split(".")) value = (value as? JSONObject)?.opt(part)
             kept = when (value) {
@@ -823,6 +823,7 @@ class SettingsPagesJourney : TalkJourney() {
             }
             kept == expected
         }
+        requireThat(same, "The computer keeps $path = $kept, not $expected")
     }
 
     private fun key(code: Int) {
