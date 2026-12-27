@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { configureBundledGit } from "../hostEnv";
 import { versionsClash } from "./combine";
 import { versionsClashEach } from "./stackReplay";
 
@@ -31,6 +32,19 @@ vi.setConfig({ testTimeout: 10_000 });
 // share of it clashing, started git processes in proportion to the line times that share. Every
 // pair a clashing change is compared with is read in one git process, with the answer each pair's
 // own read gives.
+
+// A git from the search path is asked its version, and on 2.54 its hooks, before a command
+// (gitHooksOff.ts), so the count would depend on the computer. The app's own git, which this
+// stands in for with the same real git, is asked neither.
+beforeEach(() => {
+  configureBundledGit({
+    dir: "",
+    binary: "git",
+    env: {},
+    shimDir: scratchDir("infinitary-clash-shim-"),
+  });
+});
+afterEach(() => configureBundledGit(undefined));
 
 const run = (dir: string, ...args: string[]) =>
   execFileSync("git", args, {
