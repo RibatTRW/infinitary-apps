@@ -967,6 +967,20 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // These tests build the integration service through the folder's index.ts, a middle module
+  // over the two-hop importer cap, so only their link in scripts/unit-reach-links.ts selects them.
+  it("keeps the integration service's own tests selected for an edit to the service", () => {
+    const readers = [
+      "src/core/integrations/providers/signInEnded.test.ts",
+      "src/core/integrations/service.reader.test.ts",
+      "src/core/integrations/service.test.ts",
+    ];
+    const service = "src/core/integrations/service.ts";
+    expect(directUnitReach([service], readers, root)).toEqual(readers);
+    expect(selectLinuxReach([service], root).run).toEqual(expect.arrayContaining(readers));
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
   // The split of core.projects.test.ts keeps its project, panel and theme cases
   // selected for every action module that selected them in the one file: they
   // change settings through the started core's dispatcher, and only the
