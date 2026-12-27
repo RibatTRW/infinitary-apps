@@ -1396,10 +1396,14 @@ When every check already passed on the newest version, it reviews the change and
 Before it shows any run card, it reads each commit of the newest version with `github_read` (`pulls/{n}/commits`: `sha`, `author.login`, `commit.author.email`).
 A commit holds the pull request when its `author.login` is empty, so GitHub links it to no account, or when its `commit.author.email` is one `creditable` (`src/shared/batches.ts`) refuses, such as `infinitary@localhost`, since a batch's commit then credits nobody.
 Then its reply, a `changes-requested` reply on a card sent only on the maintainer's click, comes first and the run card waits for the author's next version.
-It asks the author to set their commit name (Commits as in Infinitary, or `git config user.email`) and to re-author those commits, giving the command with the pull request's base branch in place of `<base>`, then a force push:
+It asks the author to set their commit name (Commits as in Infinitary,
+or `git config user.email`) and to re-author those commits,
+giving the command with the pull request's base branch in place of `<base>`,
+then a force push.
+`--keep-base` keeps the commits on the base they started from, so the files stay the same and an earlier Careful review still counts for the new version:
 
 ```
-git rebase --exec 'git commit --amend --no-edit --reset-author' <base>
+git rebase --keep-base --exec 'git commit --amend --no-edit --reset-author' <base>
 git push --force-with-lease
 ```
 
