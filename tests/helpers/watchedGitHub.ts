@@ -73,7 +73,11 @@ export function watchedRun(
   };
 }
 
-type Refuse = (method: string, path: string, body: string) => Response | undefined;
+type Refuse = (
+  method: string,
+  path: string,
+  body: string,
+) => Response | undefined | Promise<Response | undefined>;
 
 /** The hours GitHub counts, and the points it charges a GraphQL query. */
 export type GitHubLimits = {
@@ -295,7 +299,7 @@ export function watchedGitHub(
     const body = String(init?.body ?? "");
     const request = { method, path, counted: method === "GET", body };
     requests.push(request);
-    const refused = control.refuse(method, path, body);
+    const refused = await control.refuse(method, path, body);
     if (refused) return refused;
     const query = path === "/graphql" ? (JSON.parse(body) as { query: string }).query : undefined;
     const cost = query === undefined ? 1 : (control.limits?.points(query) ?? 1);

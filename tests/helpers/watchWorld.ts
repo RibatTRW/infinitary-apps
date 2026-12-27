@@ -163,7 +163,7 @@ export function watchWorld(
       (kind, base, fetcher) => calls.hearing(kind, signIn, base, fetcher),
       () => now,
     ) ?? github.forge;
-  for (const forge of [watched, upstream.forge]) forge.signInKey = signIn;
+  for (const forge of [watched, upstream.forge] as Forge[]) forge.signInKey = signIn;
   const forgeFor = (repo?: { origin?: string | null }) =>
     repo?.origin?.includes(UPSTREAM) ? upstream.forge : watched;
   const delivery = createChangeDelivery({

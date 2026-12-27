@@ -134,6 +134,61 @@ describe("the pace of the watches (INF-18530)", () => {
     expect(hour.used / limit).toBeGreaterThanOrEqual(share[0] as number);
     expect(hour.used / limit).toBeLessThanOrEqual(share[1] as number);
     expect(hour.refused).toBe(0);
+    // One pace all hour: its own calls are never taken for somebody else's.
+    expect(Math.max(...gapsOf(rounds))).toBeLessThanOrEqual((gap[1] as number) + 1);
+  });
+
+  it("leaves room for what others go on spending, so the hour still ends at 80%", async () => {
+    const { w, hour } = onGitHub(() => 60);
+    const rounds = await drive(w, hour, 60, (_, seconds) => hour.others((2000 / 3600) * seconds));
+    expect(hour.used / 5000).toBeGreaterThanOrEqual(0.75);
+    expect(hour.used / 5000).toBeLessThanOrEqual(0.82);
+    // Without that room the rounds go fast at first and have next to nothing left at the end.
+    expect(Math.max(...gapsOf(rounds))).toBeLessThanOrEqual(151);
+  });
+
+  it("soon goes every 30 seconds where a round's other reads are unchanged, which GitHub does not count", async () => {
+    const { w } = onGitHub(() => 2);
+    const rest = new HourlyLimit(100, now, "core");
+    if (w.control.limits) w.control.limits.rest = rest;
+    const hour = w.control.limits?.graphql as HourlyLimit;
+    const gaps = gapsOf(await drive(w, hour, 60));
+    // The first round's reads are new and cost eight of the hundred; from the third on they are free.
+    expect(Math.max(...gaps.slice(2))).toBeLessThanOrEqual(31);
+    const reads = w.requests.filter(({ path }) => path !== "/graphql").length;
+    expect(reads).toBeGreaterThan(100);
+    expect(rest.refused).toBe(0);
+  });
+
+  it("keeps a slow round's pace for a watch that comes due while its answers are out", async () => {
+    const { w, hour } = onGitHub(() => 130, 5000, 3);
+    const late = w.taskIds[2] as string;
+    const saved = w.tasks.get(late)?.delivery;
+    seedDelivery(w.tasks, late, { runWatches: undefined, ciWatch: undefined });
+    await w.look(START);
+    hour.others(3_800);
+    await w.look(START + 30_000);
+    let answer = () => {};
+    const out = new Promise<undefined>((done) => {
+      answer = () => done(undefined);
+    });
+    const next = START + 330_000;
+    w.control.refuse = () => out;
+    const before = w.requests.length;
+    const slow = w.look(next);
+    await vi.waitFor(() => expect(w.requests.length).toBeGreaterThan(before));
+    w.control.refuse = () => undefined;
+    const due = next + 10_000;
+    const nextRead = () => w.tasks.get(late)?.delivery?.runWatches?.[0]?.nextAt;
+    seedDelivery(w.tasks, late, {
+      runWatches: saved?.runWatches?.map((watch) => ({ ...watch, nextAt: due })),
+    });
+    await w.look(next + 30_000);
+    expect(nextRead()).toBe(due);
+    answer();
+    await slow;
+    await w.look(next + 300_000);
+    expect(nextRead()).toBeGreaterThan(next + 300_000);
   });
 
   it("paces ten pipelines on Bitbucket, read one at a time, by its 1,000 an hour", async () => {
@@ -208,15 +263,16 @@ describe("the pace of the watches (INF-18530)", () => {
   });
 
   it.each([
-    [4_900, 130],
-    [4_990, 13],
-    [5_000, 2],
+    [4_800, 130],
+    [4_980, 13],
+    [4_997, 2],
   ])(
     "asks nothing once an answer leaves no room for a round at %s used, then reads every watch from the reset",
     async (used, cost) => {
       const { w, hour } = onGitHub(() => cost);
       const reset = hour.resetAt;
-      // The first round after the others' burst is the first the app can hear of it.
+      // The first round after the others' burst still fits, and its answer is the first the app hears
+      // of it. The next would be refused: no request at all, not a refusal, is what holds the rest.
       let heard = 0;
       const rounds = await drive(w, hour, 70, (minute) => {
         if (minute >= 25 && minute < 60) hour.others(Math.max(0, used - hour.used));
@@ -224,6 +280,7 @@ describe("the pace of the watches (INF-18530)", () => {
         if (minute >= 28 && Date.now() < reset - LOOK)
           expect(w.requests, `asked in minute ${minute}`).toHaveLength(heard);
       });
+      expect(hour.refused).toBe(0);
       const back = rounds.find(({ at }) => at >= reset);
       expect((back?.at ?? 0) - reset).toBeLessThanOrEqual(LOOK + 100);
       for (const id of w.taskIds) {
@@ -268,6 +325,7 @@ describe("the pace of the watches (INF-18530)", () => {
           : undefined;
       };
       const waited: number[] = [];
+      const checksWaited: number[] = [];
       const ends = new Map<string, number>();
       await drive(w, hour, 240, (minute) => {
         while ((steps[0]?.[0] ?? Number.POSITIVE_INFINITY) <= minute) {
@@ -275,8 +333,10 @@ describe("the pace of the watches (INF-18530)", () => {
           move(run, state, at);
         }
         if (hour.used < others) hour.others(others - hour.used);
-        const watch = w.tasks.get(w.taskIds[2] as string)?.delivery?.runWatches?.[0];
-        if (minute > 60 && watch?.queue) waited.push(watch.queue.waitedMs);
+        const { runWatches, ciWatch } = w.tasks.get(w.taskIds[2] as string)?.delivery ?? {};
+        const queue = runWatches?.[0]?.queue;
+        if (minute > 60 && queue) waited.push(queue.waitedMs);
+        if (minute > 60 && ciWatch?.queue) checksWaited.push(ciWatch.queue.waitedMs);
         for (const id of w.taskIds)
           if (!ends.has(id) && !w.tasks.get(id)?.delivery?.runWatches?.length)
             ends.set(id, minute * MINUTE);
@@ -301,8 +361,10 @@ describe("the pace of the watches (INF-18530)", () => {
       expect(w.runs[3]?.id).toBe(FIRST_RUN + 3);
       expect(stands.conclusion).toBeNull();
       // 47 minutes queued behind the neighbour's run, with a minute of failed reads in the middle.
-      expect(Math.abs((waited[0] ?? 0) - 47 * MINUTE)).toBeLessThanOrEqual(gap * 1000);
-      expect(new Set(waited).size).toBe(1);
+      for (const times of [waited, checksWaited]) {
+        expect(Math.abs((times[0] ?? 0) - 47 * MINUTE)).toBeLessThanOrEqual(gap * 1000);
+        expect(new Set(times).size).toBe(1);
+      }
       const end = (ends.get(fourth) ?? 0) - RUN_WATCH_BOUND_MS;
       expect(end).toBeGreaterThanOrEqual(0);
       expect(end).toBeLessThanOrEqual((gap + 30) * 1000);
