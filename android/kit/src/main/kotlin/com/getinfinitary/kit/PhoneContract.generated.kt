@@ -57,6 +57,7 @@ object PhoneContract {
     const val callAudioOutRate = 24000
     const val takeBackMessage = "take-back-message"
     const val ownThemesWorked = "own-themes-worked"
+    const val themeLooks = "theme-looks"
     const val crewGrouping = "crew-grouping"
     const val crewGroupingNone = "crew-grouping-none"
     const val automationSeveralTimes = "automation-several-times"

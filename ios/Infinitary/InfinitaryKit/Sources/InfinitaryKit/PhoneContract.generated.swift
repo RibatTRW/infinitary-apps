@@ -51,6 +51,7 @@ public enum PhoneContract {
     public static let callAudioOutRate = 24000
     public static let takeBackMessage = "take-back-message"
     public static let ownThemesWorked = "own-themes-worked"
+    public static let themeLooks = "theme-looks"
     public static let crewGrouping = "crew-grouping"
     public static let crewGroupingNone = "crew-grouping-none"
     public static let automationSeveralTimes = "automation-several-times"
