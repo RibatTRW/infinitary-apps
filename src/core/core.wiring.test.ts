@@ -627,7 +627,7 @@ describe("the app wiring's own answers, through the booted core", () => {
       points: () => 1,
     };
     try {
-      const { tasks } = core.services;
+      const { tasks, supervisor } = core.services;
       // The case above watches the same runs.
       for (const at of WATCHED.keys())
         if (tasks.get(`watched-${at}`))
@@ -647,7 +647,15 @@ describe("the app wiring's own answers, through the booted core", () => {
         const from = hour.calls;
         lookAt(seconds);
         const next = Date.now() + ROUND_REST_MS;
-        await vi.waitFor(() => expect(read()).toEqual(ids.map(() => [next, next])));
+        await vi.waitFor(() => {
+          expect(read()).toEqual(ids.map(() => [next, next]));
+          // A read goes on past its save, to the task's unpushed commits, and a look skips a task it is out for.
+          const out = ids.filter((id) => {
+            const task = tasks.get(id);
+            return task && supervisor.watch.afterTurnReadOwed(task);
+          });
+          expect(out).toEqual([]);
+        }, 4_000);
         rounds.push(hour.calls - from);
       };
       for (const seconds of [0, 30, 60]) await roundAt(seconds);
