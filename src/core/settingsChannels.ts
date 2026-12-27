@@ -42,6 +42,7 @@ export function plainSettingsChannels(
     | "runbooks"
     | "removeRunbook"
     | "startShare"
+    | "added"
     | "projectFiles"
     | "projectPanels"
     | "costLimit"
@@ -91,6 +92,17 @@ export function plainSettingsChannels(
     "inf:settings:runbooks:remove": async (id: string) => {
       await services.removeRunbook(id);
       return services.runbooks.list();
+    },
+    // What was added from elsewhere (docs/personal-panels.md, "Updates and withdrawals").
+    "inf:settings:added-panels:get": () => services.added.panels(),
+    "inf:settings:added-panels:remove": async (id: string) => {
+      await services.added.removePanel(id);
+      return services.added.panels();
+    },
+    "inf:settings:added:update": (id: string) => services.added.update(id),
+    "inf:settings:added:turn-on": async (id: string) => {
+      await services.added.turnOn(id);
+      return { ok: true as const };
     },
     "inf:settings:personal-resources:get": () =>
       !personalOff() && services.settings.getPersonalResourcesEnabled(),

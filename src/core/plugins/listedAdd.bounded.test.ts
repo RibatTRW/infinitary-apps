@@ -103,6 +103,8 @@ describe("an add by a listing, over every mix of what the index and the reposito
 
                 h.list(one(["0.9.0", commits.earlier], ["1.0.0", commits[ask]]));
                 if (handed === "other") h.state.answers = () => commits.other;
+                // Any reading of the list marks a newer version on what is added, so it is read before the look.
+                await h.read();
                 const cardsBefore = h.cards().length;
                 const recordBefore = h.records.get(id);
                 const look = await h.installer.lookListed(id);

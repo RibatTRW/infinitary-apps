@@ -240,6 +240,9 @@ export const REQUEST_COPY = {
   "inf:settings:project-panels:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
   "inf:settings:share": { fallback: m.listingShareFailed(), prefix: "" },
   "inf:settings:runbooks:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:added-panels:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:added:update": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:added:turn-on": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:personal-resources:set": {
     fallback: "Could not save your instructions and skills setting. Please try again.",
     prefix: "",

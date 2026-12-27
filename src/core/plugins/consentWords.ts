@@ -1,5 +1,13 @@
 import { PLACE_SAID } from "@shared/deviceNames";
-import { type SaidPart, said, saidMark, saidSentence } from "@shared/i18n/said";
+import {
+  cardWordsMark,
+  type Said,
+  type SaidPart,
+  said,
+  saidLine,
+  saidMark,
+  saidSentence,
+} from "@shared/i18n/said";
 import { isPanelChange, type PanelChangeName, panelChangeLabel } from "@shared/panelChanges";
 import {
   type ConsentSummary,
@@ -7,6 +15,7 @@ import {
   type PluginCapabilities,
 } from "@shared/plugins/manifest";
 import { readsSaid } from "@shared/vocabulary";
+import type { ChangedFile } from "./changedFiles";
 
 /**
  * The consent cards' bodies (`pluginInstaller.ts`, A2a): a runbook's add
@@ -49,6 +58,8 @@ export function runbookConsentBody(input: {
   project?: string;
   replacement?: string;
   panels: readonly ConsentPanel[];
+  /** A newer version of a listed runbook: what it changes in the copy added. */
+  update?: RunbookUpdate;
 }): string {
   const panels = input.panels.map((panel) => ({
     ...panel,
@@ -101,6 +112,7 @@ export function runbookConsentBody(input: {
         ? said("cardConsentRunbookPanelsThrough", { count, here: PLACE_SAID.this })
         : said("cardConsentRunbookPanels", { count, here: PLACE_SAID.this });
   return (
+    (input.update ? updateLead(input.update) : "") +
     (input.description.trim() ? `<p>${escapeHtml(input.description)}</p>` : "") +
     `<dl class="inf-grants">${rows.join("")}</dl>` +
     (input.source.listing
@@ -113,8 +125,107 @@ export function runbookConsentBody(input: {
             .map((panel) => `<h6>${escapeHtml(panel.title)}</h6>${detailRows(panel.summary)}`)
             .join(""),
         )
-      : "")
+      : "") +
+    (input.update ? changesSection(input.update, input.source) : "")
   );
+}
+
+/** A listed runbook's newer version, as its card names it: the version added, the new one and the files between them. */
+export type RunbookUpdate = {
+  name: string;
+  from: string;
+  to: string;
+  files: readonly ChangedFile[];
+};
+
+/** The title and buttons of a runbook's update card, saved in English and worded where it is drawn. */
+export function runbookUpdateWords(name: string) {
+  return {
+    title: said("cardUpdateTitle", { name }),
+    update: said("cardUpdateIt"),
+    keep: said("cardUpdateKeep"),
+  };
+}
+
+function updateLead({ name, from, to }: RunbookUpdate): string {
+  return (
+    cardWordsMark(Object.values(runbookUpdateWords(name))) +
+    saidMark(said("cardUpdateLead", { name, from, to }), "p")
+  );
+}
+
+/** Every file an update changes, each with its text before and after (docs/runbooks.md, "Adding and removing"). */
+function changesSection({ files }: RunbookUpdate, source: ConsentSource): string {
+  return `${saidMark(said("cardUpdateChanges"), "h6", 'style="margin-top:var(--space-4)"')}${files.map((file) => changedFile(file, source)).join("")}`;
+}
+
+function changedFile(file: ChangedFile, source: ConsentSource): string {
+  const { path } = file;
+  const name = saidMark(
+    file.change === "add"
+      ? said("settingsRunbooksProjectFileAdded", { path })
+      : file.change === "remove"
+        ? said("settingsRunbooksProjectFileRemoved", { path })
+        : said("settingsRunbooksProjectFileChanged", { path }),
+    "p",
+    'class="inf-mono"',
+  );
+  return `<section data-inf-changed-file="${escapeHtml(path)}">${name}${changedText(file, source)}</section>`;
+}
+
+function changedText(file: ChangedFile, source: ConsentSource): string {
+  const { path } = file;
+  const quiet = 'class="inf-grants-note"';
+  if (file.unshown) {
+    const unshown = saidMark(said("cardUpdateFileUnshown"), "p", quiet);
+    // A removed file has no page at the new version.
+    if (!source.page || file.change === "remove") return unshown;
+    const page = [
+      source.page.replace("/tree/", "/blob/"),
+      ...path.split("/").map(encodeURIComponent),
+    ].join("/");
+    // i18n-exempt: only markup around the file's own path.
+    return `${unshown}<p><a href="${escapeHtml(page)}">${escapeHtml(path)}</a></p>`;
+  }
+  if (file.before === undefined || file.after === undefined)
+    return `<pre>${escapeHtml(file.after ?? file.before ?? "")}</pre>`;
+  return (
+    `<figure data-inf-wording><blockquote data-inf-before>${escapeHtml(file.before)}</blockquote><blockquote data-inf-after>${escapeHtml(file.after)}</blockquote></figure>` +
+    (file.cut ? saidMark(said("cardUpdateFileCut"), "p", quiet) : "")
+  );
+}
+
+/** The title and buttons of a harmful withdrawal's card, saved in English and worded where it is drawn. */
+export function withdrawnWords(title: string): Record<"title" | "remove" | "turnOn", Said> {
+  return {
+    title: said("cardWithdrawnTitle", { title }),
+    remove: said("cardWithdrawnRemove"),
+    turnOn: said("settingsAddedTurnOn"),
+  };
+}
+
+/** Why a copy added from Community stopped, and what each button does. */
+export function withdrawnBody(item: {
+  title: string;
+  kind: "panel" | "runbook";
+  author: string;
+}): string {
+  const { title, author } = item;
+  return (
+    cardWordsMark(Object.values(withdrawnWords(title))) +
+    saidMark(
+      item.kind === "runbook"
+        ? said("cardWithdrawnRunbook", { title, author })
+        : said("cardWithdrawnPanel", { title, author }),
+      "p",
+    ) +
+    saidMark(said("cardWithdrawnChoices"), "p")
+  );
+}
+
+/** A fact's English, as a card saves its title and buttons. */
+export function savedWords(fact: Said): string {
+  return saidLine(fact).text;
 }
 
 /**

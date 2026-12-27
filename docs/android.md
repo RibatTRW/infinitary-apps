@@ -561,7 +561,9 @@ whether work that merges on its own leaves a note (its info mark opens what on a
 its decision cards,
 its rigor and its cost limit;
 Runbooks has the computer's switch for each,
-and Apply beside a project runbook's waiting change,
+Apply beside a project runbook's waiting change,
+and Update,
+Turn back on and Remove on an added one,
 as on the iPhone.
 Every row, button, switch and choice is a keyboard stop: the arrows and Tab move among them, Enter or Space presses one, the left and right arrows step a choice, its options stacked one a line at a large text size or not, an automation's Right reaches its button, and Escape or Back goes back one page.
 `PhoneSettingsTest` checks, on a real session over a stand-in computer, that a phone that may only read or is out of reach sends no change from any page, and that each page keeps its last reading out of reach; the settings-pages journey drives the pages on a home that holds accounts, rules, usage, projects and runbooks (`tests/helpers/phoneSettings.ts`), on a phone and the tablet.

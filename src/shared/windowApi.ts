@@ -1,4 +1,5 @@
 import type { AccountView } from "./accounts";
+import type { AddedPanelView, AddedUpdateAnswer } from "./addedItems";
 import type { AdminOffer, AdminResult, AdminSource } from "./adminStep";
 import type { AllowanceReaderCheck } from "./allowanceReader";
 import type { ApprovalMode, CrewActionsView } from "./approvalMode";
@@ -1175,6 +1176,15 @@ export type FirstmateApi = {
     removeRunbook: (id: string) => Promise<RunbookView[]>;
     /** Starts the task that prepares one of the captain's own panels or runbooks for others (docs/listing-share.md). */
     share: (item: ShareItem) => Promise<ShareStart>;
+    /** What the public list says of an added panel or runbook changed. */
+    onAddedChange: (listener: () => void) => () => void;
+    /** The panels added from elsewhere, with what the public list last said of each. */
+    getAddedPanels: () => Promise<AddedPanelView[]>;
+    removeAddedPanel: (id: string) => Promise<AddedPanelView[]>;
+    /** Asks for the newest listed version of an added panel or runbook. */
+    updateAdded: (id: string) => Promise<AddedUpdateAnswer>;
+    /** Turns back on an added panel or runbook a harmful withdrawal stopped. */
+    turnAddedOn: (id: string) => Promise<{ ok: true }>;
     getPersonalResources: () => Promise<boolean>;
     setPersonalResources: (enabled: boolean) => Promise<boolean>;
     /** The app's own cost limit for each task (docs/usage.md, "The cost limit"). */

@@ -1,7 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { AddedListings } from "@core/plugins/addedListings";
 import { ListingIndex } from "@core/plugins/listingIndex";
+import { readTitle } from "@core/plugins/pluginInstaller";
 import { fetchPluginSource, type PluginFetchRequest } from "@core/plugins/pluginSource";
 import type { Listing } from "@shared/listings";
 import type { ManagedPolicy } from "@shared/managedPolicy";
@@ -32,13 +34,15 @@ export function itemFiles(
           author: "Ana",
           version,
           firstmate: "guide.md",
+          crew: { file: "crew.md" },
         }),
         "guide.md": "Gather yesterday.\n",
+        "crew.md": "End each report with a line for the notes.\n",
         "mark.txt": mark,
       };
 }
 
-/** An author's repository on disk, each `commit` replacing one item's whole folder. */
+/** An author's repository on disk, each `commit` replacing one item's whole folder; `""` is the repository's own top. */
 export function authorDesk() {
   const dir = scratchDir("infinitary-listed-desk-");
   const git = (...args: string[]) =>
@@ -61,7 +65,7 @@ export function authorDesk() {
   return {
     dir,
     commit(folder: string, files: Record<string, string>): string {
-      rmSync(join(dir, folder), { recursive: true, force: true });
+      if (folder) rmSync(join(dir, folder), { recursive: true, force: true });
       mkdirSync(join(dir, folder), { recursive: true });
       for (const [name, text] of Object.entries(files)) {
         const file = join(dir, folder, name);
@@ -108,6 +112,7 @@ export async function listedHarness(dir: string, options: { policy?: () => Manag
     fetched: PluginFetchRequest[];
     now: number;
   } = { index: { version: 1, listings: [] }, answers: (commit) => commit, fetched: [], now: NOW };
+  const heard: { by?: AddedListings } = {};
   const listings = new ListingIndex({
     file: join(scratchDir("infinitary-listings-"), "listings.json"),
     now: () => state.now,
@@ -115,6 +120,7 @@ export async function listedHarness(dir: string, options: { policy?: () => Manag
       if (state.index === null) throw new TypeError("fetch failed");
       return Response.json(state.index);
     },
+    read: async (list) => heard.by?.read(list),
   });
   const h = await harness({
     ...options,
@@ -130,8 +136,26 @@ export async function listedHarness(dir: string, options: { policy?: () => Manag
     },
     listings,
   });
+  const added = new AddedListings({
+    records: h.records,
+    runbooks: {
+      servingChanged: () => h.books.servingChanged(),
+      turnBackOn: (id) => void h.books.set(id, true),
+    },
+    titleOf: (id) => readTitle(join(h.paths.pluginsDir, id), id, h.records.get(id)?.kind),
+    refresh: () => h.personal.refresh(),
+    cards: {
+      raise: (card) => h.supervisor.cards.hostCards.raiseHostCard(card),
+      withdraw: (id, reason) => h.supervisor.cards.hostCards.withdrawHostCard(id, reason),
+    },
+    broadcast: (event) => h.events.push(event),
+    changed: () => {},
+  });
+  heard.by = added;
+  /** The index is asked for and answered, as the daily read or an open window does. */
+  const read = () => listings.view(true);
   const list = (...listings: Listing[]) => {
     state.index = { version: 1, listings };
   };
-  return { ...h, listings, state, list };
+  return { ...h, listings, state, list, added, read };
 }

@@ -687,6 +687,18 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         ),
       share: (item) =>
         readableRequest("inf:settings:share", () => invoke("inf:settings:share", item)),
+      onAddedChange: (listener) => subscribe("inf:settings:added:changed", listener),
+      getAddedPanels: () => invoke("inf:settings:added-panels:get"),
+      removeAddedPanel: (id) =>
+        readableRequest("inf:settings:added-panels:remove", () =>
+          invoke("inf:settings:added-panels:remove", id),
+        ),
+      updateAdded: (id) =>
+        readableRequest("inf:settings:added:update", () => invoke("inf:settings:added:update", id)),
+      turnAddedOn: (id) =>
+        readableRequest("inf:settings:added:turn-on", () =>
+          invoke("inf:settings:added:turn-on", id),
+        ),
       getPersonalResources: () => invoke("inf:settings:personal-resources:get"),
       setPersonalResources: (enabled) =>
         readableRequest("inf:settings:personal-resources:set", () =>

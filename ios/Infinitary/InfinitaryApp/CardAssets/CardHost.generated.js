@@ -28196,6 +28196,40 @@ ${startersHtml()}`;
     }).optional(),
     told: literal(true).optional()
   });
+  const LISTING_WITHDRAWN_REASONS = ["harmful", "author", "gone"];
+  object({
+    id: string(),
+    version: string(),
+    author: string(),
+    /** GitHub's number for the repository, which a rename keeps. */
+    repositoryId: number$1(),
+    folder: string().optional()
+  });
+  const addedItemSchema = object({
+    /** Its record's id, which Update, Remove and Turn back on name; an unreadable runbook's row has another. */
+    id: string(),
+    author: string(),
+    /** Where it came from: a repository's address with its folder, a package or a folder. */
+    source: string(),
+    version: string(),
+    /** The newer version listed, which Update asks for. */
+    update: string().optional(),
+    /** A newer version's card waits for its answer. */
+    asking: literal(true).optional(),
+    withdrawn: _enum(LISTING_WITHDRAWN_REASONS).optional(),
+    /** Withdrawn as harmful: it serves nothing until its owner turns it back on. */
+    stopped: literal(true).optional()
+  });
+  object({
+    title: string(),
+    added: addedItemSchema,
+    /** The organization's policy no longer allows the place it came from (`allowedInstallSources`). */
+    policyBlocked: literal(true).optional()
+  });
+  discriminatedUnion("went", [
+    object({ went: literal("asking"), card: string() }),
+    object({ went: _enum(["in", "refused"]) })
+  ]);
   const CARD_SECTION_PLACES = [
     "why",
     "what-changed",
@@ -28523,6 +28557,11 @@ ${startersHtml()}`;
      * docs/managed-policy.md): it shows its state and who set it, with no switch.
      */
     policyLocked: literal(true).optional(),
+    /**
+     * An added runbook's author, source and version, and what the public list
+     * last said of it (docs/personal-panels.md, "Updates and withdrawals").
+     */
+    added: addedItemSchema.optional(),
     /**
      * The name of the runbook the policy keeps on in this built-in's place
      * (`runbooks`, docs/managed-policy.md): the built-in is kept off, and its

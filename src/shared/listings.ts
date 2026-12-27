@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LISTING_WITHDRAWN_REASONS } from "./addedItems";
 import { PERSONAL_ID_MAX_LENGTH, PERSONAL_ID_PATTERN } from "./personal/manifest";
 
 /**
@@ -53,12 +54,6 @@ const listingVersionSchema = z.strictObject({
   /** The day it was listed, as `2026-12-23`. */
   listedOn: z.iso.date(),
 });
-
-/**
- * Why a listing was withdrawn: it did harm, its author took it back, or its
- * repository or commit is gone.
- */
-export const LISTING_WITHDRAWN_REASONS = ["harmful", "author", "gone"] as const;
 
 export const listingSchema = z.strictObject({
   id: z
@@ -129,6 +124,17 @@ export function readListingIndex(value: unknown): Listing[] | null {
 /** The version an add takes: the registry only ever adds one after the last (scripts/registry/rules.mjs). */
 export function newestListed(listing: Listing): Listing["versions"][number] {
   return listing.versions[listing.versions.length - 1] as Listing["versions"][number];
+}
+
+/**
+ * The newest version listed after `version`, or undefined when that is the newest. An index that
+ * does not hold `version` is older than the add that took it, so nothing in it is newer.
+ */
+export function newerListed(listing: Listing, version: string): string | undefined {
+  const newest = newestListed(listing).version;
+  return newest !== version && listing.versions.some((one) => one.version === version)
+    ? newest
+    : undefined;
 }
 
 /**
@@ -229,15 +235,3 @@ export function listedFilesPage(repository: string, commit: string, folder?: str
   const parts = folder?.split("/").map(encodeURIComponent) ?? [];
   return [`${repository}/tree/${commit}`, ...parts].join("/");
 }
-
-/** Where an added item was listed, as its record keeps it. */
-export const addedListingSchema = z.object({
-  id: z.string(),
-  version: z.string(),
-  author: z.string(),
-  /** GitHub's number for the repository, which a rename keeps. */
-  repositoryId: z.number(),
-  folder: z.string().optional(),
-});
-
-export type AddedListing = z.infer<typeof addedListingSchema>;
