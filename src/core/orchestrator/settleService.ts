@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { isRoutineMergeCard, isStoryNote, keepsTaskOpen } from "@shared/cards";
+import { isRoutineMergeCard, isStoryNote } from "@shared/cards";
 import { readyPresentation } from "@shared/changePresentation";
 import { currentCheckStatus } from "@shared/checkSnapshot";
 import type { FolderRefreshRefusal } from "@shared/folderRefresh";
@@ -20,6 +20,7 @@ import { TaskService } from "../tasks/taskService";
 import { LocalMergeConflict } from "../workspace/localLand";
 import { type MergeGuard, mergedNote, mergedReceipt, type PrOutcome } from "./changeMerge";
 import { afterMergeWords } from "./deliveryWakes";
+import { cardKeepingOpen } from "./keepsOpen";
 import type { KeptApproval } from "./keptApproval";
 import { landClickedByCaptain, localLandFacts } from "./localLandReceipt";
 import {
@@ -500,9 +501,9 @@ export class SettleService {
 
   /**
    * What on the task is still open besides the change that merged
-   * (INF-2525), in words its crewmate reads: an open question of its
-   * crewmate's or the first mate's, or another of its pull requests that
-   * is open or could not be read. Undefined when nothing is, and the merge
+   * (INF-2525), in words its crewmate reads: a card that still asks
+   * (`cardKeepingOpen`), or another of its pull requests that is open or
+   * could not be read. Undefined when nothing is, and the merge
    * may close the task. A merge card that declared the task continues
    * past its merge keeps it open by that declaration alone (INF-2744).
    */
@@ -512,9 +513,7 @@ export class SettleService {
     after?: "close" | "continue",
   ): Promise<string | undefined> {
     if (after === "continue") return "its merge card said the task continues after this merge";
-    const question = [...this.host.cards.values()].find(
-      (card) => asksAbout(card, record.id, this.host.tasks) && keepsTaskOpen(card),
-    );
+    const question = cardKeepingOpen(this.host.cards.values(), record.id, this.host.tasks);
     if (question) return `the card "${question.title}" on this task is still open`;
     // An approved merge of another of its pull requests waits its turn (INF-2746).
     const approved = record.delivery?.mergeAuthorization;

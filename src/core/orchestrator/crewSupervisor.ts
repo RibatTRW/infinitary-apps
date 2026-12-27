@@ -610,6 +610,7 @@ export class CrewSupervisor {
       ...(options.mergeReview ? { mergeReview: options.mergeReview } : {}),
       localRepair: (taskId, clash, actor) =>
         this.cardActions.merges.localRepair(taskId, clash, actor),
+      answerDoneHeld: (card, stillAsks) => this.cardActions.tellAnswerDone(card, stillAsks),
       keptStopped: (taskId, wake) => {
         const still = this.options.tasks.get(taskId);
         if (!still || TaskService.isClosed(still)) return;
@@ -1687,6 +1688,8 @@ export class CrewSupervisor {
     // would keep Done from closing its task. Files that cannot follow refuse the press first.
     const refused = card && words && this.cardActions.notePressRefusal(card, words);
     if (refused) throw refused;
+    // Words left on an answer whose Done closes its task go to the first mate.
+    const closesTask = card !== undefined && this.cards.doneClosesTask(card);
     const pressed = card ? this.cards.pressNote(card, submission) : undefined;
     if (!card || !pressed) {
       if (words)
@@ -1695,7 +1698,7 @@ export class CrewSupervisor {
     }
     // A read that carries words is told in the same turn as the words.
     if (pressed === "got-it") this.cardActions.tellCardClosed(card, undefined, Boolean(words));
-    if (words) this.cardActions.replyWithNotePress(card, words, pressed === "done");
+    if (words) this.cardActions.replyWithNotePress(card, words, closesTask);
   }
 
   /**

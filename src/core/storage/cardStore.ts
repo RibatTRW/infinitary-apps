@@ -796,15 +796,26 @@ export class CardStore {
   }
 
   /**
-   * The card a task answered with: what a builder grounded on it is handed
+   * The cards a task answered with: what a builder grounded on it is handed
    * as its basis. Only its own crewmate's cards count, never a Firstmate or
    * host card filed under the task, and never a merge decision. A basis that
    * prototyped and then built shows the prototype, sometimes a note, and a
    * completion card; the builder needs the one the captain chose on. So the
    * newest card the captain chose one of its actions on, else the newest
    * card, and the merge decision only when it is all there is.
+   *
+   * An answer task stays open while another of its cards asks, so several of
+   * its cards can each have answered it, and the newest may not be the plan.
+   * Its caller passes `answered`, the rule for that, and every card that did
+   * comes, newest first; `offered`, the card the plan's own offer names, comes
+   * alone when it is one of them. A single card answered in words never comes
+   * this way, so a prototype the captain chose still wins over a later note.
    */
-  newestAnswerForTask(taskId: string): Card | undefined {
+  answersForTask(
+    taskId: string,
+    answered?: (card: Card, ending: CardRowEnding) => boolean,
+    offered?: string,
+  ): Card[] {
     const rows = this.db
       .prepare(
         "SELECT * FROM cards WHERE task_id = ? AND author = 'crewmate' ORDER BY created_at DESC, id DESC",
@@ -813,14 +824,19 @@ export class CardStore {
     const cards = rows.flatMap((row) => {
       const card = fromRow(row);
       const { chosen_action: chosen } = row;
-      const choice =
-        card && chosen !== null
-          ? declaredChoice(rowEnding({ ...row, chosen_action: chosen }, card.actions), card.actions)
-          : undefined;
-      return card ? [{ card, choice }] : [];
+      if (!card) return [];
+      const ending =
+        chosen === null ? undefined : rowEnding({ ...row, chosen_action: chosen }, card.actions);
+      return [{ card, ending, choice: ending && declaredChoice(ending, card.actions) }];
     });
     const answers = cards.filter(({ card }) => !isMergeDecision(card.actions));
-    return (answers.find(({ choice }) => choice !== undefined) ?? answers[0] ?? cards[0])?.card;
+    const answering = answers.filter(({ card, ending }) => ending && answered?.(card, ending));
+    if (answering.length > 1 || answering[0]?.ending?.how === "chose") {
+      const plan = answering.filter(({ card }) => card.id === offered);
+      return (plan.length > 0 ? plan : answering).map(({ card }) => card);
+    }
+    const newest = answers.find(({ choice }) => choice !== undefined) ?? answers[0] ?? cards[0];
+    return newest ? [newest.card] : [];
   }
 
   /**
