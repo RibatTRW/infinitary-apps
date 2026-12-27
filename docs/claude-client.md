@@ -11,7 +11,10 @@ It watches the client until it exits, so a session's lease, its `closed()` and i
 The SDK cannot give that by itself: its close ends the client's input, sends SIGTERM 2 s on and SIGKILL 5 s after that, but ends the session's message stream after at most 2 s, whether the client has gone or not.
 A session stopped outright with a client slow to leave therefore waits for the client, up to the SDK's SIGKILL about 7 s after the stop.
 `src/core/claude/claudeClientExit.integration.test.ts` holds a question's abort and a crewmate's hard close to it, on the boxed client stopped with SIGSTOP.
-On macOS and Linux, a coding session's hook also registers the client's PID as its task's process root and releases the root on process exit.
+On macOS and Linux,
+a coding session's hook also registers the process it started,
+the client or on Linux the keeper above it (`docs/helper/leftover-parent.md`),
+as its task's process root and releases the root on process exit.
 The resource observer never signals that process; the existing session lifecycle still owns close and cancellation.
 The client's stderr goes to the existing host log callback.
 The SDK's custom-process contract delivers plain process exit, unlike its default local adapter's bounded stderr-close delay and built-in stderr tail in exit errors, so a client's exit error carries its code but no stderr tail; diagnostics remain in the host log.

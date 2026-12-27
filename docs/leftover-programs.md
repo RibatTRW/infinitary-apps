@@ -1,7 +1,9 @@
 # Programs a task leaves running
 
 A crewmate sometimes starts something that outlives the command that started it: a virtual machine started with `qemu -daemonize`, a `tart run` sent to the background, a booted simulator, a container or a server.
-The system or one of its services adopts such a program, so ending the crewmate's session and its shell commands at the close does not end it.
+The system or one of its services adopts such a program,
+or on Linux the app's keeper does (`docs/helper/leftover-parent.md`),
+so ending the crewmate's session and its shell commands at the close does not end it.
 When a task closes, the app handles disk-paused writers, runs the stops its crewmate registered, then ends the programs that still hold the task's working copy or temporary folder and writes one line on the task's timeline (the captain's approved plan on INF-3447, direction A).
 
 
