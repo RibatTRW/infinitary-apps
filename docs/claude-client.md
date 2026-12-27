@@ -704,7 +704,8 @@ Each computer reads its own person's file, so a proxy set on the home does not r
   every other spelling is removed.
   An organization's managed settings still win, since the client lays them over its environment.
 - **Loopback stays direct.**
-  When the settings file sets a proxy or `NO_PROXY`, `127.0.0.1`, `localhost` and `::1` join the no-proxy list, so the client's usage reports reach the app's own receiver on this computer.
+  When the settings file sets a proxy or `NO_PROXY`, `127.0.0.1`, `localhost` and `::1` join the no-proxy list, so a crewmate's commands that honor it reach servers on this computer directly.
+  The client's usage reports reached the app's own receiver with or without this (measured on 2.1.234).
 - **No proxy address is logged or shown.**
   The client quotes an address it cannot parse whole on its error stream,
   so `withoutProxyAddresses` replaces it with `[proxy address]` before that text reaches a log,

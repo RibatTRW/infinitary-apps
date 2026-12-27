@@ -45,7 +45,7 @@ export async function readClaudeNetwork(
   return network;
 }
 
-/** The app's usage receiver listens here, where no proxy can reach it. */
+/** Servers on this computer, such as one a crewmate's command starts, are out of a proxy's reach. */
 const LOOPBACK = ["127.0.0.1", "localhost", "::1"];
 
 function withLoopback(list: string): string {
