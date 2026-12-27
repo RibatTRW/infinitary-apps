@@ -81,6 +81,13 @@ Every message reaches Android as a string resource, compiled and checked by Andr
   and a line that joins it to written words keeps the app's direction and sets the written words apart,
   with `PhoneWords.led` where a key or a name leads them,
   as a Tasks row does its key and title.
+  A row written words lead and the app's own words follow,
+  such as a file's name and how much of it arrived,
+  is joined with `PhoneWords.row`,
+  the iPhone's form:
+  once any part holds a right-to-left letter the row is led by a right-to-left mark and each part set apart,
+  so its parts stand in the language's order;
+  a row all in Latin letters stays as it is.
   A line that read left to right around the app's Arabic would lose its order where it wraps, on Android before 16.
   `WrittenWordsOwnDirectionTest` reads them as drawn on Home, a card's face and back, the conversation, Tasks, a task's record and Activity, in English and Arabic.
 - Each message is a function on `PhoneMessages`, such as `` PhoneMessages.`fileCancel`(`name` = name) ``, backquoted because some blanks are Kotlin keywords.
