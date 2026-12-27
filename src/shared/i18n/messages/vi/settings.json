@@ -3247,6 +3247,7 @@
   "settingsWebsiteSignInsAutomaticFailed": "{place} hiện không thể thay đổi quyền đó.",
   "settingsWebsiteSignInsEmpty": "Chưa có trang nào. Một trang sẽ được thêm khi bạn đăng nhập vào trang đó trong trình duyệt của tác vụ rồi trả lại quyền điều khiển.",
   "settingsWebsiteSignInsOn": "Trên {computer}",
+  "settingsWebsiteSignInsOnHere": "Trên máy tính này",
   "settingsWebsiteSignInsRemove": "Gỡ bỏ",
   "settingsWebsiteSignInsRemoveAll": "Gỡ bỏ tất cả",
   "settingsWebsiteSignInsRemoveAllFailed": "{place} hiện không thể gỡ bỏ tất cả tài khoản đăng nhập. Hãy thử lại.",

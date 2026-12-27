@@ -5356,6 +5356,7 @@
     <string name="placeNamedModelWait">Wartet auf einen Computer, dessen Anmeldungen %1$s anbieten – das Modell, um das du gebeten hast. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeOn">auf %1$s</string>
     <string name="placeOnOther">auf dem anderen Computer</string>
+    <string name="placeOnThisComputer">auf diesem Computer</string>
     <string name="placeOneTaskWait">Wartet, solange eine andere Aufgabe arbeitet: Wenn macOS wenig Arbeitsspeicher hat, startet immer nur eine Aufgabe. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeOther">Der andere Computer</string>
     <string name="placePickedAwayWait">Wartet, bis %1$s wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
@@ -10299,6 +10300,7 @@
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s konnte diese Berechtigung gerade nicht ändern.</string>
     <string name="settingsWebsiteSignInsEmpty">Noch keine. Eine Website kommt hinzu, wenn du dich im Browser einer Aufgabe bei ihr anmeldest und die Kontrolle zurückgibst.</string>
     <string name="settingsWebsiteSignInsOn">Auf %1$s</string>
+    <string name="settingsWebsiteSignInsOnHere">Auf diesem Computer</string>
     <string name="settingsWebsiteSignInsRemove">Entfernen</string>
     <string name="settingsWebsiteSignInsRemoveAll">Alle entfernen</string>
     <string name="settingsWebsiteSignInsRemoveAllFailed">%1$s konnte gerade nicht alle Anmeldungen entfernen. Versuch es noch einmal.</string>

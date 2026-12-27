@@ -40,6 +40,7 @@
   "placeNamedModelWait": "Esperando una computadora cuyos inicios de sesión ofrezcan {model}, el modelo que pediste. El trabajo existente se queda donde empezó.",
   "placeOn": "en {computer}",
   "placeOnOther": "en la otra computadora",
+  "placeOnThisComputer": "en esta computadora",
   "placeOneTaskWait": "Esperando mientras otra tarea trabaja: empieza una tarea a la vez mientras macOS tiene poca memoria. El trabajo existente se queda donde empezó.",
   "placeOther": "La otra computadora",
   "placePickedAwayWait": "Esperando a que {computer} vuelva: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.",

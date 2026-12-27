@@ -6,6 +6,7 @@ The person is addressed as "vy", lowercase, with "váš/vaše" for what belongs 
 A past-tense verb whose subject is the person is gendered in Czech, so such a sentence is turned around a noun or a passive participle ("Odesláno", "Vaše odpověď"); where grammar still forces a gender, the masculine default is used ("kapitán", "první důstojník", "člen posádky"), and the first mate's own words are masculine ("Spustil jsem").
 The first mate calls the person "kapitáne", the vocative.
 A placeholder never takes a case ending, so a name, key or number in a blank stands after the noun it names, which takes the case: "na počítači {computer}", "úkol {key}", "v projektu {project}", "aplikace Infinitary".
+A blank that can hold this computer is the exception: it fills in its own form there, so it stands where that form reads (Terms, "this computer").
 Quotation marks are Czech low-high quotes „ “, a dash between clauses is a spaced en dash " – ", a decimal comma is used ("1,6 GB"), and a space sits between a number and its unit or the percent sign ("3 min", "1,6 GB", "40 %").
 The plural forms are "one" (1), "few" (2 to 4), "many" (a fraction, such as 1,5) and "other" (0 and 5 or more); "many" takes the genitive singular ("1,5 úkolu"), and a count in a message without plural forms sits after a colon ("Nové: 3") so the words agree with any number.
 Menu items that open a dialog end in an ellipsis with no space ("Nastavení…"), as macOS Czech does.

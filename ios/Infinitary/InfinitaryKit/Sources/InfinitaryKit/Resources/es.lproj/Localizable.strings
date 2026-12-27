@@ -4669,6 +4669,7 @@
 "placeNamedModelWait" = "Esperando una computadora cuyos inicios de sesión ofrezcan %1$@, el modelo que pediste. El trabajo existente se queda donde empezó.";
 "placeOn" = "en %1$@";
 "placeOnOther" = "en la otra computadora";
+"placeOnThisComputer" = "en esta computadora";
 "placeOneTaskWait" = "Esperando mientras otra tarea trabaja: empieza una tarea a la vez mientras macOS tiene poca memoria. El trabajo existente se queda donde empezó.";
 "placeOther" = "La otra computadora";
 "placePickedAwayWait" = "Esperando a que %1$@ vuelva: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.";
@@ -9044,6 +9045,7 @@
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ no pudo cambiar ese permiso en este momento.";
 "settingsWebsiteSignInsEmpty" = "Todavía no hay ninguno. Un sitio se agrega cuando inicias sesión en él en el navegador de una tarea y devuelves el control.";
 "settingsWebsiteSignInsOn" = "En %1$@";
+"settingsWebsiteSignInsOnHere" = "En esta computadora";
 "settingsWebsiteSignInsRemove" = "Quitar";
 "settingsWebsiteSignInsRemoveAll" = "Quitar todo";
 "settingsWebsiteSignInsRemoveAllFailed" = "%1$@ no pudo quitar todos los inicios de sesión en este momento. Inténtalo de nuevo.";

@@ -4669,6 +4669,7 @@
 "placeNamedModelWait" = "في انتظار حاسوب تتيح عمليات تسجيل الدخول فيه %1$@، النموذج الذي طلبته. يبقى العمل الحالي حيث بدأ.";
 "placeOn" = "على %1$@";
 "placeOnOther" = "على الحاسوب الآخر";
+"placeOnThisComputer" = "على هذا الحاسوب";
 "placeOneTaskWait" = "في الانتظار ما دامت مهمة أخرى قيد العمل: تبدأ مهمة واحدة في كل مرة ما دامت ذاكرة macOS منخفضة. يبقى العمل الحالي حيث بدأ.";
 "placeOther" = "الحاسوب الآخر";
 "placePickedAwayWait" = "في انتظار عودة %1$@: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.";
@@ -9044,6 +9045,7 @@
 "settingsWebsiteSignInsAutomaticFailed" = "تعذّر على %1$@ تغيير هذا الإذن الآن.";
 "settingsWebsiteSignInsEmpty" = "لا شيء بعد. يُضاف موقع حين تسجّل الدخول إليه في متصفح مهمة وتعيد التحكم.";
 "settingsWebsiteSignInsOn" = "على %1$@";
+"settingsWebsiteSignInsOnHere" = "على هذا الحاسوب";
 "settingsWebsiteSignInsRemove" = "إزالة";
 "settingsWebsiteSignInsRemoveAll" = "إزالة الكل";
 "settingsWebsiteSignInsRemoveAllFailed" = "تعذّر على %1$@ إزالة كل تسجيلات الدخول الآن. أعِد المحاولة.";

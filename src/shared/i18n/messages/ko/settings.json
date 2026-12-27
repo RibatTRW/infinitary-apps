@@ -3241,6 +3241,7 @@
   "settingsWebsiteSignInsAutomaticFailed": "{place}에서 지금 그 권한을 바꿀 수 없었어요.",
   "settingsWebsiteSignInsEmpty": "아직 없어요. 작업의 브라우저에서 사이트에 로그인하고 제어를 돌려주면 추가돼요.",
   "settingsWebsiteSignInsOn": "{computer}",
+  "settingsWebsiteSignInsOnHere": "이 컴퓨터",
   "settingsWebsiteSignInsRemove": "제거",
   "settingsWebsiteSignInsRemoveAll": "모두 제거",
   "settingsWebsiteSignInsRemoveAllFailed": "{place}에서 지금 모든 로그인을 제거할 수 없었어요. 다시 시도하세요.",

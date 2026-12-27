@@ -5185,6 +5185,7 @@
     <string name="placeNamedModelWait">等待一台登入可提供 %1$s（你要求的模型）的電腦。現有的工作留在開始的地方。</string>
     <string name="placeOn">在 %1$s 上</string>
     <string name="placeOnOther">在另一台電腦上</string>
+    <string name="placeOnThisComputer">在 這台電腦 上</string>
     <string name="placeOneTaskWait">等待中，因為另一個任務正在工作：macOS 記憶體不足時，一次只開始一個任務。現有的工作留在開始的地方。</string>
     <string name="placeOther">另一台電腦</string>
     <string name="placePickedAwayWait">等待 %1$s 恢復連線：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。</string>
@@ -9986,6 +9987,7 @@
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s 目前無法變更這項權限。</string>
     <string name="settingsWebsiteSignInsEmpty">還沒有。在任務的瀏覽器中登入一個網站並交還控制權後，它就會出現在這裡。</string>
     <string name="settingsWebsiteSignInsOn">%1$s 上</string>
+    <string name="settingsWebsiteSignInsOnHere">這台電腦 上</string>
     <string name="settingsWebsiteSignInsRemove">移除</string>
     <string name="settingsWebsiteSignInsRemoveAll">全部移除</string>
     <string name="settingsWebsiteSignInsRemoveAllFailed">%1$s 目前無法移除所有登入資訊。請再試一次。</string>

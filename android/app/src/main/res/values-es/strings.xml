@@ -5527,6 +5527,7 @@
     <string name="placeNamedModelWait">Esperando una computadora cuyos inicios de sesión ofrezcan %1$s, el modelo que pediste. El trabajo existente se queda donde empezó.</string>
     <string name="placeOn">en %1$s</string>
     <string name="placeOnOther">en la otra computadora</string>
+    <string name="placeOnThisComputer">en esta computadora</string>
     <string name="placeOneTaskWait">Esperando mientras otra tarea trabaja: empieza una tarea a la vez mientras macOS tiene poca memoria. El trabajo existente se queda donde empezó.</string>
     <string name="placeOther">La otra computadora</string>
     <string name="placePickedAwayWait">Esperando a que %1$s vuelva: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.</string>
@@ -10612,6 +10613,7 @@
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s no pudo cambiar ese permiso en este momento.</string>
     <string name="settingsWebsiteSignInsEmpty">Todavía no hay ninguno. Un sitio se agrega cuando inicias sesión en él en el navegador de una tarea y devuelves el control.</string>
     <string name="settingsWebsiteSignInsOn">En %1$s</string>
+    <string name="settingsWebsiteSignInsOnHere">En esta computadora</string>
     <string name="settingsWebsiteSignInsRemove">Quitar</string>
     <string name="settingsWebsiteSignInsRemoveAll">Quitar todo</string>
     <string name="settingsWebsiteSignInsRemoveAllFailed">%1$s no pudo quitar todos los inicios de sesión en este momento. Inténtalo de nuevo.</string>

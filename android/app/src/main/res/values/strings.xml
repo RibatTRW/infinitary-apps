@@ -5356,6 +5356,7 @@
     <string name="placeNamedModelWait">Waiting for a computer whose sign-ins serve %1$s, the model you asked for. Existing work stays where it started.</string>
     <string name="placeOn">on %1$s</string>
     <string name="placeOnOther">on the other computer</string>
+    <string name="placeOnThisComputer">on this computer</string>
     <string name="placeOneTaskWait">Waiting while another task is at work: one task starts at a time while macOS is short on memory. Existing work stays where it started.</string>
     <string name="placeOther">The other computer</string>
     <string name="placePickedAwayWait">Waiting for %1$s to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.</string>
@@ -10299,6 +10300,7 @@
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s could not change that permission right now.</string>
     <string name="settingsWebsiteSignInsEmpty">None yet. A site is added when you sign in to it in a task\'s browser and return control.</string>
     <string name="settingsWebsiteSignInsOn">On %1$s</string>
+    <string name="settingsWebsiteSignInsOnHere">On this computer</string>
     <string name="settingsWebsiteSignInsRemove">Remove</string>
     <string name="settingsWebsiteSignInsRemoveAll">Remove all</string>
     <string name="settingsWebsiteSignInsRemoveAllFailed">%1$s could not remove every sign-in right now. Try again.</string>

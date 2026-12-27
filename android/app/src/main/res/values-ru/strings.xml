@@ -57,7 +57,7 @@
     <string name="accountsClaudeLoginCrashed">Claude Code на этом компьютере завершился с ошибкой, не успев выполнить вход (%1$s). Переустановите или обновите Claude Code на этом компьютере, затем попробуйте снова.</string>
     <string name="accountsClaudeLoginCrashedThere">Claude Code на том компьютере завершился с ошибкой, не успев выполнить вход (%1$s). Переустановите или обновите Claude Code на том компьютере, затем попробуйте снова.</string>
     <string name="accountsClaudeLoginSilent">Claude Code не открыл страницу входа за полминуты, поэтому вход остановлен. Обновите Claude Code, затем попробуйте снова.</string>
-    <string name="accountsClaudeLoginUnfinished">Не удалось войти в Claude. Проверьте подключение к интернету на %1$s, затем попробуйте снова.</string>
+    <string name="accountsClaudeLoginUnfinished">Не удалось войти в Claude. Проверьте, что %1$s подключён к интернету, затем попробуйте снова.</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary не смог прочитать вход в Claude, который хранит %1$s, поэтому не стал начинать поверх него новый вход. Попробуйте снова — если это повторяется, завершите работу Infinitary и откройте его из Dock.</string>
     <string name="accountsClaudeLoginUnreadableReopen">Infinitary не смог прочитать вход в Claude, который хранит %1$s, поэтому не стал начинать поверх него новый вход. Попробуйте снова — если это повторяется, завершите работу Infinitary и откройте его снова.</string>
     <string name="accountsClaudeNotThisAccount">Это не тот аккаунт Claude, который был у этой подписки. Войдите в тот же аккаунт или отключите эту подписку и добавьте другой аккаунт.</string>
@@ -2463,9 +2463,9 @@
     <string name="devicesAddWorkOnlyTitleNamed">Добавить %1$s, чтобы он только брал работу</string>
     <string name="devicesAddressCardAdd">Добавить</string>
     <string name="devicesAddressCardAsk">Добавить компьютер можно только по вашему нажатию, поэтому я сначала спрашиваю.</string>
-    <string name="devicesAddressCardNoAccount">В этом адресе не указан аккаунт, поэтому я войду на компьютер %1$s под вашим именем пользователя. Если ваш аккаунт там называется иначе, сначала скажите мне.</string>
+    <string name="devicesAddressCardNoAccount">В этом адресе не указан аккаунт, поэтому я войду под тем именем пользователя, под которым вас знает %1$s. Если ваш аккаунт там называется иначе, сначала скажите мне.</string>
     <string name="devicesAddressCardNotNow">Не сейчас</string>
-    <string name="devicesAddressCardResult">Ваш старпом останется на компьютере %2$s, а компьютер по адресу %1$s будет выполнять для него работу. Когда компьютер будет добавлен, я смогу перенести старпома туда.</string>
+    <string name="devicesAddressCardResult">Ваш старпом не покинет %2$s, а компьютер по адресу %1$s будет выполнять для него работу. Когда компьютер будет добавлен, я смогу перенести старпома туда.</string>
     <string name="devicesAddressCardSetUp">Я настрою его по SSH с вашим собственным ключом SSH. Открывать на нём ничего не нужно.</string>
     <string name="devicesAddressCardTitle">Добавить компьютер по адресу %1$s</string>
     <string name="devicesAddressFormNotNow">Не сейчас</string>
@@ -2508,7 +2508,7 @@
     <string name="devicesAppWhyUnpublished">Infinitary %1$s — неопубликованная версия, поэтому установите её там вручную.</string>
     <string name="devicesAwayRestarting">перезапускается</string>
     <string name="devicesAwayUpdating">обновляется</string>
-    <string name="devicesCarriedOn">Задачи компьютера вне досягаемости продолжаются на компьютере %1$s, а его запись убрана из вашего списка.</string>
+    <string name="devicesCarriedOn">Задачи компьютера вне досягаемости теперь продолжает %1$s, а его запись убрана из вашего списка.</string>
     <string name="devicesCarryNotRemoved">Задачи компьютера %1$s перенесены, но убрать его из вашего списка не удалось: %2$s</string>
     <string name="devicesCarryRunsOn">Работает на: %2$s — там теперь продолжаются задачи компьютера %1$s, который вне досягаемости</string>
     <plurals name="devicesCarryStayed">
@@ -3174,16 +3174,16 @@
     <string name="feedRunsOnThere">Проект %1$s теперь работает %2$s. Его следующая задача запустится там; уже запущенная завершится там, где началась.</string>
     <string name="feedServerReason">%1$s · Ответ сервера: %2$s</string>
     <plurals name="feedServerRestarted">
-        <item quantity="one">%1$s: в Infinitary ничего не выполнялось %2$s минуту, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
-        <item quantity="few">%1$s: в Infinitary ничего не выполнялось %2$s минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
-        <item quantity="many">%1$s: в Infinitary ничего не выполнялось %2$s минут, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
-        <item quantity="other">%1$s: в Infinitary ничего не выполнялось %2$s минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
+        <item quantity="one">В Infinitary, который запускает %1$s, ничего не выполнялось %2$s минуту, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
+        <item quantity="few">В Infinitary, который запускает %1$s, ничего не выполнялось %2$s минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
+        <item quantity="many">В Infinitary, который запускает %1$s, ничего не выполнялось %2$s минут, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
+        <item quantity="other">В Infinitary, который запускает %1$s, ничего не выполнялось %2$s минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
     </plurals>
     <plurals name="feedServerWoken">
-        <item quantity="one">%1$s: система приостановила Infinitary на %2$s минуту. Работа возобновлена с того места, где остановилась.</item>
-        <item quantity="few">%1$s: система приостановила Infinitary на %2$s минуты. Работа возобновлена с того места, где остановилась.</item>
-        <item quantity="many">%1$s: система приостановила Infinitary на %2$s минут. Работа возобновлена с того места, где остановилась.</item>
-        <item quantity="other">%1$s: система приостановила Infinitary на %2$s минуты. Работа возобновлена с того места, где остановилась.</item>
+        <item quantity="one">Система приостановила на %2$s минуту Infinitary, который запускает %1$s. Работа возобновлена с того места, где остановилась.</item>
+        <item quantity="few">Система приостановила на %2$s минуты Infinitary, который запускает %1$s. Работа возобновлена с того места, где остановилась.</item>
+        <item quantity="many">Система приостановила на %2$s минут Infinitary, который запускает %1$s. Работа возобновлена с того места, где остановилась.</item>
+        <item quantity="other">Система приостановила на %2$s минуты Infinitary, который запускает %1$s. Работа возобновлена с того места, где остановилась.</item>
     </plurals>
     <string name="feedSignedOff">Член экипажа завершил ответ, когда вы ответили под ним</string>
     <string name="feedStarted">Запущена</string>
@@ -5671,13 +5671,13 @@
     <string name="placeHere">здесь</string>
     <string name="placeHoldWait">Ожидание, пока ваши постоянные указания не позволят компьютеру %1$s взять задачу. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeHoldWaitHere">Ожидание, пока ваши постоянные указания не позволят этому компьютеру взять задачу. Уже начатая работа остаётся там, где началась.</string>
-    <string name="placeHoursMoveAsked">В конце своего хода перейдёт с %2$s на %3$s, как говорит ваше постоянное указание: «%1$s».</string>
-    <string name="placeHoursMoveAskedPlain">В конце своего хода перейдёт с %1$s на %2$s: ваши постоянные указания больше не разрешают %1$s сейчас.</string>
-    <string name="placeHoursMoved">Перешла с %2$s на %3$s, как говорит ваше постоянное указание: «%1$s».</string>
-    <string name="placeHoursMovedPlain">Перешла с %1$s на %2$s: ваши постоянные указания больше не разрешают %1$s сейчас.</string>
-    <string name="placeHoursPaused">Приостановлена на %1$s, пока ваше постоянное указание не позволит компьютеру взять её: «%2$s». Сообщения ей ждут.</string>
-    <string name="placeHoursPausedPlain">Приостановлена на %1$s, пока ваши постоянные указания не позволят компьютеру взять её. Сообщения ей ждут.</string>
-    <string name="placeHoursResumed">Продолжает на %1$s: ваши постоянные указания снова это разрешают.</string>
+    <string name="placeHoursMoveAsked">В конце своего хода покинет %2$s и перейдёт на %3$s, как говорит ваше постоянное указание: «%1$s».</string>
+    <string name="placeHoursMoveAskedPlain">В конце своего хода покинет %1$s и перейдёт на %2$s: ваши постоянные указания больше не разрешают %1$s сейчас.</string>
+    <string name="placeHoursMoved">Покинула %2$s и перешла на %3$s, как говорит ваше постоянное указание: «%1$s».</string>
+    <string name="placeHoursMovedPlain">Покинула %1$s и перешла на %2$s: ваши постоянные указания больше не разрешают %1$s сейчас.</string>
+    <string name="placeHoursPaused">Приостановлена — её держит %1$s, пока ваше постоянное указание не позволит компьютеру взять её: «%2$s». Сообщения ей ждут.</string>
+    <string name="placeHoursPausedPlain">Приостановлена — её держит %1$s, пока ваши постоянные указания не позволят компьютеру взять её. Сообщения ей ждут.</string>
+    <string name="placeHoursResumed">Возобновлена — её ведёт %1$s: ваши постоянные указания снова это разрешают.</string>
     <string name="placeHoursWait">Ожидание часов, когда %1$s берёт работу, которую ему отправляет приложение; они снова начнутся в %2$s. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeHoursWaitFriday">Ожидание часов, когда %1$s берёт работу, которую ему отправляет приложение; они снова начнутся: пятница, %2$s. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeHoursWaitFridayHere">Ожидание часов, когда этот компьютер берёт работу, которую ему отправляет приложение; они снова начнутся: пятница, %1$s. Уже начатая работа остаётся там, где началась.</string>
@@ -5698,6 +5698,7 @@
     <string name="placeNamedModelWait">Ожидание компьютера, где входы дают доступ к модели %1$s, которую вы запросили. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeOn">на компьютере %1$s</string>
     <string name="placeOnOther">на другом компьютере</string>
+    <string name="placeOnThisComputer">на этом компьютере</string>
     <string name="placeOneTaskWait">Ожидание, пока идёт работа над другой задачей: когда macOS не хватает памяти, задачи запускаются по одной. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeOther">Другой компьютер</string>
     <string name="placePickedAwayWait">Ожидание, пока компьютер %1$s снова станет доступен: модель решений выбрала его по вашим постоянным указаниям. Уже начатая работа остаётся там, где началась.</string>
@@ -5723,10 +5724,10 @@
     <string name="placeUseOnWait">Ожидание: ни один подходящий аккаунт не может выполнять работу проекта %1$s. Добавьте проект %1$s в «Использовать в» у аккаунта в разделе Настройки → Интеллект.</string>
     <string name="placeWaitMoveAsked">В конце своего хода перейдёт с %1$s на %3$s: её тяжёлый запуск ждёт в очереди на %1$s уже %2$s мин.</string>
     <string name="placeWaitMoved">Перешла с %1$s на %3$s: её тяжёлый запуск прождал в очереди на %1$s %2$s мин.</string>
-    <string name="placeWorkHoursMoveAsked">В конце своего хода перейдёт с %1$s на %2$s: часы, когда %1$s берёт работу, которую ему отправляет приложение, закончились.</string>
-    <string name="placeWorkHoursMoved">Перешла с %1$s на %2$s: часы, когда %1$s берёт работу, которую ему отправляет приложение, закончились.</string>
-    <string name="placeWorkHoursPaused">Приостановлена на %1$s, пока не начнутся часы, когда какой-либо компьютер берёт работу, которую ему отправляет приложение. Сообщения ей ждут.</string>
-    <string name="placeWorkHoursResumed">Продолжает на %1$s: снова идут его часы для работы, которую ему отправляет приложение.</string>
+    <string name="placeWorkHoursMoveAsked">В конце своего хода покинет %1$s и перейдёт на %2$s: часы, когда %1$s берёт работу, которую ему отправляет приложение, закончились.</string>
+    <string name="placeWorkHoursMoved">Покинула %1$s и перешла на %2$s: часы, когда %1$s берёт работу, которую ему отправляет приложение, закончились.</string>
+    <string name="placeWorkHoursPaused">Приостановлена — её держит %1$s, пока не начнутся часы, когда какой-либо компьютер берёт работу, которую ему отправляет приложение. Сообщения ей ждут.</string>
+    <string name="placeWorkHoursResumed">Возобновлена — её ведёт %1$s: снова идут его часы для работы, которую ему отправляет приложение.</string>
     <string name="planNeedEvent">придёт %1$s</string>
     <string name="planNeedPartApproved">часть %1$s одобрена к слиянию</string>
     <string name="planNeedPartDone">часть %1$s готова</string>
@@ -8471,7 +8472,7 @@
     <string name="settingsDevicesRenameSay">Это имя будет показано везде в Infinitary.</string>
     <string name="settingsDevicesRowActions">Действия: %1$s</string>
     <string name="settingsDevicesRowActionsHere">Действия: этот компьютер</string>
-    <string name="settingsDevicesRunOffAsk">Перестать хранить копию на компьютере %1$s? Он больше не сможет принять роль, пока компьютер %2$s вне досягаемости.</string>
+    <string name="settingsDevicesRunOffAsk">Перестать хранить копию на компьютере %1$s? Он больше не сможет принять роль, пока %2$s вне досягаемости.</string>
     <string name="settingsDevicesRunningAs">работает как %1$s</string>
     <string name="settingsDevicesRuns">Выполняет: %1$s</string>
     <string name="settingsDevicesRunsNoProject">Пока не выполняет ни одного проекта</string>
@@ -8674,8 +8675,8 @@
     <string name="settingsDevicesWorkNotReached">Работа на компьютере %1$s запущена, но пока не связалась с этим компьютером.</string>
     <string name="settingsDevicesWorkNotRunning">Работа на компьютере %1$s ещё не запустилась. Нажмите «Исправить», чтобы попробовать снова, или перезагрузите компьютер %1$s и войдите там в систему.</string>
     <string name="settingsDevicesWorkNotStarted">Windows на компьютере %1$s не запустила его работу. Нажмите «Исправить», чтобы попробовать снова, или перезагрузите компьютер %1$s и войдите там в систему.</string>
-    <string name="settingsDevicesWorkOffAsk">Больше не давать задачи компьютеру %1$s? Задачи, которые уже там, там и завершатся. Новые задачи там не начнутся.</string>
-    <string name="settingsDevicesWorkOffProjects">Новые задачи проектов %2$s будут начинаться на компьютере %1$s.</string>
+    <string name="settingsDevicesWorkOffAsk">Больше не давать задачи? Их перестанет получать %1$s. Задачи, которые уже там, там и завершатся. Новые задачи там не начнутся.</string>
+    <string name="settingsDevicesWorkOffProjects">Новые задачи проектов %2$s будет запускать %1$s.</string>
     <string name="settingsDevicesWorkOtherEntry">Работа не может начаться: компьютер %1$s уже выполняет эту работу как другой компьютер из этого списка. Удалите тот, затем нажмите «Исправить».</string>
     <string name="settingsDevicesWorkOtherHome">Работа не может начаться: компьютер %1$s уже выполняет работу другого старпома.</string>
     <string name="settingsDevicesWorkRemovalUnfinished">Работа пока не может начаться: прежнее удаление на компьютере %1$s ещё не завершено.</string>
@@ -10925,6 +10926,7 @@
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s сейчас не может изменить это разрешение.</string>
     <string name="settingsWebsiteSignInsEmpty">Пока нет. Сайт появится здесь, когда вы войдёте на него в браузере задачи и вернёте управление.</string>
     <string name="settingsWebsiteSignInsOn">На компьютере %1$s</string>
+    <string name="settingsWebsiteSignInsOnHere">На этом компьютере</string>
     <string name="settingsWebsiteSignInsRemove">Удалить</string>
     <string name="settingsWebsiteSignInsRemoveAll">Удалить все</string>
     <string name="settingsWebsiteSignInsRemoveAllFailed">%1$s сейчас не может удалить все входы. Попробуйте ещё раз.</string>

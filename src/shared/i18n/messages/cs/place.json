@@ -40,6 +40,7 @@
   "placeNamedModelWait": "Čeká na počítač, jehož přihlášení obslouží vámi požadovaný model {model}. Rozpracovaná práce zůstává tam, kde začala.",
   "placeOn": "na počítači {computer}",
   "placeOnOther": "na druhém počítači",
+  "placeOnThisComputer": "na tomto počítači",
   "placeOneTaskWait": "Čeká, dokud pracuje jiný úkol: když má macOS málo paměti, spouští se vždy jen jeden úkol. Rozpracovaná práce zůstává tam, kde začala.",
   "placeOther": "Druhý počítač",
   "placePickedAwayWait": "Čeká, až se počítač {computer} vrátí: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.",

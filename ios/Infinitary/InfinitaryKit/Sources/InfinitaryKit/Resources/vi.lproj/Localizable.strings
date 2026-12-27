@@ -4669,6 +4669,7 @@
 "placeNamedModelWait" = "Đang chờ một máy tính có đăng nhập dùng được %1$@, mô hình bạn đã yêu cầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeOn" = "trên %1$@";
 "placeOnOther" = "trên máy tính kia";
+"placeOnThisComputer" = "trên máy tính này";
 "placeOneTaskWait" = "Đang chờ vì một tác vụ khác đang làm việc: mỗi lần chỉ một tác vụ bắt đầu khi macOS còn ít bộ nhớ. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeOther" = "Máy tính kia";
 "placePickedAwayWait" = "Đang chờ %1$@ quay lại: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
@@ -9044,6 +9045,7 @@
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ hiện không thể thay đổi quyền đó.";
 "settingsWebsiteSignInsEmpty" = "Chưa có trang nào. Một trang sẽ được thêm khi bạn đăng nhập vào trang đó trong trình duyệt của tác vụ rồi trả lại quyền điều khiển.";
 "settingsWebsiteSignInsOn" = "Trên %1$@";
+"settingsWebsiteSignInsOnHere" = "Trên máy tính này";
 "settingsWebsiteSignInsRemove" = "Gỡ bỏ";
 "settingsWebsiteSignInsRemoveAll" = "Gỡ bỏ tất cả";
 "settingsWebsiteSignInsRemoveAllFailed" = "%1$@ hiện không thể gỡ bỏ tất cả tài khoản đăng nhập. Hãy thử lại.";

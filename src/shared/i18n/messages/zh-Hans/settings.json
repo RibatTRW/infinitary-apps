@@ -3247,6 +3247,7 @@
   "settingsWebsiteSignInsAutomaticFailed": "{place} 暂时无法更改这项权限。",
   "settingsWebsiteSignInsEmpty": "还没有。在任务浏览器中登录一个网站并交还控制权后，它就会出现在这里。",
   "settingsWebsiteSignInsOn": "{computer} 上",
+  "settingsWebsiteSignInsOnHere": "这台电脑 上",
   "settingsWebsiteSignInsRemove": "移除",
   "settingsWebsiteSignInsRemoveAll": "全部移除",
   "settingsWebsiteSignInsRemoveAllFailed": "{place} 暂时无法移除所有登录。请重试。",

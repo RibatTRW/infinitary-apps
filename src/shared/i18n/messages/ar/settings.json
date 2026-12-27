@@ -3597,6 +3597,7 @@
   "settingsWebsiteSignInsAutomaticFailed": "تعذّر على {place} تغيير هذا الإذن الآن.",
   "settingsWebsiteSignInsEmpty": "لا شيء بعد. يُضاف موقع حين تسجّل الدخول إليه في متصفح مهمة وتعيد التحكم.",
   "settingsWebsiteSignInsOn": "على {computer}",
+  "settingsWebsiteSignInsOnHere": "على هذا الحاسوب",
   "settingsWebsiteSignInsRemove": "إزالة",
   "settingsWebsiteSignInsRemoveAll": "إزالة الكل",
   "settingsWebsiteSignInsRemoveAllFailed": "تعذّر على {place} إزالة كل تسجيلات الدخول الآن. أعِد المحاولة.",

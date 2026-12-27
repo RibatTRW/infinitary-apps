@@ -5,6 +5,7 @@ The register is calm, plain Polish, the way a careful colleague writes, never cu
 The person is addressed as "ty", with "twój/twoja/twoje" in lowercase mid-sentence and "swój" where the reader is the subject; buttons, menu items and commands use the imperative, as macOS Polish does ("Otwórz", "Pokaż następną kartę"), and so do instructions in sentences ("Wybierz", "Kliknij").
 A sentence never puts the reader in a gendered past form: "zrobiłeś" and "wybrałaś" become an impersonal or noun form ("Wybrano", "Zapisano", "Twój wybór"); where grammar forces a gender on a role, the masculine default is used ("kapitan", "pierwszy oficer", "członek załogi", "autor"), a feed line about a task agrees with "zadanie" in the neuter ("Scalone", "Uruchomione"), and a line about a change agrees with "zmiana" in the feminine.
 A filled value such as a name, a key or a count stays in its own form, so a sentence puts a noun before it that carries the case ("w projekcie {project}", "z komputerem {computer}"), never a case ending on the value itself.
+A blank that can hold this computer is the exception: it fills in its own form there, so it stands where that form reads (Terms, "this computer").
 Quotation marks are „ ”, with « » inside them; a dash between clauses is a spaced en dash " – "; a menu item that opens a dialog ends in an ellipsis with no space ("Ustawienia…").
 Numbers use a decimal comma and a no-break space between thousands, and a no-break space sits between a number and its unit ("1,6 GB", "5 min", "2 godz."), while the percent sign follows the number with no space ("40%").
 The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zadanie"), "few" for 2–4, 22–24 but not 12–14 ("2 zadania"), "many" for 0, 5–21 and 25–31 ("5 zadań"), and "other", which only a fraction takes, uses the genitive singular ("1,5 zadania").
@@ -320,7 +321,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | the project's host | hosting projektu | |
 | the record (a task's record) | dziennik, dziennik zadania | A record of every task. |
 | Theme: Device / Dark / Light | Motyw: Jak na urządzeniu / Ciemny / Jasny | Kept apart from "Wygląd" (Appearance). |
-| this computer | ten komputer | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
+| this computer | ten komputer | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). A blank it fills stands where the nominative or accusative reads ("agentom AI, które uruchamia {computer}", "przeniesie się na {to}", "opuści {from}"), never after "z komputerem" or "na komputerze", since a computer's name fills the same blank. |
 | This phone, This iPad (the phone's Settings side) | Ten telefon; Ten iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | wątek | Kept apart from "gałąź", a branch. |
 | time zone | strefa czasowa | As Settings → Automation names it; "w strefie {zone}" for times in a zone. |
