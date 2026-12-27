@@ -176,6 +176,15 @@ Programs running as the person can open Secrets from boot; on 250–255 other me
 The disk or backup alone lacks the TPM, but someone holding the whole computer can open Secrets unless disk encryption protects it.
 Approval still mediates uses through Infinitary, not a same-user program reading the store itself.
 
+On 250–255 a locked start without device access can offer `sudo usermod -aG tss <account>` on the restart card.
+`linuxTpmSetup.ts` checks that the local account matches the running user and the `tss` group owns read and write access to the TPM device.
+Membership grants access to the whole TPM, not just Infinitary's seals.
+A controlling computer can run the line over SSH through the administrator step; the home checks the same lock, account and device again at the grant.
+**Copy line** and **I ran it myself** leave execution to the person and confirm nothing about the machine.
+Once the command succeeds, restart the computer for its new groups and unlock the keyring once to let the move finish.
+If `systemd-creds has-tpm2` reports missing libraries instead, the card names the packages for the distribution where known, not a group command.
+Neither path prompts for administrator access or replaces the ordinary keyring unlock.
+
 A cleared chip, a new motherboard or changed machine identity can prevent opening; on 256–257 a Secure Boot change can also break the PCR 7 binding.
 When a probe still works, the restart card and Settings → Secrets offer **Recover Secrets** for a GNOME Keyring copy.
 Only an explicit recovery request locks the copy's collection if needed, checks it is locked, calls GNOME's password method and verifies that the same root item opened.
@@ -444,6 +453,7 @@ A password that leaves the keyring locked answers that it was wrong, and one sen
 For any other store the window shows Unlock off, with a line saying only that computer's own screen opens it.
 
 If the first silent open on Linux finds Secrets locked or a seal that cannot open, `inf:secrets:shown` carries `restartLock`: one id for that start, the computer's name and whether GNOME Keyring can take the password.
+The lock can also carry `seal` (the TPM store's state) and `setup` (the `tss` group step, a pending restart or the missing library package names); see [Linux TPM custody](#linux-tpm-custody).
 A missing store with no TPM access or libraries is not a lock.
 Both the restart card and Settings show seal recovery only to the local window or a controlling computer that understands it.
 Every controlling window and the first mate's own window show one card explaining that the crew's secrets, sign-ins made in Integrations, Google and MCP keys are unavailable.

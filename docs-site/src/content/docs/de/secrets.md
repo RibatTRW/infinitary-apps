@@ -28,6 +28,12 @@ Ab dann können Programme, die unter deinem Konto laufen, sie lesen.
 Verschlüssle die Festplatte, um sie bei einem Diebstahl des Computers zu schützen.
 systemd 250–255: Auch andere Mitglieder der Gruppe tss können sie öffnen.
 
+Unter Ubuntu 24.04 kann die Karte nach dem Neustart zum Beispiel `sudo usermod -aG tss` gefolgt von deinem Kontonamen anbieten.
+Damit erhält dein Konto Zugriff auf das gesamte TPM.
+Wähle auf einem Computer, der deinen ersten Offizier steuert, **Über SSH ausführen**, oder wähle **Zeile kopieren**, führe den Befehl selbst aus und wähle **Ich habe ihn selbst ausgeführt**.
+Wenn der Befehl erfolgreich war, starte den Linux-Computer neu und entsperre den Schlüsselbund einmal, damit das TPM bei weiteren Neustarts die Geheimnisse öffnen kann.
+Wenn die Karte stattdessen fehlende Pakete nennt, installiere sie zuerst.
+
 Geheimnisse bleiben auf dem Computer, auf dem dein erster Offizier lebt.
 Auf einem Computer, der deinen ersten Offizier von woanders aus steuert, zeigen **Einstellungen**, dann **Geheimnisse** dieselben Geheimnisse.
 Dort kannst du ein Geheimnis hinzufügen, ersetzen und vergessen, Zugriff beenden, eine wartende Anfrage prüfen oder abbrechen und den **Nutzungsverlauf** exportieren oder löschen.

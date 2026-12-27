@@ -87650,6 +87650,10 @@
                           },
                           "card": {
                             "type": "string"
+                          },
+                          "tpmUser": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,63}$"
                           }
                         },
                         "required": [
@@ -87741,6 +87745,10 @@
                               },
                               "card": {
                                 "type": "string"
+                              },
+                              "tpmUser": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,63}$"
                               }
                             },
                             "required": [
@@ -87973,6 +87981,10 @@
                           },
                           "card": {
                             "type": "string"
+                          },
+                          "tpmUser": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,63}$"
                           }
                         },
                         "required": [
@@ -155172,6 +155184,60 @@
                   "unavailable",
                   "libraries",
                   "access"
+                ]
+              },
+              "setup": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "tss"
+                      },
+                      "user": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,63}$"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "user"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "restart"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "libraries"
+                      },
+                      "packages": {
+                        "type": "string",
+                        "enum": [
+                          "libtss2-esys-3.0.2-0t64 libtss2-rc0t64",
+                          "libtss2-esys-3.0.2-0 libtss2-rc0",
+                          "tpm2-tss"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "packages"
+                    ]
+                  }
                 ]
               }
             },

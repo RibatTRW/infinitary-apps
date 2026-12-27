@@ -28,6 +28,12 @@ Từ lúc đó, các chương trình chạy bằng tài khoản của bạn có 
 Hãy mã hóa ổ đĩa để bảo vệ chúng nếu máy tính bị lấy cắp.
 systemd 250–255: Các thành viên khác của nhóm tss cũng có thể mở chúng.
 
+Ví dụ: trên Ubuntu 24.04, thẻ sau khi khởi động lại có thể đề xuất lệnh `sudo usermod -aG tss` kèm theo tên tài khoản của bạn.
+Lệnh này cấp cho tài khoản của bạn quyền truy cập toàn bộ TPM.
+Chọn **Chạy qua SSH** trên máy tính điều khiển thuyền phó hoặc chọn **Sao chép dòng lệnh**, tự chạy lệnh rồi chọn **Tôi đã tự chạy**.
+Sau khi lệnh thành công, hãy khởi động lại máy tính Linux và mở khóa chuỗi khóa một lần để TPM có thể mở Bí mật trong những lần khởi động lại sau.
+Nếu thẻ hiển thị tên các gói còn thiếu thay cho lệnh, hãy cài các gói đó trước.
+
 Các bí mật ở lại trên máy tính nơi thuyền phó của bạn đang ở.
 Trên một máy tính điều khiển thuyền phó của bạn từ nơi khác, **Cài đặt**, rồi **Bí mật** hiển thị cùng các bí mật đó.
 Tại đó, bạn có thể thêm, thay thế và quên một bí mật, kết thúc quyền truy cập, xem hoặc hủy một yêu cầu đang chờ, và xuất hoặc xóa **Lịch sử dùng**.

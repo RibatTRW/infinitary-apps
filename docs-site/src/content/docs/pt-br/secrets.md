@@ -28,6 +28,12 @@ A partir daí, os programas executados na sua conta podem lê-los.
 Criptografe o disco para protegê-los em caso de roubo do computador.
 systemd 250–255: Outros membros do grupo tss também podem abri-los.
 
+No Ubuntu 24.04, por exemplo, o cartão de reinicialização pode oferecer o comando `sudo usermod -aG tss` seguido do nome da sua conta.
+Isso dá à sua conta acesso a todo o TPM.
+Escolha **Executar via SSH** em um computador que controla seu imediato ou escolha **Copiar linha**, execute o comando e escolha **Executei por conta própria**.
+Se o comando for concluído com sucesso, reinicie o computador Linux e desbloqueie o chaveiro uma vez para que o TPM possa abrir os segredos nas próximas reinicializações.
+Se o cartão indicar pacotes ausentes em vez do comando, instale-os primeiro.
+
 Os segredos ficam no computador onde seu imediato mora.
 Em um computador que controla seu imediato de outro lugar, **Ajustes** e depois **Segredos** mostra os mesmos segredos.
 Ali você pode adicionar, substituir e esquecer um segredo, encerrar um acesso, revisar ou cancelar um pedido em espera, e exportar ou excluir o **Histórico de uso**.

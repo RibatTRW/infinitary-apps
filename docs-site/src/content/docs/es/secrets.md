@@ -28,6 +28,12 @@ Desde entonces, los programas que se ejecutan con tu cuenta pueden leerlos.
 Cifra el disco para protegerlos si alguien se lleva el ordenador.
 systemd 250–255: Los demás miembros del grupo tss también pueden abrirlos.
 
+En Ubuntu 24.04, por ejemplo, la tarjeta de reinicio puede ofrecerte `sudo usermod -aG tss` seguido del nombre de tu cuenta.
+Esto da a tu cuenta acceso a todo el TPM.
+Elige **Ejecutar por SSH** desde una computadora que controle a tu primer oficial, o elige **Copiar línea**, ejecuta el comando y elige **Lo ejecuté por mi cuenta**.
+Si el comando se ejecuta correctamente, reinicia la computadora Linux y desbloquea el llavero una vez para que el TPM pueda abrir Secretos en los siguientes reinicios.
+Si la tarjeta indica que faltan paquetes, instálalos primero.
+
 Los secretos se quedan en la computadora donde vive tu primer oficial.
 En una computadora que controla a tu primer oficial desde otro lugar, **Configuración** y luego **Secretos** muestra los mismos secretos.
 Ahí puedes agregar, reemplazar y olvidar un secreto, terminar un acceso, revisar o cancelar una petición en espera, y exportar o eliminar el **Historial de uso**.
