@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { ListingIndex } from "@core/plugins/listingIndex";
 import { fetchPluginSource, type PluginFetchRequest } from "@core/plugins/pluginSource";
 import type { Listing } from "@shared/listings";
@@ -63,8 +63,11 @@ export function authorDesk() {
     commit(folder: string, files: Record<string, string>): string {
       rmSync(join(dir, folder), { recursive: true, force: true });
       mkdirSync(join(dir, folder), { recursive: true });
-      for (const [name, text] of Object.entries(files))
-        writeFileSync(join(dir, folder, name), text);
+      for (const [name, text] of Object.entries(files)) {
+        const file = join(dir, folder, name);
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, text);
+      }
       git("add", "-A");
       git("commit", "-q", "--allow-empty", "-m", "next");
       return git("rev-parse", "HEAD");
@@ -105,6 +108,14 @@ export async function listedHarness(dir: string, options: { policy?: () => Manag
     fetched: PluginFetchRequest[];
     now: number;
   } = { index: { version: 1, listings: [] }, answers: (commit) => commit, fetched: [], now: NOW };
+  const listings = new ListingIndex({
+    file: join(scratchDir("infinitary-listings-"), "listings.json"),
+    now: () => state.now,
+    fetchImpl: async () => {
+      if (state.index === null) throw new TypeError("fetch failed");
+      return Response.json(state.index);
+    },
+  });
   const h = await harness({
     ...options,
     gitAddress: async (address) => address,
@@ -117,17 +128,10 @@ export async function listedHarness(dir: string, options: { policy?: () => Manag
       const got = await fetchPluginSource({ ...request, spec: local });
       return { ...got, identity: address };
     },
-    listings: new ListingIndex({
-      file: join(scratchDir("infinitary-listings-"), "listings.json"),
-      now: () => state.now,
-      fetchImpl: async () => {
-        if (state.index === null) throw new TypeError("fetch failed");
-        return Response.json(state.index);
-      },
-    }),
+    listings,
   });
   const list = (...listings: Listing[]) => {
     state.index = { version: 1, listings };
   };
-  return { ...h, state, list };
+  return { ...h, listings, state, list };
 }
