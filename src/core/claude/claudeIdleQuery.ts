@@ -11,7 +11,12 @@ import { atUtilityQos } from "../utilityQos";
 import type { ClaudeAccessSettings } from "./claudeAccess";
 import { claudeEnvFor, resolveClaudeExecutable } from "./claudeCli";
 import { ClaudeClientExit } from "./claudeClientProcess";
-import { readClaudeNetwork, withClaudeNetwork, withoutProxyAddresses } from "./claudeNetwork";
+import {
+  type ClaudeNetwork,
+  readClaudeNetwork,
+  withClaudeNetwork,
+  withoutProxyAddresses,
+} from "./claudeNetwork";
 
 /**
  * One idle session of the installed Claude client: opened over an input
@@ -44,6 +49,8 @@ export type IdleClaudeQueryOptions<Q extends Pick<Query, "close">> = {
   configDir?: string;
   /** The person's own token command, address and gateway headers, as a session is handed them (`claudeAccess.ts`). */
   settings?: ClaudeAccessSettings;
+  /** The person's proxy and certificate authority; absent, read from their settings file (`claudeNetwork.ts`). */
+  network?: () => Promise<ClaudeNetwork>;
   /**
    * Laid over the child's environment after the credential boundary, as
    * `RunClaude`'s `env` is. Only tests set it, to box a client into scratch
@@ -103,7 +110,7 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
     options.factory ??
     ((await import("@anthropic-ai/claude-agent-sdk"))
       .query as unknown as IdleClaudeQueryFactory<Q>);
-  const network = await readClaudeNetwork();
+  const network = await (options.network ?? readClaudeNetwork)();
   // Stopped before its client spawned: start none while a sign-in waits.
   if (options.stop?.aborted) throw new IdleClaudeQueryStopped();
   const input = idleInput();
