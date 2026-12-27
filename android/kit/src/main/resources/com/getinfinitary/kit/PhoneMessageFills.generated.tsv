@@ -7511,6 +7511,7 @@ settingsGeneralKeptFilesHeldOn	computer,count,size	count
 settingsGeneralKeptFilesKeep		
 settingsGeneralKeptFilesLength		
 settingsGeneralKeptFilesOpen		
+settingsGeneralKeptFilesRefusedOn	computer,reason	
 settingsGeneralKeptFilesRemove		
 settingsGeneralKeptFilesRemoveConfirm		
 settingsGeneralKeptFilesRemoveQuestion		

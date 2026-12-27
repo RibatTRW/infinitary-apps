@@ -8850,6 +8850,7 @@
     <string name="settingsGeneralKeptFilesKeep">Ponechat</string>
     <string name="settingsGeneralKeptFilesLength">Jak dlouho uchovávat pracovní soubory</string>
     <string name="settingsGeneralKeptFilesOpen">Otevřít složku</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">Na počítači %1$s se některé soubory nepodařilo smazat: %2$s</string>
     <string name="settingsGeneralKeptFilesRemove">Odstranit</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">Smazat natrvalo</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">Natrvalo smazat všechny uchované pracovní soubory?</string>

@@ -1236,6 +1236,7 @@
   "settingsGeneralKeptFilesKeep": "Keep them",
   "settingsGeneralKeptFilesLength": "How long to keep working files",
   "settingsGeneralKeptFilesOpen": "Open folder",
+  "settingsGeneralKeptFilesRefusedOn": "{computer} could not delete some of the files: {reason}",
   "settingsGeneralKeptFilesRemove": "Remove",
   "settingsGeneralKeptFilesRemoveConfirm": "Delete for good",
   "settingsGeneralKeptFilesRemoveQuestion": "Delete every kept working file for good?",

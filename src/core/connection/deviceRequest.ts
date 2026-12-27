@@ -31,6 +31,7 @@ import type { Client } from "./connectionState";
 import type { ConnectionOptions, PairedDevice } from "./connectionTypes";
 import { grokPicturesFor } from "./grokPicturesCompatibility";
 import { answerPieces, type Outcome, refusalText, resultParts } from "./heldAnswers";
+import { keptFilesSavedFor } from "./keptFilesCompatibility";
 import { liveVoiceCatalogFor } from "./liveVoiceCatalogCompatibility";
 import { liveVoiceGeminiListFor } from "./liveVoiceGeminiListCompatibility";
 import { liveVoiceSampleFor } from "./liveVoiceSampleCompatibility";
@@ -251,7 +252,11 @@ export async function answerRequest(
                             channel,
                             liveVoiceGeminiListFor(
                               channel,
-                              secretConsumersFor(channel, answered, client.changes),
+                              secretConsumersFor(
+                                channel,
+                                keptFilesSavedFor(channel, answered, client.changes),
+                                client.changes,
+                              ),
                               client.changes,
                             ),
                             client.changes,

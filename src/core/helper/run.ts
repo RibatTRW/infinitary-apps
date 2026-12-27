@@ -1077,7 +1077,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       if (channel === KEPT_JOB_ORDER)
         return keptRoots(placedTasks.tasksDir).then((roots) => runKeptJobHere(roots, args));
       // The home's pass over the working files kept apart here (docs/helper.md, "Kept working files").
-      if (channel === KEPT_FILES_ORDER) return placedTasks.kept.pass(args);
+      if (channel === KEPT_FILES_ORDER) return placedTasks.kept.answer(args);
       if (channel === SET_ASIDE_ORDER) return setAside(args);
       if (channel === STANDBY_LOCK_ORDER) return standbyLock.answer(args);
       if (channel === AWAKE_ORDER) return answerAwakeOrder(awake, args);

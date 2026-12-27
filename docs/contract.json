@@ -93995,6 +93995,9 @@
               "year",
               "forever"
             ]
+          },
+          "refused": {
+            "type": "string"
           }
         },
         "required": [
@@ -240642,6 +240645,10 @@
                   "bytes"
                 ]
               }
+            },
+            "refused": {
+              "type": "string",
+              "maxLength": 4000
             }
           },
           "required": [

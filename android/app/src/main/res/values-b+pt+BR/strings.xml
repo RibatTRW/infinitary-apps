@@ -8583,6 +8583,7 @@
     <string name="settingsGeneralKeptFilesKeep">Mantê-los</string>
     <string name="settingsGeneralKeptFilesLength">Por quanto tempo manter os arquivos de trabalho</string>
     <string name="settingsGeneralKeptFilesOpen">Abrir pasta</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">Em %1$s, não foi possível excluir alguns arquivos: %2$s</string>
     <string name="settingsGeneralKeptFilesRemove">Remover</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">Excluir para sempre</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">Excluir para sempre todos os arquivos de trabalho mantidos?</string>

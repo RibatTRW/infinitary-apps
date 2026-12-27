@@ -1236,6 +1236,7 @@
   "settingsGeneralKeptFilesKeep": "Behalten",
   "settingsGeneralKeptFilesLength": "Wie lange Arbeitsdateien behalten werden",
   "settingsGeneralKeptFilesOpen": "Ordner öffnen",
+  "settingsGeneralKeptFilesRefusedOn": "Auf {computer} konnten einige Dateien nicht gelöscht werden: {reason}",
   "settingsGeneralKeptFilesRemove": "Entfernen",
   "settingsGeneralKeptFilesRemoveConfirm": "Endgültig löschen",
   "settingsGeneralKeptFilesRemoveQuestion": "Alle behaltenen Arbeitsdateien endgültig löschen?",

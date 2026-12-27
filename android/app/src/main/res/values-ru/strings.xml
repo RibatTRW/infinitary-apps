@@ -8850,6 +8850,7 @@
     <string name="settingsGeneralKeptFilesKeep">Оставить</string>
     <string name="settingsGeneralKeptFilesLength">Сколько хранить рабочие файлы</string>
     <string name="settingsGeneralKeptFilesOpen">Открыть папку</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">На компьютере %1$s не удалось удалить некоторые файлы: %2$s</string>
     <string name="settingsGeneralKeptFilesRemove">Удалить</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">Удалить безвозвратно</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">Безвозвратно удалить все хранимые рабочие файлы?</string>

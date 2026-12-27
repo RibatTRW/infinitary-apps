@@ -8049,6 +8049,7 @@
     <string name="settingsGeneralKeptFilesKeep">残す</string>
     <string name="settingsGeneralKeptFilesLength">作業ファイルを残す期間</string>
     <string name="settingsGeneralKeptFilesOpen">フォルダを開く</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">%1$sで一部のファイルを削除できませんでした：%2$s</string>
     <string name="settingsGeneralKeptFilesRemove">削除</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">完全に削除</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">残した作業ファイルをすべて完全に削除しますか？</string>

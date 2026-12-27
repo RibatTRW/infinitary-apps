@@ -8583,6 +8583,7 @@
     <string name="settingsGeneralKeptFilesKeep">Les garder</string>
     <string name="settingsGeneralKeptFilesLength">Durée de conservation des fichiers de travail</string>
     <string name="settingsGeneralKeptFilesOpen">Ouvrir le dossier</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">Sur %1$s, certains fichiers n’ont pas pu être supprimés : %2$s</string>
     <string name="settingsGeneralKeptFilesRemove">Retirer</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">Supprimer définitivement</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">Supprimer définitivement tous les fichiers de travail gardés ?</string>

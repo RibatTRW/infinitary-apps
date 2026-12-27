@@ -125,7 +125,13 @@ An unrelated close with no candidates runs no hold query.
 An explicit sweep, including the hourly pass, checks afresh.
 The first pass reads every close a week old; a later one reads only the closes that turned a week old since the last pass, the tasks that pass found held and this one does not, those it could not clear, and those waiting for a computer that is in reach again, so a close never reads the whole record (INF-3032).
 A pass moves each leftover part, in one rename apiece, into one folder under `worktree-trash/`, writes one quiet timeline note saying what went and how many bytes (`removedFiles` and `bytes` in its data), and deletes that folder in the background below the UI (`WorkspaceService.deleteInBackground`).
-A delete a quit cut short finishes in the next start's trash sweep, and a part a quit left unmoved goes in the next pass.
+A folder a build or a package manager left read-only in it,
+as Go leaves its module cache,
+is made writable and deleted with the rest (`removeUnlocking` in `src/core/removePastRefusals.ts`);
+only folders change,
+since a package store may share a file by hard link.
+What still refuses, such as a folder another account owns, stays in the trash, the log says why, and each start's trash sweep tries it again.
+A delete a quit cut short finishes in that sweep too, and a part a quit left unmoved goes in the next pass.
 A link is moved or removed as a link and never followed, and a task folder that is itself a link is left alone.
 For a task on another computer, the home checks the same close age and live-task links, closes its conversation there, and asks `inf:session:clean-files` to remove the leftovers in `work/tasks/<task>/` through `PlacedTasks`.
 The computer keeps the same app-owned parts plus `state.json`, `orders.jsonl`, `outbox.jsonl` and the fallback `work/` folder; working copies remain their own writer's responsibility.
@@ -162,7 +168,7 @@ There is no seven-day wait, and a live task built on this one does not hold the 
 A person who keeps working files longer gets the folder moved apart at the close instead ("Keeping working files longer" below); a successor still reads evidence, never that copy.
 A cancellation or a terminal failure can remove the folder without a last chance to copy files out; the instructions say so.
 
-Removal renames the folder into `worktree-trash/` and deletes it in the background, the same way leftover files go.
+Removal renames the folder into `worktree-trash/`, made writable first when it is itself read-only, and deletes it in the background, the same way leftover files go.
 A link is not followed.
 If the task folder cannot be verified, the temporary folder is itself a link, a volume is still mounted, or the rename fails, the folder stays, the timeline says why, and a later pass tries again.
 Each reason is said once, and compaction keeps its note ("What is bounded").
@@ -186,11 +192,19 @@ The purge holds each task whose session it let go of in the settings table (`pur
 So what a session still closing when the app quits wrote after the removal goes at the next start: each start removes the folder of every held task that has no record, lets go of a held task that still has one, and keeps holding a folder that refuses for the start after.
 A start removes no folder the purge did not hold, whatever record it lacks.
 A folder that refuses removal leaves every other task, every row and the rest of the purge to finish, and the purge then answers that refusal.
-What stands beside the file or folder that refuses goes too (`removePastRefusals`).
+What stands beside the file or folder that refuses goes too (`removePastRefusals`), and a folder left read-only in a task's folder, working copy or kept files goes with them.
+The links of the cards it removed end before it waits on the deletes below (`docs/card-links.md`), so a quit during that wait never keeps one from ending.
+The purge also waits for what moved to `worktree-trash/`, its own tasks' working copies and what an earlier delete left there included, and answers what refused there (`WorkspaceService.emptyTrash`).
+A task on another computer is deleted there after the purge answers, so a refusal there is only in that computer's log.
 The purge answers only once its deletes have ended, so none takes what is written there next.
 A task's own folder, where nothing is written again, may end a moment later.
 `src/core/orchestrator/purgedFolders.bounded.test.ts` runs every way two sessions can close against that wait, never included, and each against every moment the app can quit at before a start;
-`src/core/dispatcher.purge.test.ts` runs a purge past every set of folders that can refuse removal, from a task's and the first mate's own to knowledge, the panels' files and the kept working files,
+`src/core/dispatcher.purge.test.ts` runs a purge past every set of folders that can refuse removal,
+from a task's and the first mate's own to knowledge,
+the panels' files and the kept working files,
+and past every way a task's folder,
+working copy,
+kept files and earlier leftovers can hold a folder read-only or another account's,
 and `src/core/core.boot.test.ts` a start after a quit left a held folder.
 The same purge removes the first mate's own transcripts:
 `firstmate/sessions/`,
@@ -300,7 +314,15 @@ It keeps `kept-files/index.json`, each kept task's close, bytes and when the hom
 A pass at start-up and once an hour runs on the first mate's own folder the same `inf:computer:kept-files` order it sends each computer that runs work (below): it deletes each task's kept folder once its close plus the chosen length has passed, through `worktree-trash/` as leftovers go, and notes on its timeline what went (`keptRemoved`).
 Remove is that order with the Remove's time, so it deletes each task's kept folder the same way.
 A task's folder that refuses removal leaves the rest of it and the other tasks' to go (`removePastRefusals`), and stays listed for the next pass.
-Remove answers that refusal once every other computer in reach has had the order too; the hourly pass logs it.
+Remove,
+and a shorter time that ends some kept files,
+wait for their deletes in the trash,
+and once every other computer in reach has had the order too say the first refusal in one sentence that names its computer (`refusedWords` in `src/core/tasks/homeTaskFiles.ts`);
+the hourly pass logs it.
+Remove fails with that sentence.
+A shorter time is saved whatever its deletes did,
+so it answers the new view with the sentence beside it (`refused`, left out for a view from before that change, which reads the answer strictly: `src/core/connection/keptFilesCompatibility.ts`),
+and leaves its line and operation like any applied change (`docs/orchestrator-contract.md`).
 A task closed again keeps its earlier kept files under its newest close.
 
 The Settings row shows what is kept now, by computer once another computer keeps any, Open folder in the first mate's own window, and Remove, which deletes every kept file on every computer after one question.
@@ -321,7 +343,13 @@ The timeline says what moved and until when, as for a task here, with the comput
 The home's clock alone ends kept files there (`KeptFilesElsewhere` in `src/core/tasks/keptFilesElsewhere.ts`).
 At start-up, once an hour, at each renewed contact, after a new choice and after Remove, it sends each computer in reach that lists the change `inf:computer:kept-files`: delete each task's kept files whose close plus the chosen length has passed, and every one kept before the last Remove.
 The home records that Remove, and a purge, in the settings table (`kept-files-removed-at`), so a computer out of reach at the time deletes them at its next contact.
-The computer answers what it keeps and what went; the home notes each removal on the task's timeline (`keptRemoved`) and keeps each computer's last answer for the Settings row, which then names each computer with its size and tasks.
+The computer answers what it keeps and what went,
+once its deletes end,
+and why the first that refused stayed (`refused`,
+`src/shared/contract-changes/kept-files-refused.md`),
+which Remove and a shorter time say in the same sentence;
+the home notes each removal on the task's timeline (`keptRemoved`) and keeps each computer's last answer for the Settings row,
+which then names each computer with its size and tasks.
 It saves those answers in the settings table (`kept-files-there`), so after a restart a computer not yet heard from still counts in the row and in what a shorter choice says goes before it asks.
 While the home's list of devices is unreadable it drops no saved answer, since that list holds no device yet loses none.
 The counts a shorter choice asks with include the files kept on other computers as their last answers said.

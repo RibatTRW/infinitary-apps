@@ -8049,6 +8049,7 @@
     <string name="settingsGeneralKeptFilesKeep">Giữ lại</string>
     <string name="settingsGeneralKeptFilesLength">Thời gian giữ tệp làm việc</string>
     <string name="settingsGeneralKeptFilesOpen">Mở thư mục</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">Không thể xóa một số tệp trên %1$s: %2$s</string>
     <string name="settingsGeneralKeptFilesRemove">Xóa</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">Xóa vĩnh viễn</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">Xóa vĩnh viễn toàn bộ tệp làm việc đã giữ?</string>

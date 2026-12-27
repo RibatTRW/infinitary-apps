@@ -1260,6 +1260,7 @@
   "settingsGeneralKeptFilesKeep": "Les garder",
   "settingsGeneralKeptFilesLength": "Durée de conservation des fichiers de travail",
   "settingsGeneralKeptFilesOpen": "Ouvrir le dossier",
+  "settingsGeneralKeptFilesRefusedOn": "Sur {computer}, certains fichiers n’ont pas pu être supprimés : {reason}",
   "settingsGeneralKeptFilesRemove": "Retirer",
   "settingsGeneralKeptFilesRemoveConfirm": "Supprimer définitivement",
   "settingsGeneralKeptFilesRemoveQuestion": "Supprimer définitivement tous les fichiers de travail gardés ?",

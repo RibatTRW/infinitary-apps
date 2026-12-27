@@ -44,7 +44,7 @@ it("reads once the outputs of each task that can still hold some, those in kept 
     at: readAt,
   });
   writeFileSync(join(temp, output), `Building the invoices.\n${words}\n42 invoices built.\n`);
-  await new KeptFilesStore(paths.keptFilesDir, paths.worktreeTrashDir, () => {}).keepTemp(
+  await new KeptFilesStore(paths.keptFilesDir, paths.worktreeTrashDir, async () => []).keepTemp(
     "t-kept-here",
     temp,
     { key: "INV-2", title: "Send the invoice", closedAt, at: closedAt, until: null },

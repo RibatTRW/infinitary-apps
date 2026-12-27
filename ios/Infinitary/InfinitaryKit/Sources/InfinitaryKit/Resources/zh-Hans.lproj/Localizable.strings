@@ -7245,6 +7245,7 @@
 "settingsGeneralKeptFilesKeep" = "保留它们";
 "settingsGeneralKeptFilesLength" = "工作文件保留多久";
 "settingsGeneralKeptFilesOpen" = "打开文件夹";
+"settingsGeneralKeptFilesRefusedOn" = "%1$@ 上有些文件无法删除：%2$@";
 "settingsGeneralKeptFilesRemove" = "移除";
 "settingsGeneralKeptFilesRemoveConfirm" = "永久删除";
 "settingsGeneralKeptFilesRemoveQuestion" = "永久删除所有保留的工作文件？";

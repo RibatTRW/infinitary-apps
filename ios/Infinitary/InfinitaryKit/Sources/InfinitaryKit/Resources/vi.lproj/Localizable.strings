@@ -7245,6 +7245,7 @@
 "settingsGeneralKeptFilesKeep" = "Giữ lại";
 "settingsGeneralKeptFilesLength" = "Thời gian giữ tệp làm việc";
 "settingsGeneralKeptFilesOpen" = "Mở thư mục";
+"settingsGeneralKeptFilesRefusedOn" = "Không thể xóa một số tệp trên %1$@: %2$@";
 "settingsGeneralKeptFilesRemove" = "Xóa";
 "settingsGeneralKeptFilesRemoveConfirm" = "Xóa vĩnh viễn";
 "settingsGeneralKeptFilesRemoveQuestion" = "Xóa vĩnh viễn toàn bộ tệp làm việc đã giữ?";

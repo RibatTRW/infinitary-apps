@@ -8316,6 +8316,7 @@
     <string name="settingsGeneralKeptFilesKeep">Keep them</string>
     <string name="settingsGeneralKeptFilesLength">How long to keep working files</string>
     <string name="settingsGeneralKeptFilesOpen">Open folder</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">%1$s could not delete some of the files: %2$s</string>
     <string name="settingsGeneralKeptFilesRemove">Remove</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">Delete for good</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">Delete every kept working file for good?</string>

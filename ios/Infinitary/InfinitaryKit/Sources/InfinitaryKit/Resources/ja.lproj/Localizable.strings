@@ -7245,6 +7245,7 @@
 "settingsGeneralKeptFilesKeep" = "残す";
 "settingsGeneralKeptFilesLength" = "作業ファイルを残す期間";
 "settingsGeneralKeptFilesOpen" = "フォルダを開く";
+"settingsGeneralKeptFilesRefusedOn" = "%1$@で一部のファイルを削除できませんでした：%2$@";
 "settingsGeneralKeptFilesRemove" = "削除";
 "settingsGeneralKeptFilesRemoveConfirm" = "完全に削除";
 "settingsGeneralKeptFilesRemoveQuestion" = "残した作業ファイルをすべて完全に削除しますか？";

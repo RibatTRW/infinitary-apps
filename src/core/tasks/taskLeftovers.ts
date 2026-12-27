@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { fileSizeWords } from "@shared/attachments";
 import { type Said, said } from "@shared/i18n/said";
 import { CAPTAIN_WORDS_FILE, CAPTAIN_WORDS_NEXT_FILE } from "../paths";
-import { lstat, mkdir, readdir, rename } from "../plainFs";
-import { removePastRefusals } from "../removePastRefusals";
+import { lstat, mkdir, readdir } from "../plainFs";
+import { makeWritable, removeUnlocking, renameUnlocking } from "../removePastRefusals";
 import {
   OLDER_TEMP_MARKER_NAME,
   ownedTempUnsafe,
@@ -86,6 +86,8 @@ export async function trashParts(
   if (names.length === 0) return 0;
   let bytes = 0;
   for (const name of names) bytes += await sizeOf(join(folder, name));
+  // A name leaves a folder only while that folder can be written.
+  await makeWritable(folder);
   const aside = join(trashDir, `${taskId}-files-${randomUUID().slice(0, 8)}`);
   const movable = await mkdir(aside, { recursive: true }).then(
     () => true,
@@ -95,12 +97,12 @@ export async function trashParts(
     const from = join(folder, name);
     const moved =
       movable &&
-      (await rename(from, join(aside, name)).then(
+      (await renameUnlocking(from, join(aside, name)).then(
         () => true,
         () => false,
       ));
     if (moved) continue;
-    const refusals = await removePastRefusals(from);
+    const refusals = await removeUnlocking(from);
     if (refusals.length > 0) throw refusals[0];
   }
   if (movable) deleteInBackground(aside);

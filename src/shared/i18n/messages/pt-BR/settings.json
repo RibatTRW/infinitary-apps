@@ -1260,6 +1260,7 @@
   "settingsGeneralKeptFilesKeep": "Mantê-los",
   "settingsGeneralKeptFilesLength": "Por quanto tempo manter os arquivos de trabalho",
   "settingsGeneralKeptFilesOpen": "Abrir pasta",
+  "settingsGeneralKeptFilesRefusedOn": "Em {computer}, não foi possível excluir alguns arquivos: {reason}",
   "settingsGeneralKeptFilesRemove": "Remover",
   "settingsGeneralKeptFilesRemoveConfirm": "Excluir para sempre",
   "settingsGeneralKeptFilesRemoveQuestion": "Excluir para sempre todos os arquivos de trabalho mantidos?",

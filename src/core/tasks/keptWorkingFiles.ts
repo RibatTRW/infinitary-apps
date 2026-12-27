@@ -54,7 +54,7 @@ export type KeptWorkingFilesOptions = {
    * absent before the first.
    */
   removals?: { last: () => number | undefined; record: (at: number) => void };
-  deleteInBackground: (dir: string) => void;
+  deleteInBackground: (dir: string) => Promise<unknown[]>;
   now: () => number;
 };
 
@@ -98,7 +98,7 @@ export function keptTempNote(until: number, bytes: number) {
 
 export class KeptWorkingFiles {
   private readonly store: KeptFilesStore;
-  private running: Promise<void> | undefined;
+  private running: Promise<unknown[]> | undefined;
   private again = false;
 
   constructor(private readonly options: KeptWorkingFilesOptions) {
@@ -192,22 +192,26 @@ export class KeptWorkingFiles {
   /**
    * One pass: the kept-files order the home sends every computer that runs
    * work, run on this one's folder, with a quiet note on each task whose
-   * files went. Never throws; a folder that cannot move is tried again.
+   * files went. Never throws; a folder that cannot move is tried again, and
+   * the answer is what refused, for a shorter time the person chose.
    */
-  sweep(): Promise<void> {
+  sweep(): Promise<unknown[]> {
     if (this.running) {
       this.again = true;
       return this.running;
     }
     this.running = (async () => {
+      const refusals: unknown[] = [];
       try {
         do {
           await Promise.resolve();
           this.again = false;
           await this.expire(this.options.removals?.last()).catch((caught) => {
             console.warn("[tasks] the pass over kept working files failed:", caught);
+            refusals.push(caught);
           });
         } while (this.again);
+        return refusals;
       } finally {
         this.running = undefined;
       }
@@ -237,8 +241,8 @@ export class KeptWorkingFiles {
   /**
    * Deletes every kept file for good, on the person's Remove or a purge: the
    * same pass with the Remove's time, which every computer that runs work
-   * also hears at its next pass. Throws a folder's refusal once every other
-   * task's files are gone.
+   * also hears at its next pass. Throws the first refusal once everything
+   * else is gone, from the trash included.
    */
   async removeAll(): Promise<void> {
     await this.running;

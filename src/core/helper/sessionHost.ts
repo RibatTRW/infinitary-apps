@@ -860,7 +860,7 @@ export class SessionHost {
     // none makes it again; the held stays until then, so an order meanwhile
     // finds it removed instead of loading the folder again.
     await tasks.forgetOutbox(held.task);
-    tasks.remove(held.task);
+    await tasks.remove(held.task);
     this.held.delete(held.task);
     this.tellWorking();
   }

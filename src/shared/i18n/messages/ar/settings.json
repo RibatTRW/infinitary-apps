@@ -1332,6 +1332,7 @@
   "settingsGeneralKeptFilesKeep": "الاحتفاظ بها",
   "settingsGeneralKeptFilesLength": "مدة الاحتفاظ بملفات العمل",
   "settingsGeneralKeptFilesOpen": "فتح المجلد",
+  "settingsGeneralKeptFilesRefusedOn": "تعذّر على {computer} حذف بعض الملفات: {reason}",
   "settingsGeneralKeptFilesRemove": "إزالة",
   "settingsGeneralKeptFilesRemoveConfirm": "حذف نهائي",
   "settingsGeneralKeptFilesRemoveQuestion": "حذف كل ملفات العمل المحتفظ بها نهائيًا؟",

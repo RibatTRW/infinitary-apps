@@ -8583,6 +8583,7 @@
     <string name="settingsGeneralKeptFilesKeep">Conservarlos</string>
     <string name="settingsGeneralKeptFilesLength">Cuánto tiempo conservar los archivos de trabajo</string>
     <string name="settingsGeneralKeptFilesOpen">Abrir carpeta</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">En %1$s no se pudieron eliminar algunos archivos: %2$s</string>
     <string name="settingsGeneralKeptFilesRemove">Eliminar</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">Eliminar para siempre</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">¿Eliminar para siempre todos los archivos de trabajo conservados?</string>

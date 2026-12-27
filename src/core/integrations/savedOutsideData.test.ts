@@ -1332,7 +1332,11 @@ describe("words from outside in saved conversations", () => {
       const output = join("claude-501", "-worktrees-task-2", SESSION, "tasks", "b7k2x9qpd.output");
       w.append(join(temp, output), printed.trimEnd());
       if (place === PLACES[2]) return join(temp, output);
-      const kept = new KeptFilesStore(w.paths.keptFilesDir, w.paths.worktreeTrashDir, () => {});
+      const kept = new KeptFilesStore(
+        w.paths.keptFilesDir,
+        w.paths.worktreeTrashDir,
+        async () => [],
+      );
       const closedAt = w.clock.now;
       await kept.keepTemp("task-2", temp, {
         key: "INV-2",

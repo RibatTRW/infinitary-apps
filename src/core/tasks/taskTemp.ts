@@ -6,7 +6,8 @@ import { said } from "@shared/i18n/said";
 import type { KeptFilesKeep } from "@shared/keptFiles";
 import { crewStore, removeStore } from "../antigravity/antigravityHomes";
 import { type AppPaths, crewmateSessionsDir } from "../paths";
-import { lstat, mkdir, readdir, readFile, rename, rm } from "../plainFs";
+import { lstat, mkdir, readdir, readFile, rm } from "../plainFs";
+import { renameUnlocking } from "../removePastRefusals";
 import type { TaskRetentionFields } from "../storage/taskRecords";
 import { type KeptWorkingFiles, keptTempNote } from "./keptWorkingFiles";
 import { TaskService } from "./taskService";
@@ -201,7 +202,7 @@ export async function removeOwnedTempFolder(
     ? await keepApart(temp)
     : await mkdir(trashDir, { recursive: true })
         .catch(() => undefined)
-        .then(() => rename(temp, aside))
+        .then(() => renameUnlocking(temp, aside))
         .then(
           () => true,
           () => false,

@@ -7517,6 +7517,7 @@ object PhoneMessages {
     fun `settingsGeneralKeptFilesKeep`(): String = PhoneWords.format("settingsGeneralKeptFilesKeep", listOf())
     fun `settingsGeneralKeptFilesLength`(): String = PhoneWords.format("settingsGeneralKeptFilesLength", listOf())
     fun `settingsGeneralKeptFilesOpen`(): String = PhoneWords.format("settingsGeneralKeptFilesOpen", listOf())
+    fun `settingsGeneralKeptFilesRefusedOn`(`computer`: String, `reason`: String): String = PhoneWords.format("settingsGeneralKeptFilesRefusedOn", listOf(`computer`, `reason`))
     fun `settingsGeneralKeptFilesRemove`(): String = PhoneWords.format("settingsGeneralKeptFilesRemove", listOf())
     fun `settingsGeneralKeptFilesRemoveConfirm`(): String = PhoneWords.format("settingsGeneralKeptFilesRemoveConfirm", listOf())
     fun `settingsGeneralKeptFilesRemoveQuestion`(): String = PhoneWords.format("settingsGeneralKeptFilesRemoveQuestion", listOf())

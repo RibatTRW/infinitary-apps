@@ -8049,6 +8049,7 @@
     <string name="settingsGeneralKeptFilesKeep">保留它們</string>
     <string name="settingsGeneralKeptFilesLength">工作檔案保留多久</string>
     <string name="settingsGeneralKeptFilesOpen">打開資料夾</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">%1$s 上有些檔案無法刪除：%2$s</string>
     <string name="settingsGeneralKeptFilesRemove">移除</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">永久刪除</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">永久刪除所有保留的工作檔案？</string>

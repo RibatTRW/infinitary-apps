@@ -6665,6 +6665,7 @@
   {"said":{"m":"settingsGeneralKeptFilesKeep"},"words":"Keep them"},
   {"said":{"m":"settingsGeneralKeptFilesLength"},"words":"How long to keep working files"},
   {"said":{"m":"settingsGeneralKeptFilesOpen"},"words":"Open folder"},
+  {"said":{"m":"settingsGeneralKeptFilesRefusedOn","a":{"computer":"‹computer›","reason":"‹reason›"}},"words":"‹computer› could not delete some of the files: ‹reason›"},
   {"said":{"m":"settingsGeneralKeptFilesRemove"},"words":"Remove"},
   {"said":{"m":"settingsGeneralKeptFilesRemoveConfirm"},"words":"Delete for good"},
   {"said":{"m":"settingsGeneralKeptFilesRemoveQuestion"},"words":"Delete every kept working file for good?"},

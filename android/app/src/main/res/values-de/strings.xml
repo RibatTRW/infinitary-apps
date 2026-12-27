@@ -8316,6 +8316,7 @@
     <string name="settingsGeneralKeptFilesKeep">Behalten</string>
     <string name="settingsGeneralKeptFilesLength">Wie lange Arbeitsdateien behalten werden</string>
     <string name="settingsGeneralKeptFilesOpen">Ordner öffnen</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">Auf %1$s konnten einige Dateien nicht gelöscht werden: %2$s</string>
     <string name="settingsGeneralKeptFilesRemove">Entfernen</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">Endgültig löschen</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">Alle behaltenen Arbeitsdateien endgültig löschen?</string>

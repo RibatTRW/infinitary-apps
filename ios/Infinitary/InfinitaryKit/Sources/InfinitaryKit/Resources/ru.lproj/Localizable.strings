@@ -7245,6 +7245,7 @@
 "settingsGeneralKeptFilesKeep" = "Оставить";
 "settingsGeneralKeptFilesLength" = "Сколько хранить рабочие файлы";
 "settingsGeneralKeptFilesOpen" = "Открыть папку";
+"settingsGeneralKeptFilesRefusedOn" = "На компьютере %1$@ не удалось удалить некоторые файлы: %2$@";
 "settingsGeneralKeptFilesRemove" = "Удалить";
 "settingsGeneralKeptFilesRemoveConfirm" = "Удалить безвозвратно";
 "settingsGeneralKeptFilesRemoveQuestion" = "Безвозвратно удалить все хранимые рабочие файлы?";

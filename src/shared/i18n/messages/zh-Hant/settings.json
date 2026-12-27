@@ -1212,6 +1212,7 @@
   "settingsGeneralKeptFilesKeep": "保留它們",
   "settingsGeneralKeptFilesLength": "工作檔案保留多久",
   "settingsGeneralKeptFilesOpen": "打開資料夾",
+  "settingsGeneralKeptFilesRefusedOn": "{computer} 上有些檔案無法刪除：{reason}",
   "settingsGeneralKeptFilesRemove": "移除",
   "settingsGeneralKeptFilesRemoveConfirm": "永久刪除",
   "settingsGeneralKeptFilesRemoveQuestion": "永久刪除所有保留的工作檔案？",

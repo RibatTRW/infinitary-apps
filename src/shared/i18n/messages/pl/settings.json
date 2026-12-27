@@ -1284,6 +1284,7 @@
   "settingsGeneralKeptFilesKeep": "Zachowaj je",
   "settingsGeneralKeptFilesLength": "Jak długo zachowywać pliki robocze",
   "settingsGeneralKeptFilesOpen": "Otwórz folder",
+  "settingsGeneralKeptFilesRefusedOn": "Na komputerze {computer} nie udało się usunąć niektórych plików: {reason}",
   "settingsGeneralKeptFilesRemove": "Usuń",
   "settingsGeneralKeptFilesRemoveConfirm": "Usuń trwale",
   "settingsGeneralKeptFilesRemoveQuestion": "Usunąć na zawsze wszystkie zachowane pliki robocze?",

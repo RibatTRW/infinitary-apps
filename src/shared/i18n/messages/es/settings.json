@@ -1260,6 +1260,7 @@
   "settingsGeneralKeptFilesKeep": "Conservarlos",
   "settingsGeneralKeptFilesLength": "Cuánto tiempo conservar los archivos de trabajo",
   "settingsGeneralKeptFilesOpen": "Abrir carpeta",
+  "settingsGeneralKeptFilesRefusedOn": "En {computer} no se pudieron eliminar algunos archivos: {reason}",
   "settingsGeneralKeptFilesRemove": "Eliminar",
   "settingsGeneralKeptFilesRemoveConfirm": "Eliminar para siempre",
   "settingsGeneralKeptFilesRemoveQuestion": "¿Eliminar para siempre todos los archivos de trabajo conservados?",

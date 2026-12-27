@@ -9,7 +9,12 @@ import {
 import { decisionModelIdSchema, decisionsSettingsSchema, decisionsViewSchema } from "../decisions";
 import { decisionUseRequestSchema } from "../decisionUses";
 import { homeUpdateSchema } from "../homeUpdate";
-import { keptFilesComputersSchema, keptFilesLengthSchema, keptFilesViewSchema } from "../keptFiles";
+import {
+  keptFilesComputersSchema,
+  keptFilesLengthSchema,
+  keptFilesSavedSchema,
+  keptFilesViewSchema,
+} from "../keptFiles";
 import { releaseNotesViewSchema, shownReleaseNoteSchema, starViewSchema } from "../releaseTracking";
 import { resetScopeSchema } from "../reset";
 import { keptOutsideDataSchema, outsideDataDeletedSchema } from "../savedOutsideData";
@@ -372,7 +377,7 @@ export const upkeepChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([keptFilesLengthSchema]),
-    response: keptFilesViewSchema,
+    response: keptFilesSavedSchema,
   },
   /** Deletes every kept working file for good. */
   "inf:retention:kept-files:remove": {

@@ -9384,6 +9384,7 @@
     <string name="settingsGeneralKeptFilesKeep">الاحتفاظ بها</string>
     <string name="settingsGeneralKeptFilesLength">مدة الاحتفاظ بملفات العمل</string>
     <string name="settingsGeneralKeptFilesOpen">فتح المجلد</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">تعذّر على %1$s حذف بعض الملفات: %2$s</string>
     <string name="settingsGeneralKeptFilesRemove">إزالة</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">حذف نهائي</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">حذف كل ملفات العمل المحتفظ بها نهائيًا؟</string>

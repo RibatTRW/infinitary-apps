@@ -1022,10 +1022,16 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.activity.clear();
       refusals.push(...((await services.knowledge?.purge()) ?? []));
       refusals.push(...(await services.personal.purge()));
+      // The links of the cards the purge removed end; the fingerprint stays (docs/card-links.md).
+      // Before the waits below, which can be long: a quit during one would leave them open.
+      await services.cardLinks
+        .endWhereCardGone()
+        .catch((refused: unknown) => refusals.push(refused));
       // The captain's purge answer on INF-8658: kept working files go with the tasks.
       await services.keptFiles.removeAll().catch((refused: unknown) => refusals.push(refused));
-      // The links of the cards the purge removed end; the fingerprint stays (docs/card-links.md).
-      await services.cardLinks.endWhereCardGone();
+      // The tasks' working copies went to the trash, where an earlier
+      // delete's leftovers may stand too.
+      refusals.push(...(await services.workspace.emptyTrash()));
       if (refusals.length > 0) throw refusals[0];
       return { purgedTasks };
     },

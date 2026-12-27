@@ -7245,6 +7245,7 @@
 "settingsGeneralKeptFilesKeep" = "Conservarlos";
 "settingsGeneralKeptFilesLength" = "Cuánto tiempo conservar los archivos de trabajo";
 "settingsGeneralKeptFilesOpen" = "Abrir carpeta";
+"settingsGeneralKeptFilesRefusedOn" = "En %1$@ no se pudieron eliminar algunos archivos: %2$@";
 "settingsGeneralKeptFilesRemove" = "Eliminar";
 "settingsGeneralKeptFilesRemoveConfirm" = "Eliminar para siempre";
 "settingsGeneralKeptFilesRemoveQuestion" = "¿Eliminar para siempre todos los archivos de trabajo conservados?";

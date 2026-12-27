@@ -1284,6 +1284,7 @@
   "settingsGeneralKeptFilesKeep": "Оставить",
   "settingsGeneralKeptFilesLength": "Сколько хранить рабочие файлы",
   "settingsGeneralKeptFilesOpen": "Открыть папку",
+  "settingsGeneralKeptFilesRefusedOn": "На компьютере {computer} не удалось удалить некоторые файлы: {reason}",
   "settingsGeneralKeptFilesRemove": "Удалить",
   "settingsGeneralKeptFilesRemoveConfirm": "Удалить безвозвратно",
   "settingsGeneralKeptFilesRemoveQuestion": "Безвозвратно удалить все хранимые рабочие файлы?",

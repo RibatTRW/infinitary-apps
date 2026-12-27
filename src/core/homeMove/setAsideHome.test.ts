@@ -70,7 +70,7 @@ function home(homeData: string, devices: Device[]) {
         return JSON.parse(JSON.stringify(answer));
       },
     },
-    workspace: { deleteInBackground: () => {} },
+    workspace: { deleteInBackground: async () => [] },
   });
   return { control, asked };
 }

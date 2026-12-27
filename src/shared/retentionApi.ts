@@ -1,4 +1,9 @@
-import type { KeptFilesComputers, KeptFilesLength, KeptFilesView } from "./keptFiles";
+import type {
+  KeptFilesComputers,
+  KeptFilesLength,
+  KeptFilesSaved,
+  KeptFilesView,
+} from "./keptFiles";
 import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SetAsideRemove, SetAsideView } from "./setAside";
 
@@ -15,7 +20,7 @@ export type RetentionApi = {
   deleteOutside: (label?: string) => Promise<OutsideDataDeleted>;
   /** Keep a closed task's working files: its length and what is kept (docs/task-retention.md). */
   keptFiles: () => Promise<KeptFilesView>;
-  setKeptFiles: (length: KeptFilesLength) => Promise<KeptFilesView>;
+  setKeptFiles: (length: KeptFilesLength) => Promise<KeptFilesSaved>;
   removeKeptFiles: () => Promise<KeptFilesView>;
   /** What each computer keeps, this one first (`kept-files-there.md`). */
   keptFilesComputers: () => Promise<KeptFilesComputers>;

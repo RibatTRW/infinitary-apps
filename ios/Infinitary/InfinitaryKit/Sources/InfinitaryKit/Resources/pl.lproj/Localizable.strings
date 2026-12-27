@@ -7245,6 +7245,7 @@
 "settingsGeneralKeptFilesKeep" = "Zachowaj je";
 "settingsGeneralKeptFilesLength" = "Jak długo zachowywać pliki robocze";
 "settingsGeneralKeptFilesOpen" = "Otwórz folder";
+"settingsGeneralKeptFilesRefusedOn" = "Na komputerze %1$@ nie udało się usunąć niektórych plików: %2$@";
 "settingsGeneralKeptFilesRemove" = "Usuń";
 "settingsGeneralKeptFilesRemoveConfirm" = "Usuń trwale";
 "settingsGeneralKeptFilesRemoveQuestion" = "Usunąć na zawsze wszystkie zachowane pliki robocze?";

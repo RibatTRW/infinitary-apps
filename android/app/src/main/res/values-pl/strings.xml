@@ -8850,6 +8850,7 @@
     <string name="settingsGeneralKeptFilesKeep">Zachowaj je</string>
     <string name="settingsGeneralKeptFilesLength">Jak długo zachowywać pliki robocze</string>
     <string name="settingsGeneralKeptFilesOpen">Otwórz folder</string>
+    <string name="settingsGeneralKeptFilesRefusedOn">Na komputerze %1$s nie udało się usunąć niektórych plików: %2$s</string>
     <string name="settingsGeneralKeptFilesRemove">Usuń</string>
     <string name="settingsGeneralKeptFilesRemoveConfirm">Usuń trwale</string>
     <string name="settingsGeneralKeptFilesRemoveQuestion">Usunąć na zawsze wszystkie zachowane pliki robocze?</string>

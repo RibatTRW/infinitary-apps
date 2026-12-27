@@ -7517,6 +7517,7 @@ public enum PhoneMessages {
     public static func `settingsGeneralKeptFilesKeep`() -> String { PhoneWords.format("settingsGeneralKeptFilesKeep", []) }
     public static func `settingsGeneralKeptFilesLength`() -> String { PhoneWords.format("settingsGeneralKeptFilesLength", []) }
     public static func `settingsGeneralKeptFilesOpen`() -> String { PhoneWords.format("settingsGeneralKeptFilesOpen", []) }
+    public static func `settingsGeneralKeptFilesRefusedOn`(`computer`: String, `reason`: String) -> String { PhoneWords.format("settingsGeneralKeptFilesRefusedOn", [`computer`, `reason`]) }
     public static func `settingsGeneralKeptFilesRemove`() -> String { PhoneWords.format("settingsGeneralKeptFilesRemove", []) }
     public static func `settingsGeneralKeptFilesRemoveConfirm`() -> String { PhoneWords.format("settingsGeneralKeptFilesRemoveConfirm", []) }
     public static func `settingsGeneralKeptFilesRemoveQuestion`() -> String { PhoneWords.format("settingsGeneralKeptFilesRemoveQuestion", []) }
@@ -18160,6 +18161,7 @@ extension PhoneWords {
         "settingsGeneralKeptFilesKeep": [],
         "settingsGeneralKeptFilesLength": [],
         "settingsGeneralKeptFilesOpen": [],
+        "settingsGeneralKeptFilesRefusedOn": ["computer", "reason"],
         "settingsGeneralKeptFilesRemove": [],
         "settingsGeneralKeptFilesRemoveConfirm": [],
         "settingsGeneralKeptFilesRemoveQuestion": [],

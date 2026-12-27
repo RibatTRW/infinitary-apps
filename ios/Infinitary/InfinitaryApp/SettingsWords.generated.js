@@ -29274,7 +29274,7 @@ ${events}` : prompt;
   });
   const KEPT_FILES_LENGTHS = ["week", "30-days", "90-days", "year", "forever"];
   const keptFilesLengthSchema = _enum(KEPT_FILES_LENGTHS);
-  strictObject({
+  const keptFilesViewSchema = strictObject({
     length: keptFilesLengthSchema,
     bytes: number().int().nonnegative(),
     tasks: number().int().nonnegative(),
@@ -29286,6 +29286,7 @@ ${events}` : prompt;
       forever: number().int().nonnegative()
     })
   });
+  keptFilesViewSchema.extend({ refused: string().optional() });
   object({
     key: string().min(1).max(200),
     title: string().max(1e3),
@@ -29302,6 +29303,11 @@ ${events}` : prompt;
     bytes: number().nonnegative()
   });
   const KEPT_FILES_ORDER = "inf:computer:kept-files";
+  object({
+    tasks: array(keptFilesThereSchema),
+    removed: array(keptFilesThereSchema),
+    refused: string().max(4e3).optional()
+  });
   ({
     [KEPT_FILES_ORDER]: {
       request: tuple([
@@ -29309,11 +29315,7 @@ ${events}` : prompt;
           closedBy: number().nullable(),
           keptBy: number().optional()
         })
-      ]),
-      response: object({
-        tasks: array(keptFilesThereSchema),
-        removed: array(keptFilesThereSchema)
-      })
+      ])
     }
   });
   array(

@@ -7245,6 +7245,7 @@
 "settingsGeneralKeptFilesKeep" = "Ponechat";
 "settingsGeneralKeptFilesLength" = "Jak dlouho uchovávat pracovní soubory";
 "settingsGeneralKeptFilesOpen" = "Otevřít složku";
+"settingsGeneralKeptFilesRefusedOn" = "Na počítači %1$@ se některé soubory nepodařilo smazat: %2$@";
 "settingsGeneralKeptFilesRemove" = "Odstranit";
 "settingsGeneralKeptFilesRemoveConfirm" = "Smazat natrvalo";
 "settingsGeneralKeptFilesRemoveQuestion" = "Natrvalo smazat všechny uchované pracovní soubory?";
