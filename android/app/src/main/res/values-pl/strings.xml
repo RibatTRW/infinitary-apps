@@ -3817,7 +3817,7 @@
     <string name="knowledgePanelInstruction">Polecenie</string>
     <string name="knowledgePanelItsSources">Źródła</string>
     <string name="knowledgePanelKeptSources">Zachowane źródła</string>
-    <string name="knowledgePanelKeyHint">Strzałki: zaznacz · Shift + strzałki: obróć · Enter: zbadaj · Home: przywróć</string>
+    <string name="knowledgePanelKeyHint">Strzałki: zaznacz, Shift + strzałki: obróć, Enter: zbadaj, Home: przywróć</string>
     <string name="knowledgePanelMethod">Metoda</string>
     <plurals name="knowledgePanelMoreFindings">
         <item quantity="one">I jeszcze %1$s w sekcji „Ustalenia”.</item>
@@ -3869,7 +3869,7 @@
     <string name="knowledgePanelOriginQuote">Cytat ze źródła: %1$s</string>
     <string name="knowledgePanelOriginReport">Raport zadania %1$s</string>
     <string name="knowledgePanelOriginYourWords">Twoje słowa</string>
-    <string name="knowledgePanelPointerHint">Przeciąganie w lewo lub w prawo: obrót · Przewijanie przy aktywnym grafie: powiększenie</string>
+    <string name="knowledgePanelPointerHint">Przeciąganie w lewo lub w prawo: obrót, Przewijanie przy aktywnym grafie: powiększenie</string>
     <string name="knowledgePanelPrevious">Wstecz</string>
     <string name="knowledgePanelPrivateCollection">Prywatna</string>
     <string name="knowledgePanelProject">Projekt</string>
@@ -4214,7 +4214,6 @@
     <string name="nowPanelBoardAskStart">Uruchomić zadanie %1$s teraz? Zużywa limit twojego planu; najpierw zostanie ponownie sprawdzone, na co czeka.</string>
     <string name="nowPanelBoardAskStartAgain">Uruchomić zadanie %1$s ponownie? Jego członek załogi kontynuuje w tej samej rozmowie i zużywa limit twojego planu.</string>
     <string name="nowPanelBoardAskedAt">Poprosiłeś\u2003%1$s</string>
-    <string name="nowPanelBoardAsksHint">Strzałki przesuwają\u2003%1$s otwiera</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Twoje prośby, %1$s wiadomość</item>
         <item quantity="few">Twoje prośby, %1$s wiadomości</item>
@@ -4239,12 +4238,6 @@
     <string name="nowPanelBoardDragStarted">Przeciągnij do kolumny. Każda mówi, co się stanie po upuszczeniu.</string>
     <string name="nowPanelBoardDropAsks">„Porzuć zadanie” pyta raz. „Anuluj” niczego nie zapisuje.</string>
     <string name="nowPanelBoardDropChanged">Zadanie %1$s się zmieniło. Przyjrzyj mu się jeszcze raz, zanim je porzucisz.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Porzucone\u2003%1$s</item>
-        <item quantity="few">Porzucone\u2003%1$s</item>
-        <item quantity="many">Porzucone\u2003%1$s</item>
-        <item quantity="other">Porzucone\u2003%1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">Wyszukiwanie kończy się na najnowszych wynikach. Wpisz większą część klucza lub tytułu, aby je zawęzić.</string>
     <string name="nowPanelBoardEarlierReading">Szukanie wcześniejszych zadań…</string>
     <string name="nowPanelBoardEarlierUnavailable">Wcześniejsze wyniki są teraz niedostępne. „Gotowe, ostatnie 7 dni” nadal pokazuje zadania z tego tygodnia.</string>
@@ -9433,6 +9426,7 @@
     <string name="settingsPanelsKeysOtherRail">drugi pasek boczny</string>
     <string name="settingsPanelsKeysProjects">projekty</string>
     <string name="settingsPanelsKeysRemove">usuń</string>
+    <string name="settingsPanelsKeysShare">udostępnij</string>
     <string name="settingsPanelsKeysShowOrHide">pokaż lub ukryj</string>
     <string name="settingsPanelsLeftBottom">Lewy pasek boczny, dół</string>
     <string name="settingsPanelsLeftRail">Lewy pasek boczny</string>
@@ -10542,6 +10536,7 @@
     <string name="settingsUsageConnectionEdit">Edytuj</string>
     <string name="settingsUsageConnectionEmailLine">Każdy wpis zawiera twój adres e-mail logowania do Claude Code, jeśli ten komputer go ma, żeby widok z podziałem na osoby liczył twoją pracę.</string>
     <string name="settingsUsageConnectionFailed">Nie udało się zapisać połączenia. Spróbuj ponownie.</string>
+    <string name="settingsUsageConnectionGivenEmail">Każdy wpis zawiera twój adres e-mail logowania do Claude Code, jeśli komputer pierwszego oficera go ma.</string>
     <string name="settingsUsageConnectionHeaderKept">Przechowywane w Sekretach. Wpisz, aby zastąpić</string>
     <string name="settingsUsageConnectionHeaderName">Nazwa nagłówka</string>
     <string name="settingsUsageConnectionHeaderValue">Wartość nagłówka</string>
@@ -11634,8 +11629,8 @@
     <string name="taskQueueWaitFilingUnread">Twój pierwszy oficer jeszcze się mu nie przyjrzał</string>
     <string name="taskQueueWaitFilingYours">Czeka, aż klikniesz „Uruchom”</string>
     <string name="taskQueueWaitPlanParts">Czeka na dodanie części planu do backlogu</string>
-    <string name="taskQueueWaitSince">%2$s · od %1$s</string>
-    <string name="taskQueueWaitSinceUnrecorded">%1$s · nie zapisano początku oczekiwania</string>
+    <string name="taskQueueWaitSince">%2$s\u2003od %1$s</string>
+    <string name="taskQueueWaitSinceUnrecorded">%1$s\u2003nie zapisano początku oczekiwania</string>
     <string name="taskQueueWaitStarts">Zacznie się %1$s</string>
     <string name="taskQueueWaitTag">Czeka na tag obejmujący: %1$s</string>
     <string name="taskQueueWaitTagApart">Nie uruchomi się samo: żaden pojedynczy tag nie obejmuje pracy scalonej w więcej niż jednym projekcie (%1$s; reszta w %2$s)</string>
@@ -11738,13 +11733,31 @@
     <string name="taskTimeWholeClosed">%1$s od utworzenia do zamknięcia</string>
     <string name="taskTimeWholeOpen">%1$s od utworzenia do teraz, nadal otwarte</string>
     <string name="taskWaitBackgroundRunningSince">Praca w tle, trwa od %1$s</string>
+    <string name="taskWaitBackgroundWork">Praca w tle</string>
+    <string name="taskWaitBacklog">Czeka na „Uruchom”</string>
     <string name="taskWaitChainUntil">Czeka na %2$s. %1$s czeka do %3$s</string>
     <string name="taskWaitChainUpdate">Czeka na %2$s. %1$s czeka na aktualizację aplikacji</string>
     <string name="taskWaitChainVia">Czeka na %2$s, a to czeka na %1$s</string>
+    <string name="taskWaitDecision">Czeka na twoją decyzję</string>
+    <string name="taskWaitDueCheckBack">ponowne sprawdzenie: termin minął %1$s</string>
+    <string name="taskWaitDueEvents">następne zdarzenia: termin minął %1$s</string>
+    <string name="taskWaitDueRead">następny odczyt: termin minął %1$s</string>
+    <string name="taskWaitDueReset">reset: termin minął %1$s</string>
+    <string name="taskWaitDueStart">czas uruchomienia minął %1$s</string>
+    <string name="taskWaitLabelRecorded">%1$s\u2003oczekiwanie zapisano %2$s</string>
+    <string name="taskWaitLine">%2$s\u2003%1$s</string>
+    <string name="taskWaitLineRecorded">%2$s\u2003%1$s\u2003oczekiwanie zapisano %3$s</string>
+    <string name="taskWaitNextCheckBack">ponowne sprawdzenie %1$s</string>
+    <string name="taskWaitNextEvents">następne zdarzenia %1$s</string>
+    <string name="taskWaitNextRead">następny odczyt %1$s</string>
+    <string name="taskWaitNextReset">reset %1$s</string>
+    <string name="taskWaitNextStart">czas uruchomienia %1$s</string>
     <string name="taskWaitNotStarted">%1$s (nie uruchomiono)</string>
     <string name="taskWaitOn">Czeka na %1$s</string>
     <string name="taskWaitOnUntil">Czeka na %1$s, a to czeka do %2$s</string>
     <string name="taskWaitOnUpdate">Czeka na %1$s, a to czeka na aktualizację aplikacji</string>
+    <string name="taskWaitScheduledContinuation">Zaplanowana kontynuacja</string>
+    <string name="taskWaitScheduledStart">Zaplanowane uruchomienie</string>
     <string name="terminalStepClose">Wynik trafił na kartę tego kroku. Naciśnij Return, aby zamknąć to okno.</string>
     <string name="terminalStepCommand">Polecenie, dokładnie w takiej postaci, w jakiej zostanie uruchomione:</string>
     <string name="terminalStepExited">Gotowe. Kod zakończenia:</string>

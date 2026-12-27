@@ -3448,7 +3448,7 @@
     <string name="knowledgePanelInstruction">Chỉ thị</string>
     <string name="knowledgePanelItsSources">Các nguồn của mục này</string>
     <string name="knowledgePanelKeptSources">Nguồn đã lưu</string>
-    <string name="knowledgePanelKeyHint">Phím mũi tên: chọn · Shift + mũi tên: xoay · Enter: xem chi tiết · Home: đặt lại</string>
+    <string name="knowledgePanelKeyHint">Phím mũi tên: chọn, Shift + mũi tên: xoay, Enter: xem chi tiết, Home: đặt lại</string>
     <string name="knowledgePanelMethod">Phương pháp</string>
     <plurals name="knowledgePanelMoreFindings">
         <item quantity="other">Và %1$s mục nữa trong Phát hiện.</item>
@@ -3497,7 +3497,7 @@
     <string name="knowledgePanelOriginQuote">Trích từ %1$s</string>
     <string name="knowledgePanelOriginReport">Báo cáo của %1$s</string>
     <string name="knowledgePanelOriginYourWords">Lời của bạn</string>
-    <string name="knowledgePanelPointerHint">Kéo trái hoặc phải: xoay · Cuộn khi đang chọn: thu phóng</string>
+    <string name="knowledgePanelPointerHint">Kéo trái hoặc phải: xoay, Cuộn khi đang chọn: thu phóng</string>
     <string name="knowledgePanelPrevious">Trước đó</string>
     <string name="knowledgePanelPrivateCollection">Riêng tư</string>
     <string name="knowledgePanelProject">Dự án</string>
@@ -3830,7 +3830,6 @@
     <string name="nowPanelBoardAskStart">Khởi chạy %1$s ngay? Tác vụ sẽ dùng hạn mức gói của bạn; các mục đang chờ sẽ được kiểm tra lại trước.</string>
     <string name="nowPanelBoardAskStartAgain">Khởi chạy lại %1$s? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.</string>
     <string name="nowPanelBoardAskedAt">Bạn đã yêu cầu\u2003%1$s</string>
-    <string name="nowPanelBoardAsksHint">Phím mũi tên di chuyển\u2003%1$s mở</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="other">Yêu cầu của bạn, %1$s tin nhắn</item>
     </plurals>
@@ -3852,9 +3851,6 @@
     <string name="nowPanelBoardDragStarted">Kéo sang một cột. Mỗi cột sẽ cho biết thao tác thả làm gì.</string>
     <string name="nowPanelBoardDropAsks">Thao tác bỏ qua tác vụ sẽ hỏi lại một lần. Hủy sẽ không ghi gì.</string>
     <string name="nowPanelBoardDropChanged">%1$s đã thay đổi. Hãy xem lại trước khi bỏ qua.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="other">Đã bỏ qua\u2003%1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">Tìm kiếm dừng ở các kết quả mới nhất. Nhập thêm mã hoặc tiêu đề để thu hẹp.</string>
     <string name="nowPanelBoardEarlierReading">Đang tìm các tác vụ cũ hơn…</string>
     <string name="nowPanelBoardEarlierUnavailable">Hiện không thể xem kết quả cũ hơn. “Xong, 7 ngày qua” vẫn liệt kê các tác vụ trong tuần này.</string>
@@ -8587,6 +8583,7 @@
     <string name="settingsPanelsKeysOtherRail">thanh bên kia</string>
     <string name="settingsPanelsKeysProjects">dự án</string>
     <string name="settingsPanelsKeysRemove">gỡ bỏ</string>
+    <string name="settingsPanelsKeysShare">chia sẻ</string>
     <string name="settingsPanelsKeysShowOrHide">hiện hoặc ẩn</string>
     <string name="settingsPanelsLeftBottom">Thanh bên trái, phía dưới</string>
     <string name="settingsPanelsLeftRail">Thanh bên trái</string>
@@ -9624,6 +9621,7 @@
     <string name="settingsUsageConnectionEdit">Sửa</string>
     <string name="settingsUsageConnectionEmailLine">Mỗi mục ghi kèm email đăng nhập Claude Code của bạn nếu máy tính này có, để chế độ xem theo từng người tính đúng phần việc của bạn.</string>
     <string name="settingsUsageConnectionFailed">Không thể lưu kết nối. Vui lòng thử lại.</string>
+    <string name="settingsUsageConnectionGivenEmail">Mỗi mục ghi kèm email đăng nhập Claude Code của bạn nếu máy tính của thuyền phó có.</string>
     <string name="settingsUsageConnectionHeaderKept">Lưu trong Bí mật. Nhập để thay thế</string>
     <string name="settingsUsageConnectionHeaderName">Tên tiêu đề (header)</string>
     <string name="settingsUsageConnectionHeaderValue">Giá trị tiêu đề (header)</string>
@@ -10599,8 +10597,8 @@
     <string name="taskQueueWaitFilingUnread">Thuyền phó của bạn chưa xem qua</string>
     <string name="taskQueueWaitFilingYours">Đang chờ bạn nhấn Bắt đầu</string>
     <string name="taskQueueWaitPlanParts">Đang chờ các phần của kế hoạch được đưa vào kho chờ</string>
-    <string name="taskQueueWaitSince">%2$s · từ %1$s</string>
-    <string name="taskQueueWaitSinceUnrecorded">%1$s · chưa ghi nhận thời điểm bắt đầu chờ</string>
+    <string name="taskQueueWaitSince">%2$s\u2003từ %1$s</string>
+    <string name="taskQueueWaitSinceUnrecorded">%1$s\u2003chưa ghi nhận thời điểm bắt đầu chờ</string>
     <string name="taskQueueWaitStarts">Bắt đầu lúc %1$s</string>
     <string name="taskQueueWaitTag">Đang chờ một tag chứa %1$s</string>
     <string name="taskQueueWaitTagApart">Không thể tự khởi chạy: không tag nào chứa được công việc đã gộp ở nhiều dự án (%1$s; phần còn lại ở %2$s)</string>
@@ -10697,13 +10695,31 @@
     <string name="taskTimeWholeClosed">%1$s từ lúc tạo đến lúc đóng</string>
     <string name="taskTimeWholeOpen">%1$s từ lúc tạo đến giờ, vẫn đang mở</string>
     <string name="taskWaitBackgroundRunningSince">Công việc chạy nền, đang chạy từ %1$s</string>
+    <string name="taskWaitBackgroundWork">Công việc chạy nền</string>
+    <string name="taskWaitBacklog">Đang chờ Bắt đầu</string>
     <string name="taskWaitChainUntil">Đang chờ %2$s. %1$s chờ đến %3$s</string>
     <string name="taskWaitChainUpdate">Đang chờ %2$s. %1$s chờ cập nhật ứng dụng</string>
     <string name="taskWaitChainVia">Đang chờ %2$s, đang chờ %1$s</string>
+    <string name="taskWaitDecision">Đang chờ quyết định của bạn</string>
+    <string name="taskWaitDueCheckBack">đến hạn kiểm tra lại lúc %1$s</string>
+    <string name="taskWaitDueEvents">đến hạn các sự kiện tiếp theo lúc %1$s</string>
+    <string name="taskWaitDueRead">đến hạn đọc tiếp lúc %1$s</string>
+    <string name="taskWaitDueReset">đến hạn đặt lại lúc %1$s</string>
+    <string name="taskWaitDueStart">đến giờ bắt đầu lúc %1$s</string>
+    <string name="taskWaitLabelRecorded">%1$s\u2003ghi nhận chờ lúc %2$s</string>
+    <string name="taskWaitLine">%2$s\u2003%1$s</string>
+    <string name="taskWaitLineRecorded">%2$s\u2003%1$s\u2003ghi nhận chờ lúc %3$s</string>
+    <string name="taskWaitNextCheckBack">kiểm tra lại %1$s</string>
+    <string name="taskWaitNextEvents">các sự kiện tiếp theo %1$s</string>
+    <string name="taskWaitNextRead">lần đọc tiếp theo %1$s</string>
+    <string name="taskWaitNextReset">đặt lại %1$s</string>
+    <string name="taskWaitNextStart">giờ bắt đầu %1$s</string>
     <string name="taskWaitNotStarted">%1$s (chưa khởi chạy)</string>
     <string name="taskWaitOn">Đang chờ %1$s</string>
     <string name="taskWaitOnUntil">Đang chờ %1$s. Chờ đến %2$s</string>
     <string name="taskWaitOnUpdate">Đang chờ %1$s. Chờ cập nhật ứng dụng</string>
+    <string name="taskWaitScheduledContinuation">Tiếp tục theo lịch</string>
+    <string name="taskWaitScheduledStart">Bắt đầu theo lịch</string>
     <string name="terminalStepClose">Kết quả đã gửi tới thẻ của bước. Nhấn Return để đóng cửa sổ này.</string>
     <string name="terminalStepCommand">Lệnh, đúng như sẽ chạy:</string>
     <string name="terminalStepExited">Xong. Mã trạng thái thoát:</string>

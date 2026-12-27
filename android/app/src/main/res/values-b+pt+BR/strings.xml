@@ -3694,7 +3694,7 @@
     <string name="knowledgePanelInstruction">Instrução</string>
     <string name="knowledgePanelItsSources">As fontes</string>
     <string name="knowledgePanelKeptSources">Fontes guardadas</string>
-    <string name="knowledgePanelKeyHint">Setas: selecionar · Shift + setas: girar · Enter: inspecionar · Home: redefinir</string>
+    <string name="knowledgePanelKeyHint">Setas: selecionar, Shift + setas: girar, Enter: inspecionar, Home: redefinir</string>
     <string name="knowledgePanelMethod">Método</string>
     <plurals name="knowledgePanelMoreFindings">
         <item quantity="one">E mais %1$s em Constatações.</item>
@@ -3745,7 +3745,7 @@
     <string name="knowledgePanelOriginQuote">Citado de %1$s</string>
     <string name="knowledgePanelOriginReport">Relatório de %1$s</string>
     <string name="knowledgePanelOriginYourWords">Suas palavras</string>
-    <string name="knowledgePanelPointerHint">Arrastar para a esquerda ou direita: girar · Rolar com o foco: zoom</string>
+    <string name="knowledgePanelPointerHint">Arrastar para a esquerda ou direita: girar, Rolar com o foco: zoom</string>
     <string name="knowledgePanelPrevious">Anterior</string>
     <string name="knowledgePanelPrivateCollection">Privada</string>
     <string name="knowledgePanelProject">Projeto</string>
@@ -4086,7 +4086,6 @@
     <string name="nowPanelBoardAskStart">Iniciar %1$s agora? Ela gasta a franquia do seu plano; o que ela aguarda é verificado de novo antes.</string>
     <string name="nowPanelBoardAskStartAgain">Iniciar %1$s de novo? O tripulante dela continua na mesma conversa e gasta a franquia do seu plano.</string>
     <string name="nowPanelBoardAskedAt">Você pediu\u2003%1$s</string>
-    <string name="nowPanelBoardAsksHint">Setas movem\u2003%1$s abre</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Seus pedidos, %1$s mensagem</item>
         <item quantity="many">Seus pedidos, %1$s mensagens</item>
@@ -4110,11 +4109,6 @@
     <string name="nowPanelBoardDragStarted">Arraste para uma coluna. Cada uma diz o que soltar ali faria.</string>
     <string name="nowPanelBoardDropAsks">Abandonar tarefa pergunta uma vez. Cancelar não grava nada.</string>
     <string name="nowPanelBoardDropChanged">%1$s mudou. Olhe de novo antes de soltá-la.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Abandonadas\u2003%1$s</item>
-        <item quantity="many">Abandonadas\u2003%1$s</item>
-        <item quantity="other">Abandonadas\u2003%1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">A busca para nos resultados mais recentes. Digite mais de uma chave ou de um título para refinar.</string>
     <string name="nowPanelBoardEarlierReading">Procurando tarefas anteriores…</string>
     <string name="nowPanelBoardEarlierUnavailable">Os resultados anteriores não estão disponíveis agora. “Concluídas, últimos 7 dias” ainda lista as desta semana.</string>
@@ -9151,6 +9145,7 @@
     <string name="settingsPanelsKeysOtherRail">outra barra</string>
     <string name="settingsPanelsKeysProjects">projetos</string>
     <string name="settingsPanelsKeysRemove">remover</string>
+    <string name="settingsPanelsKeysShare">compartilhar</string>
     <string name="settingsPanelsKeysShowOrHide">mostrar ou ocultar</string>
     <string name="settingsPanelsLeftBottom">Barra lateral esquerda, embaixo</string>
     <string name="settingsPanelsLeftRail">Barra lateral esquerda</string>
@@ -10236,6 +10231,7 @@
     <string name="settingsUsageConnectionEdit">Editar</string>
     <string name="settingsUsageConnectionEmailLine">Cada registro leva o e-mail do seu login no Claude Code, quando este computador tem um, para que uma visão por pessoa conte o seu trabalho.</string>
     <string name="settingsUsageConnectionFailed">Não foi possível salvar a conexão. Tente de novo.</string>
+    <string name="settingsUsageConnectionGivenEmail">Cada registro leva o e-mail do seu login no Claude Code, quando o computador do imediato tem um.</string>
     <string name="settingsUsageConnectionHeaderKept">Guardado em Segredos. Digite para substituir</string>
     <string name="settingsUsageConnectionHeaderName">Nome do cabeçalho</string>
     <string name="settingsUsageConnectionHeaderValue">Valor do cabeçalho</string>
@@ -11289,8 +11285,8 @@
     <string name="taskQueueWaitFilingUnread">Seu imediato ainda não olhou</string>
     <string name="taskQueueWaitFilingYours">Aguarda você pressionar Iniciar</string>
     <string name="taskQueueWaitPlanParts">Aguardando a criação das partes do plano</string>
-    <string name="taskQueueWaitSince">%2$s · desde %1$s</string>
-    <string name="taskQueueWaitSinceUnrecorded">%1$s · início da espera não registrado</string>
+    <string name="taskQueueWaitSince">%2$s\u2003desde %1$s</string>
+    <string name="taskQueueWaitSinceUnrecorded">%1$s\u2003início da espera não registrado</string>
     <string name="taskQueueWaitStarts">Começa em %1$s</string>
     <string name="taskQueueWaitTag">Aguardando uma tag que contenha %1$s</string>
     <string name="taskQueueWaitTagApart">Não pode iniciar sozinha: nenhuma tag contém sozinha trabalho mesclado em mais de um projeto (%1$s; o resto em %2$s)</string>
@@ -11391,13 +11387,31 @@
     <string name="taskTimeWholeClosed">%1$s da criação ao encerramento</string>
     <string name="taskTimeWholeOpen">%1$s da criação até agora, ainda aberta</string>
     <string name="taskWaitBackgroundRunningSince">Trabalho em segundo plano, em execução desde %1$s</string>
+    <string name="taskWaitBackgroundWork">Trabalho em segundo plano</string>
+    <string name="taskWaitBacklog">Aguardando Iniciar</string>
     <string name="taskWaitChainUntil">Aguardando %2$s. %1$s aguarda até %3$s</string>
     <string name="taskWaitChainUpdate">Aguardando %2$s. %1$s aguarda uma atualização do app</string>
     <string name="taskWaitChainVia">Aguardando %2$s, que aguarda %1$s</string>
+    <string name="taskWaitDecision">Aguardando sua decisão</string>
+    <string name="taskWaitDueCheckBack">o retorno era para %1$s</string>
+    <string name="taskWaitDueEvents">os próximos eventos eram para %1$s</string>
+    <string name="taskWaitDueRead">a próxima leitura era para %1$s</string>
+    <string name="taskWaitDueReset">a renovação era para %1$s</string>
+    <string name="taskWaitDueStart">o início era para %1$s</string>
+    <string name="taskWaitLabelRecorded">%1$s\u2003espera registrada %2$s</string>
+    <string name="taskWaitLine">%2$s\u2003%1$s</string>
+    <string name="taskWaitLineRecorded">%2$s\u2003%1$s\u2003espera registrada %3$s</string>
+    <string name="taskWaitNextCheckBack">retorno %1$s</string>
+    <string name="taskWaitNextEvents">próximos eventos %1$s</string>
+    <string name="taskWaitNextRead">próxima leitura %1$s</string>
+    <string name="taskWaitNextReset">renova %1$s</string>
+    <string name="taskWaitNextStart">início %1$s</string>
     <string name="taskWaitNotStarted">%1$s (não iniciada)</string>
     <string name="taskWaitOn">Aguardando %1$s</string>
     <string name="taskWaitOnUntil">Aguardando %1$s, que aguarda até %2$s</string>
     <string name="taskWaitOnUpdate">Aguardando %1$s, que aguarda uma atualização do app</string>
+    <string name="taskWaitScheduledContinuation">Continuação agendada</string>
+    <string name="taskWaitScheduledStart">Início agendado</string>
     <string name="terminalStepClose">O resultado foi para o cartão da etapa. Pressione Return para fechar esta janela.</string>
     <string name="terminalStepCommand">O comando, exatamente como será executado:</string>
     <string name="terminalStepExited">Pronto. Status de saída:</string>

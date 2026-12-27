@@ -3448,7 +3448,7 @@
     <string name="knowledgePanelInstruction">지시</string>
     <string name="knowledgePanelItsSources">출처</string>
     <string name="knowledgePanelKeptSources">보관한 출처</string>
-    <string name="knowledgePanelKeyHint">화살표: 선택 · Shift + 화살표: 돌리기 · Enter: 자세히 보기 · Home: 재설정</string>
+    <string name="knowledgePanelKeyHint">화살표: 선택, Shift + 화살표: 돌리기, Enter: 자세히 보기, Home: 재설정</string>
     <string name="knowledgePanelMethod">방법</string>
     <plurals name="knowledgePanelMoreFindings">
         <item quantity="other">발견에 %1$s개 더 있어요.</item>
@@ -3497,7 +3497,7 @@
     <string name="knowledgePanelOriginQuote">%1$s에서 인용</string>
     <string name="knowledgePanelOriginReport">%1$s의 보고</string>
     <string name="knowledgePanelOriginYourWords">선장님의 말</string>
-    <string name="knowledgePanelPointerHint">왼쪽 또는 오른쪽으로 끌기: 돌리기 · 초점 상태에서 스크롤: 확대/축소</string>
+    <string name="knowledgePanelPointerHint">왼쪽 또는 오른쪽으로 끌기: 돌리기, 초점 상태에서 스크롤: 확대/축소</string>
     <string name="knowledgePanelPrevious">이전</string>
     <string name="knowledgePanelPrivateCollection">개인</string>
     <string name="knowledgePanelProject">프로젝트</string>
@@ -3830,7 +3830,6 @@
     <string name="nowPanelBoardAskStart">%1$s을(를) 지금 시작할까요? 사용 한도를 쓰고, 기다리는 작업은 먼저 다시 확인해요.</string>
     <string name="nowPanelBoardAskStartAgain">%1$s을(를) 다시 시작할까요? 선원이 같은 대화에서 이어서 하고 사용 한도를 써요.</string>
     <string name="nowPanelBoardAskedAt">요청함\u2003%1$s</string>
-    <string name="nowPanelBoardAsksHint">화살표로 이동\u2003%1$s 열기</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="other">내 요청, 메시지 %1$s개</item>
     </plurals>
@@ -3852,9 +3851,6 @@
     <string name="nowPanelBoardDragStarted">열로 끌어다 놓으세요. 각 열에 놓으면 어떻게 되는지 나와 있어요.</string>
     <string name="nowPanelBoardDropAsks">작업 중단은 한 번 물어봐요. 취소하면 아무것도 기록하지 않아요.</string>
     <string name="nowPanelBoardDropChanged">%1$s이(가) 바뀌었어요. 놓기 전에 다시 확인하세요.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="other">중단됨\u2003%1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">검색은 가장 최근 결과까지만 보여 줘요. 키나 제목을 더 입력해 범위를 좁히세요.</string>
     <string name="nowPanelBoardEarlierReading">이전 작업을 찾는 중…</string>
     <string name="nowPanelBoardEarlierUnavailable">지금은 이전 결과를 볼 수 없어요. “완료, 최근 7일”에는 이번 주 작업이 그대로 나와요.</string>
@@ -8587,6 +8583,7 @@
     <string name="settingsPanelsKeysOtherRail">다른 레일</string>
     <string name="settingsPanelsKeysProjects">프로젝트</string>
     <string name="settingsPanelsKeysRemove">제거</string>
+    <string name="settingsPanelsKeysShare">공유</string>
     <string name="settingsPanelsKeysShowOrHide">표시 또는 숨기기</string>
     <string name="settingsPanelsLeftBottom">왼쪽 레일, 아래</string>
     <string name="settingsPanelsLeftRail">왼쪽 레일</string>
@@ -9624,6 +9621,7 @@
     <string name="settingsUsageConnectionEdit">편집</string>
     <string name="settingsUsageConnectionEmailLine">이 컴퓨터에 Claude Code 로그인이 있으면 각 기록에 그 이메일이 담겨, 사람별 보기에서 내 작업이 집계됩니다.</string>
     <string name="settingsUsageConnectionFailed">연결을 저장하지 못했습니다. 다시 시도하세요.</string>
+    <string name="settingsUsageConnectionGivenEmail">일등항해사의 컴퓨터에 Claude Code 로그인이 있으면 각 기록에 그 이메일이 담깁니다.</string>
     <string name="settingsUsageConnectionHeaderKept">비밀 정보에 보관됨. 바꾸려면 입력</string>
     <string name="settingsUsageConnectionHeaderName">헤더 이름</string>
     <string name="settingsUsageConnectionHeaderValue">헤더 값</string>
@@ -10599,8 +10597,8 @@
     <string name="taskQueueWaitFilingUnread">일등항해사가 아직 살펴보지 않았어요</string>
     <string name="taskQueueWaitFilingYours">시작을 누르기를 기다려요</string>
     <string name="taskQueueWaitPlanParts">계획의 부분 생성 대기 중</string>
-    <string name="taskQueueWaitSince">%2$s · %1$s부터</string>
-    <string name="taskQueueWaitSinceUnrecorded">%1$s · 대기 시작 시각이 기록되지 않음</string>
+    <string name="taskQueueWaitSince">%2$s\u2003%1$s부터</string>
+    <string name="taskQueueWaitSinceUnrecorded">%1$s\u2003대기 시작 시각이 기록되지 않음</string>
     <string name="taskQueueWaitStarts">%1$s에 시작</string>
     <string name="taskQueueWaitTag">%1$s을(를) 포함한 태그 대기 중</string>
     <string name="taskQueueWaitTagApart">스스로 시작할 수 없어요. 여러 프로젝트에 병합된 작업을 모두 담는 태그는 없어요(%1$s, 나머지는 %2$s)</string>
@@ -10697,13 +10695,31 @@
     <string name="taskTimeWholeClosed">생성부터 종료까지 %1$s</string>
     <string name="taskTimeWholeOpen">생성부터 지금까지 %1$s, 아직 열려 있음</string>
     <string name="taskWaitBackgroundRunningSince">백그라운드 작업, %1$s부터 실행 중</string>
+    <string name="taskWaitBackgroundWork">백그라운드 작업</string>
+    <string name="taskWaitBacklog">시작 대기 중</string>
     <string name="taskWaitChainUntil">%2$s 기다리는 중. %1$s은(는) %3$s까지 대기</string>
     <string name="taskWaitChainUpdate">%2$s 기다리는 중. %1$s은(는) 앱 업데이트 대기</string>
     <string name="taskWaitChainVia">%2$s 기다리는 중, 그 작업은 %1$s 대기</string>
+    <string name="taskWaitDecision">결정을 기다리는 중</string>
+    <string name="taskWaitDueCheckBack">다시 살펴보기 예정 시각 %1$s 지남</string>
+    <string name="taskWaitDueEvents">다음 일정 예정 시각 %1$s 지남</string>
+    <string name="taskWaitDueRead">다음 확인 예정 시각 %1$s 지남</string>
+    <string name="taskWaitDueReset">한도 초기화 예정 시각 %1$s 지남</string>
+    <string name="taskWaitDueStart">시작 예정 시각 %1$s 지남</string>
+    <string name="taskWaitLabelRecorded">%1$s\u2003%2$s에 기다림 기록됨</string>
+    <string name="taskWaitLine">%2$s\u2003%1$s</string>
+    <string name="taskWaitLineRecorded">%2$s\u2003%1$s\u2003%3$s에 기다림 기록됨</string>
+    <string name="taskWaitNextCheckBack">다시 살펴보기 %1$s</string>
+    <string name="taskWaitNextEvents">다음 일정 %1$s</string>
+    <string name="taskWaitNextRead">다음 확인 %1$s</string>
+    <string name="taskWaitNextReset">한도 초기화 %1$s</string>
+    <string name="taskWaitNextStart">시작 시각 %1$s</string>
     <string name="taskWaitNotStarted">%1$s (시작 안 함)</string>
     <string name="taskWaitOn">%1$s 기다리는 중</string>
     <string name="taskWaitOnUntil">%1$s 기다리는 중. %2$s까지 대기</string>
     <string name="taskWaitOnUpdate">%1$s 기다리는 중. 앱 업데이트 대기</string>
+    <string name="taskWaitScheduledContinuation">예약된 이어하기</string>
+    <string name="taskWaitScheduledStart">예약된 시작</string>
     <string name="terminalStepClose">결과는 단계 카드로 보냈어요. 이 창을 닫으려면 Return 키를 누르세요.</string>
     <string name="terminalStepCommand">실행될 명령 그대로:</string>
     <string name="terminalStepExited">완료. 종료 상태:</string>

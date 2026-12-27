@@ -3448,7 +3448,7 @@
     <string name="knowledgePanelInstruction">指示</string>
     <string name="knowledgePanelItsSources">它的来源</string>
     <string name="knowledgePanelKeptSources">保存的来源</string>
-    <string name="knowledgePanelKeyHint">方向键：选择 · Shift + 方向键：旋转 · Enter：查看 · Home：重置</string>
+    <string name="knowledgePanelKeyHint">方向键：选择，Shift + 方向键：旋转，Enter：查看，Home：重置</string>
     <string name="knowledgePanelMethod">方法</string>
     <plurals name="knowledgePanelMoreFindings">
         <item quantity="other">还有 %1$s 条在“发现”中。</item>
@@ -3497,7 +3497,7 @@
     <string name="knowledgePanelOriginQuote">引自 %1$s</string>
     <string name="knowledgePanelOriginReport">%1$s 的汇报</string>
     <string name="knowledgePanelOriginYourWords">你的原话</string>
-    <string name="knowledgePanelPointerHint">左右拖动：旋转 · 聚焦时滚动：缩放</string>
+    <string name="knowledgePanelPointerHint">左右拖动：旋转，聚焦时滚动：缩放</string>
     <string name="knowledgePanelPrevious">上一页</string>
     <string name="knowledgePanelPrivateCollection">私人</string>
     <string name="knowledgePanelProject">项目</string>
@@ -3830,7 +3830,6 @@
     <string name="nowPanelBoardAskStart">现在开始 %1$s 吗？这会消耗你的套餐额度；它所等待的内容会先重新确认。</string>
     <string name="nowPanelBoardAskStartAgain">再次开始 %1$s 吗？它的船员会在同一段对话中继续，并消耗你的套餐额度。</string>
     <string name="nowPanelBoardAskedAt">你的请求\u2003%1$s</string>
-    <string name="nowPanelBoardAsksHint">方向键移动\u2003%1$s 打开</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="other">你的请求，%1$s 条消息</item>
     </plurals>
@@ -3852,9 +3851,6 @@
     <string name="nowPanelBoardDragStarted">拖到某一列。每一列都会说明放下后会发生什么。</string>
     <string name="nowPanelBoardDropAsks">“放弃任务”会询问一次。取消不会写入任何内容。</string>
     <string name="nowPanelBoardDropChanged">%1$s 已有变化。放下之前请再看一眼。</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="other">已放弃\u2003%1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">搜索只显示最新的匹配。多输入一些编号或标题来缩小范围。</string>
     <string name="nowPanelBoardEarlierReading">正在查找更早的任务…</string>
     <string name="nowPanelBoardEarlierUnavailable">目前无法获取更早的结果。“已完成，最近 7 天”仍会列出本周的任务。</string>
@@ -8587,6 +8583,7 @@
     <string name="settingsPanelsKeysOtherRail">另一侧栏</string>
     <string name="settingsPanelsKeysProjects">项目</string>
     <string name="settingsPanelsKeysRemove">移除</string>
+    <string name="settingsPanelsKeysShare">分享</string>
     <string name="settingsPanelsKeysShowOrHide">显示或隐藏</string>
     <string name="settingsPanelsLeftBottom">左侧栏，底部</string>
     <string name="settingsPanelsLeftRail">左侧栏</string>
@@ -9624,6 +9621,7 @@
     <string name="settingsUsageConnectionEdit">编辑</string>
     <string name="settingsUsageConnectionEmailLine">如果这台电脑登录了 Claude Code，每条记录都会带上该登录的邮箱，让按人查看的视图计入你的工作。</string>
     <string name="settingsUsageConnectionFailed">无法保存连接。请再试一次。</string>
+    <string name="settingsUsageConnectionGivenEmail">如果大副所在电脑登录了 Claude Code，每条记录都会带上该登录的邮箱。</string>
     <string name="settingsUsageConnectionHeaderKept">已保存在机密中。输入以替换</string>
     <string name="settingsUsageConnectionHeaderName">请求头名称</string>
     <string name="settingsUsageConnectionHeaderValue">请求头值</string>
@@ -10599,8 +10597,8 @@
     <string name="taskQueueWaitFilingUnread">你的大副还没有看过</string>
     <string name="taskQueueWaitFilingYours">等待你按下开始</string>
     <string name="taskQueueWaitPlanParts">正在等待创建计划的各个部分</string>
-    <string name="taskQueueWaitSince">%2$s · 自 %1$s 起</string>
-    <string name="taskQueueWaitSinceUnrecorded">%1$s · 未记录等待开始时间</string>
+    <string name="taskQueueWaitSince">%2$s\u2003自 %1$s 起</string>
+    <string name="taskQueueWaitSinceUnrecorded">%1$s\u2003未记录等待开始时间</string>
     <string name="taskQueueWaitStarts">%1$s 开始</string>
     <string name="taskQueueWaitTag">正在等待包含 %1$s 的标签</string>
     <string name="taskQueueWaitTagApart">无法自行开始：没有一个标签能包含合并到多个项目中的工作（%1$s；其余在 %2$s）</string>
@@ -10697,13 +10695,31 @@
     <string name="taskTimeWholeClosed">从创建到关闭共 %1$s</string>
     <string name="taskTimeWholeOpen">从创建到现在共 %1$s，仍未关闭</string>
     <string name="taskWaitBackgroundRunningSince">后台工作，自 %1$s 起运行</string>
+    <string name="taskWaitBackgroundWork">后台工作</string>
+    <string name="taskWaitBacklog">等待开始</string>
     <string name="taskWaitChainUntil">正在等待 %2$s。%1$s 等到 %3$s</string>
     <string name="taskWaitChainUpdate">正在等待 %2$s。%1$s 在等待应用更新</string>
     <string name="taskWaitChainVia">正在等待 %2$s，它在等待 %1$s</string>
+    <string name="taskWaitDecision">等待你的决定</string>
+    <string name="taskWaitDueCheckBack">回头查看原定于 %1$s</string>
+    <string name="taskWaitDueEvents">下一批事件原定于 %1$s</string>
+    <string name="taskWaitDueRead">下次读取原定于 %1$s</string>
+    <string name="taskWaitDueReset">重置原定于 %1$s</string>
+    <string name="taskWaitDueStart">开始时间原定于 %1$s</string>
+    <string name="taskWaitLabelRecorded">%1$s\u2003等待记录于 %2$s</string>
+    <string name="taskWaitLine">%2$s\u2003%1$s</string>
+    <string name="taskWaitLineRecorded">%2$s\u2003%1$s\u2003等待记录于 %3$s</string>
+    <string name="taskWaitNextCheckBack">回头查看 %1$s</string>
+    <string name="taskWaitNextEvents">下一批事件 %1$s</string>
+    <string name="taskWaitNextRead">下次读取 %1$s</string>
+    <string name="taskWaitNextReset">重置 %1$s</string>
+    <string name="taskWaitNextStart">开始时间 %1$s</string>
     <string name="taskWaitNotStarted">%1$s（未开始）</string>
     <string name="taskWaitOn">正在等待 %1$s</string>
     <string name="taskWaitOnUntil">正在等待 %1$s。它等到 %2$s</string>
     <string name="taskWaitOnUpdate">正在等待 %1$s。它在等待应用更新</string>
+    <string name="taskWaitScheduledContinuation">计划继续</string>
+    <string name="taskWaitScheduledStart">计划开始</string>
     <string name="terminalStepClose">结果已发送到步骤的卡片。按 Return 键关闭此窗口。</string>
     <string name="terminalStepCommand">命令，与将要运行的完全一致：</string>
     <string name="terminalStepExited">完成。退出状态：</string>

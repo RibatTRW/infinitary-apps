@@ -3571,7 +3571,7 @@
     <string name="knowledgePanelInstruction">Anweisung</string>
     <string name="knowledgePanelItsSources">Ihre Quellen</string>
     <string name="knowledgePanelKeptSources">Aufbewahrte Quellen</string>
-    <string name="knowledgePanelKeyHint">Pfeile: auswählen · Shift + Pfeile: drehen · Enter: ansehen · Home: zurücksetzen</string>
+    <string name="knowledgePanelKeyHint">Pfeile: auswählen, Shift + Pfeile: drehen, Enter: ansehen, Home: zurücksetzen</string>
     <string name="knowledgePanelMethod">Methode</string>
     <plurals name="knowledgePanelMoreFindings">
         <item quantity="one">Und %1$s weitere unter Erkenntnisse.</item>
@@ -3621,7 +3621,7 @@
     <string name="knowledgePanelOriginQuote">Zitiert aus %1$s</string>
     <string name="knowledgePanelOriginReport">Bericht von %1$s</string>
     <string name="knowledgePanelOriginYourWords">Deine Worte</string>
-    <string name="knowledgePanelPointerHint">Nach links oder rechts ziehen: drehen · Scrollen mit Fokus: zoomen</string>
+    <string name="knowledgePanelPointerHint">Nach links oder rechts ziehen: drehen, Scrollen mit Fokus: zoomen</string>
     <string name="knowledgePanelPrevious">Zurück</string>
     <string name="knowledgePanelPrivateCollection">Privat</string>
     <string name="knowledgePanelProject">Projekt</string>
@@ -3958,7 +3958,6 @@
     <string name="nowPanelBoardAskStart">%1$s jetzt starten? Das verbraucht das Kontingent deines Tarifs; worauf sie wartet, wird vorher noch einmal geprüft.</string>
     <string name="nowPanelBoardAskStartAgain">%1$s erneut starten? Ihr Crewmitglied macht in derselben Unterhaltung weiter und verbraucht das Kontingent deines Tarifs.</string>
     <string name="nowPanelBoardAskedAt">Du hast gefragt\u2003%1$s</string>
-    <string name="nowPanelBoardAsksHint">Pfeile bewegen\u2003%1$s öffnet</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Deine Anfragen, %1$s Nachricht</item>
         <item quantity="other">Deine Anfragen, %1$s Nachrichten</item>
@@ -3981,10 +3980,6 @@
     <string name="nowPanelBoardDragStarted">Zieh sie in eine Spalte. Jede sagt, was das Ablegen bewirken würde.</string>
     <string name="nowPanelBoardDropAsks">„Aufgabe aufgeben“ fragt einmal. Abbrechen schreibt nichts.</string>
     <string name="nowPanelBoardDropChanged">%1$s hat sich geändert. Sieh sie dir noch einmal an, bevor du sie ablegst.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Aufgegeben\u2003%1$s</item>
-        <item quantity="other">Aufgegeben\u2003%1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">Die Suche endet bei ihren neuesten Treffern. Tipp mehr von einem Schlüssel oder Titel, um sie einzugrenzen.</string>
     <string name="nowPanelBoardEarlierReading">Frühere Aufgaben werden gesucht …</string>
     <string name="nowPanelBoardEarlierUnavailable">Frühere Ergebnisse sind gerade nicht verfügbar. „Fertig, letzte 7 Tage“ listet weiterhin die dieser Woche.</string>
@@ -8869,6 +8864,7 @@
     <string name="settingsPanelsKeysOtherRail">andere Leiste</string>
     <string name="settingsPanelsKeysProjects">Projekte</string>
     <string name="settingsPanelsKeysRemove">entfernen</string>
+    <string name="settingsPanelsKeysShare">teilen</string>
     <string name="settingsPanelsKeysShowOrHide">anzeigen oder ausblenden</string>
     <string name="settingsPanelsLeftBottom">Linke Leiste, unten</string>
     <string name="settingsPanelsLeftRail">Linke Leiste</string>
@@ -9930,6 +9926,7 @@
     <string name="settingsUsageConnectionEdit">Bearbeiten</string>
     <string name="settingsUsageConnectionEmailLine">Jeder Eintrag trägt die E-Mail-Adresse deiner Claude-Code-Anmeldung, wenn dieser Computer eine hat, damit eine Ansicht pro Person deine Arbeit zählt.</string>
     <string name="settingsUsageConnectionFailed">Die Verbindung konnte nicht gespeichert werden. Bitte versuch es noch einmal.</string>
+    <string name="settingsUsageConnectionGivenEmail">Jeder Eintrag trägt die E-Mail-Adresse deiner Claude-Code-Anmeldung, wenn der Computer deines ersten Offiziers eine hat.</string>
     <string name="settingsUsageConnectionHeaderKept">In Geheimnisse aufbewahrt. Zum Ersetzen tippen</string>
     <string name="settingsUsageConnectionHeaderName">Header-Name</string>
     <string name="settingsUsageConnectionHeaderValue">Header-Wert</string>
@@ -10944,8 +10941,8 @@
     <string name="taskQueueWaitFilingUnread">Dein erster Offizier hat sie sich noch nicht angesehen</string>
     <string name="taskQueueWaitFilingYours">Wartet auf dein Starten</string>
     <string name="taskQueueWaitPlanParts">Wartet, bis die Teile des Plans angelegt sind</string>
-    <string name="taskQueueWaitSince">%2$s · seit %1$s</string>
-    <string name="taskQueueWaitSinceUnrecorded">%1$s · Beginn der Wartezeit nicht erfasst</string>
+    <string name="taskQueueWaitSince">%2$s\u2003seit %1$s</string>
+    <string name="taskQueueWaitSinceUnrecorded">%1$s\u2003Beginn der Wartezeit nicht erfasst</string>
     <string name="taskQueueWaitStarts">Startet am %1$s</string>
     <string name="taskQueueWaitTag">Wartet auf ein Tag, das %1$s enthält</string>
     <string name="taskQueueWaitTagApart">Kann nicht von selbst starten: Kein einzelnes Tag enthält Arbeit, die in mehr als einem Projekt zusammengeführt wurde (%1$s; der Rest in %2$s)</string>
@@ -11044,13 +11041,31 @@
     <string name="taskTimeWholeClosed">%1$s von der Erstellung bis zum Abschluss</string>
     <string name="taskTimeWholeOpen">%1$s von der Erstellung bis jetzt, noch offen</string>
     <string name="taskWaitBackgroundRunningSince">Hintergrundarbeit, läuft seit %1$s</string>
+    <string name="taskWaitBackgroundWork">Hintergrundarbeit</string>
+    <string name="taskWaitBacklog">Wartet auf Starten</string>
     <string name="taskWaitChainUntil">Wartet auf %2$s. %1$s wartet bis %3$s</string>
     <string name="taskWaitChainUpdate">Wartet auf %2$s. %1$s wartet auf ein App-Update</string>
     <string name="taskWaitChainVia">Wartet auf %2$s, das auf %1$s wartet</string>
+    <string name="taskWaitDecision">Wartet auf deine Entscheidung</string>
+    <string name="taskWaitDueCheckBack">nächster Blick war fällig %1$s</string>
+    <string name="taskWaitDueEvents">nächste Ereignisse waren fällig %1$s</string>
+    <string name="taskWaitDueRead">nächstes Lesen war fällig %1$s</string>
+    <string name="taskWaitDueReset">Zurücksetzung war fällig %1$s</string>
+    <string name="taskWaitDueStart">Startzeit war fällig %1$s</string>
+    <string name="taskWaitLabelRecorded">%1$s\u2003Warten festgehalten %2$s</string>
+    <string name="taskWaitLine">%2$s\u2003%1$s</string>
+    <string name="taskWaitLineRecorded">%2$s\u2003%1$s\u2003Warten festgehalten %3$s</string>
+    <string name="taskWaitNextCheckBack">nächster Blick %1$s</string>
+    <string name="taskWaitNextEvents">nächste Ereignisse %1$s</string>
+    <string name="taskWaitNextRead">nächstes Lesen %1$s</string>
+    <string name="taskWaitNextReset">Zurücksetzung %1$s</string>
+    <string name="taskWaitNextStart">Startzeit %1$s</string>
     <string name="taskWaitNotStarted">%1$s (nicht gestartet)</string>
     <string name="taskWaitOn">Wartet auf %1$s</string>
     <string name="taskWaitOnUntil">Wartet auf %1$s. Das wartet bis %2$s</string>
     <string name="taskWaitOnUpdate">Wartet auf %1$s. Das wartet auf ein App-Update</string>
+    <string name="taskWaitScheduledContinuation">Geplante Fortsetzung</string>
+    <string name="taskWaitScheduledStart">Geplanter Start</string>
     <string name="terminalStepClose">Das Ergebnis ging an die Karte des Schritts. Drücke Return, um dieses Fenster zu schließen.</string>
     <string name="terminalStepCommand">Der Befehl, genau so, wie er ausgeführt wird:</string>
     <string name="terminalStepExited">Fertig. Exit-Status:</string>

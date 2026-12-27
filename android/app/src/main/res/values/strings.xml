@@ -3571,7 +3571,7 @@
     <string name="knowledgePanelInstruction">Instruction</string>
     <string name="knowledgePanelItsSources">Its sources</string>
     <string name="knowledgePanelKeptSources">Kept sources</string>
-    <string name="knowledgePanelKeyHint">Arrows: select · Shift + arrows: orbit · Enter: inspect · Home: reset</string>
+    <string name="knowledgePanelKeyHint">Arrows: select, Shift + arrows: orbit, Enter: inspect, Home: reset</string>
     <string name="knowledgePanelMethod">Method</string>
     <plurals name="knowledgePanelMoreFindings">
         <item quantity="one">And %1$s more in Findings.</item>
@@ -3621,7 +3621,7 @@
     <string name="knowledgePanelOriginQuote">Quoted from %1$s</string>
     <string name="knowledgePanelOriginReport">%1$s\'s report</string>
     <string name="knowledgePanelOriginYourWords">Your words</string>
-    <string name="knowledgePanelPointerHint">Left or right drag: orbit · Scroll while focused: zoom</string>
+    <string name="knowledgePanelPointerHint">Left or right drag: orbit, Scroll while focused: zoom</string>
     <string name="knowledgePanelPrevious">Previous</string>
     <string name="knowledgePanelPrivateCollection">Private</string>
     <string name="knowledgePanelProject">Project</string>
@@ -3958,7 +3958,6 @@
     <string name="nowPanelBoardAskStart">Start %1$s now? It spends your plan\'s allowance; what it waits on is checked again first.</string>
     <string name="nowPanelBoardAskStartAgain">Start %1$s again? Its crewmate carries on in the same conversation and spends your plan\'s allowance.</string>
     <string name="nowPanelBoardAskedAt">You asked\u2003%1$s</string>
-    <string name="nowPanelBoardAsksHint">Arrows move\u2003%1$s opens</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Your asks, %1$s message</item>
         <item quantity="other">Your asks, %1$s messages</item>
@@ -3981,10 +3980,6 @@
     <string name="nowPanelBoardDragStarted">Drag to a column. Each one says what the drop would do.</string>
     <string name="nowPanelBoardDropAsks">Drop task asks once. Cancel writes nothing.</string>
     <string name="nowPanelBoardDropChanged">%1$s changed. Look at it again before dropping it.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Dropped\u2003%1$s</item>
-        <item quantity="other">Dropped\u2003%1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">The search stops at its newest matches. Type more of a key or title to narrow them.</string>
     <string name="nowPanelBoardEarlierReading">Looking for earlier tasks…</string>
     <string name="nowPanelBoardEarlierUnavailable">Earlier results are unavailable right now. The “Done, last 7 days” view still lists this week’s.</string>
@@ -8869,6 +8864,7 @@
     <string name="settingsPanelsKeysOtherRail">other rail</string>
     <string name="settingsPanelsKeysProjects">projects</string>
     <string name="settingsPanelsKeysRemove">remove</string>
+    <string name="settingsPanelsKeysShare">share</string>
     <string name="settingsPanelsKeysShowOrHide">show or hide</string>
     <string name="settingsPanelsLeftBottom">Left rail, bottom</string>
     <string name="settingsPanelsLeftRail">Left rail</string>
@@ -9930,6 +9926,7 @@
     <string name="settingsUsageConnectionEdit">Edit</string>
     <string name="settingsUsageConnectionEmailLine">Each record carries your Claude Code sign-in email, when this computer has one, so a per-person view counts your work.</string>
     <string name="settingsUsageConnectionFailed">Could not save the connection. Please try again.</string>
+    <string name="settingsUsageConnectionGivenEmail">Each record carries your Claude Code sign-in email, when the first mate\'s computer has one.</string>
     <string name="settingsUsageConnectionHeaderKept">Kept in Secrets. Type to replace</string>
     <string name="settingsUsageConnectionHeaderName">Header name</string>
     <string name="settingsUsageConnectionHeaderValue">Header value</string>
@@ -10944,8 +10941,8 @@
     <string name="taskQueueWaitFilingUnread">Your first mate has not looked at it yet</string>
     <string name="taskQueueWaitFilingYours">Waits for your Start</string>
     <string name="taskQueueWaitPlanParts">Waiting for the plan\'s parts to be filed</string>
-    <string name="taskQueueWaitSince">%2$s · since %1$s</string>
-    <string name="taskQueueWaitSinceUnrecorded">%1$s · start of wait not recorded</string>
+    <string name="taskQueueWaitSince">%2$s\u2003since %1$s</string>
+    <string name="taskQueueWaitSinceUnrecorded">%1$s\u2003start of wait not recorded</string>
     <string name="taskQueueWaitStarts">Starts %1$s</string>
     <string name="taskQueueWaitTag">Waiting for a tag holding %1$s</string>
     <string name="taskQueueWaitTagApart">Cannot start by itself: no one tag holds work merged in more than one project (%1$s; the rest in %2$s)</string>
@@ -11044,13 +11041,31 @@
     <string name="taskTimeWholeClosed">%1$s from created to closed</string>
     <string name="taskTimeWholeOpen">%1$s from created to now, still open</string>
     <string name="taskWaitBackgroundRunningSince">Background work, running since %1$s</string>
+    <string name="taskWaitBackgroundWork">Background work</string>
+    <string name="taskWaitBacklog">Waiting for Start</string>
     <string name="taskWaitChainUntil">Waiting on %2$s. %1$s waits until %3$s</string>
     <string name="taskWaitChainUpdate">Waiting on %2$s. %1$s waits for an app update</string>
     <string name="taskWaitChainVia">Waiting on %2$s, which waits on %1$s</string>
+    <string name="taskWaitDecision">Waiting for your decision</string>
+    <string name="taskWaitDueCheckBack">check-back was due %1$s</string>
+    <string name="taskWaitDueEvents">next events was due %1$s</string>
+    <string name="taskWaitDueRead">next read was due %1$s</string>
+    <string name="taskWaitDueReset">reset was due %1$s</string>
+    <string name="taskWaitDueStart">start time was due %1$s</string>
+    <string name="taskWaitLabelRecorded">%1$s\u2003wait recorded %2$s</string>
+    <string name="taskWaitLine">%2$s\u2003%1$s</string>
+    <string name="taskWaitLineRecorded">%2$s\u2003%1$s\u2003wait recorded %3$s</string>
+    <string name="taskWaitNextCheckBack">check-back %1$s</string>
+    <string name="taskWaitNextEvents">next events %1$s</string>
+    <string name="taskWaitNextRead">next read %1$s</string>
+    <string name="taskWaitNextReset">reset %1$s</string>
+    <string name="taskWaitNextStart">start time %1$s</string>
     <string name="taskWaitNotStarted">%1$s (not started)</string>
     <string name="taskWaitOn">Waiting on %1$s</string>
     <string name="taskWaitOnUntil">Waiting on %1$s. It waits until %2$s</string>
     <string name="taskWaitOnUpdate">Waiting on %1$s. It waits for an app update</string>
+    <string name="taskWaitScheduledContinuation">Scheduled continuation</string>
+    <string name="taskWaitScheduledStart">Scheduled start</string>
     <string name="terminalStepClose">Its result went to the step\'s card. Press Return to close this window.</string>
     <string name="terminalStepCommand">The command, exactly as it will run:</string>
     <string name="terminalStepExited">Done. Exit status:</string>

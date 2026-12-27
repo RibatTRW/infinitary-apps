@@ -3817,7 +3817,7 @@
     <string name="knowledgePanelInstruction">Pokyn</string>
     <string name="knowledgePanelItsSources">Jeho zdroje</string>
     <string name="knowledgePanelKeptSources">Uložené zdroje</string>
-    <string name="knowledgePanelKeyHint">Šipky: vybrat · Shift + šipky: otočit · Enter: prozkoumat · Home: obnovit pohled</string>
+    <string name="knowledgePanelKeyHint">Šipky: vybrat, Shift + šipky: otočit, Enter: prozkoumat, Home: obnovit pohled</string>
     <string name="knowledgePanelMethod">Metoda</string>
     <plurals name="knowledgePanelMoreFindings">
         <item quantity="one">A ještě %1$s další v části Zjištění.</item>
@@ -3869,7 +3869,7 @@
     <string name="knowledgePanelOriginQuote">Citováno ze zdroje %1$s</string>
     <string name="knowledgePanelOriginReport">Hlášení úkolu %1$s</string>
     <string name="knowledgePanelOriginYourWords">Vaše slova</string>
-    <string name="knowledgePanelPointerHint">Tažení doleva nebo doprava: otočit · Rolování při zaměření: přiblížit</string>
+    <string name="knowledgePanelPointerHint">Tažení doleva nebo doprava: otočit, Rolování při zaměření: přiblížit</string>
     <string name="knowledgePanelPrevious">Předchozí</string>
     <string name="knowledgePanelPrivateCollection">Soukromá</string>
     <string name="knowledgePanelProject">Projekt</string>
@@ -4214,7 +4214,6 @@
     <string name="nowPanelBoardAskStart">Spustit úkol %1$s hned? Čerpá limit vašeho tarifu; nejdřív se znovu ověří, na co čeká.</string>
     <string name="nowPanelBoardAskStartAgain">Spustit úkol %1$s znovu? Jeho člen posádky pokračuje ve stejné konverzaci a čerpá limit vašeho tarifu.</string>
     <string name="nowPanelBoardAskedAt">Požádali jste\u2003%1$s</string>
-    <string name="nowPanelBoardAsksHint">Šipky přesouvají\u2003%1$s otevře</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Vaše žádosti, %1$s zpráva</item>
         <item quantity="few">Vaše žádosti, %1$s zprávy</item>
@@ -4239,12 +4238,6 @@
     <string name="nowPanelBoardDragStarted">Přetáhněte ho do sloupce. U každého je vidět, co by se po puštění stalo.</string>
     <string name="nowPanelBoardDropAsks">„Vzdát úkol“ se jednou zeptá. „Zrušit“ nic nezapíše.</string>
     <string name="nowPanelBoardDropChanged">Úkol %1$s se změnil. Než ho vzdáte, podívejte se na něj znovu.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Vzdáno\u2003%1$s</item>
-        <item quantity="few">Vzdáno\u2003%1$s</item>
-        <item quantity="many">Vzdáno\u2003%1$s</item>
-        <item quantity="other">Vzdáno\u2003%1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">Hledání končí u nejnovějších shod. Pro zúžení napište víc ze zkratky nebo názvu.</string>
     <string name="nowPanelBoardEarlierReading">Hledají se starší úkoly…</string>
     <string name="nowPanelBoardEarlierUnavailable">Starší výsledky teď nejsou k dispozici. „Hotovo, posledních 7 dní“ dál ukazuje úkoly z tohoto týdne.</string>
@@ -9433,6 +9426,7 @@
     <string name="settingsPanelsKeysOtherRail">druhá lišta</string>
     <string name="settingsPanelsKeysProjects">projekty</string>
     <string name="settingsPanelsKeysRemove">odebrat</string>
+    <string name="settingsPanelsKeysShare">sdílet</string>
     <string name="settingsPanelsKeysShowOrHide">zobrazit nebo skrýt</string>
     <string name="settingsPanelsLeftBottom">Levá lišta, dole</string>
     <string name="settingsPanelsLeftRail">Levá lišta</string>
@@ -10542,6 +10536,7 @@
     <string name="settingsUsageConnectionEdit">Upravit</string>
     <string name="settingsUsageConnectionEmailLine">Každá položka nese e-mail vašeho přihlášení do Claude Code, pokud ho tento počítač má, aby přehled po jednotlivých lidech započítal vaši práci.</string>
     <string name="settingsUsageConnectionFailed">Připojení se nepodařilo uložit. Zkuste to prosím znovu.</string>
+    <string name="settingsUsageConnectionGivenEmail">Každá položka nese e-mail vašeho přihlášení do Claude Code, pokud ho počítač prvního důstojníka má.</string>
     <string name="settingsUsageConnectionHeaderKept">Uloženo v Tajných údajích. Pro nahrazení pište</string>
     <string name="settingsUsageConnectionHeaderName">Název hlavičky</string>
     <string name="settingsUsageConnectionHeaderValue">Hodnota hlavičky</string>
@@ -11634,8 +11629,8 @@
     <string name="taskQueueWaitFilingUnread">Váš první důstojník se na něj ještě nepodíval</string>
     <string name="taskQueueWaitFilingYours">Čeká, až stisknete „Spustit“</string>
     <string name="taskQueueWaitPlanParts">Čeká na založení částí plánu</string>
-    <string name="taskQueueWaitSince">%2$s · od %1$s</string>
-    <string name="taskQueueWaitSinceUnrecorded">%1$s · začátek čekání nebyl zaznamenán</string>
+    <string name="taskQueueWaitSince">%2$s\u2003od %1$s</string>
+    <string name="taskQueueWaitSinceUnrecorded">%1$s\u2003začátek čekání nebyl zaznamenán</string>
     <string name="taskQueueWaitStarts">Spustí se %1$s</string>
     <string name="taskQueueWaitTag">Čeká na tag, který obsahuje %1$s</string>
     <string name="taskQueueWaitTagApart">Nemůže se spustit sám: žádný jeden tag neobsahuje práci sloučenou ve více projektech (%1$s; zbytek v projektu %2$s)</string>
@@ -11738,13 +11733,31 @@
     <string name="taskTimeWholeClosed">%1$s od vytvoření do uzavření</string>
     <string name="taskTimeWholeOpen">%1$s od vytvoření do této chvíle, stále otevřený</string>
     <string name="taskWaitBackgroundRunningSince">Práce na pozadí, běží od %1$s</string>
+    <string name="taskWaitBackgroundWork">Práce na pozadí</string>
+    <string name="taskWaitBacklog">Čeká na „Spustit“</string>
     <string name="taskWaitChainUntil">Čeká na úkol %2$s. Úkol %1$s čeká do %3$s</string>
     <string name="taskWaitChainUpdate">Čeká na úkol %2$s. Úkol %1$s čeká na aktualizaci aplikace</string>
     <string name="taskWaitChainVia">Čeká na úkol %2$s, ten čeká na úkol %1$s</string>
+    <string name="taskWaitDecision">Čeká na vaše rozhodnutí</string>
+    <string name="taskWaitDueCheckBack">měl se znovu podívat v %1$s</string>
+    <string name="taskWaitDueEvents">další události měly proběhnout v %1$s</string>
+    <string name="taskWaitDueRead">další načtení mělo proběhnout v %1$s</string>
+    <string name="taskWaitDueReset">obnovení mělo proběhnout v %1$s</string>
+    <string name="taskWaitDueStart">spuštění mělo proběhnout v %1$s</string>
+    <string name="taskWaitLabelRecorded">%1$s\u2003čekání zaznamenáno v %2$s</string>
+    <string name="taskWaitLine">%2$s\u2003%1$s</string>
+    <string name="taskWaitLineRecorded">%2$s\u2003%1$s\u2003čekání zaznamenáno v %3$s</string>
+    <string name="taskWaitNextCheckBack">znovu se podívá v %1$s</string>
+    <string name="taskWaitNextEvents">další události v %1$s</string>
+    <string name="taskWaitNextRead">další načtení v %1$s</string>
+    <string name="taskWaitNextReset">obnovení v %1$s</string>
+    <string name="taskWaitNextStart">spuštění v %1$s</string>
     <string name="taskWaitNotStarted">%1$s (nespuštěno)</string>
     <string name="taskWaitOn">Čeká na úkol %1$s</string>
     <string name="taskWaitOnUntil">Čeká na úkol %1$s, ten čeká do %2$s</string>
     <string name="taskWaitOnUpdate">Čeká na úkol %1$s, ten čeká na aktualizaci aplikace</string>
+    <string name="taskWaitScheduledContinuation">Naplánované pokračování</string>
+    <string name="taskWaitScheduledStart">Naplánované spuštění</string>
     <string name="terminalStepClose">Výsledek je na kartě kroku. Toto okno zavřete stisknutím klávesy Return.</string>
     <string name="terminalStepCommand">Příkaz přesně tak, jak se spustí:</string>
     <string name="terminalStepExited">Hotovo. Návratový kód:</string>

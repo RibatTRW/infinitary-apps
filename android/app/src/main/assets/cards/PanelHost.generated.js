@@ -95236,74 +95236,74 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const text2 = input2.text;
     switch (currentLanguage()) {
       case "ar":
-        return `القبطان ${text}`;
+        return `القبطان ${text2}`;
       case "cs":
-        return `Kapitán ${text}`;
+        return `Kapitán ${text2}`;
       case "de":
-        return `Kapitän ${text}`;
+        return `Kapitän ${text2}`;
       case "es":
-        return `Capitán ${text}`;
+        return `Capitán ${text2}`;
       case "fr":
-        return `Capitaine ${text}`;
+        return `Capitaine ${text2}`;
       case "ja":
-        return `船長 ${text}`;
+        return `船長 ${text2}`;
       case "ko":
-        return `선장 ${text}`;
+        return `선장 ${text2}`;
       case "pl":
-        return `Kapitan ${text}`;
+        return `Kapitan ${text2}`;
       case "pt-BR":
-        return `Capitão ${text}`;
+        return `Capitão ${text2}`;
       case "ru":
-        return `Капитан ${text}`;
+        return `Капитан ${text2}`;
       case "vi":
-        return `Thuyền trưởng ${text}`;
+        return `Thuyền trưởng ${text2}`;
       case "zh-Hans":
-        return `船长 ${text}`;
+        return `船长 ${text2}`;
       case "zh-Hant":
-        return `船長 ${text}`;
+        return `船長 ${text2}`;
       case "en-XA":
-        return `[Çáþţáîñ ${text} ~~~]`;
+        return `[Çáþţáîñ ${text2} ~~~]`;
       case "ar-XB":
-        return `‮Captain ‬${text}`;
+        return `‮Captain ‬${text2}`;
     }
-    return `Captain ${text}`;
+    return `Captain ${text2}`;
   }
   function feedCaptainSetInPanel(input2) {
     const panel = input2.panel;
     const text2 = input2.text;
     switch (currentLanguage()) {
       case "ar":
-        return `القبطان، في لوحة ${panel} ${text}`;
+        return `القبطان، في لوحة ${panel} ${text2}`;
       case "cs":
-        return `Kapitán, v panelu ${panel} ${text}`;
+        return `Kapitán, v panelu ${panel} ${text2}`;
       case "de":
-        return `Kapitän, im Panel ${panel} ${text}`;
+        return `Kapitän, im Panel ${panel} ${text2}`;
       case "es":
-        return `Capitán, en el panel ${panel} ${text}`;
+        return `Capitán, en el panel ${panel} ${text2}`;
       case "fr":
-        return `Capitaine, dans le panneau ${panel} ${text}`;
+        return `Capitaine, dans le panneau ${panel} ${text2}`;
       case "ja":
-        return `船長（${panel} パネル） ${text}`;
+        return `船長（${panel} パネル） ${text2}`;
       case "ko":
-        return `선장, ${panel} 패널에서 ${text}`;
+        return `선장, ${panel} 패널에서 ${text2}`;
       case "pl":
-        return `Kapitan, w panelu ${panel} ${text}`;
+        return `Kapitan, w panelu ${panel} ${text2}`;
       case "pt-BR":
-        return `Capitão, no painel ${panel} ${text}`;
+        return `Capitão, no painel ${panel} ${text2}`;
       case "ru":
-        return `Капитан, в панели ${panel} ${text}`;
+        return `Капитан, в панели ${panel} ${text2}`;
       case "vi":
-        return `Thuyền trưởng, trong bảng ${panel} ${text}`;
+        return `Thuyền trưởng, trong bảng ${panel} ${text2}`;
       case "zh-Hans":
-        return `船长，在 ${panel} 面板中 ${text}`;
+        return `船长，在 ${panel} 面板中 ${text2}`;
       case "zh-Hant":
-        return `船長，在 ${panel} 面板中 ${text}`;
+        return `船長，在 ${panel} 面板中 ${text2}`;
       case "en-XA":
-        return `[Çáþţáîñ, îñ ţĥé ${panel} þáñéļ ${text} ~~~~~~~~]`;
+        return `[Çáþţáîñ, îñ ţĥé ${panel} þáñéļ ${text2} ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Captain, in the ‬${panel}‮ panel ‬${text}`;
+        return `‮Captain, in the ‬${panel}‮ panel ‬${text2}`;
     }
-    return `Captain, in the ${panel} panel ${text}`;
+    return `Captain, in the ${panel} panel ${text2}`;
   }
   function feedCardView(input2) {
     const computer = input2.computer;
@@ -98563,37 +98563,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const text2 = input2.text;
     switch (currentLanguage()) {
       case "ar":
-        return `نائب القبطان ${text}`;
+        return `نائب القبطان ${text2}`;
       case "cs":
-        return `První důstojník ${text}`;
+        return `První důstojník ${text2}`;
       case "de":
-        return `Erster Offizier ${text}`;
+        return `Erster Offizier ${text2}`;
       case "es":
-        return `Primer oficial ${text}`;
+        return `Primer oficial ${text2}`;
       case "fr":
-        return `Second ${text}`;
+        return `Second ${text2}`;
       case "ja":
-        return `一等航海士 ${text}`;
+        return `一等航海士 ${text2}`;
       case "ko":
-        return `일등항해사 ${text}`;
+        return `일등항해사 ${text2}`;
       case "pl":
-        return `Pierwszy oficer ${text}`;
+        return `Pierwszy oficer ${text2}`;
       case "pt-BR":
-        return `Imediato ${text}`;
+        return `Imediato ${text2}`;
       case "ru":
-        return `Старпом ${text}`;
+        return `Старпом ${text2}`;
       case "vi":
-        return `Thuyền phó ${text}`;
+        return `Thuyền phó ${text2}`;
       case "zh-Hans":
-        return `大副 ${text}`;
+        return `大副 ${text2}`;
       case "zh-Hant":
-        return `大副 ${text}`;
+        return `大副 ${text2}`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ${text} ~~~~]`;
+        return `[Ƒîŕšţ ɱáţé ${text2} ~~~~]`;
       case "ar-XB":
-        return `‮First mate ‬${text}`;
+        return `‮First mate ‬${text2}`;
     }
-    return `First mate ${text}`;
+    return `First mate ${text2}`;
   }
   function feedFirstmateStepFiled(input2) {
     const change = input2.change;
@@ -99927,37 +99927,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const text2 = input2.text;
     switch (currentLanguage()) {
       case "ar":
-        return `نائب القبطان خصّص: ${text}`;
+        return `نائب القبطان خصّص: ${text2}`;
       case "cs":
-        return `První důstojník přizpůsobeno: ${text}`;
+        return `První důstojník přizpůsobeno: ${text2}`;
       case "de":
-        return `Erster Offizier personalisiert: ${text}`;
+        return `Erster Offizier personalisiert: ${text2}`;
       case "es":
-        return `Primer oficial personalizó: ${text}`;
+        return `Primer oficial personalizó: ${text2}`;
       case "fr":
-        return `Second personnalisé : ${text}`;
+        return `Second personnalisé : ${text2}`;
       case "ja":
-        return `一等航海士 パーソナライズ：${text}`;
+        return `一等航海士 パーソナライズ：${text2}`;
       case "ko":
-        return `일등항해사 맞춤 설정: ${text}`;
+        return `일등항해사 맞춤 설정: ${text2}`;
       case "pl":
-        return `Pierwszy oficer spersonalizowano: ${text}`;
+        return `Pierwszy oficer spersonalizowano: ${text2}`;
       case "pt-BR":
-        return `Imediato personalizou: ${text}`;
+        return `Imediato personalizou: ${text2}`;
       case "ru":
-        return `Старпом персонализация: ${text}`;
+        return `Старпом персонализация: ${text2}`;
       case "vi":
-        return `Thuyền phó đã cá nhân hóa: ${text}`;
+        return `Thuyền phó đã cá nhân hóa: ${text2}`;
       case "zh-Hans":
-        return `大副 已个性化：${text}`;
+        return `大副 已个性化：${text2}`;
       case "zh-Hant":
-        return `大副 已個人化：${text}`;
+        return `大副 已個人化：${text2}`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé þéŕšöñáļîžéð: ${text} ~~~~~~~~~]`;
+        return `[Ƒîŕšţ ɱáţé þéŕšöñáļîžéð: ${text2} ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮First mate personalized: ‬${text}`;
+        return `‮First mate personalized: ‬${text2}`;
     }
-    return `First mate personalized: ${text}`;
+    return `First mate personalized: ${text2}`;
   }
   function feedProblem(input2) {
     const problem = input2.problem;
@@ -100661,37 +100661,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const text2 = input2.text;
     switch (currentLanguage()) {
       case "ar":
-        return `نائب القبطان تذكّر: ${text}`;
+        return `نائب القبطان تذكّر: ${text2}`;
       case "cs":
-        return `První důstojník zapamatováno: ${text}`;
+        return `První důstojník zapamatováno: ${text2}`;
       case "de":
-        return `Erster Offizier gemerkt: ${text}`;
+        return `Erster Offizier gemerkt: ${text2}`;
       case "es":
-        return `Primer oficial recordó: ${text}`;
+        return `Primer oficial recordó: ${text2}`;
       case "fr":
-        return `Second retenu : ${text}`;
+        return `Second retenu : ${text2}`;
       case "ja":
-        return `一等航海士 記憶：${text}`;
+        return `一等航海士 記憶：${text2}`;
       case "ko":
-        return `일등항해사 기억함: ${text}`;
+        return `일등항해사 기억함: ${text2}`;
       case "pl":
-        return `Pierwszy oficer zapamiętano: ${text}`;
+        return `Pierwszy oficer zapamiętano: ${text2}`;
       case "pt-BR":
-        return `Imediato lembrou: ${text}`;
+        return `Imediato lembrou: ${text2}`;
       case "ru":
-        return `Старпом запомнил: ${text}`;
+        return `Старпом запомнил: ${text2}`;
       case "vi":
-        return `Thuyền phó đã ghi nhớ: ${text}`;
+        return `Thuyền phó đã ghi nhớ: ${text2}`;
       case "zh-Hans":
-        return `大副 已记住：${text}`;
+        return `大副 已记住：${text2}`;
       case "zh-Hant":
-        return `大副 已記住：${text}`;
+        return `大副 已記住：${text2}`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ŕéɱéɱƀéŕéð: ${text} ~~~~~~~~]`;
+        return `[Ƒîŕšţ ɱáţé ŕéɱéɱƀéŕéð: ${text2} ~~~~~~~~]`;
       case "ar-XB":
-        return `‮First mate remembered: ‬${text}`;
+        return `‮First mate remembered: ‬${text2}`;
     }
-    return `First mate remembered: ${text}`;
+    return `First mate remembered: ${text2}`;
   }
   function feedRepairsCapped(input2) {
     const rounds = formatNumber(input2.rounds);
@@ -261113,37 +261113,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPanelsKeysShare() {
     switch (currentLanguage()) {
       case "ar":
-        return `مشاركة ·`;
+        return `مشاركة`;
       case "cs":
-        return `sdílet ·`;
+        return `sdílet`;
       case "de":
-        return `teilen ·`;
+        return `teilen`;
       case "es":
-        return `compartir ·`;
+        return `compartir`;
       case "fr":
-        return `partager ·`;
+        return `partager`;
       case "ja":
-        return `共有 ·`;
+        return `共有`;
       case "ko":
-        return `공유 ·`;
+        return `공유`;
       case "pl":
-        return `udostępnij ·`;
+        return `udostępnij`;
       case "pt-BR":
-        return `compartilhar ·`;
+        return `compartilhar`;
       case "ru":
-        return `поделиться ·`;
+        return `поделиться`;
       case "vi":
-        return `chia sẻ ·`;
+        return `chia sẻ`;
       case "zh-Hans":
-        return `分享 ·`;
+        return `分享`;
       case "zh-Hant":
-        return `分享 ·`;
+        return `分享`;
       case "en-XA":
-        return `[šĥáŕé · ~~~]`;
+        return `[šĥáŕé ~~]`;
       case "ar-XB":
-        return `‮share ·‬`;
+        return `‮share‬`;
     }
-    return `share ·`;
+    return `share`;
   }
   function settingsPanelsKeysShowOrHide() {
     switch (currentLanguage()) {
@@ -333891,73 +333891,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const wait = input2.wait;
     switch (currentLanguage()) {
       case "ar":
-        return `${wait} · منذ ${since}`;
+        return `${wait} منذ ${since}`;
       case "cs":
-        return `${wait} · od ${since}`;
+        return `${wait} od ${since}`;
       case "de":
-        return `${wait} · seit ${since}`;
+        return `${wait} seit ${since}`;
       case "es":
-        return `${wait} · desde ${since}`;
+        return `${wait} desde ${since}`;
       case "fr":
-        return `${wait} · depuis ${since}`;
+        return `${wait} depuis ${since}`;
       case "ja":
-        return `${wait} · ${since} から`;
+        return `${wait} ${since} から`;
       case "ko":
-        return `${wait} · ${since}부터`;
+        return `${wait} ${since}부터`;
       case "pl":
-        return `${wait} · od ${since}`;
+        return `${wait} od ${since}`;
       case "pt-BR":
-        return `${wait} · desde ${since}`;
+        return `${wait} desde ${since}`;
       case "ru":
-        return `${wait} · с ${since}`;
+        return `${wait} с ${since}`;
       case "vi":
-        return `${wait} · từ ${since}`;
+        return `${wait} từ ${since}`;
       case "zh-Hans":
-        return `${wait} · 自 ${since} 起`;
+        return `${wait} 自 ${since} 起`;
       case "zh-Hant":
-        return `${wait} · 自 ${since} 起`;
+        return `${wait} 自 ${since} 起`;
       case "en-XA":
-        return `[${wait} · šîñçé ${since} ~~~]`;
+        return `[${wait} šîñçé ${since} ~~~]`;
       case "ar-XB":
-        return `${wait}‮ · since ‬${since}`;
+        return `${wait}‮ since ‬${since}`;
     }
-    return `${wait} · since ${since}`;
+    return `${wait} since ${since}`;
   }
   function taskQueueWaitSinceUnrecorded(input2) {
     const wait = input2.wait;
     switch (currentLanguage()) {
       case "ar":
-        return `${wait} · لم يُسجَّل بدء الانتظار`;
+        return `${wait} لم يُسجَّل بدء الانتظار`;
       case "cs":
-        return `${wait} · začátek čekání nebyl zaznamenán`;
+        return `${wait} začátek čekání nebyl zaznamenán`;
       case "de":
-        return `${wait} · Beginn der Wartezeit nicht erfasst`;
+        return `${wait} Beginn der Wartezeit nicht erfasst`;
       case "es":
-        return `${wait} · inicio de la espera no registrado`;
+        return `${wait} inicio de la espera no registrado`;
       case "fr":
-        return `${wait} · début de l’attente non enregistré`;
+        return `${wait} début de l’attente non enregistré`;
       case "ja":
-        return `${wait} · 待機開始時刻は記録されていません`;
+        return `${wait} 待機開始時刻は記録されていません`;
       case "ko":
-        return `${wait} · 대기 시작 시각이 기록되지 않음`;
+        return `${wait} 대기 시작 시각이 기록되지 않음`;
       case "pl":
-        return `${wait} · nie zapisano początku oczekiwania`;
+        return `${wait} nie zapisano początku oczekiwania`;
       case "pt-BR":
-        return `${wait} · início da espera não registrado`;
+        return `${wait} início da espera não registrado`;
       case "ru":
-        return `${wait} · начало ожидания не записано`;
+        return `${wait} начало ожидания не записано`;
       case "vi":
-        return `${wait} · chưa ghi nhận thời điểm bắt đầu chờ`;
+        return `${wait} chưa ghi nhận thời điểm bắt đầu chờ`;
       case "zh-Hans":
-        return `${wait} · 未记录等待开始时间`;
+        return `${wait} 未记录等待开始时间`;
       case "zh-Hant":
-        return `${wait} · 未記錄等待開始時間`;
+        return `${wait} 未記錄等待開始時間`;
       case "en-XA":
-        return `[${wait} · šţáŕţ öƒ ŵáîţ ñöţ ŕéçöŕðéð ~~~~~~~~~~]`;
+        return `[${wait} šţáŕţ öƒ ŵáîţ ñöţ ŕéçöŕðéð ~~~~~~~~~]`;
       case "ar-XB":
-        return `${wait}‮ · start of wait not recorded‬`;
+        return `${wait}‮ start of wait not recorded‬`;
     }
-    return `${wait} · start of wait not recorded`;
+    return `${wait} start of wait not recorded`;
   }
   function taskQueueWaitStarts(input2) {
     const time2 = input2.time;
@@ -337820,74 +337820,74 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const time2 = input2.time;
     switch (currentLanguage()) {
       case "ar":
-        return `${label} · سُجّل الانتظار ${time2}`;
+        return `${label} سُجّل الانتظار ${time2}`;
       case "cs":
-        return `${label} · čekání zaznamenáno v ${time2}`;
+        return `${label} čekání zaznamenáno v ${time2}`;
       case "de":
-        return `${label} · Warten festgehalten ${time2}`;
+        return `${label} Warten festgehalten ${time2}`;
       case "es":
-        return `${label} · espera registrada ${time2}`;
+        return `${label} espera registrada ${time2}`;
       case "fr":
-        return `${label} · attente enregistrée ${time2}`;
+        return `${label} attente enregistrée ${time2}`;
       case "ja":
-        return `${label} · ${time2} に待機を記録`;
+        return `${label} ${time2} に待機を記録`;
       case "ko":
-        return `${label} · ${time2}에 기다림 기록됨`;
+        return `${label} ${time2}에 기다림 기록됨`;
       case "pl":
-        return `${label} · oczekiwanie zapisano ${time2}`;
+        return `${label} oczekiwanie zapisano ${time2}`;
       case "pt-BR":
-        return `${label} · espera registrada ${time2}`;
+        return `${label} espera registrada ${time2}`;
       case "ru":
-        return `${label} · ожидание записано ${time2}`;
+        return `${label} ожидание записано ${time2}`;
       case "vi":
-        return `${label} · ghi nhận chờ lúc ${time2}`;
+        return `${label} ghi nhận chờ lúc ${time2}`;
       case "zh-Hans":
-        return `${label} · 等待记录于 ${time2}`;
+        return `${label} 等待记录于 ${time2}`;
       case "zh-Hant":
-        return `${label} · 等待記錄於 ${time2}`;
+        return `${label} 等待記錄於 ${time2}`;
       case "en-XA":
-        return `[${label} · ŵáîţ ŕéçöŕðéð ${time2} ~~~~~~]`;
+        return `[${label} ŵáîţ ŕéçöŕðéð ${time2} ~~~~~]`;
       case "ar-XB":
-        return `${label}‮ · wait recorded ‬${time2}`;
+        return `${label}‮ wait recorded ‬${time2}`;
     }
-    return `${label} · wait recorded ${time2}`;
+    return `${label} wait recorded ${time2}`;
   }
   function taskWaitLine(input2) {
     const event = input2.event;
     const label = input2.label;
     switch (currentLanguage()) {
       case "ar":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "cs":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "de":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "es":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "fr":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "ja":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "ko":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "pl":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "pt-BR":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "ru":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "vi":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "zh-Hans":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "zh-Hant":
-        return `${label} · ${event}`;
+        return `${label} ${event}`;
       case "en-XA":
-        return `[${label} · ${event} ~]`;
+        return `[${label} ${event} ~]`;
       case "ar-XB":
-        return `${label}‮ · ‬${event}`;
+        return `${label}‮ ‬${event}`;
     }
-    return `${label} · ${event}`;
+    return `${label} ${event}`;
   }
   function taskWaitLineRecorded(input2) {
     const event = input2.event;
@@ -337895,37 +337895,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const time2 = input2.time;
     switch (currentLanguage()) {
       case "ar":
-        return `${label} · ${event} · سُجّل الانتظار ${time2}`;
+        return `${label} ${event} سُجّل الانتظار ${time2}`;
       case "cs":
-        return `${label} · ${event} · čekání zaznamenáno v ${time2}`;
+        return `${label} ${event} čekání zaznamenáno v ${time2}`;
       case "de":
-        return `${label} · ${event} · Warten festgehalten ${time2}`;
+        return `${label} ${event} Warten festgehalten ${time2}`;
       case "es":
-        return `${label} · ${event} · espera registrada ${time2}`;
+        return `${label} ${event} espera registrada ${time2}`;
       case "fr":
-        return `${label} · ${event} · attente enregistrée ${time2}`;
+        return `${label} ${event} attente enregistrée ${time2}`;
       case "ja":
-        return `${label} · ${event} · ${time2} に待機を記録`;
+        return `${label} ${event} ${time2} に待機を記録`;
       case "ko":
-        return `${label} · ${event} · ${time2}에 기다림 기록됨`;
+        return `${label} ${event} ${time2}에 기다림 기록됨`;
       case "pl":
-        return `${label} · ${event} · oczekiwanie zapisano ${time2}`;
+        return `${label} ${event} oczekiwanie zapisano ${time2}`;
       case "pt-BR":
-        return `${label} · ${event} · espera registrada ${time2}`;
+        return `${label} ${event} espera registrada ${time2}`;
       case "ru":
-        return `${label} · ${event} · ожидание записано ${time2}`;
+        return `${label} ${event} ожидание записано ${time2}`;
       case "vi":
-        return `${label} · ${event} · ghi nhận chờ lúc ${time2}`;
+        return `${label} ${event} ghi nhận chờ lúc ${time2}`;
       case "zh-Hans":
-        return `${label} · ${event} · 等待记录于 ${time2}`;
+        return `${label} ${event} 等待记录于 ${time2}`;
       case "zh-Hant":
-        return `${label} · ${event} · 等待記錄於 ${time2}`;
+        return `${label} ${event} 等待記錄於 ${time2}`;
       case "en-XA":
-        return `[${label} · ${event} · ŵáîţ ŕéçöŕðéð ${time2} ~~~~~~~]`;
+        return `[${label} ${event} ŵáîţ ŕéçöŕðéð ${time2} ~~~~~~]`;
       case "ar-XB":
-        return `${label}‮ · ‬${event}‮ · wait recorded ‬${time2}`;
+        return `${label}‮ ‬${event}‮ wait recorded ‬${time2}`;
     }
-    return `${label} · ${event} · wait recorded ${time2}`;
+    return `${label} ${event} wait recorded ${time2}`;
   }
   function taskWaitNextCheckBack(input2) {
     const time2 = input2.time;
@@ -374549,8 +374549,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "wrappedTitleYear": ["year"]
   };
   const FACT_GAP = " ";
-  const saidTimeSchema = strictObject({ time: number() });
-  const leafFillSchema = union([string(), number(), saidTimeSchema]);
+  const saidTimeSchema = strictObject({ time: number$1() });
+  const leafFillSchema = union([string(), number$1(), saidTimeSchema]);
   const saidPartSchema = strictObject({
     m: string(),
     a: record(string(), leafFillSchema).optional()
@@ -384988,7 +384988,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-5lu68yEMI+fEC6YuhvlKns2ZYgKYt6r1FFTFbHdF19M=";
+  const FRAME_BRIDGE_SHA256 = "sha256-flsvhiGYJ9Be65ANRm7mDudWmIdujMCVrn9Ts6EaZd8=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

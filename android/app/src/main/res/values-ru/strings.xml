@@ -3817,7 +3817,7 @@
     <string name="knowledgePanelInstruction">Инструкция</string>
     <string name="knowledgePanelItsSources">Его источники</string>
     <string name="knowledgePanelKeptSources">Сохранённые источники</string>
-    <string name="knowledgePanelKeyHint">Стрелки: выбор · Shift + стрелки: вращение · Enter: подробности · Home: сброс</string>
+    <string name="knowledgePanelKeyHint">Стрелки: выбор, Shift + стрелки: вращение, Enter: подробности, Home: сброс</string>
     <string name="knowledgePanelMethod">Метод</string>
     <plurals name="knowledgePanelMoreFindings">
         <item quantity="one">И ещё %1$s в разделе «Выводы».</item>
@@ -3869,7 +3869,7 @@
     <string name="knowledgePanelOriginQuote">Цитата: %1$s</string>
     <string name="knowledgePanelOriginReport">Отчёт задачи %1$s</string>
     <string name="knowledgePanelOriginYourWords">Ваши слова</string>
-    <string name="knowledgePanelPointerHint">Перетаскивание левой или правой кнопкой: вращение · Прокрутка в фокусе: масштаб</string>
+    <string name="knowledgePanelPointerHint">Перетаскивание левой или правой кнопкой: вращение, Прокрутка в фокусе: масштаб</string>
     <string name="knowledgePanelPrevious">Назад</string>
     <string name="knowledgePanelPrivateCollection">Личная</string>
     <string name="knowledgePanelProject">Проект</string>
@@ -4214,7 +4214,6 @@
     <string name="nowPanelBoardAskStart">Запустить задачу %1$s сейчас? Она расходует лимит вашего тарифа; сначала будет заново проверено то, чего она ждёт.</string>
     <string name="nowPanelBoardAskStartAgain">Запустить задачу %1$s снова? Её член экипажа продолжит в том же разговоре и будет расходовать лимит вашего тарифа.</string>
     <string name="nowPanelBoardAskedAt">Вы просили\u2003%1$s</string>
-    <string name="nowPanelBoardAsksHint">Стрелки — перемещение\u2003%1$s — открыть</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Ваши просьбы, %1$s сообщение</item>
         <item quantity="few">Ваши просьбы, %1$s сообщения</item>
@@ -4239,12 +4238,6 @@
     <string name="nowPanelBoardDragStarted">Перетащите в столбец. Каждый подскажет, что произойдёт.</string>
     <string name="nowPanelBoardDropAsks">«Снять задачу» спросит один раз. «Отменить» ничего не записывает.</string>
     <string name="nowPanelBoardDropChanged">Задача %1$s изменилась. Посмотрите на неё ещё раз, прежде чем снимать.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Снято\u2003%1$s</item>
-        <item quantity="few">Снято\u2003%1$s</item>
-        <item quantity="many">Снято\u2003%1$s</item>
-        <item quantity="other">Снято\u2003%1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">Поиск показывает только самые новые совпадения. Введите номер или название подробнее, чтобы сузить их.</string>
     <string name="nowPanelBoardEarlierReading">Поиск более ранних задач…</string>
     <string name="nowPanelBoardEarlierUnavailable">Более ранние результаты сейчас недоступны. В «Готово, за 7 дней» по-прежнему есть задачи этой недели.</string>
@@ -9433,6 +9426,7 @@
     <string name="settingsPanelsKeysOtherRail">другая колонка</string>
     <string name="settingsPanelsKeysProjects">проекты</string>
     <string name="settingsPanelsKeysRemove">удалить</string>
+    <string name="settingsPanelsKeysShare">поделиться</string>
     <string name="settingsPanelsKeysShowOrHide">показать или скрыть</string>
     <string name="settingsPanelsLeftBottom">Левая колонка, внизу</string>
     <string name="settingsPanelsLeftRail">Левая колонка</string>
@@ -10542,6 +10536,7 @@
     <string name="settingsUsageConnectionEdit">Изменить</string>
     <string name="settingsUsageConnectionEmailLine">Каждая запись содержит адрес электронной почты, с которым вы вошли в Claude Code, если он есть на этом компьютере, чтобы в разбивке по людям учитывалась ваша работа.</string>
     <string name="settingsUsageConnectionFailed">Не удалось сохранить подключение. Попробуйте ещё раз.</string>
+    <string name="settingsUsageConnectionGivenEmail">Каждая запись содержит адрес электронной почты, с которым вы вошли в Claude Code, если он есть на компьютере старпома.</string>
     <string name="settingsUsageConnectionHeaderKept">Хранится в Секретах. Введите, чтобы заменить</string>
     <string name="settingsUsageConnectionHeaderName">Имя заголовка</string>
     <string name="settingsUsageConnectionHeaderValue">Значение заголовка</string>
@@ -11634,8 +11629,8 @@
     <string name="taskQueueWaitFilingUnread">Старпом ещё не посмотрел её</string>
     <string name="taskQueueWaitFilingYours">Ждёт, пока вы нажмёте «Запустить»</string>
     <string name="taskQueueWaitPlanParts">Ждёт, пока будут созданы части плана</string>
-    <string name="taskQueueWaitSince">%2$s · с %1$s</string>
-    <string name="taskQueueWaitSinceUnrecorded">%1$s · начало ожидания не записано</string>
+    <string name="taskQueueWaitSince">%2$s\u2003с %1$s</string>
+    <string name="taskQueueWaitSinceUnrecorded">%1$s\u2003начало ожидания не записано</string>
     <string name="taskQueueWaitStarts">Начнётся %1$s</string>
     <string name="taskQueueWaitTag">Ждёт тега, в который войдёт работа: %1$s</string>
     <string name="taskQueueWaitTagApart">Не запустится сама: ни один тег не содержит работу, слитую в нескольких проектах (%1$s; остальное в %2$s)</string>
@@ -11738,13 +11733,31 @@
     <string name="taskTimeWholeClosed">%1$s от создания до закрытия</string>
     <string name="taskTimeWholeOpen">%1$s от создания до сейчас, ещё открыта</string>
     <string name="taskWaitBackgroundRunningSince">Фоновая работа, выполняется с %1$s</string>
+    <string name="taskWaitBackgroundWork">Фоновая работа</string>
+    <string name="taskWaitBacklog">Ждёт «Запустить»</string>
     <string name="taskWaitChainUntil">Ждёт %2$s. %1$s ждёт до %3$s</string>
     <string name="taskWaitChainUpdate">Ждёт %2$s. %1$s ждёт обновления приложения</string>
     <string name="taskWaitChainVia">Ждёт %2$s, а та ждёт %1$s</string>
+    <string name="taskWaitDecision">Ждёт вашего решения</string>
+    <string name="taskWaitDueCheckBack">возврат к работе был назначен на %1$s</string>
+    <string name="taskWaitDueEvents">следующие события были назначены на %1$s</string>
+    <string name="taskWaitDueRead">следующее чтение было назначено на %1$s</string>
+    <string name="taskWaitDueReset">сброс лимита был назначен на %1$s</string>
+    <string name="taskWaitDueStart">запуск был назначен на %1$s</string>
+    <string name="taskWaitLabelRecorded">%1$s\u2003ожидание записано %2$s</string>
+    <string name="taskWaitLine">%2$s\u2003%1$s</string>
+    <string name="taskWaitLineRecorded">%2$s\u2003%1$s\u2003ожидание записано %3$s</string>
+    <string name="taskWaitNextCheckBack">возврат к работе в %1$s</string>
+    <string name="taskWaitNextEvents">следующие события в %1$s</string>
+    <string name="taskWaitNextRead">следующее чтение в %1$s</string>
+    <string name="taskWaitNextReset">сброс лимита в %1$s</string>
+    <string name="taskWaitNextStart">запуск в %1$s</string>
     <string name="taskWaitNotStarted">%1$s (не запущена)</string>
     <string name="taskWaitOn">Ждёт %1$s</string>
     <string name="taskWaitOnUntil">Ждёт %1$s. Она ждёт до %2$s</string>
     <string name="taskWaitOnUpdate">Ждёт %1$s. Она ждёт обновления приложения</string>
+    <string name="taskWaitScheduledContinuation">Запланированное продолжение</string>
+    <string name="taskWaitScheduledStart">Запланированный запуск</string>
     <string name="terminalStepClose">Результат отправлен на карточку шага. Нажмите Return, чтобы закрыть это окно.</string>
     <string name="terminalStepCommand">Команда — ровно так, как она выполнится:</string>
     <string name="terminalStepExited">Готово. Код завершения:</string>

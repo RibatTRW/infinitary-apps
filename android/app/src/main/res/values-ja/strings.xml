@@ -3448,7 +3448,7 @@
     <string name="knowledgePanelInstruction">指示</string>
     <string name="knowledgePanelItsSources">出典</string>
     <string name="knowledgePanelKeptSources">保存した出典</string>
-    <string name="knowledgePanelKeyHint">矢印キー：選択 · Shift + 矢印キー：回転 · Enter：詳細を見る · Home：リセット</string>
+    <string name="knowledgePanelKeyHint">矢印キー：選択、Shift + 矢印キー：回転、Enter：詳細を見る、Home：リセット</string>
     <string name="knowledgePanelMethod">方法</string>
     <plurals name="knowledgePanelMoreFindings">
         <item quantity="other">ほか%1$s件は「知見」にあります。</item>
@@ -3497,7 +3497,7 @@
     <string name="knowledgePanelOriginQuote">%1$s からの引用</string>
     <string name="knowledgePanelOriginReport">%1$s の報告</string>
     <string name="knowledgePanelOriginYourWords">あなたの言葉</string>
-    <string name="knowledgePanelPointerHint">左右にドラッグ：回転 · フォーカス中にスクロール：ズーム</string>
+    <string name="knowledgePanelPointerHint">左右にドラッグ：回転、フォーカス中にスクロール：ズーム</string>
     <string name="knowledgePanelPrevious">前へ</string>
     <string name="knowledgePanelPrivateCollection">個人用</string>
     <string name="knowledgePanelProject">プロジェクト</string>
@@ -3830,7 +3830,6 @@
     <string name="nowPanelBoardAskStart">%1$s を今すぐ開始しますか？プランの利用枠を消費します。待っている対象は先に改めて確認されます。</string>
     <string name="nowPanelBoardAskStartAgain">%1$s を再び開始しますか？担当の乗組員が同じ会話で続け、プランの利用枠を消費します。</string>
     <string name="nowPanelBoardAskedAt">依頼\u2003%1$s</string>
-    <string name="nowPanelBoardAsksHint">矢印キーで移動\u2003%1$s で開く</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="other">あなたの依頼、%1$s 件のメッセージ</item>
     </plurals>
@@ -3852,9 +3851,6 @@
     <string name="nowPanelBoardDragStarted">列までドラッグしてください。各列に、ドロップしたときの動作が表示されます。</string>
     <string name="nowPanelBoardDropAsks">「タスクを取りやめ」は一度だけ確認します。キャンセルしても何も書き込まれません。</string>
     <string name="nowPanelBoardDropChanged">%1$s が変更されました。ドロップする前にもう一度確認してください。</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="other">取りやめ\u2003%1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">検索は最新の一致で止まります。キーやタイトルをもっと入力して絞り込んでください。</string>
     <string name="nowPanelBoardEarlierReading">以前のタスクを探しています…</string>
     <string name="nowPanelBoardEarlierUnavailable">以前の結果は現在利用できません。「完了、過去7日間」には今週の分が引き続き表示されます。</string>
@@ -8587,6 +8583,7 @@
     <string name="settingsPanelsKeysOtherRail">反対のパネル列</string>
     <string name="settingsPanelsKeysProjects">プロジェクト</string>
     <string name="settingsPanelsKeysRemove">削除</string>
+    <string name="settingsPanelsKeysShare">共有</string>
     <string name="settingsPanelsKeysShowOrHide">表示/非表示</string>
     <string name="settingsPanelsLeftBottom">左のパネル列、下</string>
     <string name="settingsPanelsLeftRail">左のパネル列</string>
@@ -9624,6 +9621,7 @@
     <string name="settingsUsageConnectionEdit">編集</string>
     <string name="settingsUsageConnectionEmailLine">このコンピュータに Claude Code のサインインがあれば、各記録にそのメールアドレスが含まれ、人ごとの表示であなたの作業が数えられます。</string>
     <string name="settingsUsageConnectionFailed">接続を保存できませんでした。もう一度お試しください。</string>
+    <string name="settingsUsageConnectionGivenEmail">一等航海士のコンピュータに Claude Code のサインインがあれば、各記録にそのメールアドレスが含まれます。</string>
     <string name="settingsUsageConnectionHeaderKept">シークレットに保管済み。入力すると置き換え</string>
     <string name="settingsUsageConnectionHeaderName">ヘッダー名</string>
     <string name="settingsUsageConnectionHeaderValue">ヘッダーの値</string>
@@ -10599,8 +10597,8 @@
     <string name="taskQueueWaitFilingUnread">一等航海士はまだ確認していません</string>
     <string name="taskQueueWaitFilingYours">あなたが開始を押すのを待っています</string>
     <string name="taskQueueWaitPlanParts">計画のパートの作成待ち</string>
-    <string name="taskQueueWaitSince">%2$s · %1$s から</string>
-    <string name="taskQueueWaitSinceUnrecorded">%1$s · 待機開始時刻は記録されていません</string>
+    <string name="taskQueueWaitSince">%2$s\u2003%1$s から</string>
+    <string name="taskQueueWaitSinceUnrecorded">%1$s\u2003待機開始時刻は記録されていません</string>
     <string name="taskQueueWaitStarts">%1$s に開始</string>
     <string name="taskQueueWaitTag">%1$s を含むタグ待ち</string>
     <string name="taskQueueWaitTagApart">自動では開始できません。複数のプロジェクトにマージされた作業をすべて含むタグはありません（%1$s、残りは %2$s）</string>
@@ -10697,13 +10695,31 @@
     <string name="taskTimeWholeClosed">作成から終了まで %1$s</string>
     <string name="taskTimeWholeOpen">作成から現在まで %1$s（まだ終了していません）</string>
     <string name="taskWaitBackgroundRunningSince">バックグラウンド処理、%1$s から実行中</string>
+    <string name="taskWaitBackgroundWork">バックグラウンド処理</string>
+    <string name="taskWaitBacklog">開始待ち</string>
     <string name="taskWaitChainUntil">%2$s 待ち。%1$s は %3$s まで待機</string>
     <string name="taskWaitChainUpdate">%2$s 待ち。%1$s はアプリのアップデート待ち</string>
     <string name="taskWaitChainVia">%2$s 待ち、その先は %1$s 待ち</string>
+    <string name="taskWaitDecision">あなたの判断待ち</string>
+    <string name="taskWaitDueCheckBack">再確認は %1$s の予定でした</string>
+    <string name="taskWaitDueEvents">次の予定は %1$s でした</string>
+    <string name="taskWaitDueRead">次回の取得は %1$s の予定でした</string>
+    <string name="taskWaitDueReset">リセットは %1$s の予定でした</string>
+    <string name="taskWaitDueStart">開始は %1$s の予定でした</string>
+    <string name="taskWaitLabelRecorded">%1$s\u2003%2$s に待機を記録</string>
+    <string name="taskWaitLine">%2$s\u2003%1$s</string>
+    <string name="taskWaitLineRecorded">%2$s\u2003%1$s\u2003%3$s に待機を記録</string>
+    <string name="taskWaitNextCheckBack">再確認 %1$s</string>
+    <string name="taskWaitNextEvents">次の予定 %1$s</string>
+    <string name="taskWaitNextRead">次回の取得 %1$s</string>
+    <string name="taskWaitNextReset">リセット %1$s</string>
+    <string name="taskWaitNextStart">開始時刻 %1$s</string>
     <string name="taskWaitNotStarted">%1$s(未開始)</string>
     <string name="taskWaitOn">%1$s 待ち</string>
     <string name="taskWaitOnUntil">%1$s 待ち。%2$s まで待機</string>
     <string name="taskWaitOnUpdate">%1$s 待ち。アプリのアップデート待ち</string>
+    <string name="taskWaitScheduledContinuation">継続予定</string>
+    <string name="taskWaitScheduledStart">開始予定</string>
     <string name="terminalStepClose">結果はステップのカードに送られました。このウインドウを閉じるには Return キーを押してください。</string>
     <string name="terminalStepCommand">実行されるとおりのコマンド:</string>
     <string name="terminalStepExited">完了。終了ステータス:</string>
