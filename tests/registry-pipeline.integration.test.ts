@@ -129,6 +129,7 @@ describe("a sample listing", () => {
     const pull = hub.open(1, octocat, file(listing()));
     expect(await run(hub, 1)).toBe("merged");
     expect(pull.merged).toBe(true);
+    expect(hub.message()).toBe("List tokyo-clock 1.0.0 (#1)");
     expect(Object.keys(hub.files()).sort()).toEqual(["index.json", "listings/tokyo-clock.json"]);
     expect(index(hub)).toEqual([listing()]);
     expect(hub.labels(1)).toEqual(["registry listing"]);
@@ -150,6 +151,7 @@ describe("a sample listing", () => {
     expect(
       await run(hub, 2, { dir: panelFolder({ "manifest.json": JSON.stringify(manifest) }) }),
     ).toBe("merged");
+    expect(hub.message()).toBe("List tokyo-clock 1.1.0 (#2)");
     // Its files now hold what a check would refuse: taking it back asks for neither check nor review.
     hub.open(3, octocat, file({ ...next, withdrawn: { reason: "author" } }));
     const ask = async () => {
@@ -159,6 +161,7 @@ describe("a sample listing", () => {
       await run(hub, 3, { dir: panelFolder({ "server.ts": "export default {};\n" }), ask }),
     ).toBe("merged");
     expect(index(hub)[0]?.withdrawn).toEqual({ reason: "author" });
+    expect(hub.message()).toBe("Take back tokyo-clock (#3)");
   });
 
   it("waits for the agreement check, then merges with no second review", async () => {
