@@ -127,7 +127,6 @@ import type {
 } from "./integrations";
 import type { AppInfo, InvokeResponse, RecordedKey } from "./ipc";
 import type { JoinAtAnswer, JoinAtOptions, SetUpHere, SetUpReads } from "./joinByAddress";
-import type { KeptFilesComputers, KeptFilesLength, KeptFilesView } from "./keptFiles";
 import type { KeptJobsView, KeptJobView, KeptRemoveResult } from "./keptJobs";
 import type { MainCommandId, PanelCommand, PanelCommandId, ShellCommandId } from "./keyboard";
 import type { KeymapSnapshot, SavedKeymap } from "./keymap";
@@ -212,9 +211,9 @@ import type {
 } from "./repos";
 import type { ResetAnswer, ResetScope } from "./reset";
 import type { ComputerResourcesView } from "./resources";
+import type { RetentionApi } from "./retentionApi";
 import type { ReviewModels } from "./reviewModels";
 import type { RunbookView } from "./runbooks";
-import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
 import type { SecretBringAnswer, SecretBringInput } from "./secretBring";
 import type {
@@ -1395,25 +1394,7 @@ export type FirstmateApi = {
     setHomeLogin: (enabled: boolean) => Promise<InvokeResponse<"inf:home-login:set">>;
     set: (settings: PresenceSettings) => Promise<PresenceSettings>;
   };
-  retention: {
-    purge: () => Promise<{ purgedTasks: number }>;
-    /**
-     * Whether a purge also clears knowledge, which only an alpha or
-     * development build keeps; and the words from outside this build keeps
-     * for a while, which `deleteOutside` deletes on their own.
-     */
-    scope: () => Promise<{ knowledge: boolean; kept?: KeptOutsideData[] }>;
-    /** Replace the words from outside every saved conversation holds with a note (INF-952): one kind's by its label, or every kind's. */
-    deleteOutside: (label?: string) => Promise<OutsideDataDeleted>;
-    /** Keep a closed task's working files: its length and what is kept (docs/task-retention.md). */
-    keptFiles: () => Promise<KeptFilesView>;
-    setKeptFiles: (length: KeptFilesLength) => Promise<KeptFilesView>;
-    removeKeptFiles: () => Promise<KeptFilesView>;
-    /** What each computer keeps, this one first (`kept-files-there.md`). */
-    keptFilesComputers: () => Promise<KeptFilesComputers>;
-    /** Shows the Kept working files folder; only a window on the first mate's computer can. */
-    openKeptFiles: () => Promise<{ ok: true }>;
-  };
+  retention: RetentionApi;
   knowledge: {
     /**
      * Whether this build keeps knowledge - an alpha or development build - and

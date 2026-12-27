@@ -78,6 +78,7 @@ import {
 } from "./forge/projectAccountChoice";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
+import { setAsideHandlers } from "./homeMove/setAsideHome";
 import type { HostCapabilities } from "./host";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
@@ -1051,6 +1052,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:retention:kept-files:set": (length) => services.keptFiles.setLength(length),
     "inf:retention:kept-files:remove": () => services.keptFiles.removeAll(),
     "inf:retention:kept-files:computers": () => services.keptFiles.computers(),
+
+    ...setAsideHandlers(services),
 
     ...knowledgeHandlers(services),
 
