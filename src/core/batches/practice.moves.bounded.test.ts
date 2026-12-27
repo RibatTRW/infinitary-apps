@@ -201,7 +201,10 @@ async function project() {
   };
   /** The default branch `on` once `theirs` landed on it as one commit. */
   const landed = (on: string, theirs: string) =>
-    once("commit-tree", once("merge-tree", "--write-tree", on, theirs), "-p", on, "-m", "land");
+    once(
+      ...["-c", "user.name=Ada Crew", "-c", "user.email=ada@example.com"],
+      ...["commit-tree", once("merge-tree", "--write-tree", on, theirs), "-p", on, "-m", "land"],
+    );
   const textAt = (version: string, path: string) =>
     once("ls-tree", version, path) && once("show", `${version}:${path}`);
   return { at, main, line, start, joins, again, writes, elsewhere, landed, textAt };
