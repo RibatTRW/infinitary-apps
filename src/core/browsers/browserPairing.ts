@@ -56,8 +56,8 @@ export type BrowserClaim =
 
 /**
  * The browsers paired with this first mate (docs/browser-door.md, "Pairing"):
- * the one writer of `userData/browsers/browsers.json`, and the links + A
- * browser makes, kept in memory as only their code's SHA-256.
+ * the one writer of `userData/browsers/browsers.json`, and the links Control
+ * from a web browser makes, kept in memory as only their code's SHA-256.
  *
  * A browser is kept by its public key alone, never anything it could replay:
  * its private key never leaves the browser, which made it non-extractable, so

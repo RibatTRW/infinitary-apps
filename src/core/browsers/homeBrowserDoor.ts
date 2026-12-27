@@ -56,9 +56,9 @@ export type HomeBrowserDoorOptions = {
  * door serves at the computer's Tailscale name. The door and the connection
  * read it; Settings -> Devices hears it whole on `inf:browsers`.
  *
- * The Tailscale certificate is fetched only after the captain's press in + A
- * browser, which says first that the name will appear in public certificate
- * logs; once one is kept for the name, it is renewed without asking.
+ * The Tailscale certificate is fetched only after the captain's press in
+ * Control from a web browser, which says first that the name will appear in
+ * public certificate logs; once one is kept for the name, it is renewed without asking.
  */
 export class HomeBrowserDoor {
   readonly pairing: BrowserPairing;
