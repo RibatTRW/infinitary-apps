@@ -99,7 +99,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -118,9 +117,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.compose.currentStateAsState
 import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneCardDraw
 import com.getinfinitary.kit.PhoneCardDeparture
@@ -150,7 +146,6 @@ import com.getinfinitary.kit.PhoneTyping
 import com.getinfinitary.kit.secretsHome
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
-import com.getinfinitary.kit.isNull
 import com.getinfinitary.kit.list
 import com.getinfinitary.kit.numeric
 import com.getinfinitary.kit.text
@@ -163,8 +158,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlin.math.abs
-import kotlin.math.ceil
-import kotlin.math.floor
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -619,6 +612,7 @@ internal fun CardPage(
     val linkRevision by session.cardLinkCounts.collectPart(card.id) { it[card.id]?.revision }
     var linkInput by remember(card.id) { mutableStateOf<JsonElement?>(null) }
     LaunchedEffect(card.id, linkRevision) { if (linkRevision != null) session.cardLinkInput(card.id)?.let { linkInput = it.value } }
+    val privateSites by session.privateSites.collectAsState()
     val density = LocalDensity.current.density
     // INF-3296's phone piece: Point at, Annotate and the note editor, with the notes the card's draft queues for the reply.
     val notes = remember(card.id) { CardNotes(card.id, drafts) { drawnBody.get() } }
@@ -827,28 +821,8 @@ internal fun CardPage(
         onDispose { if (typing.card == card.id) typing.card = null }
     }
     KeepCardPlace(scroll, typingHere, holdsKeyboard = typingHere && keyboardUp) { bodySpan }
-    // A window made again, as for a new language, drops the focus: a reply that held the keyboard as the window went takes
-    // it back once the new window holds the focus. A turn, a fold or a resize keeps the window (the manifest's
-    // configChanges). After the window is made again the system opens the reply's input more than once, and drops a show
-    // asked while it does, at moments the app cannot see; so the keyboard is asked for again every 20 frames until it
-    // shows, the reply loses the focus, or 120 frames have passed.
-    var replyHeld by rememberSaveable { mutableStateOf(false) }
-    val replyResumes = remember { replyHeld }
-    SideEffect { replyHeld = replyFocused && keyboardUp }
-    val window = LocalWindowInfo.current
+    KeepsReplyKeyboard(shown, { replyFocused }, keyboardUp, faceReply)
     val softKeyboard = LocalSoftwareKeyboardController.current
-    val keyboardShows by rememberUpdatedState(keyboardUp)
-    LaunchedEffect(Unit) {
-        if (!replyResumes) return@LaunchedEffect
-        snapshotFlow { front }.first { it }
-        snapshotFlow { window.isWindowFocused }.first { it }
-        if (runCatching { faceReply.requestFocus() }.isFailure) return@LaunchedEffect
-        for (frame in 0 until 120 step 20) {
-            if (frame > 0 && (keyboardShows || !replyFocused)) return@LaunchedEffect
-            softKeyboard?.show()
-            repeat(20) { withFrameNanos {} }
-        }
-    }
     // The card's content as its scroller lays it out, which the reply's and the body's places are read against.
     val content = remember { arrayOfNulls<LayoutCoordinates>(1) }
     var replyAt by remember { mutableStateOf<Rect?>(null) }
@@ -868,17 +842,7 @@ internal fun CardPage(
         }
         else -> bodyBox?.let { Rect(0f, bodyAt + it.top * density, 1f, bodyAt + it.bottom * density) }
     }
-    val resting by rememberUpdatedState(typed)
-    LaunchedEffect(typed != null) {
-        if (resting == null) return@LaunchedEffect
-        // Read again whenever the box moves or grows, or the room or the content's reach changes; a scroll alone changes
-        // none of them, so the person's own scroll is never undone.
-        snapshotFlow { resting?.let { Triple(it, scroll.viewportSize, scroll.maxValue) } }.filterNotNull().collect { (box, room, reach) ->
-            if (room <= 0) return@collect
-            val to = PhoneTyping.rest(floor(box.top).toInt(), ceil(box.bottom).toInt(), scroll.value, room, reach, margin)
-            if (to != scroll.value) scroll.scrollTo(to)
-        }
-    }
+    RestsTypedBox(typed, scroll, margin)
     // While a box types in a card that runs past its scroller, the content runs 16 dp further, so a box at the card's
     // foot can still rest with that margin under it; a card that shows whole keeps still.
     val further = remember { intArrayOf(0) }
@@ -905,22 +869,7 @@ internal fun CardPage(
     // Its sound clip stops when the card leaves the front, ends or goes.
     LaunchedEffect(shown, card.isPast) { if (!shown || card.isPast) CardSound.stop(card.id) }
     DisposableEffect(card.id) { onDispose { CardSound.stop(card.id) } }
-    // As on the iPhone, a card shown while out of reach reads its thread once the computer is back. A past card came
-    // whole with its thread.
-    LaunchedEffect(session, shown, card.id, card.isPast) {
-        session.follow {
-            if (!shown || card.isPast) return@follow
-            runCatching { session.readThread(card.id) }
-        }
-    }
-    // A card is read once its body drew while it was shown at rest in the app in front (INF-7399): a card a press or a
-    // swipe passes before it draws was never read. A phone whose WebView cannot draw a body reads the card at rest.
-    // Read out of reach, it is marked seen once the computer is back, if it is still shown.
-    val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
-    val read = atRest && draw.countsAsRead && resumed && !card.isPast
-    val reads by rememberUpdatedState(onRead)
-    LaunchedEffect(read, card.currentUpdateId) { if (read) reads() }
-    LaunchedEffect(read, inReach, card.currentUpdateId) { if (read && inReach) session.markSeen(card) }
+    ReadsCard(session, card, shown, inReach, settled = atRest && draw.countsAsRead, onRead)
 
     // A stopped body's choices use its last reading, the last saved answers, and never call it fresh (docs/android.md, "Home").
     fun submission(): JsonElement = card.submission(reading, fresh = reading != null && drawNow != PhoneCardDraw.Stopped)
@@ -1201,19 +1150,7 @@ internal fun CardPage(
     // while the chrome is hidden its words run the end zone further, over which its bottom edge rises with the row.
     val chrome = LocalHomeChrome.current
     val tucked = shown && chrome?.beside == true
-    val readerMoves = rememberReaderMoves(scroll)
-    LaunchedEffect(scroll, tucked, chrome, showsBack) {
-        if (!tucked || chrome == null || showsBack) return@LaunchedEffect
-        snapshotFlow { scroll.value to scroll.maxValue }.collect { (value, max) ->
-            chrome.scrolled(value / density.toDouble(), max / density.toDouble(), chrome.span.toDouble(), readerMoves.value)
-        }
-    }
-    // The top bar's leaving or return moves the stage's top; the face scrolls by as much, so the words being read keep
-    // their place while the edges move.
-    LaunchedEffect(scroll, tucked, chrome, showsBack) {
-        if (!tucked || chrome == null || showsBack) return@LaunchedEffect
-        chrome.holdWords(scroll, density)
-    }
+    TellsChromeScroll(chrome, tucked && !showsBack, scroll, density)
     val endZone = tucked && chrome?.overRow == true
     val rise = if (endZone) chrome!!.edgeRise * chrome.span * density else 0f
     val surface = Modifier.cardSurface(snug, if (rise > 0f) RisenCardShape(PhoneTheme.cardRadius, rise) else RoundedCornerShape(PhoneTheme.cardRadius))
@@ -1341,35 +1278,7 @@ internal fun CardPage(
             Column(Modifier.weight(1f).fillMaxWidth().underBar(scroll, barStays, palette.line).verticalScroll(scroll).testTag("card-scroll")
                 .onPlaced { content[0] = it }.measuresAgain(scrollMeasuresAgain)) {
                 if (!barStays) bar()
-                Column(Modifier.fillMaxWidth().tapPutsKeyboardDown(keyboardNow, keyboardDown)
-                    .padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space2)) {
-                    // Someone else's pull request, the model chip and, on a merge card, its risk dots share the head's first
-                    // line, as on the iPhone.
-                    val risk = card.value["risk"]["declared"]
-                    val theirs = PhoneTheirs.of(card.value)
-                    if (card.firstmateModelChip != null || !risk.isNull || theirs != null) {
-                        Row(Modifier.padding(bottom = PhoneTheme.space2), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
-                            verticalAlignment = Alignment.CenterVertically) {
-                            theirs?.let { CardTheirsChip(it, Modifier.weight(1f, fill = false)) }
-                            card.firstmateModelChip?.let { label ->
-                                Text(label, style = PhoneFonts.micro, color = palette.secondary, modifier = Modifier
-                                    .border(1.dp, palette.line, RoundedCornerShape(50))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp).testTag("card-model"))
-                            }
-                            if (risk != null && !risk.isNull) CardRiskDots(risk)
-                        }
-                    }
-                    Text(card.title, style = PhoneFonts.headline.ownDirectionFromLeading(), color = palette.text, modifier = Modifier.testTag("card-title"))
-                    revisedLine(card)?.let {
-                        Text(it, style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.padding(top = PhoneTheme.space2).testTag("card-revised"))
-                    }
-                    card.asked?.let { CardAskedLine(card, it) }
-                    // A crewmate's card from an unsafe data reader: a link or request on it may be a stranger's.
-                    if (card.value["unsafeData"].flag) {
-                        Text(PhoneMessages.`cardReaderUnsafeData`(), style = PhoneFonts.caption, color = palette.secondary,
-                            modifier = Modifier.padding(top = PhoneTheme.space2).testTag("card-unsafe-data"))
-                    }
-                }
+                CardHead(card, keyboardNow, keyboardDown)
                 if (card.isPast) PastEnding(card)
                 CardSteps(card, beforeBody = true)
                 val bodyHeight = if (height > 0) height.dp else 48.dp
@@ -1438,6 +1347,7 @@ internal fun CardPage(
                     update = {
                         it.declare(card); it.front = front; it.visibility = if (faceUp) View.VISIBLE else View.INVISIBLE
                         linkInput?.let(it::votes)
+                        it.privateSites(privateSites)
                     },
                     onRelease = { body ->
                         drawnBody.compareAndSet(body, null)

@@ -170,6 +170,8 @@ class PhoneSession(
     val call = PhoneCall(scope, callLink, now)
     private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) },
         call::turned)
+    private val grouping = PhoneSessionCrewGrouping(scope, { contact }) { read(it) }
+    private val sites = PhoneSessionPrivateSites(scope, { contact }) { read(it) }
     /**
      * INF-6366, the iPhone's `stripRounds`: the message area's rounds, newest first, from the conversation's newest page
      * with each message's reply taken from the last turn (`PhoneConversation.strip`); the last turn's two messages alone
@@ -221,16 +223,12 @@ class PhoneSession(
     private var homeHearsWhileReading = false
     private var homeHoldsTranscripts = false
     private var sceneObservations = false
-    private val _crewGrouping = MutableStateFlow<String?>(null)
-    /**
-     * How the computer's own crew animation groups the crew (`crew-grouping`, docs/android.md, "Grouping the crew"), as
-     * heard at each reach or in a look push; null until heard. A phone that has not chosen its own starts from it, once
-     * (`PhoneCrewGrouping`); this phone's choice is never sent to the computer.
-     */
-    val crewGrouping: StateFlow<String?> = _crewGrouping.asStateFlow()
-    private val _homeGroupsCrew = MutableStateFlow(false)
+    /** How the computer's own crew animation groups the crew; null until heard (`PhoneSessionCrewGrouping`). */
+    val crewGrouping: StateFlow<String?> get() = grouping.grouping
+    /** The captain's Private sites list, which a card's body and its thread open plain http to (`PhoneSessionPrivateSites`). */
+    val privateSites: StateFlow<List<String>> get() = sites.sites
     /** The computer answers its grouping, so the phone's Appearance offers its own choice. */
-    val homeGroupsCrew: StateFlow<Boolean> = _homeGroupsCrew.asStateFlow()
+    val homeGroupsCrew: StateFlow<Boolean> get() = grouping.homeGroups
     /** The computer takes the scene's settled level: it lists the Android device kinds and the event's change. */
     private var homeTakesSceneLevel = false
     private val usageWaiting = PhoneDiagnosticsQueue()
@@ -881,7 +879,7 @@ class PhoneSession(
         hear(); framed = now()
         PhoneTakeOver.welcomed(_mac.value, frame)?.let(::updateMac)
         PhoneHomeMove.kept(_mac.value, number)?.let(::updateMac)
-        if (catchUp == "reload") { sequence = seq; caughtUp = false; owed.clear(); attention.unprime() }
+        if (catchUp == "reload") { sequence = seq; caughtUp = false; owed.clear(); attention.unprime(); sites.reloaded() }
         _access.value = if (frame["access"].text == "full") "full" else "read"
         this.epoch = epoch
         welcomeSeq = seq
@@ -912,8 +910,7 @@ class PhoneSession(
         homeStampsFeed = PhoneContract.feedPushStamp in changes
         homeHearsShown = PhoneContract.catchUpShown in changes
         homeTakesSceneLevel = PhoneContract.androidSystem in changes && PhoneContract.phoneSceneLevel in changes
-        _homeGroupsCrew.value = PhoneContract.crewGrouping in changes
-        if (!_homeGroupsCrew.value) _crewGrouping.value = null
+        grouping.welcomed(PhoneContract.crewGrouping in changes)
         _homeTakesTailscale.value = PhoneContract.phoneTailscale in changes
         moveReach.homeKeepsGivenAddresses = PhoneContract.homeAddedAddresses in changes
         _homeTakesPictureSets.value = PhoneContract.pictureSets in changes
@@ -1029,6 +1026,7 @@ class PhoneSession(
                 channel == "inf:app:sign-in-ended" -> payload["id"].text?.let { onSignInEnded?.invoke(it) }
                 channel == "inf:secrets:changed" -> onSecretsChanged?.invoke()
                 channel == "inf:card-links" && homeSharesCards -> PhoneCardLinks.View.read(payload)?.let { _cardLinks.value = it }
+                channel == "inf:browser:private-sites" && payload != null -> sites.heard(payload)
                 channel == "inf:card-link-input" && homeCountsLinkInput -> PhoneCardLinks.counts(payload)?.let { _cardLinkCounts.value = it }
                 channel == "inf:computers:presence" && sceneObservations -> PhoneComputerPresence.list(payload)?.let { list ->
                     if (holding) held?.computers = list else _computers.value = list
@@ -1038,8 +1036,8 @@ class PhoneSession(
             // A replay ends in reach, where the open page reads again anyway.
             if (!replayed && (channel in SETTINGS_PUSHES || (channel == "inf:event" && payload["type"].text in SETTINGS_EVENTS))) _settingsRevision.value += 1
             // The look, pushed whole whenever a screen changes it; a computer that lists the change always names its grouping's absence.
-            if (_homeGroupsCrew.value && channel == "inf:shell:preferences") (payload["appearance"] as? JsonObject)?.let { look ->
-                _crewGrouping.value = look["crewGrouping"].text ?: "computer"
+            if (grouping.homeGroups.value && channel == "inf:shell:preferences") (payload["appearance"] as? JsonObject)?.let { look ->
+                grouping.heard(look["crewGrouping"].text)
             }
             panels.pushed(channel, payload, held?.panelPushes)
         } finally {
@@ -1135,7 +1133,8 @@ class PhoneSession(
             onSecretsChanged?.invoke()
             waitingReads.wake()
             readDrafts()
-            readCrewGrouping()
+            grouping.reached()
+            sites.reached()
             handUsage()
             attention.sendOwedSightings()
             strip.reached()
@@ -1514,18 +1513,6 @@ class PhoneSession(
         attention.clear()
         _cards.value = emptyList(); _threads.value = emptyMap(); _pastCards.value = emptyList(); _taskBoard.value = null; _computers.value = emptyList(); _intents.value = emptyList(); _feed.value = null; _lastTurn.value = null; syncedTurn = null; _firstRun.value = null
         strip.clear()
-    }
-
-    /**
-     * Reads the computer's crew grouping at each reach; a look push carries each later change. This phone keeps only the
-     * first it hears, while it has no choice of its own (`PhoneCrewGrouping.seed`).
-     */
-    private fun readCrewGrouping() {
-        if (!_homeGroupsCrew.value || contact != PhoneReach.InReach) return
-        scope.launch {
-            val value = runCatching { read(PhoneRequest.`crewGrouping`.raw) }.getOrNull() ?: return@launch
-            if (_homeGroupsCrew.value) value["grouping"].text?.let { _crewGrouping.value = it }
-        }
     }
 
     private fun readDrafts() {
