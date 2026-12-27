@@ -123,7 +123,13 @@ Record the version, selection reasons, files or parts, required platforms or dev
   So are the thread and evidence owners `CardStore` keeps behind its own methods, `src/core/storage/cardThreadStore.ts` and `src/core/storage/cardEvidenceStore.ts`, each to the tests that drive its tables through `cardStore.ts`, a hub over `TWO_HOP_IMPORTER_CAP`.
   Every module `src/core/index.ts` imports selects the tests that start the core through `index.ts`, a hub over `TWO_HOP_IMPORTER_CAP`.
   `src/core/homeMove/outgoingRecord.ts` and `src/core/homeMove/outgoingRun.ts` select the resume and pack tests that drive interrupted copies and the record's packs through move wiring and `OutgoingHomeMove`, beyond two hops.
-  What the Chrome engine and its connection guard import, `src/main/host/pageProtocol.ts`, `src/core/browser/addresses.ts`, `src/core/browser/destinations.ts` and `src/shared/envSettings.ts`, selects the engine's three probe files, which start both through `tests/helpers/chromeEngineSite.ts`, three hops away.
+  What the Chrome engine and its connection guard import,
+  `src/main/host/pageProtocol.ts`,
+  `src/core/browser/addresses.ts`,
+  `src/core/browser/destinations.ts` and `src/shared/envSettings.ts`,
+  selects the engine's four probe files,
+  which start both through `tests/helpers/chromeEngineSite.ts`,
+  three hops away.
   An inventory test declares additional indirect files in an `inventoryFiles` literal array of project-relative file paths in its own test file, as `src/shared/actions.test.ts` does for its settings request schemas.
   A generated file's freshness test that reads a source no path constant names declares that source the same way,
   as `src/core/personal/infinitaryEnv.test.ts` does for `src/shared/personal/computerContracts.ts` and `knowledgeContracts.ts`,
@@ -1901,10 +1907,15 @@ The Settings words bundle, `assets/SettingsWords.generated.js`, which `scripts/g
 
 ## The installed browser policy check on request
 
-`installed-browser-policy.yml` runs `src/main/host/chrome/installedBrowserPolicy.integration.test.ts` on GitHub's hosted `ubuntu-24.04` under a virtual screen (`docs/task-browser.md`, "Under the organization's policy").
-The test writes a real Chrome policy file in `/etc/opt/chrome/policies/managed` with `sudo`, which changes the computer for every Chrome on it, so it acts only where `RUNNER_ENVIRONMENT` is `github-hosted` and the workflow sets `INFINITARY_INSTALLED_BROWSER_POLICY=1`, and the workflow never runs on `LINUX_RUNNER`.
+`installed-browser-policy.yml` runs `src/main/host/chrome/installedBrowserPolicy.integration.test.ts` on GitHub's hosted `ubuntu-24.04` under a virtual screen (`docs/task-browser.md`,
+"Under the organization's policy"),
+then drives Chrome and Edge beside a stand-in desktop (`docs/testing/linux-desktop-browsers.md`).
+The policy test writes a real Chrome policy file in `/etc/opt/chrome/policies/managed` with `sudo`,
+which changes the computer for every Chrome on it,
+so it acts only where `RUNNER_ENVIRONMENT` is `github-hosted` and the workflow sets `INFINITARY_INSTALLED_BROWSER_POLICY=1`,
+and the workflow never runs on `LINUX_RUNNER`.
 No pull request starts it: a task whose change edits `src/main/host/chrome/` or the workflow requests it once at its final version with `POST /repos/{owner}/{repo}/actions/workflows/installed-browser-policy.yml/dispatches` and `{"ref":"<branch>","return_run_details":true}` ("What a task branch requests").
-It checks the forced extension's start before the first page, `URLBlocklist`, `DownloadRestrictions`, `RemoteDebuggingAllowed` set to `false`, and a forced extension that cannot install.
+The policy test checks the forced extension's start before the first page, `URLBlocklist`, `DownloadRestrictions`, `RemoteDebuggingAllowed` set to `false`, and a forced extension that cannot install.
 
 ## The Claude managed tier check on request
 

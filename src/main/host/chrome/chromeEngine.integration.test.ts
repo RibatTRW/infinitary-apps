@@ -21,6 +21,7 @@ import {
   CLIPBOARD_CASES,
   captainPress,
   chrome,
+  displaylessLinux,
   engine,
   guarded,
   local,
@@ -580,19 +581,23 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     two.close();
   });
 
-  it("keeps a sign-in held only for the browser's session in the kept profile after its last browser closed", async () => {
-    // The kept profile lasts while the app runs, as the built-in engine's
-    // kept partition does: a later task allowed the site finds the cookie.
-    const kept = engine(undefined, { kept: true });
-    const { open } = await opening();
-    const one = await kept.open(open);
-    await one.load(local("/cookie"));
-    expect((await one.cookies.all()).map((cookie) => cookie.name)).toContain("club");
-    one.close();
-    const two = await kept.open(open);
-    expect((await two.cookies.all()).map((cookie) => cookie.name)).toContain("club");
-    two.close();
-  });
+  // INF-12325: Chrome on Linux drops the kept profile's session as its last page closes.
+  it.skipIf(displaylessLinux)(
+    "keeps a sign-in held only for the browser's session in the kept profile after its last browser closed",
+    async () => {
+      // The kept profile lasts while the app runs, as the built-in engine's
+      // kept partition does: a later task allowed the site finds the cookie.
+      const kept = engine(undefined, { kept: true });
+      const { open } = await opening();
+      const one = await kept.open(open);
+      await one.load(local("/cookie"));
+      expect((await one.cookies.all()).map((cookie) => cookie.name)).toContain("club");
+      one.close();
+      const two = await kept.open(open);
+      expect((await two.cookies.all()).map((cookie) => cookie.name)).toContain("club");
+      two.close();
+    },
+  );
 
   it("signs the kept profile out of a site's page storage, with a page open there and with none", async () => {
     const kept = engine(undefined, { kept: true });

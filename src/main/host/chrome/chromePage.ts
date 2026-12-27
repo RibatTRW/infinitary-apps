@@ -12,6 +12,7 @@ import {
   type AskGrants,
   endAsks,
   layOut,
+  type OwnClipboard,
   type PageClipboard,
   type ProtocolPage,
   pageDrawn,
@@ -130,15 +131,17 @@ export type ChromePageInput = {
   viewport: HostBrowserViewport;
   cookies: HostBrowserCookies;
   clipboard: PageClipboard;
+  /** Chrome's own clipboard, where it cannot reach the computer's (`ProtocolPage.ownClipboard`). */
+  ownClipboard?: OwnClipboard;
   /** What the page's browser was let use (docs/task-browser.md, "A site's asks"). */
   grants: AskGrants;
   /**
    * Pictures come from the page's picture stream, never Chrome's screenshot,
-   * which Chrome on Linux and Windows does not answer for a minimized window.
+   * which Chrome on Windows leaves unanswered every other time.
    */
   pictureFromStream: boolean;
-  /** Bring the page's own window forward, or put it back out of sight. */
-  showWindow: (shown: boolean) => Promise<void>;
+  /** Bring the page's own window forward, or put it back out of sight; absent where it has none. */
+  showWindow?: (shown: boolean) => Promise<void>;
   /**
    * Whether Chrome asks about an address only another app could open, in a
    * question that stops the page taking input: on macOS and Windows only when
@@ -200,6 +203,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
     alive: () => !closed,
     url: () => url,
     clipboard: input.clipboard,
+    ...(input.ownClipboard ? { ownClipboard: input.ownClipboard } : {}),
   };
   const send = pageSend(shared);
   // A frame Chrome could not prepare stays held: its preparation is what
@@ -852,7 +856,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
       await layOut(send, state);
       if (!closed) await restream(send, state);
     },
-    showWindow: input.showWindow,
+    ...(input.showWindow ? { showWindow: input.showWindow } : {}),
     close: () => {
       if (closed) return;
       closed = true;

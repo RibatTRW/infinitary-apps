@@ -237,6 +237,24 @@ export type ProtocolPage = {
   url: () => string;
   /** The clipboard of the computer that runs the page, which a paste reads and a copy writes. */
   clipboard: PageClipboard;
+  /** The clipboard the page's browser keeps to itself, where it cannot reach the computer's. */
+  ownClipboard?: OwnClipboard;
+};
+
+/** What a clipboard holds, in the forms a page pastes and copies: the picture is a PNG in base64, and an absent form is empty. */
+export type ClipboardForms = { text: string; html: string; png: string };
+
+/**
+ * How a page pastes from the computer's clipboard and copies to it when its
+ * browser's own clipboard is another one (docs/task-browser.md, "Installed
+ * browser engines"). Neither fails: a clipboard out of reach leaves
+ * the page as one that pasted or copied nothing.
+ */
+export type OwnClipboard = {
+  /** Runs `use`, which reads the browser's clipboard, with what the computer's holds in it, for a second at most, and settles once it is empty again. */
+  lend: (use: () => Promise<unknown>) => Promise<void>;
+  /** Moves what the page just put on the browser's clipboard to the computer's. */
+  collect: () => Promise<void>;
 };
 
 /** The part of the computer's clipboard a page's paste and copy use (`systemClipboard`). */
@@ -250,6 +268,12 @@ export type PageClipboard = {
   clear: () => void;
   /** It holds nothing, in any form. */
   empty: () => boolean;
+};
+
+/** The computer's clipboard as an engine whose browser keeps its own carries it whole. */
+export type ComputerClipboard = PageClipboard & {
+  read: () => ClipboardForms;
+  write: (forms: ClipboardForms) => void;
 };
 
 /**
@@ -437,18 +461,25 @@ export function protocolMessage(
       }
       state.copying.settled?.();
     } else if (payload === "written") {
-      state.copying.writes = Math.max(0, state.copying.writes - 1);
-      state.copying.wrote += 1;
-      state.copying.settled?.();
+      collected(page, () => {
+        state.copying.writes = Math.max(0, state.copying.writes - 1);
+        state.copying.wrote += 1;
+        state.copying.settled?.();
+      });
     } else if (payload === "refused") {
       state.copying.writes = Math.max(0, state.copying.writes - 1);
       state.copying.settled?.();
     } else if (payload === "copy") {
       state.copying.began += 1;
       state.copying.settled?.();
-    } else if (payload === "copied" || payload === "copied nothing") {
+    } else if (payload === "copied") {
+      collected(page, () => {
+        state.copying.ended += 1;
+        state.copying.copied += 1;
+        state.copying.settled?.();
+      });
+    } else if (payload === "copied nothing") {
       state.copying.ended += 1;
-      if (payload === "copied") state.copying.copied += 1;
       state.copying.settled?.();
     } else if (payload === "menu") state.copying.menu = true;
     else if (payload.startsWith("app ")) {
@@ -578,7 +609,7 @@ function pageAsked(
     end = resolve;
   });
   state.asking.set(key, { context, ...(sessionId ? { sessionId } : {}), end });
-  const answer = (allow: boolean): void => {
+  const tell = (allow: boolean): void => {
     if (!state.asking.has(key) || !page.alive()) return;
     void page
       .sendTo(
@@ -590,6 +621,16 @@ function pageAsked(
         sessionId,
       )
       .catch(() => undefined);
+  };
+  const answer = (allow: boolean): void => {
+    if (allow && kind === "clipboard" && page.ownClipboard) {
+      // What a read gives the page hands over its words only when the page
+      // asks, and Chrome refuses once the clipboard changed: the loan runs out its time.
+      void page.ownClipboard.lend(() => {
+        tell(allow);
+        return new Promise(() => undefined);
+      });
+    } else tell(allow);
   };
   if (!isAskKind(kind)) {
     answer(false);
@@ -659,6 +700,12 @@ function endDialog(state: ProtocolState, key: string): void {
   if (!end) return;
   state.dialogs.delete(key);
   end();
+}
+
+/** Runs `then` once what the page copied is on the computer's clipboard, where the host reads it. */
+function collected(page: ProtocolPage, then: () => void): void {
+  if (!page.ownClipboard) then();
+  else void page.ownClipboard.collect().then(then, then);
 }
 
 /** An ask's call finished, or its document is gone. */
@@ -879,7 +926,7 @@ export async function withinCapture<T>(action: (signal: AbortSignal) => Promise<
 
 /**
  * A picture taken from the page's picture stream rather than the browser's
- * screenshot, which Chrome on Linux never answers for a minimized window
+ * screenshot, which Chrome on Windows leaves unanswered every other time
  * (docs/task-browser.md, "Installed browser engines"). The visible page is
  * one frame; an element is cut from one; a whole page is scrolled to its
  * top, laid out at its picture's size for one frame, then put back at its
@@ -1369,7 +1416,15 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
           }
         }
         if (carry && watched && !putBack) copying.beforeWrite.add(beforeWrite);
-        ran = land(() => dispatchInput(input));
+        const own = page.ownClipboard;
+        // The next input waits until the browser's own clipboard is empty
+        // again, or a copy right after a paste would be emptied with it.
+        if (own && pastes(input) && typedPaste(input) === undefined) {
+          await own.lend(() => {
+            ran = land(() => dispatchInput(input));
+            return ran;
+          });
+        } else ran = land(() => dispatchInput(input));
       });
       state.inputs = turn.catch(() => undefined);
       try {
@@ -1437,6 +1492,21 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
     },
   };
 
+  function pastes(input: HostBrowserInput): input is HostBrowserInput & { kind: "key" } {
+    return input.kind === "key" && input.type === "down" && input.command === "paste";
+  }
+
+  /**
+   * The words a paste types: a paste from a computer whose clipboard holds
+   * other words types those words; the page's own paste keeps what only it
+   * can read, such as a picture or formatting (docs/task-browser.md, "Paste").
+   */
+  function typedPaste(input: HostBrowserInput): string | undefined {
+    return pastes(input) && input.clipboard && input.clipboard !== page.clipboard.readText()
+      ? input.clipboard
+      : undefined;
+  }
+
   /**
    * Issues the input's commands at once and answers when the engine has run
    * them: the engine runs one session's input commands in the order they were sent.
@@ -1471,16 +1541,7 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
           modifiers: input.modifiers,
         });
       case "key": {
-        // A paste from a computer whose clipboard holds other words types
-        // those words; the page's own paste keeps what only it can read,
-        // such as a picture or formatting (docs/task-browser.md, "Paste").
-        const typed =
-          input.type === "down" &&
-          input.command === "paste" &&
-          input.clipboard &&
-          input.clipboard !== page.clipboard.readText()
-            ? input.clipboard
-            : undefined;
+        const typed = typedPaste(input);
         const key = send("Input.dispatchKeyEvent", {
           type: input.type === "up" ? "keyUp" : input.text ? "keyDown" : "rawKeyDown",
           key: input.key,
