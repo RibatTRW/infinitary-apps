@@ -1106,7 +1106,11 @@ The home's `CrewSupervisor` delegates adoption, reopen and lane recovery to `Cre
   which this computer removes first,
   whatever the conversation is doing;
   one that stays is named in the answer (`docs/helper/outside-files-that-stay.md`).
-  It reads the conversation's record and this Mac's own Claude client's files for it (`claudeConfigDir`), and answers `waiting` while a turn runs, the conversation opens or carries on by itself, or its client runs work of its own.
+  It reads the conversation's record,
+  this Mac's own Claude client's files for it (`claudeConfigDir`) and the outputs saved apart from it (`docs/helper/words-from-outside-saved-outputs.md`),
+  and answers `waiting` while a turn runs,
+  the conversation opens or carries on by itself,
+  or its client runs work of its own.
   A conversation open here is let go of first, so its files have no writer and nothing of them stays in memory, and its due files are written again through a temporary file and one rename, as the home's pass writes them: each replacement is written beside its file with this computer's other work let in between, and renamed into place while the file is still the size and change time it was read at (`writeDue`).
   A file it could not read, or one written again in each of the pass's three tries, keeps its words while the others go, and the answer is `waiting`, so the home asks again on a later pass.
   It reads every file of the conversation,

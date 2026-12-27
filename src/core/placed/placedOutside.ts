@@ -27,6 +27,8 @@ const ANTIGRAVITY_STORE_GOES = contractChange("antigravity-store-goes");
  */
 
 const OUTSIDE_FILES_STAY = contractChange(OUTSIDE_FILES_STAY_CHANGE);
+/** Computers that clean the outputs saved beside a conversation too (`outside-words-in-outputs.md`). */
+const OUTSIDE_WORDS_IN_OUTPUTS = contractChange("outside-words-in-outputs");
 
 /** What clearing words from outside reads of the home's side (`PlacedSessions`). */
 export type OutsideReach = {
@@ -52,6 +54,13 @@ export type OutsideReach = {
   /** Opens the conversation there again for the session this Mac holds (`PlacedOpens.reopen`). */
   reopen(placed: Placed, session: PlacedSession, deviceId: string): Promise<void>;
 };
+
+/** The computers in reach that clean saved outputs, by device id. */
+export function computersCleaningOutputs(reach: OutsideReach): string[] {
+  return reach
+    .computers()
+    .filter((id) => reach.devices.inReach(id) && reach.listsChange(id, OUTSIDE_WORDS_IN_OUTPUTS));
+}
 
 /**
  * The words from outside a task's conversation there holds, once due
@@ -164,8 +173,9 @@ export async function deleteOutside(
     placed.reopening = Promise.resolve(false);
     reach.host()?.letGo?.(placed.task);
   }
-  // Let go of there or not known: this Mac opens it again, routed; words given back then go.
-  else if (session && (!answer || answer.reopen || answer.status === "changed"))
+  // Let go of there or not known: this Mac opens it again, routed; words given back then go. One
+  // that changed no file of its record stands: only what was saved beside it changed.
+  else if (session && (!answer || answer.reopen || answer.files.length > 0))
     void reach.reopen(placed, session, deviceId).then(() => reach.host()?.caughtUp([placed.task]));
   if (placed.reopening === held) placed.reopening = before;
   cleaned(session && answer?.storeWent ? false : (placed.reopening ?? true));
@@ -178,12 +188,15 @@ export async function deleteOutside(
   // Finished there on this Mac's word, it is gone too when none stood. An older computer's answer says nothing of one.
   const storeWent =
     answer.storeWent ?? (storeGoes && due.store === true && answer.status !== "waiting");
-  if (answer.status === "waiting") return staying("waiting", answer.stays, storeWent);
+  // A conversation at work there changed nothing; one that waits for a command's output alone did.
+  if (answer.status === "waiting" && answer.files.length === 0)
+    return staying("waiting", answer.stays, storeWent);
   try {
     // This Mac's copy of the store, from before that computer left it out of what it sends.
     const stood = await removeStore(storeHere);
     const copied = await placed.record.replaceDue(answer.files, rule, due.legacy);
-    if (copied.short) return staying("waiting", answer.stays, storeWent);
+    if (answer.status === "waiting" || copied.short)
+      return staying("waiting", answer.stays, storeWent);
     const changed = answer.status === "changed" || stood || answers > 0 || copied.any;
     return staying(changed ? "changed" : "unchanged", answer.stays, storeWent);
   } catch (caught) {

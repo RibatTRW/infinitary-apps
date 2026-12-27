@@ -6,6 +6,7 @@ import {
   outsideDataDeletedNote,
 } from "@shared/savedOutsideData";
 import { removeStore } from "../antigravity/antigravityHomes";
+import type { RunningOutput } from "../jobs/jobManager";
 import { takeOwnTurn } from "../ownTurns";
 import {
   type AppPaths,
@@ -27,6 +28,8 @@ import {
   ClearedFiles,
   conversationFiles,
   type DueKind,
+  dueAmong,
+  dueInRunning,
   dueRule,
   mayHold,
   removeSavedFiles,
@@ -36,6 +39,8 @@ import {
   writeDue,
 } from "./outsideDataFiles";
 import { FIRSTMATE_READER, type OutsideReads } from "./outsideReads";
+import type { OverflowWords } from "./overflowWords";
+import { keptOutputs, keptTaskFolders, savedOutputs } from "./taskWordFiles";
 
 /**
  * Words from outside, kept no longer than their kind declares (INF-952,
@@ -46,7 +51,9 @@ import { FIRSTMATE_READER, type OutsideReads } from "./outsideReads";
  * (`OutsideReads`). This pass puts a short note where those words were, in
  * the files that conversation is saved in - the session the app keeps, its
  * copy of a Claude session, and the Claude client's own transcript with the
- * outputs it saved beside it - and in the rules' runs that carried them.
+ * outputs it saved beside it - in the outputs saved apart from it
+ * (`taskWordFiles.ts`, and `OverflowWords` for the first mate's `overflow/`
+ * folder), and in the rules' runs that carried them.
  * The Antigravity program's own store of a conversation goes whole instead,
  * and that conversation starts over at its next turn (`storeDue`).
  * Every other file and every other line stays; the captain's D2 keeps sessions,
@@ -167,6 +174,19 @@ export type SavedOutsideDataOptions = {
   };
   /** Absent, nothing was ever set aside. */
   setAside?: SetAsideOutside;
+  /** The first mate's `overflow/` folder, whose files name no conversation; absent, it holds none. */
+  overflow?: Pick<OverflowWords, "sweep" | "delete">;
+  /** What a conversation's commands still running here have printed; absent, none runs. */
+  running?: (reader: string) => readonly RunningOutput[];
+  /**
+   * The computers that clean the outputs saved apart from a conversation -
+   * this one's id is empty - and the tasks that may still hold some, read
+   * once for each (`OutsideReads.readOutputs`). Absent, none is owed a read.
+   */
+  outputs?: {
+    computers: () => readonly string[];
+    tasks: () => readonly Pick<TaskRecord, "id" | "deviceId">[];
+  };
   now: () => number;
   log: (line: string) => void;
 };
@@ -176,16 +196,24 @@ type Later = { computer: string; until: "reach" | "update" };
 
 type Visit = "changed" | "unchanged" | "waiting" | "gone" | Later;
 
-/** Which conversation a visit is for, and what of it is due. */
-type Visiting = {
-  reader: string;
+/** One pass, as each of its visits reads it. */
+type Pass = {
   due: OutsideDue;
+  /** The moment by which every kept kind's words are due. */
   cutoff: number;
-  /** Every file of the conversation is read, whatever its age: the captain's delete. */
+  /** Every file is read, whenever it was last written. */
   full: boolean;
+  /** The Claude client's files, listed once a visit first needs them. */
+  claude: () => Promise<ClaudeFiles>;
+  /** Each closed task's kept working files. */
+  kept: ReadonlyMap<string, readonly string[]>;
+};
+
+/** Which conversation a visit is for, and what of it is due. */
+type Visiting = Pass & {
+  reader: string;
   /** False for one due only for a saved file, whose words are not read again for it. */
   wordsDue: boolean;
-  claude: () => Promise<ClaudeFiles>;
 };
 
 export class SavedOutsideData {
@@ -205,7 +233,7 @@ export class SavedOutsideData {
    * set-aside copy changed counts as one deleted from, once.
    */
   async deleteNow(label?: string): Promise<OutsideDataDeleted> {
-    const { readers, visits, aside, panels } = await this.queue(async () => {
+    const { readers, visits, aside, panels, overflow } = await this.queue(async () => {
       this.options.reads.setDeleteBefore(this.options.now(), label);
       const panels = this.panelsDo(async () =>
         label === undefined
@@ -216,19 +244,20 @@ export class SavedOutsideData {
       const due = this.due();
       // Beside the live conversations' queue, which a first read of every set-aside folder would hold up.
       const aside = due && this.options.setAside?.delete(due);
+      const overflow = due && this.options.overflow?.delete(due);
+      // The delete reads every saved output it reaches, so the next sweep owes only what it left.
+      this.oweOutputs();
       const readers = [FIRSTMATE_READER, ...this.options.tasks().map((task) => task.id)];
       const visits = await this.visitAll(readers, { full: true });
       // Listed after the tasks, so one a move left while they were visited is deleted from too.
       const left = this.followLeft();
       const copyVisits = await this.visitAll([...left.keys()], { full: true });
-      return {
-        ...withCopyVisits({ readers, visits }, [...left.values()], copyVisits),
-        aside,
-        panels,
-      };
+      const counted = withCopyVisits({ readers, visits }, [...left.values()], copyVisits);
+      return { ...counted, aside, panels, overflow };
     });
     const changed = new Set(await aside);
     await panels;
+    await overflow;
     const later = new Map<string, Later & { conversations: number }>();
     for (const [index, visit] of visits.entries()) {
       const reader = readers[index] ?? "";
@@ -253,16 +282,32 @@ export class SavedOutsideData {
     const due = this.due();
     const aside = due && this.options.setAside?.sweep(due);
     const panels = this.panelsDo(async () => this.options.panels?.sweep(this.cutoffs()));
+    const overflow = due && this.options.overflow?.sweep(due);
     await this.queue(async () => {
       const cutoff = this.cutoff();
       if (cutoff === undefined) return;
       this.followLeft();
       await this.oweStores();
+      this.oweOutputs();
       const readers = this.options.reads.due(cutoff, this.cutoffs());
       if (readers.length) await this.visitAll(readers, { full: false });
     });
     await aside;
     await panels;
+    await overflow;
+  }
+
+  /** Puts in line, once for each computer, the tasks whose saved outputs no pass ever read. */
+  private oweOutputs(): void {
+    const { outputs, reads } = this.options;
+    const owed = outputs?.computers().filter((computer) => !reads.outputsWereRead(computer));
+    if (!outputs || !owed?.length) return;
+    const tasks = outputs.tasks();
+    for (const computer of owed)
+      reads.readOutputs(
+        computer,
+        tasks.filter((task) => (task.deviceId ?? "") === computer).map((task) => task.id),
+      );
   }
 
   /**
@@ -396,20 +441,15 @@ export class SavedOutsideData {
       listed ??= ClaudeFiles.list(this.options.claudeConfigDirs());
       return listed;
     };
+    const kept = keptTaskFolders(this.options.paths.keptFilesDir);
+    const pass: Pass = { due, cutoff, full: mode.full, claude, kept };
     const visits: Visit[] = [];
     for (const reader of readers) {
       const wordsDue = mode.full || this.options.reads.earliestDue(reader, cutoff) !== undefined;
       let visit: Visit;
       let filesStay = false;
       try {
-        ({ visit, filesStay } = await this.visit({
-          reader,
-          due,
-          cutoff,
-          claude,
-          wordsDue,
-          ...mode,
-        }));
+        ({ visit, filesStay } = await this.visit({ ...pass, reader, wordsDue }));
       } catch (error) {
         this.options.log(
           `[outside-data] ${reader}: ${error instanceof Error ? error.message : String(error)}`,
@@ -441,7 +481,8 @@ export class SavedOutsideData {
     const record = this.options.task(reader);
     if (!record) return { visit: "gone", filesStay: false };
     const { there, filesStay } = await this.visitFiles(record, visiting);
-    if (there !== undefined && there !== "gone") return { visit: there, filesStay };
+    if (there !== undefined && there !== "gone")
+      return { visit: wordsDue ? await this.withLeftHere(there, visiting) : there, filesStay };
     if (!wordsDue) return { visit: "unchanged", filesStay };
     // A computer no longer on the list leaves this Mac's copy as all there is, and nothing
     // finishes a line its copying was cut in.
@@ -513,9 +554,10 @@ export class SavedOutsideData {
 
   /** The words due in the files a conversation is saved in on this computer: a task's, or the first mate's without one. */
   private async visitWords(
-    { reader, due, cutoff, full, claude }: Visiting,
+    visiting: Visiting,
     task?: { record: TaskRecord; noWriter: boolean },
   ): Promise<Visit> {
+    const { reader, due, cutoff, full, claude } = visiting;
     const record = task?.record;
     const noWriter = task?.noWriter ?? false;
     const rule = dueRule(due.kinds);
@@ -531,8 +573,10 @@ export class SavedOutsideData {
     }
     // Asked before listing: a conversation still working is visited again on the next minute's sweep.
     if (this.options.conversations.busy(reader)) return "waiting";
+    // No conversation holds these: a command or the app wrote each, beside it.
+    const outputs = new Set(record ? await this.outputsHere(visiting) : []);
     const listed = await claude();
-    const files = recordDir
+    const conversation = recordDir
       ? conversationFiles(
           {
             dir: recordDir,
@@ -541,12 +585,13 @@ export class SavedOutsideData {
           listed,
         )
       : this.firstmateFiles(listed);
+    const files = [...conversation, ...outputs];
     const since = full ? undefined : this.options.reads.earliestDue(reader, cutoff);
     const cleared = this.unfinished.get(reader) ?? new ClearedFiles();
     this.unfinished.set(reader, cleared);
     const { due: found, unread } = await cleared.dueIn(files, { ...due, noWriter }, since);
     const { store, due: dueFiles } = recordDir
-      ? await storeDue(recordDir, found, reads.mayBeInStore(reader, due.kinds))
+      ? await storeDue(recordDir, found, reads.mayBeInStore(reader, due.kinds), outputs)
       : { due: found };
     let changed = records;
     if (store || dueFiles.length > 0) {
@@ -554,7 +599,8 @@ export class SavedOutsideData {
       // a month ago sit in ones it left long since. Letting go of the live
       // conversation for those makes its next turn open it again, read the
       // whole context again and wait for the client: only its own files need it.
-      const live = reader === FIRSTMATE_READER ? this.firstmateLive() : () => true;
+      const live =
+        reader === FIRSTMATE_READER ? this.firstmateLive() : (file: string) => !outputs.has(file);
       const liveDue = dueFiles.filter((due) => live(due.file)).length;
       if (store || liveDue > 0) {
         if (!(await this.options.conversations.release(reader))) return "waiting";
@@ -576,20 +622,48 @@ export class SavedOutsideData {
         dueFiles,
         { ...rule, noWriter },
         legacy,
-        // A file the live conversation opened since it was listed waits for a later sweep.
-        () => dueFiles.some((due) => live(due.file)) && this.options.conversations.held(reader),
+        // A file the live conversation opened since it was listed waits for a later sweep, and so
+        // does an output while a turn since then may run the command that writes it.
+        () =>
+          (dueFiles.some((due) => live(due.file)) && this.options.conversations.held(reader)) ||
+          (dueFiles.some((due) => outputs.has(due.file)) &&
+            this.options.conversations.busy(reader)),
       );
       if (!written.finished) return "waiting";
-      if (liveDue === 0 && written.changed.length > 0)
+      if (reader === FIRSTMATE_READER && liveDue === 0 && written.changed.length > 0)
         this.options.log(
           `[outside-data] ${reader}: rewrote ${written.changed.length} earlier conversation files and kept its conversation open`,
         );
       changed += written.replaced;
     }
     if (unread.length > 0) throw new Error(unread.join("; "));
+    if (await dueInRunning(this.options.running?.(reader) ?? [], rule, legacy, this.options.now()))
+      return "waiting";
     // Without a store now, one it begins later holds none of what is due.
     if (reads.mayBeInStore(reader, due.kinds)) reads.storeWent(reader);
     return changed ? "changed" : "unchanged";
+  }
+
+  /** The outputs a task saved here apart from its conversation, its kept working files' included. */
+  private async outputsHere({ reader, kept }: Visiting): Promise<string[]> {
+    return [
+      ...(await savedOutputs(join(this.options.paths.crewmatesDir, reader))),
+      ...(await keptOutputs(kept.get(reader))),
+    ];
+  }
+
+  /**
+   * What a visit to a task elsewhere came to, with the outputs it saved here
+   * before it moved there replaced too: nothing of it runs here to write them.
+   */
+  private async withLeftHere(there: Exclude<Visit, "gone">, visiting: Visiting): Promise<Visit> {
+    const { kinds, legacy } = visiting.due;
+    const rule = dueRule(kinds);
+    const { due, unread } = await dueAmong(await this.outputsHere(visiting), rule, legacy);
+    const written = due.length > 0 ? await writeDue(due, rule, legacy) : undefined;
+    if (unread.length > 0) throw new Error(unread.join("; "));
+    if (written && !written.finished) return typeof there === "string" ? "waiting" : there;
+    return written?.replaced && there === "unchanged" ? "changed" : there;
   }
 
   /**
