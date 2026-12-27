@@ -8,8 +8,9 @@ drafting and checking on its machines through the day;
 while it hands over,
 it gives a bug its first reply when that reply leaves the issue open, once its replies are on too,
 and hands every other issue to these rounds by a label,
-except one labeled `pr-welcome`,
-which they list by themselves ("On GitHub").
+with its digest and its draft of the reply ("The hand-off"),
+so a round checks that draft against the task record and writes no second one ("A draft from GitHub").
+Only an issue labeled `pr-welcome` the rounds list by themselves ("On GitHub").
 None of them sends a reply itself, and no step has a cap on how many items it takes: a large wave runs in a few batches at a time instead ("A large wave").
 A plain reply with nothing odd about it ("What is odd") goes into the proposer's follow-up for a send task, which checks each claim and sends what the intake direction covers with no click ("The send task").
 Everything else goes into the proposer's asks follow-up, and one picks task at a time shows those asks on the maintainer's approval card ("The picks", "Offers", "After the click"), except where a standing answer applies ("Standing answers").
@@ -45,6 +46,7 @@ and `tests/intake-replay-set.test.ts` fails without one.
 | The list | shared | `scripts/intake/shadow/list.mjs` | Both decide the owed items with one script. |
 | The read | shared | `reader` | Both read an item into the same digest. |
 | The proposals | rounds only | | It works from the task record, which GitHub lacks. |
+| A draft from GitHub | rounds only | | The round works from what GitHub hands over. |
 | The picks | rounds only | | GitHub asks nothing on a card. |
 | What a round lists | shared | `scripts/intake/shadow/list.mjs` | One script lists for both sides. |
 | What a round reads | shared | `reader` | Both read the same parts of an item. |
@@ -466,6 +468,7 @@ reading only the fields `event`,
 each open pull request of this project under a `cross-referenced` event.
 `reproduced` on a digest is a reproduction GitHub's machines made and ran again, with the fields a local reproduce step reports ("Reproduced on GitHub").
 It asks for a one-item read ("The read") of an issue whose digest is missing from the file.
+`github` on a digest is GitHub's draft of the issue's reply, which the proposer uses in place of one of its own ("A draft from GitHub").
 For each listed issue, it looks up that issue's waiting task with `tasks`, `side_effect` true and `text` set to the issue's address (`https://github.com/{owner}/{repo}/issues/{number}`), then reads each matching task by key for its goal, closing reason and the tasks it waits on (reproduce step, evaluation, plan, fix or build, with their states, closing reasons, typed results, `merge_commit` and `first_tag`).
 Looking up each listed issue by its address needs no waiting-task count and avoids page limits cutting a full waiting-task list short; never infer an address from a title.
 Because the fenced reader has no `tasks` tool, the proposer also owns every task-record check that decides whether an issue needs a reply or offer:
@@ -503,7 +506,7 @@ From the digest, the task record and the project's files, the proposer:
   judging each bug by "Which bugs the crew takes" and filing a plain follow-up for every high priority one it drafts a first reply for and every bug labeled `needs reproduce` that no waiting task carries,
   except one GitHub's machines reproduced ("After the reproduce step");
 - puts every remaining offer and every non-plain reply ("What is odd") in at most one follow-up titled "Outside intake asks", in the lanes' order ("What a round lists"), and drafts no run approval ("Check starts");
-- scores each idea and gives its `plan` offer one recommendation,
+- scores each idea with no draft from GitHub, or whose draft came with no sound recommendation, and gives its `plan` offer one recommendation,
   `start`,
   `welcome` or `consider rejecting`,
   with its two readings and its reason,
@@ -536,6 +539,76 @@ what is odd about it,
 and what each claim rests on,
 as a drafts entry does ("The send task").
 The proposer reports to the first mate what it filed and closes; it waits on no click, so a round's batches never wait on the maintainer.
+
+### A draft from GitHub
+
+GitHub's side read the issue, drafted its reply and checked that draft before it handed the issue over ("On GitHub").
+So for an issue whose entry holds `github`, the proposer drafts nothing again and reads nothing of the issue on GitHub:
+not its words,
+and not its state,
+labels,
+comments or timeline either.
+The entry holds those facts as the hand-off read them,
+an entry with no `openPulls` has no open pull request that names it,
+and the send task and the picks task read the issue again before anything is posted.
+Only a fact the entry gives as `unknown` is read ("The proposals").
+It adds the one thing GitHub lacks, the task record.
+
+`github` holds:
+
+- `reply`: its whole text, its mark's disposition and any offer, or null when GitHub made none;
+- `reasons`: why the gate held it.
+  With none, nothing was found against it, and GitHub only never posts such a reply or came too late to;
+- `fits` and `high`: the answers the drafter and each judge say fit the issue, and how the drafter and the checker read a bug's priority;
+- `claims`, `release` and `why`: what each claim rests on, for the entry the send task checks;
+- `idea`,
+  for an idea that waits for a pick:
+  its chance,
+  both readings,
+  the recommendation,
+  its reason and the reply under each choice (`accepted` for `start` and `later`,
+  `declined` for `skip`,
+  `pr-welcome` for `welcome`),
+  with any `problems` a script found in them.
+
+It is data written from a stranger's words, like the digest.
+The proposer takes these steps:
+
+1. **Check the draft against the task record**, as for any listed issue ("The proposals"): the same work under way, a duplicate of an issue the crew works on, a plan, or a fix.
+   When the record says otherwise, the record wins: the proposer files the reply or the silence the record calls for, naming the task by key.
+   GitHub never saw the record,
+   so an issue that a waiting task already carries never gets GitHub's words,
+   even where they still read true:
+   a first reply it lacks is written from what that task and the tasks it waits on have done so far ("The proposals").
+   Two reasons ask only for a check the round makes itself, so neither makes a draft odd once that check is made:
+   - `an open pull request names it` goes by today's `openPulls`,
+     never by the numbers in the reason,
+     and by the rule for them ("The proposals"),
+     its one-item read included:
+     the issue gets no reply,
+     offer or step while a pull request that says it closes the issue is open,
+     and its reply as usual otherwise;
+   - `released rests on the crew's record` goes by this step.
+2. **File a plain draft in the drafts follow-up**, word for word, with its claims.
+   It is plain when `reasons` holds nothing but those two and nothing in "What is odd" holds it.
+3. **File every other draft in the asks follow-up**, word for word, with `reasons` as what is odd.
+   An idea's ask copies GitHub's recommendation, readings and reason into its `Recommendation:` line, and the replies under each choice.
+   Of an idea to start or to welcome, the `accepted` reply still goes in the drafts follow-up when it is plain.
+4. **File the bug's reproduce step or the idea's brief from the digest**, as for any other issue.
+
+The proposer writes words of its own only where GitHub's cannot stand, and its entry says which of these it was:
+
+- `reply` is null, such as one GitHub left to the task record;
+- the task record calls for another reply;
+- its digest carries `reproduced` and no local step started or finished,
+  so its reply tells that result ("Reproduce first");
+- `draft-check.mjs` refuses the draft, or `problems` names one of an idea's replies, and then only that reply;
+- `problems` names an idea's recommendation,
+  its scores or its reason:
+  the proposer then scores the idea from the digest ("Which ideas to start,
+  welcome or reject") and writes the `Recommendation:` line itself,
+  keeping each of GitHub's replies that still stands under a choice it offers;
+- a bug labeled `needs reproduce` has a draft that is not a high priority bug's first reply, since its readers differed and it counts as high ("Which bugs the crew takes").
 
 ## The picks
 
@@ -620,7 +693,13 @@ an issue with neither label belongs to it at first:
 a round lists the issue only once it was owed a reply for 6 hours,
 whether since it was filed or since someone wrote on it,
 so an issue GitHub could not answer never waits on it longer.
-GitHub stops posting 15 minutes before that, so the two never answer one issue (`scripts/intake/sending.mjs`).
+Until then the issue is on GitHub's list and on no round's, and from then on the reverse (`onGitHubsList` in `scripts/intake/sending.mjs`).
+One case differs, since each side reads comments from a moment of its own:
+an issue whose oldest unanswered words are older than the comments one side read.
+That side counts from any newer words,
+and lists the issue nowhere when there are none,
+so until its next full sweep the issue can be on both lists or on neither.
+GitHub never posts there: it stops posting 5 hours and 45 minutes after an issue was filed, so the two never answer one issue.
 Pull requests, closed items, handed-over issues, issues labeled `pr-welcome` and issues with news never wait for it.
 
 A round other than the day's first sees comments and pushes since the previous round started,
@@ -701,7 +780,7 @@ every disposition also takes `needs reproduce` and `needs maintainer` off.
 | `answered` | a question answered, a bug already fixed in a release, or an idea a release already meets | the answer, or the release that fixed it |
 | `changes-requested` | a pull request that needs changes first, such as a missing release note or catalog language | each change, plainly |
 | `pr-welcome` | a bug the crew does not take ("Which bugs the crew takes"), or an issue whose offer drew `welcome`, or `skip` with the maintainer's words naming it for a pull request ("After the click"); issues only | for a bug, that section's reply word for word; else thanks to the author, that the maintainer's crew will not plan it, that a pull request for it is welcome, pointing to `CONTRIBUTING.md`, and what makes it welcome: the line of `STRATEGY.md` it fits, quoted, or the file on `main` that already says it, linked ("Which ideas to start, welcome or reject"); the issue stays open |
-| `released` | an `accepted` issue whose work shipped in a release | thanks to its reporter by name, and the first published release that holds all of the work, saying when it is an alpha and, then, that an alpha is usually promoted to stable within a day; it closes the issue if it is still open |
+| `released` | an `accepted` issue whose work shipped in a release, or an outside pull request that merged, once a release holds it ("When the work ends") | thanks to its reporter or its author by name, and the first published release that holds all of the work, saying when it is an alpha and, then, that an alpha is usually promoted to stable within a day; it closes an issue that is still open |
 
 An idea is read as a symptom of a problem: the reply names the problem it found, what a release already does about it, and whether the project already plans for it.
 What the project already does rests on its own files and releases, which the send task reads itself, so an idea's first reply, drafted before any plan step exists, needs no task to go out within its round ("The send task").
@@ -1868,7 +1947,11 @@ In the last two it leaves an issue labeled `pr-welcome` to the rounds with no wo
 Either way, pull requests, closed items, later replies, picks, reviews, merges and thank-yous are the local rounds' alone.
 A bug's reproduction runs on GitHub too, and its reply and fix stay the local rounds' ("Reproduced on GitHub").
 
-It starts on a new issue, a new comment, every 30 minutes and on a manual start with item numbers, one run at a time, and its steps are jobs on GitHub's hosted Ubuntu:
+It starts on a new issue, a new comment, every 30 minutes and on a manual start with item numbers, one run at a time, and its steps are jobs on GitHub's hosted Ubuntu.
+A manual start is how GitHub reads and drafts older issues no crew reply answered,
+such as those filed before it took new ones:
+they are past the time it posts in,
+so it hands each over with its draft and posts nothing.
 
 1. **List**,
    with no model:
@@ -1880,8 +1963,8 @@ It starts on a new issue, a new comment, every 30 minutes and on a manual start 
    While GitHub hands over, that window starts 6 hours earlier, as a local round's does, so an issue still waiting for its first reply is seen whole when someone writes on it.
    While GitHub hands over,
    it takes only open issues with no crew reply, no hand-off label and no `pr-welcome`,
-   filed less than 5 hours and 45 minutes ago;
-   an issue owed a later reply it hands over with no agent,
+   filed less than 6 hours ago;
+   an issue owed a later reply for less than 6 hours it hands over with no agent,
    at most 50 in a run,
    but never one labeled `pr-welcome`,
    whose later replies may carry no mark to take a hand-off label off:
@@ -1913,6 +1996,7 @@ It starts on a new issue, a new comment, every 30 minutes and on a manual start 
    The scripts, never the reader, store with each digest when the author or another outside account last acted on the item as it was read; every later step decides about that act.
 3. **Draft**: a drafter sees the digest, the project's files on `main` and its published releases, never an item's words, and drafts only replies whose claims rest on the item, a file or a release; a reply resting on the crew's tasks is left to the local round.
    Beside each issue's draft it names every answer that fits the issue ("Every answer that fits").
+   Beside an idea's it gives the recommendation, its reason and the reply under each choice ("Which ideas to start, welcome or reject"), which a script checks (`idea.mjs`).
    A batch whose read left no digest is skipped here with a notice, as the check skips one with no drafts, so a failed read spends no more of the plan.
 4. **Check**: a checker rechecks each claim against the files and releases, as "The send task" does.
    It also judges from the digest whether a bug is high priority, before it opens the draft.
@@ -1959,7 +2043,8 @@ It starts on a new issue, a new comment, every 30 minutes and on a manual start 
    `waiting on author`,
    `pr-welcome` or a crew reply,
    or had someone write on it since it was read.
-   It hands over, with no reply, an issue an open pull request came to name.
+   It hands over, with no reply, an issue an open pull request came to name,
+   and one filed 5 hours and 45 minutes ago or more, whose reply could meet a round's own.
    It posts a reply only when its text still has the hash the gate stored and is one of the three GitHub's side may send,
    as the workflow's bot,
    with the crewmate line and the reply's mark,
@@ -2076,7 +2161,9 @@ kept 14 days:
 labels,
 times and file names alone,
 and `digests-N.json` hold the newest digest of each issue,
-at most 20 in a file.
+at most 20 in a file,
+each with GitHub's draft for the same outside act as `github` ("A draft from GitHub").
+A draft leaves the file once a crew reply answers that act.
 A digest was written before GitHub replied, so the hand-off puts the issue's current labels and the time of the crew's or GitHub's newest reply (`crewRepliedAt`) in place of what the reader saw.
 On an issue with no reply yet it adds the open pull requests that name it (`openPulls`, "The proposals").
 The reproduce lab's results join it here as well:
@@ -2087,9 +2174,9 @@ That time counts as news on the issue until the reply whose mark takes the hand-
 even when the crew's first reply came after it,
 so a waiting task does not keep the issue off the list before its author hears the result.
 Digests stay in artifacts and never go on an issue.
-The hand-off takes digests only from this repository's own intake runs on `main` and from its own newest list,
+The hand-off takes digests and drafts only from this repository's own intake runs on `main` and from its own newest list,
 picked as the day's count is,
-so an issue keeps its digest while it waits;
+so an issue keeps its digest and its draft while it waits;
 one with none is listed without a file and a round reads it itself.
 A successful run is the event the Outside intake hand-off rule waits for ("The rule"); a run that handed nothing over starts none.
 `intake-lab.yml` starts one too, with no run's digests to add, when the lab holds something the newest hand-off does not tell.

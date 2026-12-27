@@ -220,10 +220,15 @@ function linkedFiles(urls, repo) {
   });
 }
 
-/** Whether `ref` holds a file at `path`; a folder is no file that says anything. */
+/**
+ * Whether `ref` holds a file at `path`; a folder is no file that says anything. The tree says so
+ * even in the gate job's sparse clone, which holds no blob it did not check out.
+ */
 function holdsFile({ path, ref, cwd }) {
   try {
-    return execFileSync("git", ["cat-file", "-t", `${ref}:${path}`], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() === "blob";
+    const [entry] = execFileSync("git", ["ls-tree", "-z", "--full-tree", ref, "--", path], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\0");
+    // A path that ends with a slash lists the folder's files, so the entry must be the path itself.
+    return /^\d+ blob /.test(entry) && entry.endsWith(`\t${path}`);
   } catch {
     return false;
   }

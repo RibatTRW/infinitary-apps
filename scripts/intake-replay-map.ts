@@ -48,6 +48,7 @@ export const STEP_MODULES: Record<IntakeStep, { modules: readonly string[]; case
       "lab-proposer-reproduced-on-github",
       "ideas-proposer-start-welcome-reject",
       "ideas-proposer-answered-rejections",
+      "draft-proposer-from-github",
     ],
   },
   picks: {
@@ -95,6 +96,7 @@ export const SECTION_TO_STEPS: Readonly<Record<string, readonly IntakeStep[]>> =
   "The list": ["list", "wake"],
   "The read": ["reader", "wake"],
   "The proposals": ["proposer", "picks"],
+  "A draft from GitHub": ["proposer"],
   "The picks": ["picks", "wake"],
   "What a round lists": ["list", "proposer", "picks"],
   "What a round reads": ["reader", "proposer"],

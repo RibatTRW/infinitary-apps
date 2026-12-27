@@ -699,8 +699,8 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
    * not welcome PR for all feature ideas. only purely corrective fixes, and features that clearly fit
    * with our vision"): an idea's pull-request-welcome reply passes only when it quotes a line
    * STRATEGY.md holds or links a file of the project on main, unless the maintainer's own words name
-   * the issue. Every set of the seven things a reply can point to, on both sides of those words, 256
-   * cases, runs on the real check. The expected answer is typed from the rule: which of the seven are
+   * the issue. Every set of the eight things a reply can point to, on both sides of those words, 512
+   * cases, runs on the real check. The expected answer is typed from the rule: which of the eight are
    * reasons, and that a line STRATEGY.md does not hold spoils any reply.
    */
   it("passes an idea's pull-request-welcome reply only when it names the line it fits or the file that already says it", () => {
@@ -718,6 +718,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
       { says: `It is what [the keyboard page](${blob}/docs/keyboard.md#tab) says.`, reason: true },
       { says: `It is what [a page](${blob}/docs/gone.md) says.`, reason: false },
       { says: `It is what [the docs](${blob}/docs) says.`, reason: false },
+      { says: `It is what [the docs folder](${blob}/docs/) says.`, reason: false },
       { says: `[CONTRIBUTING.md](${blob}/CONTRIBUTING.md) says how to send it.`, reason: false },
       { says: `[STRATEGY.md](${blob}/STRATEGY.md) says what fits.`, reason: false },
     ];
@@ -751,8 +752,8 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
         passed += Number(ok);
       }
     }
-    // Without the misquote, 64 sets: 48 hold one of the two reasons, and the maintainer's words pass all 64.
-    expect(passed).toBe(48 + 64);
+    // Without the misquote, 128 sets: 96 hold one of the two reasons, and the maintainer's words pass all 128.
+    expect(passed).toBe(96 + 128);
   });
 
   /**

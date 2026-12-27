@@ -12,7 +12,7 @@ import { HANDOFF_LABELS, PR_WELCOME } from "../../intake-labels.mjs";
 import { readMethodTemplates } from "../draft-check.mjs";
 import { isBotCrewReply } from "../outside.mjs";
 import { loginsToRead, owedItems } from "../owed-items.mjs";
-import { GITHUB_HANDS_OVER, postsUntil } from "../sending.mjs";
+import { GITHUB_HANDS_OVER, onGitHubsList } from "../sending.mjs";
 import { dropAlreadyRead, sinceFrom } from "./cursor.mjs";
 import { DAY_ZONE, dayOf } from "./day.mjs";
 import { gitHubReader } from "./github.mjs";
@@ -122,10 +122,10 @@ export function recount(ledger, started, { now, as }) {
 }
 
 /**
- * What GitHub's side takes of a listing while it hands over: an open issue with no crew reply, no
- * hand-off label and time left to post. `handOver` names each open issue owed a later reply, which
- * only the local round gives, so it is labeled with no agent run. Pull requests, closed items and
- * older issues are the local round's with no word from GitHub. So is an issue labeled `pr-welcome`:
+ * What GitHub's side takes of a listing while it hands over: an open issue with no crew reply and no
+ * hand-off label, until the local rounds may list it (`onGitHubsList`). `handOver` names each open
+ * issue owed a later reply, which only the local round gives, so it is labeled with no agent run.
+ * Pull requests, closed items and older issues are the local round's with no word from GitHub. So is an issue labeled `pr-welcome`:
  * a later reply there may carry no mark, which would leave a hand-off label on for good.
  */
 export function githubTakes(listing, { open, now, batchSize = FULL_BATCH }) {
@@ -137,8 +137,9 @@ export function githubTakes(listing, { open, now, batchSize = FULL_BATCH }) {
     const item = byNumber.get(number);
     if (!item || item.pull_request) continue;
     if ((item.labels ?? []).some((label) => [...HANDOFF_LABELS, PR_WELCOME].includes(typeof label === "string" ? label : label.name))) continue;
-    if (!fresh.has(number)) handOver.push({ number, actAt: listing.acts[number] });
-    else if (now < postsUntil(item.created_at)) take.push(number);
+    if (!onGitHubsList(listing.owedSince[number], now)) continue;
+    if (fresh.has(number)) take.push(number);
+    else handOver.push({ number, actAt: listing.acts[number] });
   }
   const batches = [];
   for (let i = 0; i < take.length; i += batchSize) batches.push(take.slice(i, i + batchSize));

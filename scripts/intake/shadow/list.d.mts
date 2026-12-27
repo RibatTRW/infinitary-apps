@@ -22,7 +22,7 @@ export function recount(
   options: { now: number; as: string },
 ): Ledger;
 export const HANDOVERS_PER_RUN: number;
-export function githubTakes<T extends Pick<OwedItems, "batches" | "fresh" | "acts">>(
+export function githubTakes<T extends Pick<OwedItems, "batches" | "fresh" | "acts" | "owedSince">>(
   listing: T,
   options: { open: SavedItem[]; now: number; batchSize?: number },
 ): T & { handOver: { number: number; actAt: string | null }[] };

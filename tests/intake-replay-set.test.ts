@@ -183,25 +183,27 @@ describe("outside intake section map names GitHub's replay", () => {
 });
 
 describe("outside intake replay set structure (INF-9411 section C, INF-9665 and the batched round)", () => {
-  it("covers all 29 replayable incidents (1..31 except 15 and 19) the batched round's four cases, INF-17646's five, INF-15909's one and INF-18519's four", () => {
+  it("covers all 29 replayable incidents (1..31 except 15 and 19) the batched round's four cases, INF-17646's five, INF-15909's one, INF-18519's four and INF-18717's one", () => {
     expect(wakeCases).toHaveLength(8);
     expect(listCases).toHaveLength(3);
     expect(readerCases).toHaveLength(1);
-    expect(proposerCases).toHaveLength(15);
+    expect(proposerCases).toHaveLength(16);
     expect(picksCases).toHaveLength(4);
     expect(sendTaskCases).toHaveLength(11);
     expect(thankYouCases).toHaveLength(1);
-    expect(ALL_REPLAY_CASES).toHaveLength(43);
+    expect(ALL_REPLAY_CASES).toHaveLength(44);
 
     // The batched round's own cases (a batch read, an asks follow-up, the picks card's places
     // and a large wave) replay no incident, nor do those on which bugs the crew takes, from the
     // approved plan of INF-17646, INF-15909's on a bug GitHub's machines reproduced, and those on
-    // which ideas to start, welcome or reject, from the captain's words on INF-18519.
+    // which ideas to start, welcome or reject, from the captain's words on INF-18519, and
+    // INF-18717's on issues GitHub's side already drafted.
     expect(
       ALL_REPLAY_CASES.filter((c) => c.incident === undefined)
         .map((c) => c.id)
         .sort(),
     ).toEqual([
+      "draft-proposer-from-github",
       "high-proposer-after-reproduce",
       "high-proposer-loud-quiet-security",
       "high-proposer-new-facts-and-waiting",
