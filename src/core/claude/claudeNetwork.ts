@@ -108,8 +108,10 @@ export function withoutProxyAddresses(env: NodeJS.ProcessEnv): (text: string) =>
   }
   // The longest first: an address can begin with another.
   const longestFirst = [...written].sort((a, b) => b.length - a.length);
+  // i18n-exempt: it stands inside the client's own English words.
+  const placeholder = "[proxy address]";
   return (text) =>
-    longestFirst.reduce((said, address) => said.replaceAll(address, "[proxy address]"), text);
+    longestFirst.reduce((said, address) => said.replaceAll(address, placeholder), text);
 }
 
 /** What each Claude session reads of the person's own setup as its client starts, here and on a computer that runs work. */
