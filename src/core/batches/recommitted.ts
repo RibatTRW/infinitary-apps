@@ -98,7 +98,8 @@ export async function editedWhereMoved(
       { input: `${heads.join("\n")}\n`, trim: false },
     ),
   ]).catch(() => undefined);
-  // Git lists none where this clone lost one of them; `wholeVersions` then stops at that one.
+  // Git lists none where this clone lost one of them; `wholeVersions` reads none then either, so
+  // all of them are tried again.
   if (!read) return new Set(heads);
   const [differing, history] = read;
   const moved = new Set(differing.split("\0").filter(Boolean));
