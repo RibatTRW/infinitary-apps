@@ -166,7 +166,7 @@ afterAll(async () => {
   app?.kill();
   closeDoor?.();
   await connection?.close();
-  core?.dispose();
+  await core?.dispose();
   await catalogRefreshesSettled();
   delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
 });
