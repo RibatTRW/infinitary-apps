@@ -332,11 +332,14 @@ quick swipes in a row and Undo.
 `PhoneFrameTests` checks that parts are joined off the main thread,
 that a pushed card's words are worked out once and none on the main thread,
 and that an unchanged card stays the one held;
-`PhoneBoardTests` checks that Tasks, on a record of 1,715 tasks, searches the body of each card put aside once,
-for its own task;
+`PhoneBoardTests` works out each main screen's list on a record of 1,715 tasks and 25 open cards:
+the cards' words, the Tasks list, Home's stack and project filter, the widget's record and one task update folded into the board.
+Each fails at one second of its thread's own processor time, which a busy runner does not stretch,
+and Tasks searches the body of each card put aside once, for its own task;
 `PhoneGlanceSavesTests` checks the widget's queue, a save the Keychain refuses included.
-No unit test fails on a time: a runner's speed says nothing about a phone's.
-One phone part does, with limits far above what a healthy screen takes ("The check on a home of real size").
+The one-second line in `PhoneBoardTests` is the only time a unit test fails on, since a runner's speed says nothing about a phone's:
+it is for work that grows with the record, far past what a normal list takes.
+One phone part also fails on a time, with limits far above what a healthy screen takes ("The check on a home of real size").
 
 For a change that may touch these rules, take the timed run on request on the build before it and the build after it, back to back on the same quiet simulator:
 

@@ -236182,507 +236182,6 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Resetting…`;
   }
-  function settingsGeneralSetAside() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `نسخ قديمة من عملية نقل`;
-      case "cs":
-        return `Staré kopie po přesunu`;
-      case "de":
-        return `Alte Kopien von einem Umzug`;
-      case "es":
-        return `Copias antiguas de una mudanza`;
-      case "fr":
-        return `Anciennes copies d’un déplacement`;
-      case "ja":
-        return `移動で残った古いコピー`;
-      case "ko":
-        return `옮기면서 남은 이전 사본`;
-      case "pl":
-        return `Stare kopie po przeniesieniu`;
-      case "pt-BR":
-        return `Cópias antigas de uma mudança`;
-      case "ru":
-        return `Старые копии после переноса`;
-      case "vi":
-        return `Bản sao cũ từ một lần chuyển`;
-      case "zh-Hans":
-        return `搬移留下的旧副本`;
-      case "zh-Hant":
-        return `搬移留下的舊副本`;
-      case "en-XA":
-        return `[Öļð çöþîéš ƒŕöɱ á ɱöṽé ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Old copies from a move‬`;
-    }
-    return `Old copies from a move`;
-  }
-  function settingsGeneralSetAsideConfirm() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `حذف نهائي`;
-      case "cs":
-        return `Smazat natrvalo`;
-      case "de":
-        return `Endgültig löschen`;
-      case "es":
-        return `Eliminar para siempre`;
-      case "fr":
-        return `Supprimer définitivement`;
-      case "ja":
-        return `完全に削除`;
-      case "ko":
-        return `완전히 삭제`;
-      case "pl":
-        return `Usuń trwale`;
-      case "pt-BR":
-        return `Excluir para sempre`;
-      case "ru":
-        return `Удалить безвозвратно`;
-      case "vi":
-        return `Xóa vĩnh viễn`;
-      case "zh-Hans":
-        return `永久删除`;
-      case "zh-Hant":
-        return `永久刪除`;
-      case "en-XA":
-        return `[Ðéļéţé ƒöŕ ĝööð ~~~~~]`;
-      case "ar-XB":
-        return `‮Delete for good‬`;
-    }
-    return `Delete for good`;
-  }
-  function settingsGeneralSetAsideDescription() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `عندما ينتقل نائب القبطان إلى حاسوب آخر أو يتولّى العمل على حاسوب، يوضع ما كان هناك من قبل جانبًا ولا يُحذف. بعد اكتمال النقل لا يستخدمه شيء.`;
-      case "cs":
-        return `Když se váš první důstojník přesune na jiný počítač nebo na něm převezme práci, to, co tam bylo předtím, se odloží stranou a nesmaže se. Po dokončení přesunu to už nic nepoužívá.`;
-      case "de":
-        return `Wenn dein erster Offizier auf einen anderen Computer umzieht oder dort die Arbeit übernimmt, wird beiseitegelegt, was vorher dort war, nicht gelöscht. Nach dem Umzug benutzt es nichts mehr.`;
-      case "es":
-        return `Cuando tu primer oficial se muda a otra computadora o toma el relevo del trabajo en una, lo que había allí antes se aparta, no se elimina. Terminada la mudanza, nada lo usa.`;
-      case "fr":
-        return `Quand votre second se déplace vers un autre ordinateur ou y reprend le travail, ce qui s’y trouvait avant est mis de côté, pas supprimé. Une fois le déplacement terminé, rien ne s’en sert.`;
-      case "ja":
-        return `一等航海士が別のコンピューターへ移ったり、そこの作業を引き継いだりすると、前からあったものは削除せず別に取っておきます。移動が終わったあとは、何にも使われません。`;
-      case "ko":
-        return `일등항해사가 다른 컴퓨터로 옮기거나 그곳의 작업을 이어받으면, 전에 있던 것은 삭제하지 않고 따로 보관해요. 옮기기가 끝나면 아무것도 사용하지 않아요.`;
-      case "pl":
-        return `Gdy twój pierwszy oficer przenosi się na inny komputer lub przejmuje na nim pracę, to, co było tam wcześniej, jest odkładane na bok, a nie usuwane. Po zakończeniu przeniesienia nic z tego nie korzysta.`;
-      case "pt-BR":
-        return `Quando seu imediato se muda para outro computador ou assume o trabalho em um, o que havia lá antes é posto de lado, não excluído. Concluída a mudança, nada usa isso.`;
-      case "ru":
-        return `Когда ваш старпом переходит на другой компьютер или принимает на нём работу, то, что там было раньше, откладывается в сторону, а не удаляется. Когда перенос завершён, этим ничто не пользуется.`;
-      case "vi":
-        return `Khi thuyền phó của bạn chuyển sang máy tính khác hoặc tiếp quản công việc trên một máy, những gì có ở đó trước đây được để riêng, không bị xóa. Khi chuyển xong, không có gì dùng đến nữa.`;
-      case "zh-Hans":
-        return `大副搬到另一台电脑，或接手某台电脑上的工作时，那里原有的内容会另外存放，不会删除。搬移完成后，不再有任何地方用到它。`;
-      case "zh-Hant":
-        return `大副搬到另一台電腦，或接手某台電腦上的工作時，那裡原有的內容會另外存放，不會刪除。搬移完成後，不再有任何地方用到它。`;
-      case "en-XA":
-        return `[Ŵĥéñ ýöûŕ ƒîŕšţ ɱáţé ɱöṽéš ţö áñöţĥéŕ çöɱþûţéŕ öŕ ţáķéš öṽéŕ ţĥé ŵöŕķ öñ öñé, ŵĥáţ ŵáš ţĥéŕé ƀéƒöŕé îš šéţ ášîðé, ñöţ ðéļéţéð. Öñçé ţĥé ɱöṽé îš ðöñé, ñöţĥîñĝ ûšéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮When your first mate moves to another computer or takes over the work on one, what was there before is set aside, not deleted. Once the move is done, nothing uses it.‬`;
-    }
-    return `When your first mate moves to another computer or takes over the work on one, what was there before is set aside, not deleted. Once the move is done, nothing uses it.`;
-  }
-  function settingsGeneralSetAsideFailed() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعذّرت إزالة النسخة القديمة. حاول مرة أخرى.`;
-      case "cs":
-        return `Starou kopii se nepodařilo odstranit. Zkuste to znovu.`;
-      case "de":
-        return `Die alte Kopie konnte nicht entfernt werden. Versuche es noch einmal.`;
-      case "es":
-        return `No se pudo eliminar la copia antigua. Inténtalo de nuevo.`;
-      case "fr":
-        return `Impossible de retirer l’ancienne copie. Réessayez.`;
-      case "ja":
-        return `古いコピーを削除できませんでした。もう一度お試しください。`;
-      case "ko":
-        return `이전 사본을 지우지 못했어요. 다시 시도하세요.`;
-      case "pl":
-        return `Nie udało się usunąć starej kopii. Spróbuj ponownie.`;
-      case "pt-BR":
-        return `Não foi possível remover a cópia antiga. Tente de novo.`;
-      case "ru":
-        return `Не удалось удалить старую копию. Попробуйте ещё раз.`;
-      case "vi":
-        return `Không thể xóa bản sao cũ. Hãy thử lại.`;
-      case "zh-Hans":
-        return `无法移除旧副本。请再试一次。`;
-      case "zh-Hant":
-        return `無法移除舊副本。請再試一次。`;
-      case "en-XA":
-        return `[Ţĥé öļð çöþý çöûļð ñöţ ƀé ŕéɱöṽéð. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The old copy could not be removed. Try again.‬`;
-    }
-    return `The old copy could not be removed. Try again.`;
-  }
-  function settingsGeneralSetAsideKeep() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الاحتفاظ بها`;
-      case "cs":
-        return `Ponechat`;
-      case "de":
-        return `Behalten`;
-      case "es":
-        return `Conservarla`;
-      case "fr":
-        return `La garder`;
-      case "ja":
-        return `残す`;
-      case "ko":
-        return `보관하기`;
-      case "pl":
-        return `Zachowaj ją`;
-      case "pt-BR":
-        return `Mantê-la`;
-      case "ru":
-        return `Оставить`;
-      case "vi":
-        return `Giữ lại`;
-      case "zh-Hans":
-        return `保留它`;
-      case "zh-Hant":
-        return `保留它`;
-      case "en-XA":
-        return `[Ķééþ îţ ~~~]`;
-      case "ar-XB":
-        return `‮Keep it‬`;
-    }
-    return `Keep it`;
-  }
-  function settingsGeneralSetAsideMeasuring(input) {
-    const computer = input.computer;
-    const date = input.date;
-    switch (currentLanguage()) {
-      case "ar":
-        return `${computer}، ${date}: يجري قياس الحجم`;
-      case "cs":
-        return `${computer}, ${date}: zjišťuje se velikost`;
-      case "de":
-        return `${computer}, ${date}: Größe wird gemessen`;
-      case "es":
-        return `${computer}, ${date}: midiendo su tamaño`;
-      case "fr":
-        return `${computer}, ${date} : mesure de sa taille`;
-      case "ja":
-        return `${computer}、${date}：サイズを測定中`;
-      case "ko":
-        return `${computer}, ${date}: 크기 측정 중`;
-      case "pl":
-        return `${computer}, ${date}: mierzenie rozmiaru`;
-      case "pt-BR":
-        return `${computer}, ${date}: medindo o tamanho`;
-      case "ru":
-        return `${computer}, ${date}: измеряется размер`;
-      case "vi":
-        return `${computer}, ${date}: đang đo dung lượng`;
-      case "zh-Hans":
-        return `${computer}，${date}：正在测量大小`;
-      case "zh-Hant":
-        return `${computer}，${date}：正在測量大小`;
-      case "en-XA":
-        return `[${computer}, ${date}: ɱéášûŕîñĝ îţš šîžé ~~~~~~~~]`;
-      case "ar-XB":
-        return `${computer}‮, ‬${date}‮: measuring its size‬`;
-    }
-    return `${computer}, ${date}: measuring its size`;
-  }
-  function settingsGeneralSetAsideNeeded() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `ما زال النقل يحتاج إليها`;
-      case "cs":
-        return `Přesun ji ještě potřebuje`;
-      case "de":
-        return `Der Umzug braucht sie noch`;
-      case "es":
-        return `La mudanza aún la necesita`;
-      case "fr":
-        return `Le déplacement en a encore besoin`;
-      case "ja":
-        return `移動でまだ必要です`;
-      case "ko":
-        return `옮기는 데 아직 필요해요`;
-      case "pl":
-        return `Przeniesienie wciąż jej potrzebuje`;
-      case "pt-BR":
-        return `A mudança ainda precisa dela`;
-      case "ru":
-        return `Она ещё нужна для переноса`;
-      case "vi":
-        return `Lần chuyển vẫn cần bản này`;
-      case "zh-Hans":
-        return `搬移仍需要它`;
-      case "zh-Hant":
-        return `搬移仍需要它`;
-      case "en-XA":
-        return `[Ţĥé ɱöṽé šţîļļ ñééðš îţ ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The move still needs it‬`;
-    }
-    return `The move still needs it`;
-  }
-  function settingsGeneralSetAsideNeededError() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `ما زال النقل يحتاج إلى هذه النسخة، لذا تبقى الآن.`;
-      case "cs":
-        return `Přesun tuto kopii ještě potřebuje, takže zatím zůstává.`;
-      case "de":
-        return `Der Umzug braucht diese Kopie noch, deshalb bleibt sie vorerst.`;
-      case "es":
-        return `La mudanza aún necesita esta copia, así que se queda por ahora.`;
-      case "fr":
-        return `Le déplacement a encore besoin de cette copie, elle reste donc pour l’instant.`;
-      case "ja":
-        return `移動でまだこのコピーが必要なため、今は残します。`;
-      case "ko":
-        return `옮기는 데 이 사본이 아직 필요해서 지금은 남겨 둬요.`;
-      case "pl":
-        return `Przeniesienie wciąż potrzebuje tej kopii, więc na razie zostaje.`;
-      case "pt-BR":
-        return `A mudança ainda precisa desta cópia, então ela fica por enquanto.`;
-      case "ru":
-        return `Эта копия ещё нужна для переноса, поэтому пока остаётся.`;
-      case "vi":
-        return `Lần chuyển vẫn cần bản sao này nên tạm thời giữ lại.`;
-      case "zh-Hans":
-        return `搬移仍需要这份副本，所以暂时保留。`;
-      case "zh-Hant":
-        return `搬移仍需要這份副本，所以暫時保留。`;
-      case "en-XA":
-        return `[Ţĥé ɱöṽé šţîļļ ñééðš ţĥîš çöþý, šö îţ šţáýš ƒöŕ ñöŵ. ~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The move still needs this copy, so it stays for now.‬`;
-    }
-    return `The move still needs this copy, so it stays for now.`;
-  }
-  function settingsGeneralSetAsideQuestionRecord(input) {
-    const computer = input.computer;
-    const date = input.date;
-    switch (currentLanguage()) {
-      case "ar":
-        return `حذف النسخة القديمة على ${computer} من ${date}؟ تضم السجل الكامل لنائب قبطان حتى ذلك الوقت: مهامه ومحادثاته وملفاته. ما لا يوجد إلا فيها يزول نهائيًا.`;
-      case "cs":
-        return `Smazat starou kopii na počítači ${computer} (${date})? Obsahuje celý záznam prvního důstojníka do té doby: jeho úkoly, konverzace a soubory. Co je jen v ní, zmizí natrvalo.`;
-      case "de":
-        return `Die alte Kopie auf ${computer} vom ${date} löschen? Sie enthält das ganze Protokoll eines ersten Offiziers bis dahin: seine Aufgaben, Unterhaltungen und Dateien. Was nur sie enthält, ist endgültig weg.`;
-      case "es":
-        return `¿Eliminar la copia antigua en ${computer} del ${date}? Contiene el registro completo de un primer oficial hasta entonces: sus tareas, conversaciones y archivos. Lo que solo está en ella se pierde para siempre.`;
-      case "fr":
-        return `Supprimer l’ancienne copie sur ${computer} du ${date} ? Elle contient tout l’historique d’un second jusque-là : ses tâches, conversations et fichiers. Ce qui n’existe que dans cette copie est perdu définitivement.`;
-      case "ja":
-        return `${computer} の ${date} の古いコピーを削除しますか？その時点までの一等航海士の記録全体（タスク、会話、ファイル）が入っています。ここにしかないものは二度と戻りません。`;
-      case "ko":
-        return `${computer}의 ${date} 이전 사본을 삭제할까요? 그때까지의 일등항해사 기록 전체(작업, 대화, 파일)가 들어 있어요. 여기에만 있는 것은 되돌릴 수 없어요.`;
-      case "pl":
-        return `Usunąć starą kopię na komputerze ${computer} (${date})? Zawiera cały dziennik pierwszego oficera do tego dnia: jego zadania, rozmowy i pliki. To, co jest tylko w niej, zniknie na zawsze.`;
-      case "pt-BR":
-        return `Excluir a cópia antiga em ${computer} de ${date}? Ela contém o registro completo de um imediato até então: suas tarefas, conversas e arquivos. O que só existe nela se perde para sempre.`;
-      case "ru":
-        return `Удалить старую копию на компьютере ${computer} (${date})? В ней весь журнал старпома до этого дня: его задачи, разговоры и файлы. То, что есть только в ней, исчезнет навсегда.`;
-      case "vi":
-        return `Xóa bản sao cũ trên ${computer} từ ${date}? Bản này chứa toàn bộ hồ sơ của một thuyền phó đến lúc đó: tác vụ, cuộc trò chuyện và tệp. Những gì chỉ có ở đây sẽ mất vĩnh viễn.`;
-      case "zh-Hans":
-        return `要删除 ${computer} 上 ${date} 的旧副本吗？它包含一位大副截至当时的全部记录：任务、对话和文件。只存在于其中的内容将永久消失。`;
-      case "zh-Hant":
-        return `要刪除 ${computer} 上 ${date} 的舊副本嗎？它包含一位大副截至當時的全部紀錄：任務、對話和檔案。只存在於其中的內容將永久消失。`;
-      case "en-XA":
-        return `[Ðéļéţé ţĥé öļð çöþý öñ ${computer} ƒŕöɱ ${date}? Îţ ĥöļðš á ƒîŕšţ ɱáţé'š ŵĥöļé ŕéçöŕð ûþ ţö ţĥéñ: îţš ţášķš, çöñṽéŕšáţîöñš áñð ƒîļéš. Ŵĥáţ öñļý îţ ĥöļðš îš ĝöñé ƒöŕ ĝööð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Delete the old copy on ‬${computer}‮ from ‬${date}‮? It holds a first mate's whole record up to then: its tasks, conversations and files. What only it holds is gone for good.‬`;
-    }
-    return `Delete the old copy on ${computer} from ${date}? It holds a first mate's whole record up to then: its tasks, conversations and files. What only it holds is gone for good.`;
-  }
-  function settingsGeneralSetAsideQuestionWork(input) {
-    const computer = input.computer;
-    const date = input.date;
-    switch (currentLanguage()) {
-      case "ar":
-        return `حذف النسخة القديمة على ${computer} من ${date}؟ تضم مجلدات مشاريع وملفات أفراد الطاقم من قبل ذلك الوقت. الفروع التي لا توجد إلا فيها تزول نهائيًا.`;
-      case "cs":
-        return `Smazat starou kopii na počítači ${computer} (${date})? Obsahuje složky projektů a soubory členů posádky z doby předtím. Větve, které jsou jen v ní, zmizí natrvalo.`;
-      case "de":
-        return `Die alte Kopie auf ${computer} vom ${date} löschen? Sie enthält Projektordner und Dateien der Crewmitglieder aus der Zeit davor. Branches, die es nur dort gibt, sind endgültig weg.`;
-      case "es":
-        return `¿Eliminar la copia antigua en ${computer} del ${date}? Contiene carpetas de proyectos y archivos de los tripulantes de antes de esa fecha. Las ramas que solo existen allí se pierden para siempre.`;
-      case "fr":
-        return `Supprimer l’ancienne copie sur ${computer} du ${date} ? Elle contient des dossiers de projets et des fichiers des équipiers d’avant cette date. Les branches qui n’existent que là sont perdues définitivement.`;
-      case "ja":
-        return `${computer} の ${date} の古いコピーを削除しますか？それ以前のプロジェクトフォルダと乗組員のファイルが入っています。ここにしかないブランチは二度と戻りません。`;
-      case "ko":
-        return `${computer}의 ${date} 이전 사본을 삭제할까요? 그 전의 프로젝트 폴더와 선원의 파일이 들어 있어요. 여기에만 있는 분기는 되돌릴 수 없어요.`;
-      case "pl":
-        return `Usunąć starą kopię na komputerze ${computer} (${date})? Zawiera foldery projektów i pliki członków załogi sprzed tego dnia. Gałęzie, które istnieją tylko tam, znikną na zawsze.`;
-      case "pt-BR":
-        return `Excluir a cópia antiga em ${computer} de ${date}? Ela contém pastas de projetos e arquivos dos tripulantes de antes dessa data. Branches que só existem ali se perdem para sempre.`;
-      case "ru":
-        return `Удалить старую копию на компьютере ${computer} (${date})? В ней папки проектов и файлы членов экипажа за время до этого дня. Ветки, которые есть только там, исчезнут навсегда.`;
-      case "vi":
-        return `Xóa bản sao cũ trên ${computer} từ ${date}? Bản này chứa thư mục dự án và tệp của các thủy thủ từ trước đó. Các nhánh chỉ có ở đây sẽ mất vĩnh viễn.`;
-      case "zh-Hans":
-        return `要删除 ${computer} 上 ${date} 的旧副本吗？它包含那之前的项目文件夹和船员的文件。只存在于其中的分支将永久消失。`;
-      case "zh-Hant":
-        return `要刪除 ${computer} 上 ${date} 的舊副本嗎？它包含那之前的專案資料夾和船員的檔案。只存在於其中的分支將永久消失。`;
-      case "en-XA":
-        return `[Ðéļéţé ţĥé öļð çöþý öñ ${computer} ƒŕöɱ ${date}? Îţ ĥöļðš þŕöĵéçţ ƒöļðéŕš áñð çŕéŵɱáţéš' ƒîļéš ƒŕöɱ ƀéƒöŕé ţĥéñ. Ɓŕáñçĥéš ţĥáţ éẋîšţ öñļý ţĥéŕé áŕé ĝöñé ƒöŕ ĝööð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Delete the old copy on ‬${computer}‮ from ‬${date}‮? It holds project folders and crewmates' files from before then. Branches that exist only there are gone for good.‬`;
-    }
-    return `Delete the old copy on ${computer} from ${date}? It holds project folders and crewmates' files from before then. Branches that exist only there are gone for good.`;
-  }
-  function settingsGeneralSetAsideRemove() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة`;
-      case "cs":
-        return `Odstranit`;
-      case "de":
-        return `Entfernen`;
-      case "es":
-        return `Eliminar`;
-      case "fr":
-        return `Retirer`;
-      case "ja":
-        return `削除`;
-      case "ko":
-        return `지우기`;
-      case "pl":
-        return `Usuń`;
-      case "pt-BR":
-        return `Remover`;
-      case "ru":
-        return `Удалить`;
-      case "vi":
-        return `Xóa`;
-      case "zh-Hans":
-        return `移除`;
-      case "zh-Hant":
-        return `移除`;
-      case "en-XA":
-        return `[Ŕéɱöṽé ~~]`;
-      case "ar-XB":
-        return `‮Remove‬`;
-    }
-    return `Remove`;
-  }
-  function settingsGeneralSetAsideRemoveNamed(input) {
-    const computer = input.computer;
-    const date = input.date;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة النسخة القديمة على ${computer} من ${date}`;
-      case "cs":
-        return `Odstranit starou kopii na počítači ${computer} (${date})`;
-      case "de":
-        return `Die alte Kopie auf ${computer} vom ${date} entfernen`;
-      case "es":
-        return `Eliminar la copia antigua en ${computer} del ${date}`;
-      case "fr":
-        return `Retirer l’ancienne copie sur ${computer} du ${date}`;
-      case "ja":
-        return `${computer} の ${date} の古いコピーを削除`;
-      case "ko":
-        return `${computer}의 ${date} 이전 사본 지우기`;
-      case "pl":
-        return `Usuń starą kopię na komputerze ${computer} (${date})`;
-      case "pt-BR":
-        return `Remover a cópia antiga em ${computer} de ${date}`;
-      case "ru":
-        return `Удалить старую копию на компьютере ${computer} (${date})`;
-      case "vi":
-        return `Xóa bản sao cũ trên ${computer} từ ${date}`;
-      case "zh-Hans":
-        return `移除 ${computer} 上 ${date} 的旧副本`;
-      case "zh-Hant":
-        return `移除 ${computer} 上 ${date} 的舊副本`;
-      case "en-XA":
-        return `[Ŕéɱöṽé ţĥé öļð çöþý öñ ${computer} ƒŕöɱ ${date} ~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Remove the old copy on ‬${computer}‮ from ‬${date}`;
-    }
-    return `Remove the old copy on ${computer} from ${date}`;
-  }
-  function settingsGeneralSetAsideRemoved() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `أُزيلت. تعود المساحة مع حذف ملفاتها.`;
-      case "cs":
-        return `Odstraněno. Místo se uvolňuje, jak se mažou její soubory.`;
-      case "de":
-        return `Entfernt. Der Platz wird frei, während ihre Dateien gelöscht werden.`;
-      case "es":
-        return `Eliminada. El espacio vuelve a medida que se borran sus archivos.`;
-      case "fr":
-        return `Retirée. L’espace revient à mesure que ses fichiers sont supprimés.`;
-      case "ja":
-        return `削除しました。ファイルが消えるにつれて空き容量が戻ります。`;
-      case "ko":
-        return `지웠어요. 파일이 삭제되는 대로 공간이 돌아와요.`;
-      case "pl":
-        return `Usunięto. Miejsce wraca w miarę usuwania jej plików.`;
-      case "pt-BR":
-        return `Removida. O espaço volta à medida que os arquivos dela são excluídos.`;
-      case "ru":
-        return `Удалено. Место освобождается по мере удаления её файлов.`;
-      case "vi":
-        return `Đã xóa. Dung lượng trống dần trở lại khi các tệp được xóa.`;
-      case "zh-Hans":
-        return `已移除。随着文件删除，空间会逐渐释放。`;
-      case "zh-Hant":
-        return `已移除。隨著檔案刪除，空間會逐漸釋出。`;
-      case "en-XA":
-        return `[Ŕéɱöṽéð. Ţĥé šþáçé çöɱéš ƀáçķ áš îţš ƒîļéš áŕé ðéļéţéð. ~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Removed. The space comes back as its files are deleted.‬`;
-    }
-    return `Removed. The space comes back as its files are deleted.`;
-  }
-  function settingsGeneralSetAsideSize(input) {
-    const computer = input.computer;
-    const date = input.date;
-    const size = input.size;
-    switch (currentLanguage()) {
-      case "ar":
-        return `${computer}، ${date}: حتى ${size}`;
-      case "cs":
-        return `${computer}, ${date}: až ${size}`;
-      case "de":
-        return `${computer}, ${date}: bis zu ${size}`;
-      case "es":
-        return `${computer}, ${date}: hasta ${size}`;
-      case "fr":
-        return `${computer}, ${date} : jusqu’à ${size}`;
-      case "ja":
-        return `${computer}、${date}：最大 ${size}`;
-      case "ko":
-        return `${computer}, ${date}: 최대 ${size}`;
-      case "pl":
-        return `${computer}, ${date}: do ${size}`;
-      case "pt-BR":
-        return `${computer}, ${date}: até ${size}`;
-      case "ru":
-        return `${computer}, ${date}: до ${size}`;
-      case "vi":
-        return `${computer}, ${date}: tối đa ${size}`;
-      case "zh-Hans":
-        return `${computer}，${date}：最多 ${size}`;
-      case "zh-Hant":
-        return `${computer}，${date}：最多 ${size}`;
-      case "en-XA":
-        return `[${computer}, ${date}: ûþ ţö ${size} ~~~~]`;
-      case "ar-XB":
-        return `${computer}‮, ‬${date}‮: up to ‬${size}`;
-    }
-    return `${computer}, ${date}: up to ${size}`;
-  }
   function settingsGeneralShowInDock() {
     switch (currentLanguage()) {
       case "ar":
@@ -266002,37 +265501,37 @@ var PhoneCardCatalog = (function(exports) {
   function settingsPrivateSitesLead() {
     switch (currentLanguage()) {
       case "ar":
-        return `مواقع على شبكة مكتبك أو منزلك أو شبكتك الافتراضية الخاصة يجوز لمتصفحات المهام والروابط في البطاقات فتحها.`;
+        return `مواقع على شبكة مكتبك أو منزلك أو شبكتك الافتراضية الخاصة يجوز لمتصفحات المهام فتحها.`;
       case "cs":
-        return `Weby ve vaší kancelářské, domácí nebo VPN síti, které smějí otevírat prohlížeče úkolů a odkazy na kartách.`;
+        return `Weby ve vaší kancelářské, domácí nebo VPN síti, které smějí otevírat prohlížeče úkolů.`;
       case "de":
-        return `Websites im Netz deines Büros, deines Zuhauses oder deines VPN, die Aufgabenbrowser und Links auf Karten öffnen dürfen.`;
+        return `Websites im Netz deines Büros, deines Zuhauses oder deines VPN, die Aufgabenbrowser öffnen dürfen.`;
       case "es":
-        return `Sitios de la red de tu oficina, tu casa o tu VPN que los navegadores de tareas y los enlaces de las tarjetas pueden abrir.`;
+        return `Sitios de la red de tu oficina, tu casa o tu VPN que los navegadores de tareas pueden abrir.`;
       case "fr":
-        return `Les sites du réseau de votre bureau, de votre domicile ou de votre VPN que les navigateurs des tâches et les liens des cartes peuvent ouvrir.`;
+        return `Les sites du réseau de votre bureau, de votre domicile ou de votre VPN que les navigateurs des tâches peuvent ouvrir.`;
       case "ja":
-        return `タスクのブラウザーとカードのリンクが開いてよい、オフィス、自宅、VPN のネットワーク上のサイトです。`;
+        return `タスクのブラウザーが開いてよい、オフィス、自宅、VPN のネットワーク上のサイトです。`;
       case "ko":
-        return `작업 브라우저와 카드의 링크가 열 수 있는 사무실, 집, VPN 네트워크의 사이트예요.`;
+        return `작업 브라우저가 열 수 있는 사무실, 집, VPN 네트워크의 사이트예요.`;
       case "pl":
-        return `Strony w twojej sieci firmowej, domowej lub VPN, które mogą otwierać przeglądarki zadań i linki na kartach.`;
+        return `Strony w twojej sieci firmowej, domowej lub VPN, które mogą otwierać przeglądarki zadań.`;
       case "pt-BR":
-        return `Sites da rede do seu escritório, da sua casa ou da sua VPN que os navegadores das tarefas e os links dos cartões podem abrir.`;
+        return `Sites da rede do seu escritório, da sua casa ou da sua VPN que os navegadores das tarefas podem abrir.`;
       case "ru":
-        return `Сайты в вашей офисной, домашней сети или в сети VPN, которые могут открывать браузеры задач и ссылки на карточках.`;
+        return `Сайты в вашей офисной, домашней сети или в сети VPN, которые могут открывать браузеры задач.`;
       case "vi":
-        return `Các trang trong mạng văn phòng, gia đình hoặc VPN mà trình duyệt tác vụ và liên kết trên thẻ được phép mở.`;
+        return `Các trang trong mạng văn phòng, gia đình hoặc VPN mà trình duyệt tác vụ được phép mở.`;
       case "zh-Hans":
-        return `任务浏览器和卡片上的链接可以打开的、位于你的办公室、家庭或 VPN 网络上的网站。`;
+        return `任务浏览器可以打开的、位于你的办公室、家庭或 VPN 网络上的网站。`;
       case "zh-Hant":
-        return `任務瀏覽器和卡片上的連結可以開啟的、位於你的辦公室、家庭或 VPN 網路上的網站。`;
+        return `任務瀏覽器可以開啟的、位於你的辦公室、家庭或 VPN 網路上的網站。`;
       case "en-XA":
-        return `[Šîţéš öñ ýöûŕ öƒƒîçé, ĥöɱé öŕ ṼÞÑ ñéţŵöŕķ ţĥáţ ţášķ ƀŕöŵšéŕš áñð ļîñķš öñ çáŕðš ɱáý öþéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šîţéš öñ ýöûŕ öƒƒîçé, ĥöɱé öŕ ṼÞÑ ñéţŵöŕķ ţĥáţ ţášķ ƀŕöŵšéŕš ɱáý öþéñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Sites on your office, home or VPN network that task browsers and links on cards may open.‬`;
+        return `‮Sites on your office, home or VPN network that task browsers may open.‬`;
     }
-    return `Sites on your office, home or VPN network that task browsers and links on cards may open.`;
+    return `Sites on your office, home or VPN network that task browsers may open.`;
   }
   function settingsPrivateSitesOpen() {
     switch (currentLanguage()) {
@@ -288782,37 +288281,37 @@ var PhoneCardCatalog = (function(exports) {
   function settingsSteppedDownKept() {
     switch (currentLanguage()) {
       case "ar":
-        return `وضع هذا الحاسوب سجله الخاص بتلك الفترة جانبًا، ولا شيء يفتحه مرة أخرى.`;
+        return `يضع هذا الحاسوب سجله الخاص بتلك الفترة جانبًا، ولا شيء يفتحه مرة أخرى.`;
       case "cs":
-        return `Tento počítač odložil vlastní záznam z té doby stranou a nic ho znovu neotevře.`;
+        return `Tento počítač si vlastní záznam z té doby uchová stranou a nic ho znovu neotevře.`;
       case "de":
-        return `Dieser Computer hat sein eigenes Protokoll dieser Zeit beiseitegelegt, und nichts öffnet es wieder.`;
+        return `Dieser Computer legt sein eigenes Protokoll dieser Zeit beiseite, und nichts öffnet es wieder.`;
       case "es":
-        return `Esta computadora apartó su propio registro de ese tiempo, y nada lo vuelve a abrir.`;
+        return `Esta computadora aparta su propio registro de ese tiempo, y nada lo vuelve a abrir.`;
       case "fr":
-        return `Cet ordinateur a mis de côté sa propre fiche de cette période, et rien ne la rouvre.`;
+        return `Cet ordinateur met de côté sa propre fiche de cette période, et rien ne la rouvre.`;
       case "ja":
-        return `このコンピューターはその間の自分の記録を別の場所に移しました。その記録が再び開かれることはありません。`;
+        return `このコンピューターはその間の自分の記録を別に取っておき、二度と開きません。`;
       case "ko":
-        return `이 컴퓨터는 그 기간의 자기 기록을 따로 옮겨 두었고, 다시 열지 않아요.`;
+        return `이 컴퓨터는 그 기간의 자기 기록을 따로 보관하고, 다시 열지 않아요.`;
       case "pl":
-        return `Ten komputer odłożył na bok własny zapis z tamtego czasu i nic go już nie otworzy.`;
+        return `Ten komputer przechowuje osobno własny zapis z tamtego czasu i nic go już nie otworzy.`;
       case "pt-BR":
-        return `Este computador pôs de lado o próprio registro desse período, e nada o abre de novo.`;
+        return `Este computador guarda à parte o próprio registro desse período, e nada o abre de novo.`;
       case "ru":
-        return `Этот компьютер отложил собственную запись о том времени в сторону, и ничто её больше не откроет.`;
+        return `Этот компьютер хранит собственную запись о том времени отдельно, и ничто её больше не откроет.`;
       case "vi":
-        return `Máy tính này đã để riêng hồ sơ của khoảng thời gian đó, và không có gì mở lại nữa.`;
+        return `Máy tính này giữ riêng hồ sơ của khoảng thời gian đó ở một bên, và không có gì mở lại nữa.`;
       case "zh-Hans":
-        return `这台电脑已把那段时间自己的记录移到一旁，不会再打开。`;
+        return `这台电脑把那段时间自己的记录另外存放，不会再打开。`;
       case "zh-Hant":
-        return `這台電腦已把那段時間自己的紀錄移到一旁，不會再打開。`;
+        return `這台電腦把那段時間自己的紀錄另外存放，不會再打開。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ šéţ îţš öŵñ ŕéçöŕð öƒ ţĥáţ ţîɱé ášîðé, áñð ñöţĥîñĝ öþéñš îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ķééþš îţš öŵñ ŕéçöŕð öƒ ţĥáţ ţîɱé šéţ ášîðé, áñð ñöţĥîñĝ öþéñš îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer set its own record of that time aside, and nothing opens it again.‬`;
+        return `‮This computer keeps its own record of that time set aside, and nothing opens it again.‬`;
     }
-    return `This computer set its own record of that time aside, and nothing opens it again.`;
+    return `This computer keeps its own record of that time set aside, and nothing opens it again.`;
   }
   function settingsSteppedDownLabel() {
     switch (currentLanguage()) {
@@ -360167,20 +359666,6 @@ var PhoneCardCatalog = (function(exports) {
     settingsGeneralResetQuestionBoth,
     settingsGeneralResetUnreached,
     settingsGeneralResetting,
-    settingsGeneralSetAside,
-    settingsGeneralSetAsideConfirm,
-    settingsGeneralSetAsideDescription,
-    settingsGeneralSetAsideFailed,
-    settingsGeneralSetAsideKeep,
-    settingsGeneralSetAsideMeasuring,
-    settingsGeneralSetAsideNeeded,
-    settingsGeneralSetAsideNeededError,
-    settingsGeneralSetAsideQuestionRecord,
-    settingsGeneralSetAsideQuestionWork,
-    settingsGeneralSetAsideRemove,
-    settingsGeneralSetAsideRemoveNamed,
-    settingsGeneralSetAsideRemoved,
-    settingsGeneralSetAsideSize,
     settingsGeneralShowInDock,
     settingsGeneralStartAtLogin,
     settingsGeneralTasksPurged,
@@ -369373,20 +368858,6 @@ var PhoneCardCatalog = (function(exports) {
     "settingsGeneralResetQuestionBoth": ["home"],
     "settingsGeneralResetUnreached": ["home"],
     "settingsGeneralResetting": [],
-    "settingsGeneralSetAside": [],
-    "settingsGeneralSetAsideConfirm": [],
-    "settingsGeneralSetAsideDescription": [],
-    "settingsGeneralSetAsideFailed": [],
-    "settingsGeneralSetAsideKeep": [],
-    "settingsGeneralSetAsideMeasuring": ["computer", "date"],
-    "settingsGeneralSetAsideNeeded": [],
-    "settingsGeneralSetAsideNeededError": [],
-    "settingsGeneralSetAsideQuestionRecord": ["computer", "date"],
-    "settingsGeneralSetAsideQuestionWork": ["computer", "date"],
-    "settingsGeneralSetAsideRemove": [],
-    "settingsGeneralSetAsideRemoveNamed": ["computer", "date"],
-    "settingsGeneralSetAsideRemoved": [],
-    "settingsGeneralSetAsideSize": ["computer", "date", "size"],
     "settingsGeneralShowInDock": [],
     "settingsGeneralStartAtLogin": [],
     "settingsGeneralTasksPurged": ["count"],
@@ -378584,20 +378055,6 @@ var PhoneCardCatalog = (function(exports) {
     settingsGeneralResetQuestionBoth,
     settingsGeneralResetUnreached,
     settingsGeneralResetting,
-    settingsGeneralSetAside,
-    settingsGeneralSetAsideConfirm,
-    settingsGeneralSetAsideDescription,
-    settingsGeneralSetAsideFailed,
-    settingsGeneralSetAsideKeep,
-    settingsGeneralSetAsideMeasuring,
-    settingsGeneralSetAsideNeeded,
-    settingsGeneralSetAsideNeededError,
-    settingsGeneralSetAsideQuestionRecord,
-    settingsGeneralSetAsideQuestionWork,
-    settingsGeneralSetAsideRemove,
-    settingsGeneralSetAsideRemoveNamed,
-    settingsGeneralSetAsideRemoved,
-    settingsGeneralSetAsideSize,
     settingsGeneralShowInDock,
     settingsGeneralStartAtLogin,
     settingsGeneralTasksPurged,
