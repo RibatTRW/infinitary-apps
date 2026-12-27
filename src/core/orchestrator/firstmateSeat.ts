@@ -37,6 +37,7 @@ import {
   preflightModel,
   resolveModel,
 } from "./firstmateModelPick";
+import { FirstmateRefusals, type RefusedSeat } from "./firstmateRefusals";
 import type { buildFirstmateTools } from "./firstmateTools";
 import {
   creditsOfferSentence,
@@ -215,11 +216,14 @@ export class FirstmateSeat {
     | { from: WakeSeat; fromIdentity: string | undefined; by: SeatMover; reason?: SeatMoveReason }
     | undefined;
 
+  readonly refusals: FirstmateRefusals;
+
   constructor(
     private readonly options: FirstmateAgentOptions,
     private readonly host: FirstmateSeatHost,
   ) {
     this.localSeat = options.localOrchestrator;
+    this.refusals = new FirstmateRefusals(options, this);
     this.summaryPoint = new SeatSummaryPoint(options.settings);
     this.seats = options.seats ?? {
       pi: createPiSessionFactory({ agentDir: options.paths.piAgentDir }),
@@ -783,21 +787,28 @@ export class FirstmateSeat {
   /**
    * Apply an explicit flagship pin change now if the session is idle; a
    * busy session picks it up at the next idle boundary (the pre-turn
-   * admission check), never mid-turn.
+   * admission check), never mid-turn. `from` is the account the setting named
+   * before: a seat with no attachment since the app started has no other
+   * record of the account it leaves.
    */
-  async applyAccountSetting(): Promise<void> {
+  async applyAccountSetting(from?: string | null): Promise<void> {
     const flagship = this.options.flagship;
-    if (!flagship || !this.session) return;
-    if (this.localSeat) return;
-    if (this.host.running() || this.session.isStreaming()) return;
+    if (!flagship || this.localSeat) return;
+    if (this.host.running() || this.session?.isStreaming()) return;
     const persisted = this.options.settings.getFirstmateAccount();
-    if (!persisted || persisted === this.boundAccountId) return;
+    if (!persisted || persisted === (this.boundAccountId ?? from)) return;
     if (!flagship.isEligible(persisted)) return;
+    this.refusals.leave();
+    if (!this.session) {
+      void this.host.drain();
+      return;
+    }
     // The same ledger row admission writes when the change waits for idle.
     flagship.record("pinned", persisted, [
       `the setting names ${flagship.labelOf(persisted) ?? persisted}`,
     ]);
     await this.rebind(persisted);
+    void this.host.drain();
   }
 
   /**
@@ -829,6 +840,7 @@ export class FirstmateSeat {
     }
     this.captainChoseWaitingMove();
     this.options.settings.setFirstmateBinding(model, accountId ?? null);
+    this.refusals.leave();
     // The captain chose the seat outright: a pending way back is moot.
     if (this.options.settings.getFirstmateMovedFrom()) {
       this.options.settings.setFirstmateMovedFrom(null);
@@ -844,7 +856,10 @@ export class FirstmateSeat {
       this.modelChanged = true;
       return;
     }
-    if (!this.session) return;
+    if (!this.session) {
+      void this.host.drain();
+      return;
+    }
     if (this.host.running() || this.session.isStreaming()) {
       this.modelChanged = true;
       return;
@@ -1527,8 +1542,15 @@ export class FirstmateSeat {
       return;
     }
     const flagship = this.options.flagship;
-    const accountId = flagship?.deriveForProvider(providerId);
-    const fromAccount = this.boundAccountId;
+    const fromAccount = this.seatAccount();
+    // A named model of the provider it is on is another model of the same
+    // account, so the move never takes a sibling account in its place.
+    const stays =
+      named !== undefined &&
+      fromAccount !== undefined &&
+      flagship?.providerOf(fromAccount) === providerId &&
+      flagship.isEligible(fromAccount);
+    const accountId = stays ? fromAccount : flagship?.deriveForProvider(providerId);
     const fromProvider =
       (fromAccount ? flagship?.providerOf(fromAccount) : undefined) ?? this.boundSeat?.provider;
     const pause = fromAccount ? flagship?.pause(fromAccount) : undefined;
@@ -1566,7 +1588,12 @@ export class FirstmateSeat {
     // Rows held for the account the seat leaves (a spent allowance's reset)
     // are due on the seat it goes to.
     this.options.inbox.endOutage(FIRSTMATE_RECIPIENT);
-    if (this.host.running() || this.session?.isStreaming()) return; // applies at the next idle boundary
+    // A running turn's end, or the turn an attach in flight is for, passes
+    // admission next, which re-opens on this model.
+    if (this.host.running() || this.creating || this.session?.isStreaming()) {
+      this.modelChanged = true;
+      return;
+    }
     this.detach();
     const session = await this.ensureSession();
     if (session) void this.host.drain();
@@ -1675,6 +1702,29 @@ export class FirstmateSeat {
       model: name(model),
       ...(reader ? { reader: { ...reader, name: name(reader) } } : {}),
     });
+  }
+
+  refusalAccount(model: { provider: string }): string {
+    return this.boundAccountId ?? model.provider;
+  }
+
+  choiceWaits(): boolean {
+    if (this.boundLocal) return this.seatChanged;
+    const account = this.options.settings.getFirstmateAccount();
+    return Boolean(
+      this.modelChanged ||
+        this.seatChanged ||
+        (account &&
+          account !== this.boundAccountId &&
+          this.options.flagship?.isEligible(account) === true),
+    );
+  }
+
+  refusedSeat(): RefusedSeat | undefined {
+    const model = this.session?.modelRef() ?? this.options.settings.getFirstmateModel();
+    if (!model) return undefined;
+    const provider = this.providerNameOf(model.provider);
+    return { model, provider, account: this.boundAccountId, local: Boolean(this.boundLocal) };
   }
 
   withdrawPicturesCard(reason: string): void {

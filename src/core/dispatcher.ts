@@ -1394,10 +1394,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
           `${services.flagship.labelOf(accountId) ?? "That account"} is a ${name} account, and your first mate answers with ${services.flagship.providerNameOf(model.provider)}. Choose a ${name} model for your first mate first.`,
         );
       }
+      const from = services.settings.getFirstmateAccount();
       services.settings.setFirstmateAccount(accountId);
       // An explicit pin is a policy rebind: applied now if idle, else at the
       // next idle boundary.
-      await services.firstmate.applyAccountSetting();
+      await services.firstmate.applyAccountSetting(from);
       // An open Intelligence tab shows the pick, whoever made it.
       emit("inf:models:changed", { ok: true });
       return services.settings.getFirstmateAccount();

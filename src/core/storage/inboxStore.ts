@@ -4,6 +4,7 @@ import { SERVED_ORIGINS, type ServedOrigin, type ServedWakeOrigin } from "@share
 import type { TypedWake, WakeBody, WakeEnvelope, WakeFacts } from "../orchestrator/wakes";
 import { capWithOverflow } from "../overflow";
 import type { AppDatabase } from "./db";
+import { LaneRefusals } from "./laneRefusals";
 import { presentationRead } from "./presentationReads";
 import { prepared } from "./statements";
 
@@ -104,10 +105,11 @@ export function inboxBackoffMs(failures: number): number {
   return INBOX_BACKOFF_MS[Math.max(failures, 1) - 1] ?? INBOX_BACKOFF_CEILING_MS;
 }
 /**
- * How many provider failures in a row with the same words make a task lane
- * stuck at its provider (INF-3714's direction A, the captain's "after the
- * third identical failure"): the lane stops retrying, keeps its rows, and
- * the first mate is told once (docs/inbox.md, "Stuck at its provider").
+ * How many provider failures in a row with the same words make a lane stuck
+ * at its provider (INF-3714's direction A, the captain's "after the third
+ * identical failure"): the lane stops retrying and keeps its rows. For a
+ * task the first mate is told once; for the first mate its own card asks
+ * the captain (docs/inbox.md, "Stuck at its provider").
  */
 export const STUCK_REFUSAL_LIMIT = 3;
 /**
@@ -471,12 +473,15 @@ export class InboxStore {
   /** The spacing between delivery attempts: `INBOX_GRACE_MS` unless a development run shortens it. */
   private readonly graceMs: number;
 
+  readonly laneRefusals: LaneRefusals;
+
   constructor(
     private readonly db: AppDatabase,
     options: { now?: () => number; graceMs?: number } = {},
   ) {
     this.now = options.now ?? (() => Date.now());
     this.graceMs = options.graceMs ?? INBOX_GRACE_MS;
+    this.laneRefusals = new LaneRefusals(db, () => this.changed(), inboxContentHash);
   }
 
   /**
