@@ -1095,6 +1095,30 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // docs/testing.md, "The split tasks": the size warning's split of placedRestartRecovery.test.ts
+  // moved its cleanup cases into a file of their own, and both stay selected for the code both run.
+  it("keeps both files of the restart recovery's tests selected for the code they run", () => {
+    const readers = [
+      "src/core/placed/placedOutside.reopen.test.ts",
+      "src/core/placed/placedRestartRecovery.test.ts",
+    ];
+    for (const owner of [
+      "src/core/orchestrator/modelReroutes.ts",
+      "src/core/pi/modelRuntime.ts",
+      "src/core/pi/storedKeyOnly.ts",
+      "src/core/placed/placedLedger.ts",
+      "src/core/placed/placedSession.ts",
+      "src/core/placed/placedSessions.ts",
+      "tests/helpers/piStubRuntime.ts",
+      "tests/helpers/placedCodex.ts",
+      "tests/helpers/placedWorld.ts",
+    ]) {
+      expect(directUnitReach([owner], readers, root)).toEqual(readers);
+      expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));
+    }
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
   // docs/testing.md, "What a task branch requests": the owners the protected Secrets owner keeps
   // behind its own methods select the tests that drive them, which reach them only through that hub.
   it("keeps the protected Secrets owner's readers selected for the owners behind its methods", () => {

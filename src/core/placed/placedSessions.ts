@@ -962,7 +962,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     };
   }
 
-  /** Called on this object, so a test may hold an open before it asks there (`placedRestartRecovery.test.ts`). */
+  /** Called on this object, so a test may hold an open before it asks there (`placedOutside.reopen.test.ts`). */
   private open(
     deviceId: string,
     backend: SessionBackend,

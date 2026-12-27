@@ -510,7 +510,7 @@ The folder in the copy a task left on a computer it moved off (`LeftCopy`) stays
 `src/core/integrations/programStore.test.ts` holds this for an open task,
 `src/core/tasks/taskTemp.test.ts` and `src/core/helper/conversations.bindHere.test.ts` for a closed one,
 `src/core/homeMove/outsideWordsSetAside.test.ts` for what nothing opens,
-and `src/core/placed/placedRestartRecovery.test.ts` across the connection.
+and `src/core/placed/placedOutside.reopen.test.ts` across the connection.
 `src/core/integrations/programStore.bounded.test.ts` holds,
 over every order of up to three steps of reading Google or X content,
 working,

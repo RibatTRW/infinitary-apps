@@ -109,6 +109,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/crewSessions.leftModel.test.ts",
       "src/core/orchestrator/crewSessions.leftModelThere.test.ts",
       "src/core/orchestrator/crewSessions.useOnWait.test.ts",
+      "src/core/placed/placedOutside.reopen.test.ts",
       "src/core/placed/placedRestartRecovery.test.ts",
     ],
   },
@@ -502,6 +503,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/placed/placedModelLabel.test.ts",
       "src/core/placed/placedPi.contract.test.ts",
       "src/core/placed/placedReach.test.ts",
+      "src/core/placed/placedOutside.reopen.test.ts",
       "src/core/placed/placedRestartRecovery.test.ts",
       "src/core/placed/placedRunsOn.test.ts",
       "src/core/placed/placedSignIns.test.ts",
@@ -628,6 +630,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/placed/placedPersonal.test.ts",
       "src/core/placed/placedPi.contract.test.ts",
       "src/core/placed/placedReach.test.ts",
+      "src/core/placed/placedOutside.reopen.test.ts",
       "src/core/placed/placedRestartRecovery.test.ts",
       "src/core/placed/placedRunsOn.test.ts",
       "src/core/placed/placedSignIns.test.ts",
@@ -900,6 +903,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/placed/placedCallbacks.test.ts",
       "src/core/placed/placedClaudeCost.integration.test.ts",
       "src/core/placed/placedCutOff.test.ts",
+      "src/core/placed/placedOutside.reopen.test.ts",
       "src/core/placed/placedRestartRecovery.test.ts",
       "src/core/placed/placedRunsOn.test.ts",
       "src/core/placed/placedSignIns.test.ts",
@@ -954,6 +958,18 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/program/programRunner.ts",
     readers: ["src/core/orchestrator/crewPrograms.test.ts"],
   },
+  // The Codex setup two placed tests share, tests/helpers/placedCodex.ts, puts
+  // real Pi's runtime one import past what the reach counts.
+  {
+    owns: (path, root) =>
+      path === PI_STUB_RUNTIME ||
+      moduleImports(root, PI_STUB_RUNTIME).has(path) ||
+      moduleImports(root, "src/core/pi/modelRuntime.ts").has(path),
+    readers: [
+      "src/core/placed/placedOutside.reopen.test.ts",
+      "src/core/placed/placedRestartRecovery.test.ts",
+    ],
+  },
   // A placed computer's copies and sessions run under tests/helpers/placedHome.ts.
   // These two files were one: by imports alone, only the first reaches placedSession.ts,
   // appendLog.ts and awayFile.ts, and only the second placedWork.ts and taskService.ts.
@@ -966,10 +982,13 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       path === "src/core/storage/awayFile.ts" ||
       path === "src/core/tasks/taskService.ts" ||
       path === PLACED_SESSION ||
+      path === "src/core/placed/placedLedger.ts" ||
       moduleImports(root, PLACED_SESSION).has(path),
     readers: [
       "src/core/placed/placedCallbacks.keptAnswers.test.ts",
       "src/core/placed/placedCallbacks.test.ts",
+      "src/core/placed/placedOutside.reopen.test.ts",
+      "src/core/placed/placedRestartRecovery.test.ts",
     ],
   },
   {
@@ -1660,6 +1679,7 @@ const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";
 const MCP_SIGN_INS = "src/core/integrations/providers/mcp/mcpSignIns.ts";
 const ACTION_CATALOG = "src/shared/actions.ts";
 const PLACED_SESSION = "src/core/placed/placedSession.ts";
+const PI_STUB_RUNTIME = "tests/helpers/piStubRuntime.ts";
 const CORE_INDEX = "src/core/index.ts";
 const moduleImportsCache = new Map<string, ReadonlySet<string>>();
 

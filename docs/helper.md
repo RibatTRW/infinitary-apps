@@ -2436,7 +2436,22 @@ A slice that stands names one of the seven reasons for a difference between comp
 - `src/core/devices/computerUpdate.test.ts`, "a computer that reaches its home through the home's SSH connection": Infinitary got through the route, and nothing got or changed without one.
 - `tests/e2e/run-work-ssh.spec.ts`, "a computer whose home reaches it over the home's own SSH connection": the built app's run dials only the route on disk, out of reach until it is there.
 - `src/core/placed/placedPi.contract.test.ts` and `placedClaude.contract.test.ts`: the shared session suite's crewmate cases (`tests/helpers/sessionContract.ts`, the machine from its world) on real Pi and on the scripted Claude client held on a computer, driven by `PlacedSessions` over the real connection (`tests/helpers/placedContractWorld.ts`).
-- `src/core/placed/placedRestartRecovery.test.ts`: a report replayed from a model-message checkpoint after both computers restart still owns its terminal boundary, then the real crewmate receives a steer, an interrupt and a backlog restart without losing its inbox guidance; and, when the task's model left every level, a reopen that records its move only once the computer answers it open on the new model with the model and account it bound, words sent while a reopen routes held until a conversation opens, and an older computer asked no cleanup that would reopen the removed model; joined with the real routing and that computer's own sign-ins, the next words after its restart reach the model a level holds on an account there that serves it, a conversation adopted live on another model reopens nothing on it after that computer restarts, a reopen that did not open lets the next order wait for the conversation the next turn opens, a second order and a lane sweep while a move waits to commit reach no model until it commits, a conversation refused before this Mac restarts is never reattached to after it, nor one that opened before this Mac quit while its move waited to commit, and an order whose reopened conversation's check could not finish goes back with no attempt spent.
+- `src/core/placed/placedRestartRecovery.test.ts`:
+  a report replayed from a model-message checkpoint after both computers restart still owns its terminal boundary,
+  then the real crewmate receives a steer,
+  an interrupt and a backlog restart without losing its inbox guidance;
+  and,
+  when the task's model left every level,
+  a reopen that records its move only once the computer answers it open on the new model with the model and account it bound,
+  words sent while a reopen routes held until a conversation opens;
+  joined with the real routing and that computer's own sign-ins,
+  the next words after its restart reach the model a level holds on an account there that serves it,
+  a conversation adopted live on another model reopens nothing on it after that computer restarts,
+  a reopen that did not open lets the next order wait for the conversation the next turn opens,
+  a second order and a lane sweep while a move waits to commit reach no model until it commits,
+  a conversation refused before this Mac restarts is never reattached to after it,
+  nor one that opened before this Mac quit while its move waited to commit,
+  and an order whose reopened conversation's check could not finish goes back with no attempt spent.
 - `src/core/placed/placedCallbacks.test.ts` and `placedCallbacks.keptAnswers.test.ts`,
   `placedReach.test.ts`,
   `placedJobs.test.ts`,
