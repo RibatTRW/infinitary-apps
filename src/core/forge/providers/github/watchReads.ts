@@ -10,7 +10,7 @@ import type { WorkflowJobLine, WorkflowRun } from "../../workflows";
 import type { CheckRunJson, StatusJson, SuiteRunJson, VersionFacts } from "./checkReads";
 
 /**
- * The minute's reads of watched runs and pushed versions in batched GraphQL
+ * A round's reads of watched runs and pushed versions in batched GraphQL
  * requests (docs/forge.md, "Batched watch reads"), in place of two or three
  * REST reads each. A batched reading says what moved: the statuses. What
  * GraphQL cannot say as REST does (a run's name where its workflow sets

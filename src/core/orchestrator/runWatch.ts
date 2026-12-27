@@ -226,7 +226,7 @@ export class RunWatcher {
         now: number,
       ) => Promise<boolean>;
       /**
-       * The line the minute's readings take (`ChangeChecks.turns`): each wait
+       * The line a look's readings take (`ChangeChecks.turns`): each wait
        * of a reading ends in that reading's own event-loop turn. Absent = a
        * reading goes on as soon as its answer lands.
        */

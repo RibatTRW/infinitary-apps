@@ -250,7 +250,7 @@ export type CheckWatcherHost = {
     now: number,
   ): Promise<boolean>;
   /**
-   * The line the minute's readings take (`ChangeChecks.turns`). `read` hands
+   * The line a look's readings take (`ChangeChecks.turns`). `read` hands
    * its own answer on in a turn; the watches waiting on one read of the
    * project's runs take theirs here, or they would all write at once.
    * Absent = a reading goes on as soon as its answer lands.

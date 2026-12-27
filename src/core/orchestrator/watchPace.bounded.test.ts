@@ -191,6 +191,31 @@ describe("the pace of the watches (INF-18530)", () => {
     expect(nextRead()).toBeGreaterThan(next + 300_000);
   });
 
+  // "What the last rounds cost": a woken crewmate's own reads are its turn's, not the round's.
+  it("goes on every 30 seconds after a wake whose turn spends 300 points at once", async () => {
+    let points = 2;
+    const w: World = watchWorld(1, {
+      since: START,
+      onWake: async () => {
+        points = 300;
+        await w.forge.watchedRuns?.([FIRST_RUN]);
+        points = 2;
+      },
+    });
+    const hour = new HourlyLimit(5000, now, "graphql");
+    w.control.limits = {
+      rest: new HourlyLimit(5000, now, "core"),
+      graphql: hour,
+      points: () => points,
+    };
+    const rounds = await drive(w, hour, 30, (minute) => {
+      if (minute >= 15) move(w.runs[0] as WatchedRunFixture, "failing", 15);
+    });
+    expect(w.woken(w.taskIds[0] as string, "run-watch")).toHaveLength(1);
+    expect(hour.used).toBeGreaterThanOrEqual(300);
+    expect(rounds).toHaveLength(60);
+  });
+
   it("paces ten pipelines on Bitbucket, read one at a time, by its 1,000 an hour", async () => {
     const { w, hour } = onBitbucket(10, 1000);
     const rounds = await drive(w, hour, 60);
@@ -198,6 +223,15 @@ describe("the pace of the watches (INF-18530)", () => {
     expect(3600 / rounds.length).toBeLessThanOrEqual(150);
     expect(hour.used).toBeGreaterThanOrEqual(750);
     expect(hour.used).toBeLessThanOrEqual(800);
+  });
+
+  // 5,000 is where `gh` stops, on GitHub alone (review of INF-18530).
+  it("ends an hour of a Bitbucket limit above 5,000 at 80% of that limit", async () => {
+    const { w, hour } = onBitbucket(40, 7500);
+    await drive(w, hour, 60);
+    expect(hour.refused).toBe(0);
+    expect(hour.used).toBeGreaterThanOrEqual(5600);
+    expect(hour.used).toBeLessThanOrEqual(6000);
   });
 
   it("goes every 30 seconds all hour where the host names no limit", async () => {

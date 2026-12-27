@@ -597,7 +597,7 @@ describe.runIf(QUIET_LOOK_LIVE)("the quiet look on a real Claude crewmate, on th
               },
             ],
           });
-          return `Checks\nstate: in_progress\nversion: ${head}\nattempt: 1\nlink: ${runNow().url}\njobs: 3\nThe app watches this run every minute for up to 3 hours, and wakes you once on its first failed job and once when it ends. End your turn and wait; never sleep or loop on reads.`;
+          return `Checks\nstate: in_progress\nversion: ${head}\nattempt: 1\nlink: ${runNow().url}\njobs: 3\nThe app watches this run for up to 3 hours, not counting time it waits in its CI's queue behind another run of the project and never past 24 hours, and wakes you once on its first failed job and once when it ends. End your turn and wait; never sleep or loop on reads.`;
         },
         readRunWatch: async () => ({ run: runNow(), list: jobsNow() }),
       });

@@ -31,7 +31,7 @@ import { CHECK_WATCH_BOUND_MS } from "./checkWatch";
 import { RUN_WATCH_BOUND_MS } from "./runWatch";
 
 /**
- * INF-18500's approved plan, part 1: the minute's watches ask GitHub about
+ * INF-18500's approved plan, part 1: a round of watches asks GitHub about
  * every run and pushed version together. Two rules, from the plan's words:
  *
  * 1. Whatever a watched run goes through, and whether GitHub answers the
@@ -93,7 +93,7 @@ function expected(states: readonly State[]) {
   };
 }
 
-describe("the minute's reads asked together (INF-18500)", () => {
+describe("a round's reads asked together (INF-18500)", () => {
   it("asks once for 48 watched runs and 10 versions, and a quiet minute costs no more than 5 counted REST calls", async () => {
     const w = watchWorld(10, { runsATask: 5 });
     w.runs.splice(48);

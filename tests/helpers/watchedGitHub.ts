@@ -4,7 +4,7 @@ import { GitHubForge } from "../../src/core/forge/providers/github/githubForge";
 import type { HourlyLimit } from "./hourlyLimit";
 
 /**
- * GitHub as the minute's watches meet it: one record of workflow runs,
+ * GitHub as a round of watches meets it: one record of workflow runs,
  * answered over REST and over the batched GraphQL queries the way GitHub
  * answers both (docs/forge.md, "Batched watch reads"). The shapes are its
  * live answers of Dec 25, 2026. Every REST answer carries an `ETag`, and one

@@ -33,6 +33,8 @@ const RATE_LEAST_MS = 60 * 1000;
 /** Counts heard closer together than this are one reading. */
 const READING_MS = 5000;
 const HOUR_MS = 60 * 60 * 1000;
+/** The most of a GitHub limit a watch round counts on: `gh` on the same account stops at 5,000 where the app may go on. */
+const ROUND_LIMIT = 5000;
 /** Path shapes remembered per sign-in; the oldest goes first, and a forgotten one is learned again. */
 const SHAPES_KEPT = 500;
 
@@ -48,6 +50,8 @@ type Said = {
   near?: boolean;
   /** The host's windows are an hour long, so each is logged as its own hour. */
   hourly: boolean;
+  /** The most of the limit a watch round counts on; absent, all of it. */
+  most?: number;
 };
 
 function numberIn(headers: Headers, name: string): number | undefined {
@@ -110,6 +114,7 @@ const SAID: Record<ChangeRequestKind, (headers: Headers) => Said | undefined> = 
         ...resetIn(headers, "x-ratelimit-reset"),
         resource,
         hourly: !GITHUB_MINUTES.has(resource),
+        most: Math.min(count.limit, ROUND_LIMIT),
       }
     );
   },
@@ -152,6 +157,7 @@ type Reading = { at: number; used: number; rounds: number };
 type Window = {
   resource: string;
   limit: number;
+  most: number;
   resetAt: number;
   hourly: boolean;
   /** The highest count heard: GitHub's servers answer up to about 50 apart, so a later answer may name fewer. */
@@ -180,6 +186,8 @@ type SignInCalls = {
 /** One limit the watches' rounds spend, as `WatchGate` paces them by it. */
 export type RoundLimit = {
   limit: number;
+  /** The most of the limit a round counts on, which the pace aims under. */
+  most: number;
   /** The host's count, with the calls not answered yet. */
   used: number;
   /** The dearer of the two newest rounds: the newest may still be reading. */
@@ -308,6 +316,7 @@ export class HostCalls {
       return [
         {
           limit: window.limit,
+          most: window.most,
           used: window.used + window.going,
           cost,
           othersRate: Math.max(0, others) / over,
@@ -328,6 +337,7 @@ export class HostCalls {
       window = {
         resource: said.resource,
         limit: said.limit,
+        most: said.most ?? said.limit,
         resetAt: said.resetAt ?? now + HOUR_MS,
         hourly: said.hourly,
         used: 0,
@@ -341,6 +351,7 @@ export class HostCalls {
       calls.windows.set(key, window);
     }
     window.limit = said.limit;
+    window.most = said.most ?? said.limit;
     const counted = said.used ?? window.used + 1;
     const near = said.near ? Math.ceil(said.limit * 0.8) : 0;
     window.used = Math.max(window.used, counted, near);

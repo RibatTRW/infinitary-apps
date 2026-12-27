@@ -80,6 +80,8 @@ export function watchWorld(
       hearing: (kind: ChangeRequestKind, base: string, fetcher: typeof fetch) => typeof fetch,
       now: () => number,
     ) => Forge;
+    /** What a woken crewmate's turn does while the wake is being sent. */
+    onWake?: () => Promise<void>;
   } = {},
 ) {
   const perTask = options.runsATask ?? 1;
@@ -193,6 +195,7 @@ export function watchWorld(
   const steer = async (taskId: string, wake: TypedWake) => {
     wakes.set(taskId, [...(wakes.get(taskId) ?? []), wake.facts]);
     if (wake.once) inbox.enqueueSteerOnce(taskId, { ...wake, once: wake.once });
+    await options.onWake?.();
   };
   const runWatcher = new RunWatcher({
     tasks,

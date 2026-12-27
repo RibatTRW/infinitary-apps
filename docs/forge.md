@@ -3488,7 +3488,7 @@ decides whether a round begins (`joinsRound`);
   every 30 seconds with room (`ROUND_FAST_MS`),
   up to every 5 minutes near the limit (`ROUND_SLOW_MS`).
   It is worked out again at every look, so a burst elsewhere slows the next round.
-- **The limit it aims at** is the smaller of the one the host names and 5,000 (`ROUND_LIMIT`), since `gh` on the same account stops there while GitHub may let the app go on.
+- **The limit it aims at** is the one the host names; on GitHub never more than 5,000 (`ROUND_LIMIT`), since `gh` on the same account stops there while GitHub may let the app go on.
 - **Held until the reset**:
   no round begins while what the last one cost no longer fits under the host's limit.
   The app knows the count from answers alone, so calls others make after its last answer can still leave a round refused, which holds the round as any refusal does ("Batched watch reads" above).

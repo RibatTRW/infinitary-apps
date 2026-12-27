@@ -25,8 +25,6 @@ export const WATCH_SLOW_MS = 15 * 60 * 1000;
 
 /** The share of a limit an hour of rounds aims to end at, everything else on the account included. */
 const ROUND_AIM = 0.8;
-/** The most of a limit a round counts on: `gh` on the same account stops at 5,000 where the app may go on. */
-const ROUND_LIMIT = 5000;
 /** The time between two rounds with room, and where the host names no limit. */
 export const ROUND_FAST_MS = 30_000;
 /** The longest a round waits while its last cost still fits under the limit. */
@@ -151,9 +149,9 @@ function spentAt({ used, cost, limit }: RoundLimit): boolean {
 
 /** When the round after the one at `last` is due, by the limit that has the least room. */
 function roundAfter(last: number, limits: readonly RoundLimit[], now: number): number {
-  const gaps = limits.map(({ limit, used, cost, othersRate, resetAt }) => {
+  const gaps = limits.map(({ most, used, cost, othersRate, resetAt }) => {
     const left = resetAt - now;
-    const room = ROUND_AIM * Math.min(limit, ROUND_LIMIT) - used - othersRate * left;
+    const room = ROUND_AIM * most - used - othersRate * left;
     return room >= cost ? Math.min(ROUND_SLOW_MS, (cost * left) / room) : ROUND_SLOW_MS;
   });
   return last + Math.max(ROUND_FAST_MS, ...gaps);

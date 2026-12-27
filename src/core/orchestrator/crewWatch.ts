@@ -1334,11 +1334,16 @@ export class CrewWatch {
         this.mainCheckWake?.poll(now),
       ]),
     );
-    // The work after the reads come back is outside the pass's own step.
+    this.afterWatchReads();
+  }
+
+  /** The cards' work once a look's reads came back, for `read`'s tasks or every one. */
+  private afterWatchReads(read?: readonly string[]): void {
+    // It runs outside the look's own step, so each part is timed as its own.
     const step = this.core.options.step ?? unstepped;
-    step("settle-facts", () => this.core.cards.refreshSettleFacts());
+    step("settle-facts", () => this.core.cards.refreshSettleFacts(read));
     // A hold whose end writes nothing - a failed read, a lane that can no
-    // longer deliver - ends on the tick (INF-6241).
+    // longer deliver - ends here (INF-6241).
     step("held-recheck", () => this.core.cards.recheckHeld());
   }
 
@@ -1352,8 +1357,7 @@ export class CrewWatch {
       Promise.all([this.checkWatch?.poll(now, "standing"), this.runWatch?.poll(now)]),
     );
     if (!read?.length) return;
-    this.core.cards.refreshSettleFacts(read);
-    this.core.cards.recheckHeld();
+    this.afterWatchReads(read);
   }
 
   /**

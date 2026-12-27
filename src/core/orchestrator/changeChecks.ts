@@ -140,7 +140,7 @@ export class ChangeChecks {
   private readonly missingOnce = new Set<string>();
   /** Whether another run of a task's project runs, for watches whose run waits in its CI's queue. */
   private readonly projectRuns = new ProjectRuns((taskId) => this.changePlace(taskId));
-  /** The line the minute's readings take, the check watch's and the run watch's. */
+  /** The line a look's readings take, the check watch's and the run watch's. */
   readonly turns = new ReadingTurns(() => this.options.holdUpdates?.());
 
   constructor(
