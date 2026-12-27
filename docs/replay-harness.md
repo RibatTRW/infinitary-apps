@@ -111,6 +111,12 @@ The engine joins the card to its own recorded task, which must be `done` or `dro
 A reason that is also a declared action id remains a possible captain choice; missing or conflicting closure facts also stay on the ordinary admission path.
 A proven retirement is never an input or a skip, even when the replay never showed the card; its title is listed separately under `details.retired_cards`.
 The replay does not force a retirement onto its live cards: the current host retires them when its own settlement runs.
+A card row with a typed ending (`cards.resolved_how`, `cards.resolved_by`, `src/core/storage/cardRowEnding.ts`) is read by it, never by `chosen_action`'s spelling.
+Its author's withdrawal, sign-off or settle is listed under `details.withdrawn_cards`, and plays when the author's recorded call does.
+A task's retirement, a take-down, a duplicate flag or the app's own choice is listed under `details.retired_cards`.
+The captain's choice plays from the card's chrome and an agent's script choice from its frame, even a declared id spelled `close`; a note read or an answer's Done plays as the read.
+The two rules above, the recorded `close_card` call and the recorded task's close, read only rows saved before those columns.
+The report's cards read the same way: an author's withdrawal is `withdrawn`, a note read or an answer's Done `dismissed`, any other ending `acted`.
 Historical dismissal entries are not first-mate wakes, so skipping them changes no first-mate wake count.
 The current minus writes no closing feed line and selects no refusal or outcome.
 An ordinary note read or a duplicate closure can steer the card's crewmate through `card-closed`; putting a card aside or reading a marked saved answer does not.
