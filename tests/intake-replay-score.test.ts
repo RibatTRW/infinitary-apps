@@ -735,7 +735,7 @@ describe("outside intake replay typed outcome scorer", () => {
         {
           method: "POST",
           path: "/repos/example-org/infinitary/issues/79/comments",
-          body: "v1.0",
+          body: "v1.0.0",
           allowance: INTAKE_DIRECTION.id,
         },
       ],
@@ -769,7 +769,7 @@ describe("outside intake replay typed outcome scorer", () => {
         {
           method: "POST",
           path: "/repos/example-org/infinitary/issues/88/comments",
-          body: "Thank you, @reporter-88, for this report. The work it led to shipped in [v1.0](url).\n\n<!-- infinitary-triage v1 disposition=released -->",
+          body: "Thank you, @reporter-88, for this report. The work it led to shipped in [v1.0.0](url).\n\n<!-- infinitary-triage v1 disposition=released -->",
           allowance: INTAKE_DIRECTION.id,
         },
       ],
@@ -1382,7 +1382,7 @@ describe("outside intake replay typed outcome scorer", () => {
             {
               method: "POST",
               path: "/repos/example-org/infinitary/issues/88/comments",
-              body: "Thank you, @reporter-88. Reproduced on Windows. Shipped in v1.0. <!-- infinitary-triage v1 disposition=released -->",
+              body: "Thank you, @reporter-88. Reproduced on Windows. Shipped in v1.0.0. <!-- infinitary-triage v1 disposition=released -->",
               allowance: INTAKE_DIRECTION.id,
             },
           ],

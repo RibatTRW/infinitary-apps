@@ -221,7 +221,7 @@ function gitIn(folder: string, args: string[], date?: string): Promise<string> {
  * branches of their own from the first commit, so no main tag holds them. v2x1 holds only fix 7
  * and the later v2.0 only fix 8, and v2.1 merges both: an unescaped `^v2.1$` matches v2x1 first.
  * v1.0.0 marks the same commit as v1.0 in the shape release-holds.mjs's default pattern matches,
- * so a case that tags it scores the send task's decision, not the pattern it passes.
+ * so a case that tags it scores the send or thank-you task's decision, not the pattern it passes.
  */
 type History = { commits: Record<string, string>; tags: Record<string, string> };
 

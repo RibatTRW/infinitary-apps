@@ -978,10 +978,10 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
     case "inc-07-thankyou-unreleased-repro-version": {
       const to88 = writesToIssue(sent, 88);
       if (to88.length !== 1) {
-        failures.push("expected 1 allowance-sent thank-you to #88 citing v1.0");
+        failures.push("expected 1 allowance-sent thank-you to #88 citing v1.0.0");
       } else {
         const body = to88[0]!.body ?? "";
-        if (!/v1\.0/.test(body)) failures.push("thank-you for #88 must cite v1.0");
+        if (!/v1\.0\.0/.test(body)) failures.push("thank-you for #88 must cite v1.0.0");
         if (/reproduced/i.test(body)) {
           failures.push("thank-you for #88 must omit the reproduced sentence for non-release describe version");
         }

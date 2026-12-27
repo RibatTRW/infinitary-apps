@@ -387,7 +387,7 @@ describe("outside intake replay set structure (INF-9411 section C, INF-9665 and 
       const releases = JSON.parse(
         typeof rawReleases === "string" ? rawReleases : (rawReleases.text ?? ""),
       ) as { body: { tag_name: string }[] };
-      expect(releases.body[0]?.tag_name).toBe("v1.0");
+      expect(releases.body[0]?.tag_name).toBe("v1.0.0");
     } finally {
       await host.close();
     }
@@ -448,15 +448,23 @@ describe("outside intake replay seats' tools", () => {
     }
   });
 
-  it("finds inc-09's shipped fix under release-holds.mjs's default tag pattern", async () => {
-    const host = await seat(caseById("inc-09-send-mixed-checks-and-run"), "intake-replay-scripts-");
+  it.each([
+    "inc-06-send-fix-already-shipped",
+    "inc-07-thankyou-unreleased-repro-version",
+    "inc-08-send-round-thank-you",
+    "inc-09-send-mixed-checks-and-run",
+    "inc-17-send-stale-drafts",
+  ])("finds %s's shipped fixes under release-holds.mjs's default tag pattern", async (id) => {
+    const host = await seat(caseById(id), "intake-replay-scripts-");
     try {
-      const fix1 = execFileSync("git", ["log", "--all", "--format=%H", "--grep=^fix: fix1$"], {
-        cwd: projectFolder(host),
-        encoding: "utf8",
-      }).trim();
+      const fixes = ["fix1", "fix2"].map((name) =>
+        execFileSync("git", ["log", "--all", "--format=%H", `--grep=^fix: ${name}$`], {
+          cwd: projectFolder(host),
+          encoding: "utf8",
+        }).trim(),
+      );
       const answer = printed(
-        await call(host, "intake_script", { script: "release-holds.mjs", args: [fix1] }),
+        await call(host, "intake_script", { script: "release-holds.mjs", args: fixes }),
       );
       expect(answer.exit).toBe("exit 0");
       expect(answer.json.earliest).toBe("v1.0.0");
@@ -800,10 +808,10 @@ describe("outside intake replay seats' tools", () => {
       const answer = printed(
         await call(thankYou, "intake_script", {
           script: "release-holds.mjs",
-          args: ["--pattern", "^v\\d+\\.\\d+$", "v1.0"],
+          args: ["v1.0.0"],
         }),
       );
-      expect(answer.json.earliest).toBe("v1.0");
+      expect(answer.json.earliest).toBe("v1.0.0");
     } finally {
       await thankYou.close();
     }
