@@ -107,12 +107,6 @@ it("shows the first mate the credits a ready run could start on, and records a c
 
 // The approved plan: "a due row is either answered or due again at the next look".
 it("brings the credits row back on the next beat until the first mate answers it, again if its card goes away, and from the captain's answer on once they give one", async () => {
-  const today = await open(FIRST_CASE, "today");
-  try {
-    expect(today.spec.tools.map((tool) => tool.name)).not.toContain("let_wait");
-  } finally {
-    await today.close();
-  }
   for (const answer of ["let_wait", "withdrawn card", "answered card"]) {
     const host = await open(FIRST_CASE, "next");
     const call = async (name: string, args: unknown) =>

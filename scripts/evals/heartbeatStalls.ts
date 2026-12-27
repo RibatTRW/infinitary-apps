@@ -191,10 +191,7 @@ async function serveStall(
     {
       ...test,
       taskClock: clock,
-      // Today's guide knows no let_wait, so today's first mate is served none.
-      ...(test.id.startsWith("next-")
-        ? { letRowsWait: (waits) => letRowsWait(beatHost!, waits, clock()) }
-        : {}),
+      letRowsWait: (waits) => letRowsWait(beatHost!, waits, clock()),
       appReads: async (channel: string) => {
         if (channel === "inf:quota:snapshot") return usageView(stall, beatAt);
         throw new Error("Only the usage reading is connected in this evaluation");

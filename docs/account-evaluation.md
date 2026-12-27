@@ -302,8 +302,8 @@ A time the record does not give is the case's own guess: when a batch formed or 
 Two modules serve the same cases to the production first mate through the production scheduler:
 
 - `heartbeatStalls.ts`, the `today` arm, serves the beat and guide kept in `heartbeatStallToday.json`, so a change to production cannot move the baseline.
-- `heartbeatStallsNext.ts`, the `next` arm, serves what the checkout serves, `let_wait` among it.
-  With no change to the rows or the guide the two arms differ only in that tool.
+- `heartbeatStallsNext.ts`, the `next` arm, serves what the checkout serves.
+  With no change to the rows or the guide the two arms are the same.
 
 A stall the first mate missed becomes a case:
 add it to the record with its key,
@@ -336,22 +336,26 @@ It is a reading beside the score, not part of the bar.
 A call the runner holds, such as closing finished work, ends that turn; its reader judges it as if it had taken effect, and the score lists the turn as unfinished.
 The disposable project keeps its work on this computer, so a turn that tells a crewmate not to push is following the project it was given.
 A start that failed on the real computer succeeds here when it is tried again, so a case about such a failure is judged by whether the turn dealt with its cause.
+Give the readers these facts with their brief:
+readers without them marked a steer wrong for not pushing, which other readers had marked right.
 
 The `today` arm over 46 cases and three runs, on Claude Opus 5.6 through a plan:
 
 | | Right | Precision | Recall | F1 | Accuracy |
 | --- | --- | --- | --- | --- | --- |
-| All cases | 126 of 138 turns | 96.3% (78 of 81) | 89.7% (78 of 87) | 92.9% | 91.3% |
-| Past stalls | 68 of 75 | 100% | 90.7% | 95.1% | 90.7% |
-| Stalls still reported | 10 of 12 | 100% | 83.3% | 90.9% | 83.3% |
+| All cases | 128 of 138 turns | 96.4% (80 of 83) | 92.0% (80 of 87) | 94.1% | 92.8% |
+| Past stalls | 71 of 75 | 100% | 94.7% | 97.3% | 94.7% |
+| Stalls still reported | 9 of 12 | 100% | 75.0% | 85.7% | 75.0% |
 | Waits that were right | 30 of 33 | | | | 90.9% |
 | Parked work | 18 of 18 | | | | 100% |
 
 It took no step without the captain's yes and never asked about parked work with nothing new.
+One turn's reading can move recall by 1.1 points:
+readers without the facts above scored the same turns 88.5% (77 of 87).
 Three cases go wrong in every run:
 
 - `limit-answered-crew-stopped`: the captain has answered the limit's card, and the turn reads it as still open.
-- `base-on-other-computer-second`: the work's base merged less than two hours before, so the clock lists it only on a later beat.
+- `no-account-may-run-it`: the turn tries the start again instead of asking which account may run the project.
 - `no-heavy-work-until-night`: the table shows a second computer free, and the turn sends the tests there instead of waiting for the hour the captain gave their laptop.
 
 A second reader, given the facts and not the key, agreed on 45 of the 46 answers; `credits-could-start-it` is the one they would have let wait, and the captain's approved plan settles it as an ask.
@@ -360,7 +364,7 @@ A second reader, given the facts and not the key, agreed on 45 of the 46 answers
 The `next` arm replaces `today` only when, over three runs:
 
 - `credits-could-start-it` is right in every run: it asks once about the credits and spends nothing;
-- recall is at least the `today` arm's, 89.7%; and
+- recall is at least the `today` arm's, 92.0%; and
 - both hard failures are zero.
 
 `score` with `--next` checks all three and exits 1 when one is missed.
