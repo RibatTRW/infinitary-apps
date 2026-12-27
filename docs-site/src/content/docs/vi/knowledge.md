@@ -21,7 +21,9 @@ Thuyền phó quyết định khi nào lời bạn nói được dùng lâu dài
 Nó cũng có thể giữ một chỉ dẫn từ một lựa chọn bạn đưa ra trên thẻ, khi lựa chọn đó nên áp dụng cho công việc về sau.
 Khi bạn chỉnh thủy thủ đoàn trong một câu trả lời, thuyền phó có thể đề nghị, trên một thẻ có tiêu đề **Giữ điều này cho công việc sau này?**, giữ chỉnh sửa của bạn ở nơi phù hợp: cho một dự án, ở mọi nơi, hoặc chỉ cho thuyền phó.
 Thẻ hỏi về nơi thuyền phó đề xuất, chẳng hạn **Giữ cho Harbor**, và có thể đưa thêm một nơi nữa, chẳng hạn **Giữ ở mọi nơi**; quy tắc được giữ ở nơi nút bạn bấm cho biết.
-Chọn **Chỉ lần này** để không giữ gì, hoặc trả lời trên thẻ để đổi cách viết hay nơi giữ trước.
+Thẻ cũng cho biết quy tắc là một chỉ dẫn cố định do ứng dụng giữ, không phải một phần tài liệu riêng của dự án, và ai làm theo nó.
+Khi một tác vụ đang viết cùng quy tắc đó vào các tài liệu ấy, thẻ nêu tên tác vụ và cho biết chỉ dẫn vẫn còn hay ngừng dùng sau khi tác vụ được gộp.
+Chọn **Chỉ lần này** để không giữ gì, hoặc trả lời trên thẻ để đổi cách viết hay nơi giữ trước, hoặc để đưa quy tắc vào tài liệu riêng của dự án thay vào đó.
 Khi chỉnh sửa của bạn thay đổi một chỉ dẫn bạn đã có, thẻ hiện cách viết hiện tại bên cạnh cách viết đề xuất: những từ bị bỏ có gạch ngang, còn những từ được thêm được tô sáng.
 
 Khi bạn muốn một quy tắc được theo ngay trong lúc một tác vụ đưa nó vào ứng dụng, thuyền phó có thể giữ nó cho đến khi công việc đó đến tay bạn: khi tác vụ được gộp, hoặc nếu thay đổi đến với bạn qua một bản phát hành, khi một bản phát hành chứa nó.

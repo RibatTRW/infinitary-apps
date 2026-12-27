@@ -541,6 +541,36 @@ It also lists every successful call to a task or a card with its words, for the 
 The note reaches the first mate only in the choice it rides: the app keeps it on no card or task record a tool reads, so the wrong-task case serves the choice and the complaint in one turn, as the first mate's own conversation holds them.
 `tests/note-place-eval.test.ts` checks the served note's place in each case and the typed scorer with no model.
 
+## Keep correction evaluation
+
+`--module scripts/evals/keepCorrection.ts` checks,
+on a real first mate turn,
+that a rule offered from a captain's reply keeps its own conditions and leaves out what one task does once (`docs/decision-models.md`,
+"Optional reply checks").
+Each case is one made-up reply the captain types under a crewmate's own card:
+a rule mixed with that task's next step,
+a rule limited to the next 3 reviews,
+a rule the task is also writing into the project's documents,
+and a next step alone.
+Each reply runs ten times.
+The app's own reply checks run over the disposable stores and serve the production message;
+a stand-in flags every reply,
+since the small model that flags one has its own evaluation (`scripts/evaluate-corrections.ts`).
+The model reads and answers the case with the app's own `correction_case`, and a refused call answers in words it can correct in the same turn, as in the app.
+Score recorded responses with `node scripts/evals/keep-correction-score.ts --out SCORE_DIR --responses RUN_DIR/responses.json`,
+which takes `--responses` once for each shard and writes `keep-correction-scores.json`.
+Each reply holds labelled facts,
+a condition the rule must keep or a next step it must leave out,
+and the final offer's wording is read for each:
+precision,
+recall,
+F1 and accuracy count them,
+and a run that did not end normally counts as a miss,
+never as a pass.
+It also says how often the documents case named the writing task with `fileTask` and with `untilTask`.
+The facts are matched by the reply's own words, so read every offer in the scores yourself before trusting a count.
+`tests/keep-correction-eval.test.ts` checks the served message and the scorer with no model.
+
 ## Plan chain evaluation
 
 The plan chain evaluation checks that a plan card declares its parts and steps with what each needs, and that one `update_task start_plan` call files them (`docs/task-graph.md`, "An approved plan's chain").

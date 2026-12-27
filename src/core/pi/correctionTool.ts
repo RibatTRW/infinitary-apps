@@ -25,15 +25,12 @@ export function createCorrectionTool(handle: (request: CorrectionCaseRequest) =>
         }),
       ),
       // The flagged correction-review wake says what secondReach, directionId, untilTask,
-      // expectedRevision and reply carry on an offer, so they are served bare.
+      // fileTask, expectedRevision and reply carry on an offer, so they are served bare.
       secondReach: Type.Optional(Type.String()),
-      projectId: Type.Optional(
-        // i18n-exempt: a parameter description served only to the first mate's model
-        Type.String({ description: "The older name of reach." }),
-      ),
       text: Type.Optional(Type.String()),
       directionId: Type.Optional(Type.String()),
       untilTask: Type.Optional(Type.String()),
+      fileTask: Type.Optional(Type.String()),
       expectedRevision: Type.Optional(Type.Integer()),
       affectedTaskIds: Type.Optional(Type.Array(Type.String())),
       reply: Type.Optional(Type.String()),

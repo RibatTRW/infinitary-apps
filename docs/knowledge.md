@@ -155,7 +155,18 @@ Unmet or unknown conditions remain in direction text and are reconsidered when r
 Unknown is not expired, and a fulfilled condition applies to authorized work rather than authorizing new work.
 When the same wording is kept as a direction for several projects, the first mate offers once, on a card, to keep it as one Everywhere direction and retire the copies; the captain's click there is the words a widening needs.
 A revise may move a direction to another scope with the `direction` line's `scope`, keeping its id and history; widening one to Everywhere needs the captain's own words or click cited with `from`, and the host refuses one without, saving nothing (`StandingDirections.change`).
-A correction's Keep card offers the reach itself: its question and default Keep name the proposed reach, a project, Everywhere or First mate only, and a second Keep may offer another, such as Everywhere beside a project; the Keep pressed is the click a save at that reach cites, and while the correction's case is open the only reach it hears (`docs/decision-models.md`, "Optional reply checks").
+A correction's Keep card offers the reach itself:
+its question and default Keep name the proposed reach,
+a project,
+Everywhere or First mate only,
+and a second Keep may offer another,
+such as Everywhere beside a project,
+and the card says the rule is a standing direction,
+not in the project's own documents,
+and who follows it;
+the Keep pressed is the click a save at that reach cites,
+and while the correction's case is open the only reach it hears (`docs/decision-models.md`,
+"Optional reply checks").
 To widen a rule kept earlier, the captain asks the first mate in their own words, such as "keep that rule everywhere"; those words cited with `from` are what the widening needs.
 No host parser, trigger store or polling schedule decides these judgments.
 
@@ -170,6 +181,11 @@ When the named task meets it (`untilMet`), the host retires the direction, with 
 When the task closes any other way, the direction still stands, and the first mate is woken once (`direction-until-unmet`) to move it to a task now carrying the same work or wait, or to ask the captain whether to keep it for good or retire it.
 A close while the app was not running, or while Knowledge could not be read, is settled at the next start.
 A correction offer can carry the same task (`correction_case` `offer` with `untilTask`): its card says the rule applies now and is kept until that task merges, or, for a task that ships nothing, until it is done with its title beside it; `recover` confirms only a save naming that task, and a replacement offer without one confirms only a save that clears the task the direction waited on (`until` null); a save with any other task is repaired by one more revise.
+When that task also writes the rule into a project's own documents,
+the offer names it with `fileTask` too,
+and one line on the card says both;
+the wake adds `untilTask` there only when the document will hold the whole rule and only crewmates follow it,
+since the first mate does not read a project's documents as its own instructions.
 The flagged-correction wake tells the first mate to offer a rule this way when the captain wants it now and also asked for work that makes it permanent: naming the build when its merge is when its effect reaches the captain, and otherwise first filing a side-effect task assigned to the first mate, with `start_policy` when-ready so it starts once its waits clear, that waits on the build with the tag moment or an outside event, dropped again if the captain declines.
 Served directions name the task as `"until": "<key> is done"`, with one line saying what done means when any direction carries one.
 

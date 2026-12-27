@@ -21,7 +21,9 @@ Dein erster Offizier entscheidet, wann deine Worte auf Dauer gemeint sind, und h
 Er kann auch aus einer Wahl, die du auf einer Karte triffst, eine Vorgabe machen, wenn diese Wahl für spätere Arbeit gelten soll.
 Wenn du deine Crew in einer Antwort korrigierst, kann dein erster Offizier auf einer Karte mit dem Titel **Für künftige Arbeit behalten?** anbieten, deine Korrektur dort zu behalten, wo sie passt: für ein Projekt, überall oder nur für deinen ersten Offizier.
 Die Karte fragt nach dem Ort, den dein erster Offizier vorschlägt, etwa **Für Harbor behalten**, und kann einen weiteren anbieten, etwa **Überall behalten**; die Regel gilt dort, wo es der Knopf sagt, den du drückst.
-Wähle **Nur dieses Mal**, um nichts zu behalten, oder antworte auf der Karte, um vorher die Formulierung oder den Ort zu ändern.
+Die Karte sagt auch, dass die Regel eine dauerhafte Vorgabe ist, die die App behält, nicht Teil der eigenen Dokumente des Projekts, und wer sie befolgt.
+Schreibt eine Aufgabe dieselbe Regel in diese Dokumente, nennt die Karte diese Aufgabe und sagt, ob die Vorgabe bleibt oder endet, sobald sie zusammengeführt ist.
+Wähle **Nur dieses Mal**, um nichts zu behalten, oder antworte auf der Karte, um vorher die Formulierung oder den Ort zu ändern oder die Regel stattdessen in die eigenen Dokumente des Projekts aufzunehmen.
 Ändert deine Korrektur eine Vorgabe, die du schon hast, zeigt die Karte die aktuelle Formulierung neben der vorgeschlagenen: Wörter, die wegfallen, sind durchgestrichen, und Wörter, die dazukommen, sind hervorgehoben.
 
 Willst du eine Regel ab sofort befolgt haben, während eine Aufgabe sie in die App einbaut, kann dein erster Offizier sie halten, bis diese Arbeit ausgeliefert ist: wenn die Aufgabe zusammengeführt ist oder, wenn die Änderung dich erst mit einer Version erreicht, sobald eine Version sie enthält.
