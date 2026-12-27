@@ -1341,7 +1341,7 @@ const TASKS_QUERY_PARAMETERS = {
   ),
   text: Type.Optional(
     Type.String({
-      description: "Words, ranked across the task record",
+      description: "Words, ranked across tasks",
     }),
   ),
   tag: Type.Optional(

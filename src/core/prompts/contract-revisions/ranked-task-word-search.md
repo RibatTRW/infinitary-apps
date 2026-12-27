@@ -6,7 +6,7 @@ The first mate and crewmates looked for earlier decisions with the `tasks` query
 `text` now finds a typed key first, then every task whose title or goal holds the text in the order it had, then tasks ranked by the words in their reports, cards, card answers, the captain's messages and thread replies.
 A text search's list row adds `match`: where it matched (`in`), its `ref` and, outside the title, a snippet of at most 200 characters.
 By-key reads, field reads, other filters and the `card` read are unchanged.
-The tool surface grows by about 51 tokens (205 characters, counted as the fixed-context tests count) for the first mate and the crewmate alike, and the crewmate's `infinitary-task-axi tasks` help carries the same two sentences.
+The tool surface grows by about 49 tokens (195 characters, counted as the fixed-context tests count) for the first mate and the crewmate alike, and the crewmate's `infinitary-task-axi tasks` help carries the same two sentences.
 
 Each rule this revision adds names its one home:
 
@@ -17,7 +17,7 @@ Removed or altered served sentences (`node scripts/served-sentences.ts`), for th
 
 1. tool tasks, parameter text
    - Before: Substring over title and goal
-   - After: Words, ranked across the task record
+   - After: Words, ranked across tasks
    - Mark: altered, on purpose: the words are searched across the record. It fits the room a call template gives a field, so both seats' templates show it whole.
 2. command infinitary-task-axi tasks, flag --text (the crewmate's)
    - Before: Substring over title and goal
@@ -25,7 +25,7 @@ Removed or altered served sentences (`node scripts/served-sentences.ts`), for th
    - Mark: altered, on purpose, for the same reason.
 3. call template, the `tasks` line (the first mate's)
    - Before: the line ends at the `tasks` description's last sentence, and shows `[--text "<Substring over title and goal>"]`
-   - After: the same line with `[--text "<Words, ranked across the task record>"]`, then "A text search lists a typed key, title or goal substrings, then tasks ranked by words in reports, cards, answers, messages and replies; rows add match: where it matched (in), its ref and a snippet."
+   - After: the same line with `[--text "<Words, ranked across tasks>"]`, then "A text search lists a typed key, title or goal substrings, then tasks ranked by words in reports, cards, answers, messages and replies; rows add match: where it matched (in), its ref and a snippet."
    - Mark: kept whole, with the `tasks` description's added sentence after it.
 
 Added sentences, on both surfaces: "A text search lists a typed key, title or goal substrings, then tasks ranked by words in reports, cards, answers, messages and replies; rows add match: where it matched (in), its ref and a snippet." on the `tasks` tool, the first mate's call template and the crewmate's `infinitary-task-axi tasks` help.
