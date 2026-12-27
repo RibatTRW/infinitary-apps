@@ -29,7 +29,16 @@ An answer given while the first mate handles a crewmate's report saves that repo
    That refusal comes after the filing refusals below, which name automation runs and unread steers more exactly.
    Work filed or started with `spawn_crewmate` or `create_task` keeps one source: naming `origin` (an automation run, card choice or crewmate report the turn read) makes that its source in place of the latest message, and a call naming both a message and an automation run's `origin` is refused; a card choice or report named beside a message keeps the message.
    A crewmate's word the first mate reads - a report, a reviewer's verdict or report, a response it asked a crewmate for - is named by the task that sent it, by its id or its key; a reviewer's word or a response from a task an automation leads to also takes that run's names (`turnOriginOf`).
-   An `origin` the turn cannot name is refused, listing every source the turn holds, with each wake no origin names marked as one, and only calls that then pass: each name `origin` takes, each message the turn holds by `ask_id`, and `ask_id` "" or `origin` left out where the checks after it take them (`unknownOriginRefusal` in `withAskAttribution`).
+   An `origin` the turn cannot name is refused,
+   listing every source the turn holds,
+   with each wake no origin names marked as one,
+   and only calls that then pass:
+   each name `origin` takes;
+   every message the call named,
+   together,
+   when it named several and the turn holds at least one of them,
+   else each message the turn holds by `ask_id`;
+   and `ask_id` "" or `origin` left out where the checks after it take them (`unknownOriginRefusal` in `withAskAttribution`).
    When the turn read the captain's message and an automation's run, a filing that names neither is refused, naming the message and each run, so the work keeps the run it answers, with its rule's notes and standing answers, or takes the message by name (INF-8162: a round served beside parked captain words took the message and lost its automation).
    Likewise, while the running turn holds a captain message accepted as a mid-turn steer that the session has not yet marked read, beside any read report, card choice or automation run, a `spawn_crewmate` or `create_task` call that names neither `ask_id` nor `origin` is refused, naming each unread steered message and each read source, rather than silently saving the other source; an explicit empty `ask_id` still declares work unrelated to the captain's message (INF-9278).
    The captain's authority is decided for each action from the source it names, never once for the turn (`src/core/orchestrator/turnSources.ts`, `FirstmateAgent.authority`).

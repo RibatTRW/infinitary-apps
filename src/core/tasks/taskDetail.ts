@@ -17,6 +17,7 @@ import { isUnstartedWork, type TaskDetail, type TaskEventView } from "@shared/ta
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import { withoutReaderMarksIn } from "../orchestrator/readerData";
 import { sameFilesOf } from "../orchestrator/reviewCarry";
+import { withoutFirstmateHint } from "../overflow";
 import { askReceipt } from "../storage/askStore";
 import { currentChange, taskPullRequestsOf } from "../storage/changeProjection";
 import type { TaskEvent } from "../storage/taskEventStore";
@@ -307,8 +308,11 @@ export function* taskDetailParts(
     ...(hold ? { hold: taskHoldWords(hold) } : {}),
     asks: tasks.capture.asksFor(id).flatMap((ask) => {
       const text = askReceipt(ask);
-      // Preserve the window's verbatim-word match when projection changes the wording.
-      if (text !== ask.text && ask.text === record.intent?.userWords) return [];
+      // Every reader hides the message whose shown text is the task's words. One whose files
+      // changed that text is hidden here, as sent or without the app's line about them.
+      const words = record.intent?.userWords;
+      if (text !== words && (ask.text === words || withoutFirstmateHint(ask.text) === words))
+        return [];
       return [
         {
           id: ask.id,

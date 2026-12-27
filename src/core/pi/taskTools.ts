@@ -48,6 +48,7 @@ import {
   PLACEMENT_REQUIREMENTS_PARAM,
   RESULT_SCHEMA_PARAM,
 } from "./crewTools";
+import { carriedWords, handOverTitle, type NamedWords } from "./handOver";
 import { closingWords } from "./taskClosingWords";
 import {
   type EntryRead,
@@ -84,7 +85,7 @@ export {
  * an unknown id or malformed input throws, the loud tool error.
  */
 
-export type TaskToolsDelegate = {
+export type TaskToolsDelegate = NamedWords & {
   plan(input: {
     title: string;
     shortTitle?: string;
@@ -434,9 +435,10 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.branch === undefined ? {} : { branch: params.branch }),
         ...(into && "into" in into && into.into ? { into: into.into } : {}),
       };
+      const { words, note: wordsNote } = carriedWords(params, delegate);
       const intent = parseSpawnIntent({
         goal: params.goal,
-        ...(params.user_words !== undefined ? { user_words: params.user_words } : {}),
+        ...(words !== undefined ? { user_words: words } : {}),
         ...(params.constraints ? { constraints: params.constraints } : {}),
         ...(params.delivery_note !== undefined ? { delivery_note: params.delivery_note } : {}),
       });
@@ -452,7 +454,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         return { text: "Nothing was filed. waits_for applies only to a side_effect task." };
       const planned = delegate.plan({
         ...(waitsFor?.success ? { waitsFor: waitsFor.data } : {}),
-        title: params.title,
+        title: handOverTitle(params.title),
         ...(params.short_title !== undefined ? { shortTitle: params.short_title } : {}),
         intent,
         ...(params.repo_id ? { repoId: params.repo_id } : {}),
@@ -468,7 +470,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       if (!planned.taskId) return { text: `${planned.text}${intoNote}` };
       return {
         text: [
-          `${planned.text}${intoNote}`,
+          `${planned.text}${wordsNote}${intoNote}`,
           params.tags !== undefined ? tagsOf(planned.taskId, params.tags) : undefined,
           params.markers?.length ? markersOf(planned.taskId, params.markers) : undefined,
         ]
@@ -759,7 +761,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       reason: Type.Optional(
         Type.String({
           description:
-            "Why it drops (if another task did or holds the work, covered by its key), why on-request parks started work, or, when policies end the captain's merge click on a card, why, written in that card's thread as your line.",
+            "Why it drops (if another task did or holds the work, covered by its key), why on-request parks started work, or why policies end the captain's merge click on a card, written in its thread as your line.",
         }),
       ),
       confirm: Type.Optional(

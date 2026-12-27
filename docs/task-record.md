@@ -95,8 +95,16 @@ A new relation through which either reads other tasks joins the ones there; the 
 ## A task's title
 
 A task's title is the one line the board, the feed, a card's strip and the record show for it, and it holds at most 64 characters (`TASK_TITLE_MAX`, `src/shared/taskTitle.ts`).
-A title an author writes is refused whole past that room, never saved cut: the refusal names the room and the title's length, and the author says it shorter.
-That covers the first mate's `spawn_crewmate`, `create_task` and `update_task` (`Intake.commission`, `Intake.plan`, `TaskService.updateFields`), a crewmate's `file_followup` and `start_program`, and an after-merge step's title, whose room leaves space for the `Continue: ` its task adds.
+The first mate's `spawn_crewmate` and `create_task` cut a longer title after its last whole word that fits,
+marked with an ellipsis (`handOverTitle`,
+`src/core/pi/handOver.ts`),
+so starting work never takes a second call for its name;
+the answer shows the title as saved.
+A longer title any other author writes is refused whole, never saved cut: the refusal names the room and the title's length, and the author says it shorter.
+That covers the first mate's `update_task` (`TaskService.updateFields`),
+a crewmate's `file_followup` and `start_program` (`Intake.plan`),
+and an after-merge step's title,
+whose room leaves space for the `Continue: ` its task adds.
 A title the host makes itself from longer words has no author to refuse, so it ends on its last whole word that fits, marked with an ellipsis (`shortTaskTitle`): the first sentence of a captain's message filed as a question, a card's title on the record it files, `Review: ` and `Assess repair: ` before a builder's title, a required action's title, a program part's label, an operation's words, and a goal standing in for a missing title.
 Only a first word longer than the room is cut inside it.
 `TaskService.create` and an operation's revision apply the same shortening to any title past the room that reaches them, so no path saves a title cut mid-word; titles saved before this rule keep the words they were saved with.

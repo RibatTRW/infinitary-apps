@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { inLanguage } from "@shared/i18n/current";
 import {
   DROPPED_BEFORE_START_ACTIVITY,
@@ -7,8 +8,11 @@ import {
 import { BOARD_RECENT_MS, taskBoardSchema, taskDetailSchema } from "@shared/tasks";
 import { describe, expect, it } from "vitest";
 import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
+import { initAttachmentsDir } from "../attachments";
+import { prepareComposerTurn } from "../composerTurn";
 import { carriesTerminalStep } from "../connection/terminalStepCompatibility";
 import { DecisionStore } from "../storage/decisionStore";
 import { seedTask } from "./seedTask";
@@ -1180,5 +1184,32 @@ describe("the task protocol (task-system P3)", () => {
       text: "1/29 parts done · 1 stopped · Research release questions",
     });
     expect(tasks.get("part-0")?.status).toBe("done");
+  });
+
+  // INF-18950's review: the app copies a message into new work without its own line to the first
+  // mate about the files, so the task page showed the message a second time under the words.
+  it("shows a message with a file once when the task's words are that message", () => {
+    initAttachmentsDir(join(scratchDir("infinitary-detail-asks-"), "attachments"));
+    const { tasks, protocol } = taskProtocolFixture();
+    const said = (id: string, text: string) => {
+      const { captainText: _, ...turn } = prepareComposerTurn({
+        text,
+        attachedFiles: [{ name: "report.pdf", data: Buffer.from("%PDF-1.7").toString("base64") }],
+      });
+      return tasks.capture.openAsk({ id, ...turn, images: [] });
+    };
+    const fix = said("fix", "Fix the export, see the report");
+    const later = said("later", "Here is a newer report");
+    const userWords = "Fix the export, see the report\n\n[attached file: report.pdf, 8 B]";
+    expect(fix.text).toContain(`${userWords}\n[First mate:`);
+    tasks.create({
+      id: "t",
+      title: "Fix the export",
+      prompt: "p",
+      repoId: "r1",
+      intent: { goal: "The export works", userWords, constraints: [] },
+    });
+    for (const ask of [fix, later]) tasks.capture.attachAsk(ask.id, "t", "tool:create_task", true);
+    expect(protocol.detail("t").asks.map((ask) => ask.id)).toEqual(["later"]);
   });
 });
