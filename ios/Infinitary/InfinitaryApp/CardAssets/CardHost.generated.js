@@ -405083,6 +405083,7 @@ svg { ${pinned} }
       if (!isChromium()) frame?.contentWindow?.postMessage(on ? "inf-capturing" : "inf-captured", "*");
     }
   });
+  let heldAnswers;
   let reuseReads = false;
   const subscriptions = new FrameSubscriptions(reads.executor, (message) => frame?.contentWindow?.postMessage(message, "*"), () => reuseReads);
   let declaration = declared({});
@@ -405128,15 +405129,25 @@ svg { ${pinned} }
     }
     if (!documentID || "document" in message && message.document && message.document !== documentID) return;
     const held = capture.held(message, message.type === "answers" && message.seq !== void 0 && collections.has(message.seq));
-    if (!held) {
-      heard(message);
-      return;
+    if (message.type === "answers") heldAnswers = held ? message : void 0;
+    if (held) passOnPress(message, held);
+    else heard(message);
+    if (message.type === "interaction" && heldAnswers) {
+      const again = capture.held(heldAnswers, false);
+      if (again) passOnPress(heldAnswers, again);
     }
+  });
+  function passOnPress(message, held) {
     const asked = documentID;
     void held.then((pressed2) => {
-      if (pressed2 && documentID === asked) heard(message);
+      if (!pressed2 || documentID !== asked) return;
+      if (message.type === "answers") {
+        if (heldAnswers !== message) return;
+        heldAnswers = void 0;
+      }
+      heard(message);
     });
-  });
+  }
   function heard(message) {
     if (!frame) return;
     switch (message.type) {
@@ -405417,6 +405428,7 @@ svg { ${pinned} }
     frame.style.cssText = value.expanded ? "display:block;width:100%;height:100%;border:0" : "display:block;width:100%;height:48px;border:0";
     if (value.expanded) window.document.documentElement.style.height = window.document.body.style.height = "100%";
     else frame.setAttribute("scrolling", "no");
+    heldAnswers = void 0;
     capture.drawn({ offers: value.capture?.offers === true && !value.readOnly && !value.expanded, used: value.capture?.used === true });
     frame.srcdoc = document2;
     window.document.body.replaceChildren(frame);
