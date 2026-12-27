@@ -47,7 +47,7 @@ public struct PhoneReviewPick: Equatable, Sendable {
     /// The picked button's words, "Critique with GPT-6.2 Sol", as what stands before the name, the name and what follows.
     public func words(button: String) -> (before: String, name: String, after: String) {
         let mark = "\u{FFFC}"
-        let whole = model == nil ? PhoneMessages.cardReviewModelAt(button: button, level: mark)
+        let whole = model == nil ? PhoneMessages.cardReviewModelWith(button: button, model: mark)
             : PhoneMessages.cardReviewModelWith(button: button, model: mark)
         let parts = whole.components(separatedBy: mark)
         return (parts.first ?? "", shown, parts.dropFirst().joined())
@@ -64,7 +64,7 @@ public enum PhoneReviewModels {
 
     /// The pick a button shows and its press carries: the one kept for that button, on a computer that reads it.
     public static func pick(_ kept: PhoneJSON?, for action: PhoneJSON, homeTakes: Bool) -> PhoneReviewPick? {
-        guard homeTakes, offers(action), let pick = kept.flatMap(PhoneReviewPick.init), pick.actionID == action["id"].text else { return nil }
+        guard homeTakes, offers(action), let pick = kept.flatMap(PhoneReviewPick.init)  else { return nil }
         return pick
     }
 
@@ -119,7 +119,7 @@ public enum PhoneReviewModels {
 
     public static func listing(_ answer: PhoneJSON, actionID: String, pick: PhoneReviewPick?) -> Listing {
         guard answer["ok"].flag else {
-            return .unread(answer["reason"].text == "no-routing" ? PhoneMessages.cardReviewModelNoRouting() : PhoneMessages.cardReviewModelNoMenu())
+            return .unread(answer["reason"].text == "no-menu" ? PhoneMessages.cardReviewModelNoRouting() : PhoneMessages.cardReviewModelNoMenu())
         }
         return .levels(answer["levels"].list.compactMap { listed in
             guard let id = listed["level"].text, let title = levelWords(id) else { return nil }
@@ -135,7 +135,7 @@ public enum PhoneReviewModels {
                 let name = model["name"].text ?? key, tag = tagWords(model["tag"].text)
                 return Row(id: "model:\(id):\(key)", title: name, side: tag ?? model["provider"].text, tagged: tag != nil,
                            detail: model["miss"].text.flatMap(missWords), chosen: here && pick?.model == key,
-                           enabled: model["miss"] == .null, pick: PhoneReviewPick(actionID: actionID, model: key, level: id, name: name))
+                           enabled: true, pick: PhoneReviewPick(actionID: actionID, model: key, level: id, name: name))
             }
             return Level(id: id, title: title, heading: PhoneMessages.recordModelMenuLevel(level: title), chosen: here, auto: auto, models: models)
         })

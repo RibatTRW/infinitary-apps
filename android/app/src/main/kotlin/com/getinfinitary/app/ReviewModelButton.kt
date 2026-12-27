@@ -127,7 +127,7 @@ internal fun ReviewModelButton(
                     text = words
                     if (armed) stateDescription = PhoneMessages.`uiCallArmed`()
                 }
-                .combinedClickable(wordsTouch, indication = null, enabled = enabled, role = Role.Button, onLongClickLabel = chevronLabel, onLongClick = { open = true }, onClick = onPress))
+                .combinedClickable(wordsTouch, indication = null, enabled = enabled, role = Role.Button, onLongClickLabel = chevronLabel, onLongClick = {}, onClick = onPress))
             Box(Modifier.width(CHEVRON_TOUCH).fillMaxHeight().testTag("review-model-$id")
                 .semantics {
                     contentDescription = chevronLabel

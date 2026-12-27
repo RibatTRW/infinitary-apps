@@ -410,7 +410,7 @@ public struct PhoneDraftLocal: Equatable, Sendable {
         if let answers = named.answers { fields["answers"] = .array(answers) }
         if let words = named.words { fields["words"] = .string(words) }
         if let notes = named.notes { fields["notes"] = .array(notes) }
-        if let pick = named.reviewModel { fields["reviewModel"] = pick }
+        if let pick = named.reviewModel, pick != .null { fields["reviewModel"] = pick }
         return .object(fields)
     }
 

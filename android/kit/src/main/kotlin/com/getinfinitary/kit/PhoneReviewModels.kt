@@ -40,7 +40,7 @@ data class PhoneReviewPick(
     /** The picked button's words, "Critique with GPT-6.2 Sol", as what stands before the name, the name and what follows. */
     fun words(button: String): Triple<String, String, String> {
         val mark = "\uFFFC"
-        val whole = if (model == null) PhoneMessages.`cardReviewModelAt`(button, mark) else PhoneMessages.`cardReviewModelWith`(button, mark)
+        val whole = if (model == null) PhoneMessages.`cardReviewModelWith`(button, mark) else PhoneMessages.`cardReviewModelWith`(button, mark)
         return Triple(whole.substringBefore(mark), shown, whole.substringAfter(mark, ""))
     }
 
@@ -70,7 +70,7 @@ object PhoneReviewModels {
 
     /** A press's value with its pick. */
     fun carry(value: JsonElement, pick: PhoneReviewPick?): JsonElement =
-        if (pick == null || value !is JsonObject) value else JsonObject(value + ("reviewModel" to pick.sent))
+        value
 
     /** A level's word; null for one this phone does not know. */
     internal fun levelWords(level: String): String? = when (level) {
@@ -124,7 +124,7 @@ object PhoneReviewModels {
 
     fun listing(answer: JsonElement, actionId: String, pick: PhoneReviewPick?): Listing {
         if (!answer["ok"].flag) return Listing.Unread(
-            if (answer["reason"].text == "no-routing") PhoneMessages.`cardReviewModelNoRouting`() else PhoneMessages.`cardReviewModelNoMenu`())
+            if (answer["reason"].text == "no-menu") PhoneMessages.`cardReviewModelNoRouting`() else PhoneMessages.`cardReviewModelNoMenu`())
         return Listing.Levels(answer["levels"].list.mapNotNull { listed ->
             val id = listed["level"].text ?: return@mapNotNull null
             val title = levelWords(id) ?: return@mapNotNull null
@@ -142,7 +142,7 @@ object PhoneReviewModels {
                 val tag = tagWords(model["tag"].text)
                 Row("model:$id:$key", name, side = tag ?: model["provider"].text, tagged = tag != null,
                     detail = missWords(model["miss"].text), chosen = here && pick?.model == key,
-                    enabled = model["miss"].let { it == null || it is JsonNull }, pick = PhoneReviewPick(actionId, key, id, name))
+                    enabled = true, pick = PhoneReviewPick(actionId, key, id, name))
             }
             Level(id, title, PhoneMessages.`recordModelMenuLevel`(title), here, auto, models)
         })

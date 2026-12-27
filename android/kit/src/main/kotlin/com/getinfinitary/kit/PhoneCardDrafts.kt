@@ -353,7 +353,7 @@ class PhoneDraftSync(private val deps: PhoneDraftDeps) {
             named.answers?.let { fields["answers"] = JsonArray(it) }
             named.words?.let { fields["words"] = JsonPrimitive(it) }
             named.notes?.let { fields["notes"] = JsonArray(it) }
-            named.reviewModel?.let { fields["reviewModel"] = it }
+            named.reviewModel?.takeIf { it !is JsonNull }?.let { fields["reviewModel"] = it }
             return JsonObject(fields)
         }
 
