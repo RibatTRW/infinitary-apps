@@ -994,7 +994,7 @@ A rebuild on a batch or practice version runs focused tests first, once each, an
 A rebuild whose `newBase` is a commit `main` already holds is on `main`; any other is on a batch or practice version.
 The gate stands in for everything another push runs locally: a rebuild runs no three rounds of an edited test file, no `@mac-only` case, no journey, no `pnpm check:changed` and no test file the focused tests do not name.
 On `main` too, a clash in a generated file is settled by running its script.
-A check requested on GitHub keeps its earlier proof, or is requested again, as "What a task branch requests" says.
+Keep or renew GitHub proof as "What a task branch requests" says; [request iPhone checks as urgent when approval stays](testing/approved-rebuild-phone-priority.md).
 Repo rule: this is how this repository's crewmates work, and no app behavior reads it.
 Why: the change already passed its code checks before it was approved, and a local heavy run waits in the heavy-run line behind other tasks' runs; in one day four rebuilds waited 30 to 40 minutes there and the batch formed without them.
 Why the gate names the runs it stands in for: crewmates who had read this section still queued the three rounds and a Mac run on top of its focused tests, since the rules that ask for those named no exception.
@@ -2159,7 +2159,7 @@ A request that names its version (`ref`) names one a branch of the project holds
 A request made while the change is still being written is a diagnostic, never its proof.
 A Windows check request made while diagnosing one Windows journey names it in `journeys`, which runs only that journey on an installer an earlier request kept from the same build files (`docs/windows.md`, "Named journeys").
 A phone request that failed with nothing to repair is retried by rerunning its failed job, which runs only the parts that did not pass and turns that run green; after a repair, a retry names only its failing part and device, and the whole affected selection runs once at the final version, keeping the failed request's passes of parts the change's own edits since it reach none of ("A retry after a failed phone request").
-Before a request, read the runs already on that version, running ones included, and reuse one that passed or is still running.
+Read runs at that version and reuse a pass or running request, except for the waiting requests "A check's place in line" says to replace.
 A later version keeps a run's proof when the files that differ from the proved version reach none of that run's selection: the journey chooser selects none of the proved journeys, the phone chooser keeps no part, or none of those files makes the Linux packages.
 That holds across a repair and across bringing the branch up to date; otherwise request the check again, once, at the new final version.
 
@@ -2197,8 +2197,8 @@ A wait-clock or tool request, which runs one job, and a scene evidence export pa
 
 ### A check's place in line
 
-A phone or Windows request names its task's priority in the `priority` input of `phone.yml` and `windows.yml`: `urgent`, `high`, `normal`, the default, or `low` (the captain's "i want the full priority order to be respected, not just one urgent lane").
-A crewmate reads the priority from its task's record each time it sends a request, never from memory: 0 is `urgent`, 1 `high`, 2 `normal` and 3 `low`.
+Phone and Windows requests use their task's `priority` except [iPhone checks for approved rebuilds](testing/approved-rebuild-phone-priority.md), which use `urgent`.
+Read the task's priority from its record each time it applies: 0 is `urgent`, 1 `high`, 2 `normal` (the default) and 3 `low`.
 A request for no task leaves the input out and waits in the ordinary queue.
 GitHub refuses an input the branch's own workflow file lacks, so a request on a branch whose `phone.yml` or `windows.yml` has no `priority` leaves it out too.
 
