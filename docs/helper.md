@@ -1021,9 +1021,18 @@ The home's `CrewSupervisor` delegates adoption, reopen and lane recovery to `Cre
   A long command in the crewmate's shell is a background job here, and its end crosses as a request.
   Each job keeps a row in its task's folder while it runs (`jobs.json`, written by `PlacedTasks`, the one writer there), this computer's stop marks the row of each job it kills, and a job that exits keeps its row, with its exit, until the home answers that end.
   `SessionHost` sends each end under the job's own call id, by the rules the home keeps for its own jobs (`JobEnds`, `src/core/session/conversationRules.ts`), and forgets the row only once the home answers or refuses it; while the link is down the request waits and is asked again on each new connection, and an end left unanswered - this computer stopped, or the request's deadline withdrew it (below) - keeps its row; at the next start, before any conversation opens, every row left is sent the same way - an exit the home had not answered as that exit, and a job the last run's end cut off as an end saying it never exited (`interrupted`: `quit` when the stop killed it, `crash` when the run ended without one, so the command may have run on); an exit its crewmate's stop by id caused carries `stopped: owner`, sent only to a home that lists `job-stopped-by-owner`.
-  A stop before an answer asks again at the following start, and the home keeps each job's end once by its id, so its crewmate is told once and never waits for an exit that cannot come; a closed conversation's rows go untold.
-  A Claude crewmate's background work runs inside its own client, which ends with this computer's stop: each task the client lists as running keeps a row the same way while it is listed (`background_work_changed`'s `tasks`, which stay here while only the count crosses), the stop marks those rows as it ends the client, and the next start tells each the same way, by the id the model was given and the description it gave the task.
-  A task the client stops listing loses its row, since the client tells its own model how it ended, and a remote task, which does not run inside the client, never gets one.
+  A stop before an answer asks again at the following start,
+  and the home keeps each job's end once by its id and start,
+  so its crewmate is told once and never waits for an exit that cannot come;
+  a closed conversation's rows go untold.
+  A Claude crewmate's background work runs inside its own client,
+  which ends with this computer's stop:
+  each task the client lists as running keeps a row the same way until the client's model has heard its end (`background_work_changed`'s `tasks`,
+  which stay here while only the count crosses),
+  the stop marks those rows as it ends the client ([how each really ended](helper/how-client-tasks-ended.md)),
+  and the next start tells each the same way,
+  by the id the model was given and the description it gave the task.
+  A task loses its row once the client has told its own model how it ended, and a remote task, which does not run inside the client, never gets one.
   A client that ends while this computer runs on - the home lets go of it (`detach`, as its quit or restart does), a moved contract reopens the conversation, or the client stops by itself - ends every task it still listed: each row keeps that end and is sent at once the same way (`interrupted: client`), so the crewmate is told once and never waits on it, and a close tells nothing.
   A home before protocol 9.2 hears that end with no `interrupted`, as an exit by signal (`CLIENT_JOB_ENDS_SINCE`, `docs/contract.md`).
   On a separate Mac the shell's commands run at the run's own priority, not below the UI as the home's crewmates' do (`src/core/utilityQos.ts`): nothing there draws the character, and below it a crewmate's builds and tests starve behind that computer's other work (above, "In the background").

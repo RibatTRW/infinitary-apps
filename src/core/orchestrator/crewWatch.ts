@@ -355,7 +355,7 @@ export class CrewWatch {
    * A background job's end becomes the crewmate's next turn (`JobEnds`):
    * its exit, a job a stop or crash of the computer running it cut off,
    * or a Claude client's background task that ended with its client. It is
-   * kept once by the job's id, so an end told again after a lost answer or
+   * kept once by the job's id and start, so an end told again after a lost answer or
    * a restart wakes nobody twice. A task already ended keeps one feed line.
    */
   deliverJobEnd(end: JobExit): Told {

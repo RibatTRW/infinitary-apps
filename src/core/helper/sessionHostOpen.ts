@@ -68,7 +68,7 @@ type OpenHost = {
   readonly now: () => number;
   readonly outbox: Pick<SessionHostOutbox, "writeOut">;
   readonly jobEnds: Pick<JobEnds, "clientEnded" | "clientNamed">;
-  readonly updates: Pick<UpdateSaves<Held>, "carriedOn">;
+  readonly updates: Pick<UpdateSaves<Held>, "carriedOn" | "holding">;
   readonly home: SessionHostAsks;
   readonly secrets: Pick<SessionHostSecrets, "usesOf">;
   log(line: string): void;
@@ -464,7 +464,8 @@ export class SessionHostOpen {
               this.host.record(held, { type: "background_work_changed", count: event.count });
               // A client that ended (`count` unknown) took what it ran with it.
               if (event.count === undefined) this.host.jobEnds.clientEnded(held.task);
-              else if (!held.state.closed) this.host.jobEnds.clientNamed(held.task, event.tasks);
+              else if (!held.state.closed)
+                this.host.jobEnds.clientNamed(held.task, event.tasks, this.host.updates.holding);
               this.host.tellWorking();
               return;
             }

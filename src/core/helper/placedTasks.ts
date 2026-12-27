@@ -35,7 +35,7 @@ import { openFound, plainFiles } from "../files/noFollow";
 import { writePiece } from "../files/pieces";
 import { KeyedTurns } from "../keyedTurns";
 import { rm } from "../plainFs";
-import type { JobRowStore } from "../session/conversationRules";
+import { type JobRowStore, keptExitSchema } from "../session/conversationRules";
 import { isStaging, removeStaging } from "../session/stagingFolders";
 import { AppendLog } from "../storage/appendLog";
 import type { Scrubbed } from "../storage/outsideDataScrub";
@@ -140,16 +140,7 @@ const placedJobSchema = z.object({
    * It exited, or ended with the Claude client it ran in (`client`), and its
    * home has not answered its end yet (`SessionHost`).
    */
-  exit: z
-    .object({
-      exitCode: z.number().int().nullable(),
-      durationMs: z.number().nonnegative(),
-      tail: z.string(),
-      interrupted: z.literal("client").optional(),
-      /** Its owner stopped it by its id (`JobExit.stopped`). */
-      stopped: z.literal("owner").optional(),
-    })
-    .optional(),
+  exit: keptExitSchema.optional(),
 });
 export type PlacedJob = z.infer<typeof placedJobSchema>;
 
@@ -769,11 +760,21 @@ export class PlacedTasks {
         })),
       ),
     keep: ({ ownerId, ...row }) =>
-      this.keepJobs(ownerId, (jobs) => [...jobs.filter((job) => job.id !== row.id), row]),
-    forget: (id, ownerId) => this.keepJobs(ownerId, (jobs) => jobs.filter((job) => job.id !== id)),
-    markStopped: (id, ownerId, at) =>
+      this.keepJobs(ownerId, (jobs) => [
+        ...jobs.filter((job) => job.id !== row.id || job.startedAt !== row.startedAt),
+        row,
+      ]),
+    forget: (id, ownerId, startedAt) =>
       this.keepJobs(ownerId, (jobs) =>
-        jobs.map((job) => (job.id === id ? { ...job, stoppedAt: at } : job)),
+        jobs.filter(
+          (job) => job.id !== id || (startedAt !== undefined && job.startedAt !== startedAt),
+        ),
+      ),
+    markStopped: (id, ownerId, at, left) =>
+      this.keepJobs(ownerId, (jobs) =>
+        jobs.map((job) =>
+          job.id === id ? { ...job, stoppedAt: at, ...(left ? { exit: left } : {}) } : job,
+        ),
       ),
     outputDir: (ownerId) => join(this.folders(ownerId).root, COMMAND_OUTPUT_DIR_NAME),
   };

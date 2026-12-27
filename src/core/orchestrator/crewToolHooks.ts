@@ -718,7 +718,12 @@ export class CrewToolHooks {
             (event.count ?? 0) > 0 ? (task.clientJobsSince ?? this.core.now()) : undefined;
           task.clientJob = (event.count ?? 0) > 0 ? event.job : undefined;
           if (event.count === undefined) this.clientEnded(task);
-          else this.core.jobEnds.clientNamed(task.id, event.tasks);
+          else
+            this.core.jobEnds.clientNamed(
+              task.id,
+              event.tasks,
+              this.core.updates.heldForUpdate(task.id),
+            );
           this.core.facts.broadcastCrewCounts();
           return;
         }

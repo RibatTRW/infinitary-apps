@@ -794,7 +794,7 @@ export const workRequests = {
   },
   /**
    * A background job the crewmate's shell started there ended; its `callId`
-   * is `job:<id>`. With `interrupted`, from protocol 8.15, it never exited:
+   * is `job:<id>:<its start>`. With `interrupted`, from protocol 8.15, it never exited:
    * that computer's run ended first, and its next start says so once -
    * `quit` when the run's own stop killed it, `crash` when the run ended
    * without one, so the command may have run on. A background task its
@@ -802,7 +802,7 @@ export const workRequests = {
    * with its description as the command; from protocol 9.2
    * (`CLIENT_JOB_ENDS_SINCE`), `client` when the client ended with it while
    * that computer ran on. It repeats safely: the home keeps each job's end
-   * once by its id, so an end asked again after a cut-off wakes nobody twice.
+   * once by its id and start, so an end asked again after a cut-off wakes nobody twice.
    */
   "inf:work:job-exit": {
     effect: "change",
@@ -817,6 +817,20 @@ export const workRequests = {
         interrupted: z.enum(["quit", "crash", "client"]).optional(),
         /** Its crewmate stopped it by its id (`job-stopped-by-owner.md`). */
         stopped: z.literal("owner").optional(),
+        /** The file on that computer its output is in, a subagent's its transcript (`job-real-ends.md`, as the rest). */
+        output: z.object({ path: z.string(), transcript: z.literal(true).optional() }).optional(),
+        /**
+         * A Claude client's task that ran to its end, in the client's words,
+         * `tail` being what it answered; or that neither that computer nor
+         * the client's end stopped (`stopped`), such as its crewmate did.
+         */
+        outcome: z.enum(["completed", "failed", "stopped"]).optional(),
+        /** With `interrupted`: nobody saw how it ended, so it may have finished. */
+        unseen: z.literal(true).optional(),
+        /** With `interrupted`: that computer's pause for an update stopped it. */
+        paused: z.literal(true).optional(),
+        /** When this run of it started, on that computer's clock: a resumed subagent runs again under its id. */
+        startedAt: z.number().int().nonnegative().optional(),
       }),
     }),
     response: doneSchema,

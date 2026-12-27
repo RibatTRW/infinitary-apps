@@ -205,7 +205,11 @@ The Mac updater asks once the download is done and before native installation; t
   The feed says once that the task paused while Infinitary is updated and carries on after the update, naming no computer (`updatePauseLine`).
   Nothing else is copied: the conversation, the task, its files, its approvals and its pause stay with their owners, and an idle or separately paused task gets no row.
 - **Closing.**
-  Once every turn has stopped, the shutdown waits, with no bound, until every conversation's client is gone (`disposeAll`), so each transcript is written before the new copy reads it.
+  Once every turn has stopped, the shutdown waits, with no bound of its own, until every conversation's client is gone (`disposeAll`), so each transcript is written before the new copy reads it.
+  A Claude client is stopped outright once it has taken 5 seconds to go (`DISPOSE_LIMIT_MS`,
+  `docs/claude-client.md`),
+  so background work it was running never holds the quit;
+  the other backends' sessions have no such limit.
 - **After the restart.**
   The sweep carries each stopped turn on once from its row, before the words that waited; Settings' Version row says Resuming work until every such row is served (`resumingAfterUpdate`).
 - **Update later.**
@@ -223,6 +227,8 @@ The Mac updater asks once the download is done and before native installation; t
   The new copy's window, which the installer opens, starts the command again.
 - **What it does not wait for.**
   A background job is app-lifetime: the shutdown stops it and its row says the quit stopped it (`src/core/jobs/jobManager.ts`), which the crewmate hears after the restart.
+  A Claude client's background commands and subagents end the same way: the stop of a running turn ends its subagents, and the close stops the rest.
+  Whichever ended it, its crewmate's next turn hears how each one really ended and where its output or transcript is, with the result of one that had finished (`docs/inbox.md`).
   A turn on another computer goes on there; the connection and Remote Login updates of a computer that runs work still pause its turns the earlier way ("Updating" in `docs/devices.md`).
   The guarantee starts with the copy that has this code: an update that replaces an older copy stops work the way that copy did.
 

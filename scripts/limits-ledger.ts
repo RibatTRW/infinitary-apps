@@ -519,6 +519,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "the client stops the command; the crewmate starts it again with a fresh limit",
     },
   },
+  "src/core/claude/claudeRollingSession.ts": {
+    DISPOSE_LIMIT_MS: physical(
+      "a client that has not gone by then is stopped outright, so a quit goes on; a background task whose end it never said is told as one the app does not know the end of, with where its output is",
+    ),
+  },
   // Each file is read whole beside its clean twin and again before it is let go, for the blocks it gives back.
   "src/core/workspace/sharedFiles.ts": {
     MIN_BYTES: physical(

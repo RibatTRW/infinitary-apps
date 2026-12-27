@@ -1361,9 +1361,13 @@ export class CrewSessions {
   private disposeSession(runtime: TaskRuntime, ended = false): void {
     const session = runtime.session;
     // A copy replaced by an update waits for every client to be gone, so
-    // each conversation is written down before the new copy reads it.
-    if (session?.isStreaming() || (session && this.core.updates.savedHere())) {
+    // each conversation is written down before the new copy reads it. A
+    // quit also waits for how each background task of the client ended.
+    const ending = this.core.jobEnds.clientEnding(runtime.id);
+    if (session && (session.isStreaming() || ending || this.core.updates.savedHere())) {
       const unsubscribe = session.subscribe((event) => {
+        if (ending && event.type === "background_work_changed")
+          this.core.jobEnds.clientNamed(runtime.id, event.tasks);
         if (event.type === "turn_end" || event.type === "tool_end") {
           if (event.usage) this.core.turns.recordUsage(runtime, event.usage);
           if (event.observed) this.core.turns.recordUsage(runtime, event.observed, true);

@@ -12,7 +12,7 @@ import { ANTIGRAVITY_ON_COMPUTERS, checkAntigravitySave } from "../antigravity/p
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { revisionFor } from "../connection/projectFileCompatibility";
 import { HomeLinkStoppedError, HomeRefusalError } from "../devices/homeLink";
-import type { JobExit } from "../jobs/jobManager";
+import { type JobExit, jobRun } from "../jobs/jobManager";
 import { crewmateResumeToken } from "../orchestrator/crewSession";
 import {
   type ConversationFacts,
@@ -273,7 +273,7 @@ export class SessionHost {
 
   /**
    * Tells the home a job's end, the one its crewmate waits for, under the
-   * job's own call id, which the home keeps once (`JobEnds`). A closed or
+   * job's own call id, one per run of it, which the home keeps once (`JobEnds`). A closed or
    * removed conversation has nobody waiting. The end is worded for what
    * the home's contract reads (`jobEndForHome`).
    */
@@ -289,7 +289,7 @@ export class SessionHost {
     );
     return this.outside
       .whileTelling(held.task, told, (exit) =>
-        this.home.call(held, "inf:work:job-exit", { callId: `job:${end.jobId}`, exit }),
+        this.home.call(held, "inf:work:job-exit", { callId: `job:${jobRun(end)}`, exit }),
       )
       .then(
         (): Told => "kept",
@@ -340,11 +340,18 @@ export class SessionHost {
       // killed them, for the next start to tell.
       this.jobEnds.clientStopping(held.task);
       if (held.session) sessions.push(held.session);
+      // Its follower is gone: how each task really ended is still heard until the client is.
+      if (this.jobEnds.clientEnding(held.task))
+        held.session?.subscribe((event) => {
+          if (event.type === "background_work_changed")
+            this.jobEnds.clientNamed(held.task, event.tasks);
+        });
       held.session = null;
       this.outbox.writeOut(held);
     }
     for (const session of sessions) session.dispose();
     await Promise.all(sessions.map((session) => session.closed().catch(() => undefined)));
+    this.jobEnds.close();
     // Every event recorded is on disk before the stop ends.
     await this.options.tasks.closeOutboxes();
     this.stopHearingOutboxes();

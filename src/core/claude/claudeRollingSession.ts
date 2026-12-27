@@ -39,6 +39,7 @@ import {
   readClaudeWorkSettings,
 } from "./claudeAccess";
 import { claudeActionGate } from "./claudeActionGate";
+import { ClaudeBackgroundWork } from "./claudeBackgroundWork";
 import { ClaudeCallUsage, requestTokens } from "./claudeCallUsage";
 import { resolveClaudeExecutable } from "./claudeCli";
 import { ClaudeClientExit } from "./claudeClientProcess";
@@ -111,6 +112,14 @@ const STOPPED_TEXT = "Claude stopped before the turn finished.";
  * wake and a Stop behind it; under the home's own five seconds, so it hears.
  */
 const MOVE_ANSWER_MS = 3_000;
+
+/**
+ * How long a client may take to go once its session is disposed: its
+ * background tasks stopped, its turn cut and its transcript written, 0.1 s
+ * measured on 2.1.234. Past it the client is stopped outright. It has its own
+ * timer because a quit stops the app's ticker first, and waits for the client.
+ */
+export const DISPOSE_LIMIT_MS = 5_000;
 
 /** The client's own shells: PowerShell stands in for Bash on a Windows computer without Git Bash. */
 // i18n-exempt: the client's tool names.
@@ -268,6 +277,8 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
   private readonly retirement: { promise: Promise<void>; resolve: () => void };
   private readonly record: ClaudeSessionRecord;
   private readonly safeStop = new ClaudeSafeStop(() => void this.interrupt());
+  private readonly background = new ClaudeBackgroundWork();
+  private disposeLimit: ReturnType<typeof setTimeout> | undefined;
 
   constructor(
     private id: string,
@@ -741,11 +752,15 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
    * Ends input only after a settled turn - an open prompt or continuation
    * is interrupted first - and lets the client exit on its own, which is
    * when it writes the last of its transcript. The store stays leased until
-   * it has.
+   * it has, at most `DISPOSE_LIMIT_MS` before the client is stopped.
    */
   dispose(): void {
     if (this.life !== "open") return;
     this.life = "disposing";
+    this.disposeLimit = setTimeout(() => {
+      if (this.isStreaming()) this.abandon();
+      if (this.connection) this.close(this.connection, true);
+    }, DISPOSE_LIMIT_MS);
     const finish = () => {
       this.life = "disposed";
       const connection = this.connection;
@@ -1153,21 +1168,44 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
   /**
    * End an attachment: its input ends and the client exits on its own,
    * writing the last of its transcript; `hard` stops it outright (a client
-   * that stopped answering).
+   * that stopped answering). Background tasks it runs are stopped first,
+   * since a client whose input ended runs on until each is done.
    */
   private close(connection: Connection, hard = false): void {
     if (!connection.closing) {
       connection.closing = true;
       connection.closedAt = this.config.clock.now();
-      connection.input.close();
+      const running = this.connection === connection && !hard ? this.background.running : [];
+      if (running.length === 0) connection.input.close();
+      else void this.stopTasks(connection.query, running).finally(() => connection.input.close());
     }
     if (hard) connection.query.close();
+  }
+
+  /**
+   * Stops the client's background tasks, each of which it then says ended.
+   * The interrupt comes first: measured on 2.1.234, a task stopped without
+   * one makes the client ask its model once more before it goes.
+   */
+  private async stopTasks(client: Query, tasks: readonly string[]): Promise<void> {
+    try {
+      await client.interrupt();
+      await Promise.all(tasks.map((id) => client.stopTask(id)));
+    } catch (caught) {
+      // i18n-exempt: a log line.
+      this.note(`background work was not stopped: ${String(caught)}`);
+    }
+  }
+
+  private nameBackground(): void {
+    this.emit({ type: "background_work_changed", ...this.background.named });
   }
 
   /** The session is gone: its record is final, the store is free, the clock forgets it. */
   private retire(): void {
     if (this.life === "retired") return;
     this.life = "retired";
+    clearTimeout(this.disposeLimit);
     this.unregister();
     // Its client has exited: the next session of the task removes the folder.
     this.staging?.release();
@@ -1213,6 +1251,12 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         toolName: FOLD_TOOL,
         isError: failed,
       });
+  }
+
+  /** What of this session's own would stop a background task now. */
+  private stoppingBy(): "interrupt" | "close" | undefined {
+    if (this.connection?.closing) return "close";
+    return this.interrupted ? "interrupt" : undefined;
   }
 
   private callUsage(): ClaudeCallUsage {
@@ -1267,6 +1311,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     };
     if (record.parent_tool_use_id == null) {
       if (record.type === "stream_event" && record.event?.type === "message_start") {
+        this.background.requestStarted();
         if (this.copy) {
           this.copy = undefined;
           this.emit({ type: "late_cut", outcome: "answered" });
@@ -1302,13 +1347,8 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       // is not said.
       this.emit({ type: "context_compacted", turn: "unknown" });
     }
-    if (this.spec.builtins === "coding" && result.backgroundJobs !== undefined) {
-      this.emit({
-        type: "background_work_changed",
-        count: result.backgroundJobs,
-        tasks: result.backgroundTasks ?? [],
-      });
-    }
+    if (this.spec.builtins === "coding" && this.background.read(result, this.stoppingBy()))
+      this.nameBackground();
     if (record.type === "system" && record.subtype === "init")
       this.notePermissionMode(record.permissionMode);
     if (record.type === "system" && record.subtype === "init" && typeof record.model === "string") {
@@ -1327,6 +1367,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         else if (this.turn.kind === "idle") this.beginContinuation();
       }
       if (record.state === "idle") {
+        if (this.background.idle()) this.nameBackground();
         const turn = this.turn;
         if (turn.kind === "running" && (turn.by === "continuation" || turn.ran)) this.settle();
       }
@@ -1519,6 +1560,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     const connection = this.connection;
     if (!connection || connection.query !== stream) return;
     this.connection = undefined;
+    this.background.clear();
     this.answerQuestions(false, (asked) => asked.connection === connection);
     if (this.spec.builtins === "coding")
       this.emit({ type: "background_work_changed", count: undefined });

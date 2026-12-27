@@ -903,9 +903,24 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   The `project-setup` wake, which tells how the captain's explicit Start, Add project or Not now choice came out, a held `captain-start {move: "start"}` and a `firstmate-task-handed` from the captain's Start bypass that window: the captain is waiting on them.
   A routine report waits longer while the first mate is busy ("Routine reports ride along" above).
   The window is read from the clock, not a wall-timer, so a replay coalesces from its own frozen clock; `coalesceMs` injects it (0 = immediate) in tests.
-  A job's end reaches its owner once, on whichever computer it ran and across any restart of either (`JobEnds`, `src/core/session/conversationRules.ts`): its row stays until its owner's lane kept the end, and the lane keeps each job's end once by its id.
+  A job's end reaches its owner once,
+  on whichever computer it ran and across any restart of either (`JobEnds`,
+  `src/core/session/conversationRules.ts`):
+  its row stays until its owner's lane kept the end,
+  and the lane keeps each job's end once by its id and start,
+  since a subagent its crewmate resumed runs again under the id it had.
   A crewmate's job a stop or crash cut off is its `job-exit` wake, once, saying it never exited (`quit` or `crash`); the first mate's own is a feed line, not a wake (WI-13, `bootRecovery.ts`), and so is one whose task ended first.
   So is each background task a Claude client still ran when the client ended - by itself, or let go of by the quit, here or on that computer - so its crewmate never waits on it: a client that ends while its computer runs on tells it at once (`interrupted: client`), and the quit marks its row stopped, which the next boot tells (`quit`); a crash leaves the row unmarked, which the next boot tells as one that may have run on (`crash`).
+  Its end says what the client said of it:
+  the file its output is in,
+  or a subagent's transcript (`output`),
+  and the result of one that finished (`outcome`),
+  which is never told as stopped.
+  The client says it is idle, not when its model heard, so a result heard earlier in a turn an update cuts is told again, in words that hold either way.
+  One its crewmate stopped is told as stopped earlier, never by the update (`outcome: stopped`).
+  A task whose end the client never said is told as one nobody saw end (`unseen`), never as finished or stopped.
+  One that ends while an update holds its conversation is told at once, since the client that would have told its model is about to go: a subagent the update's own stop ended says so (`paused`).
+  A job in the app's own shell runner that the quit stops is told with its output so far.
   The replay measures `op_wakes_per_captain_turn` as op TURNS (the report's "turns on operations") and still counts a captain-carried escalation.
   Operational chatter is a feed line, never an `[fm-op]` (WI-5): queued guidance going out as the next turn (a bookkeeping `note` on the task that Activity shows once per task, its newest, through `data.feedOnce`), guidance a close left undelivered (kept on the task's timeline as a `note` with `data.undelivered`, the captain's words with a line saying text files rode them, never their start or full-copy path, which stay on the row for the crewmate alone, or, where they never reached the crewmate's computer, a line saying so: `withoutFiles`, which the first mate's set-aside excerpt uses too), a job outliving its task, and the receipt of an interrupt the first mate itself requested (fable review Q4a).
   An ordinary note read or duplicate closure can notify its live crewmate author through `card-closed`; that author notification is not a first-mate operational wake.

@@ -305,7 +305,17 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   - **Quota and usage**: a pushed plan reading goes to `onRateLimit(accountId, reading)`, the factory's one quota wiring for every role; matched completed calls can record usage before the result, whose remainder is the share the client states for that result (or, from a client that states none, its delta over that client's running total) less calls already recorded, recorded by the agent under `taskId: "firstmate"` (`docs/usage.md`, "Claude calls during a turn").
     `checkClaudeClient` runs at the seat's create and again at every client attach inside it, before that client's store lease is taken, so a client removed between turns fails the turn with its sentence.
   - **The lease** (`acquireSessionLease`) is per client: each attach takes it (waiting out a sign-in in progress) before the client is spawned, and it is handed back when that client has EXITED - not when a dispose returns, because the client writes the last of its transcript as it exits and can refresh its login until then.
-    A dispose or a detach ends the client's input and lets it exit on its own; a client still running a tick later is stopped.
+    A dispose or a detach ends the client's input and lets it exit on its own;
+    a client still running a tick later is stopped,
+    and one a dispose let go of is stopped after 5 seconds (`DISPOSE_LIMIT_MS`),
+    on a timer of its own because a quit stops the ticker first.
+    A client whose input ended runs on until each of its background tasks is done,
+    so those are stopped first:
+    the client is interrupted,
+    then asked to stop each task (`stopTask`),
+    then its input ends.
+    Measured on 2.1.234, that order ends an idle client in about 0.1 s and asks its model nothing more, and the client says how each task ended before it goes.
+    An ended background task stays named in `background_work_changed`, with how it ended (`ended`), until the client's model has heard of it (`src/core/claude/claudeBackgroundWork.ts`).
     Between clients nothing is leased, so an idle rejection can ask the client once.
     A model list read (`docs/model-lists.md`, "Where "served" comes from") takes a client lease of its own (`tryClientLease`) that never waits: it runs beside the first mate's and crewmates' clients, refuses only while a sign-in, sign-out or renewal holds the store's slot, and holds the store until its client has exited.
     A sign-in or sign-out claims the slot, then stops every list read on the store and waits for each one's client to exit before it rewrites the store; the idle renewal defers beside a list read as beside any client.
