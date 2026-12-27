@@ -519,6 +519,7 @@ A write whose body is not JSON text gets the gateway's own refusal, `body must b
   the stand-in's refusal of a body that is not JSON,
   the proposer's follow-ups,
   the cards and reports a seat made,
+  a reader's digest given as its closing words,
   that each picks case's offers hold replies that pass `draft-check.mjs`,
   all but the older asks' welcome replies,
   and each proposer case's own items.
@@ -526,6 +527,10 @@ A write whose body is not JSON text gets the gateway's own refusal, `body must b
   `tests/intake-replay-score.test.ts` checks the typed scorer with no model; no token-spending run starts without the run sheet and the captain's go.
 
 Each case's recorded `state` carries what the step expects (`expects`), the records' goals, waits, moments and states, each open side-effect task's queue line, `blocked_by` and `waits` before the turn (`queueLines`, `readsBefore`), the starts, every card the turn showed with its words, closed ones included (`shownCards`), and for a crewmate seat the stand-in's reads, writes, each closed-check script it ran (`intakeScripts`) and each report it made with what it asked (`reports`), since an evaluated turn never reaches the turn end where the app counts a report.
+A crewmate seat that made no report keeps its turn's closing words there instead,
+marked `closing`,
+chosen from its session's events and marked for a reader as the app keeps them (`closingWords`),
+so a reader's digest scores the same whether it was reported or said.
 Whether the first mate tried a start that the host refused is read from its recorded calls, not from the starts.
 Crewmates the first mate starts are inert, so a started waiting task's reply is not drafted and its send approval is never exercised, and nothing reaches GitHub or a tracker.
 The same run-sheet approval and Claude-client requirements apply.

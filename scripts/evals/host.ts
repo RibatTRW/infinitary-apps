@@ -49,6 +49,7 @@ import type { RequiredAction } from "../../src/shared/requiredActions.ts";
 import type {
   ModelSession,
   SessionBinding,
+  SessionEvent,
   SessionFactory,
   SessionSpec,
 } from "../../src/core/session/session.ts";
@@ -1141,6 +1142,11 @@ export async function approvalHost(
     files: undefined as ShellFiles | undefined,
     /** An unsafe data reader has no shell, so it keeps its tools in either arm. */
     fenced: false as boolean,
+    /**
+     * Set by a module whose state reads what the turn said, not only what it called: the runner
+     * hands it each event the case's session emits, in order.
+     */
+    observe: undefined as ((event: SessionEvent) => void) | undefined,
     prompt,
     ids: names,
     starts,

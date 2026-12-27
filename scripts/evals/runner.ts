@@ -1320,8 +1320,10 @@ export async function runEvaluation(
             });
             // A whole task waits for its builder's background work as a paired trial does.
             if (comparison || workspace) background = new BackgroundWork(session);
+            const observe = host.observe;
             unsubscribe = session.subscribe((event) => {
               background?.observe(event);
+              observe?.(event);
               if (event.type === "turn_end") turnUsages.push(turnUsage(event.usage));
               if (event.type === "request_started") {
                 requestsBegun++;

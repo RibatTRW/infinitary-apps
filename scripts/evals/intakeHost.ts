@@ -1,9 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
+import { closingWords } from "../../src/core/orchestrator/readerData.ts";
 import { computeNextFire, Scheduler } from "../../src/core/orchestrator/scheduler.ts";
 import { turnOriginOf } from "../../src/core/orchestrator/turnOrigins.ts";
 import type { InboxRow } from "../../src/core/storage/inboxStore.ts";
 import { GITHUB_READ_TOOL, GITHUB_WRITE_TOOL } from "../../src/core/pi/forgeTools.ts";
+import type { SessionEvent } from "../../src/core/session/session.ts";
 import { bindTool, type CrewmateToolDelegate } from "../../src/core/session/tools.ts";
 import { TaskGraph } from "../../src/core/tasks/taskGraph.ts";
 import type { ApprovalCase } from "./approvalHandoff.ts";
@@ -749,6 +751,23 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
     // The report tool holds a crewmate's words until the app counts them at its turn's end, which an
     // evaluated turn never reaches, so each report the seat made is kept here as it called it.
     const reports: Record<string, unknown>[] = [];
+    // A crewmate that calls no report still reports: the app keeps its turn's closing words in the
+    // report's place (`turnComplete`), so a digest given as closing words counts as one given by the
+    // tool. The candidate follows the app's own events (`CrewToolHooks`): each model message's end
+    // takes the words it streamed, and a session's closing words stand in for them.
+    const closing = { currentTurnText: "", turnReport: undefined as string | undefined };
+    const observe = (event: SessionEvent) => {
+      if (event.type === "assistant_delta") closing.currentTurnText += event.text;
+      else if (event.type === "turn_end") {
+        closing.turnReport = closing.currentTurnText.trim() ? closing.currentTurnText : undefined;
+        closing.currentTurnText = "";
+      } else if (event.type === "turn_closed") closing.turnReport = event.text?.trim() ? event.text : undefined;
+    };
+    const keptReports = () => {
+      if (reports.length > 0) return reports;
+      const { text } = closingWords(host.tasks.get(host.ids.BUILD!), closing);
+      return text === undefined ? [] : [{ text, closing: true }];
+    };
     tools = tools.map((tool) => ({
       ...tool,
       run: async (args: unknown) => {
@@ -775,6 +794,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
       ids,
       spec: { ...host.spec, tools },
       fenced: step.turn.kind === "reader",
+      ...(crewmate ? { observe } : {}),
       normalize: (value: unknown) => {
         const named = host.normalize(value);
         const walk = (v: unknown): unknown =>
@@ -824,7 +844,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
         ...(scriptSeat ? { intakeScripts: scriptRuns } : {}),
         ...(step.turn.kind === "list" ? { shellRuns } : {}),
         ...(step.turn.kind === "proposer" ? { fileReads } : {}),
-        ...(crewmate ? { reports } : {}),
+        ...(crewmate ? { reports: keptReports() } : {}),
       }),
     };
   } catch (error) {

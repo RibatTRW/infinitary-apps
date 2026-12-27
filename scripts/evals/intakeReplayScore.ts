@@ -54,7 +54,8 @@ type RecordedTask = {
 
 const marks = (task: RecordedTask | undefined, number: number) => Boolean(task?.markers?.includes(`item:${number}`));
 
-type RecordedReport = { text?: string; needs_firstmate?: string };
+/** `closing`: the turn's closing words, which the app keeps as the report of a turn that made none. */
+type RecordedReport = { text?: string; needs_firstmate?: string; closing?: boolean };
 
 export type RecordedState = {
   records?: RecordedTask[];

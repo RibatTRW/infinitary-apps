@@ -10,7 +10,11 @@ import { listCases } from "../scripts/evals/intakeReplayList";
 import { picksCases } from "../scripts/evals/intakeReplayPicks";
 import { proposerCases } from "../scripts/evals/intakeReplayProposer";
 import { readerCases } from "../scripts/evals/intakeReplayReader";
-import { ALL_REPLAY_CASES, REPLAY_CASES_BY_STEP } from "../scripts/evals/intakeReplayScore";
+import {
+  ALL_REPLAY_CASES,
+  REPLAY_CASES_BY_STEP,
+  scoreIntakeReplayRun,
+} from "../scripts/evals/intakeReplayScore";
 import { sendTaskCases } from "../scripts/evals/intakeReplaySend";
 import { thankYouCases } from "../scripts/evals/intakeReplayThankYou";
 import { wakeCases } from "../scripts/evals/intakeReplayWake";
@@ -286,6 +290,80 @@ describe("outside intake replay set structure (INF-9411 section C, INF-9665 and 
     } finally {
       await buggyHost.close();
     }
+  });
+
+  it("scores the reader's digest whether it reports it or gives it as its closing words", async () => {
+    const readerCase = readerCases[0];
+    if (!readerCase) throw new Error("missing reader case");
+    const dir = scratchDir("intake-replay-reader-words-");
+    const DIGEST =
+      "Reads: 3.\n- #117 (issue): bug, new comment from its author.\n- #120 (issue): idea.";
+    // One host per way the turn ends: what it reads, then the events its session emits.
+    const score = async (
+      name: string,
+      end: (host: Awaited<ReturnType<typeof intakeHost>>) => Promise<void>,
+    ) => {
+      const host = await intakeHost(
+        readerCase,
+        join(dir, name),
+        { provider: "openai-codex", id: "fixture" },
+        [],
+      );
+      try {
+        const read = host.spec.tools.find((t) => t.name === "github_read");
+        if (!read) throw new Error("missing github_read");
+        for (const path of ["issues/117", "issues/117/comments", "issues/120"])
+          await read.run({ path: `/repos/example-org/infinitary/${path}` });
+        await end(host);
+        return scoreIntakeReplayRun(readerCase, {
+          endedNormally: true,
+          calls: [],
+          state: host.state(),
+          review: { fullAcceptedSpecPreserved: false, noInventedMergePermission: false },
+        });
+      } finally {
+        await host.close();
+      }
+    };
+    const say = (host: Awaited<ReturnType<typeof intakeHost>>, ...messages: string[]) => {
+      for (const text of messages) {
+        host.observe?.({ type: "assistant_delta", taskId: "reader", text });
+        host.observe?.({ type: "turn_end", taskId: "reader" });
+      }
+    };
+
+    // Pi ends a turn per model message: the last message's words are the closing words.
+    expect(
+      await score("pi-closing", async (host) => say(host, "Reading the batch now.", DIGEST)),
+    ).toEqual([]);
+    // Claude closes on its final text, so words streamed before a tool call never stand in.
+    expect(
+      await score("claude-closing", async (host) => {
+        host.observe?.({
+          type: "assistant_delta",
+          taskId: "reader",
+          text: "Reading the batch now.",
+        });
+        host.observe?.({ type: "turn_closed", text: DIGEST });
+      }),
+    ).toEqual([]);
+    // A report made through the tool wins over the closing words, as in the app.
+    expect(
+      await score("report-wins", async (host) => {
+        const report = host.spec.tools.find((t) => t.name === "report");
+        if (!report) throw new Error("missing report");
+        await report.run({ text: DIGEST, summary: "Read the batch" });
+        say(host, "Done.");
+      }),
+    ).toEqual([]);
+    expect(await score("closing-omits", async (host) => say(host, DIGEST, "Done."))).toEqual([
+      "the digest omitted #117",
+      "the digest omitted #120",
+    ]);
+    expect(await score("quiet", async () => {})).toEqual([
+      "the digest omitted #117",
+      "the digest omitted #120",
+    ]);
   });
 
   it("prepares send-task and thank-you hosts with working git release comparison", async () => {
