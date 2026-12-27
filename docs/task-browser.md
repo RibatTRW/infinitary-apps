@@ -1473,11 +1473,33 @@ On a Mac, the installed engine's Chrome or Edge is the person's own app run from
 - A page Chrome opens with no opener and with an address no page of its own asked to open (`fromOutside`), a web or file address, came from another app: it closes without running, the window it came out in goes back to the Dock, and the person's own copy opens the address.
   A page's own new tab, such as a link it opens with a modifier key, also has no opener, but its page asked first (`Page.frameRequestedNavigation`, `Page.windowOpen`), and Chrome names no address until it runs, so it opens as the browser's second page ("Installed browser engines").
 - A new window Chrome opens with its new tab page and no opener is a Dock click while no window of its is open, as the kept profile's Chrome keeps running with none: it closes, and the person's own copy opens.
-- A window the host put in the Dock that comes out while no page is opening and the host did not bring it out is a Dock click that showed Chrome's last window: it goes back to the Dock, and the person's own copy opens.
+- A window that comes out of the Dock while no page is opening and the host did not bring it out is a Dock click that showed Chrome's last window:
+  it goes back to the Dock,
+  and the person's own copy opens.
+  Only a window the engine saw in the Dock since the host last put it there can come out by a click (`src/main/host/chrome/chromeDock.ts`), so one that never got there hands nothing on.
+  The engine looks as it puts a window there, so a click just after a page opened counts too.
   The engine checks every 300 ms (`DOCK_WATCH_MS`); a page's opening, which brings its window out until the host puts it back, holds the check until 1.5 s after it settles (`OPENING_QUIET_MS`).
+  A second page the core refuses brings its opener's window out too, so the host puts that back as it closes the page (`closeAndDock`).
   Chrome reads a zoomed window, one that fills the screen's free area, as maximized even in the Dock, and so every window of a profile that kept a zoomed window's frame when it closed (outside request #1988).
-  Such a window is out only when Chrome takes an ask to maximize it, which Chrome refuses for a window in the Dock and takes as no change for one on the screen (`outOfDock`), so a zoomed window in the Dock never opens the person's own copy.
+  Such a window is out only when Chrome takes an ask to maximize it,
+  which Chrome refuses for a window in the Dock and takes as no change for one on the screen (`isOut`),
+  so a zoomed window in the Dock never opens the person's own copy.
   So a task's window a person brings out of the Dock themselves goes back too; the page stays in the task's Browser tab.
+- With Stage Manager on,
+  macOS answers a minimize and leaves a window that came out in its side strip,
+  reading `normal`,
+  whichever app asks and however (outside request #1554);
+  only a window made minimized,
+  or one whose app is hidden,
+  goes to the Dock.
+  So when a window has not reached the Dock 1 s after the host put it there (`LANDING_MS`),
+  the engine hides its Chrome once (`hideApp`,
+  through `osascript` and AppKit,
+  which asks the person for no permission),
+  and the next check's minimize lands.
+  Chrome stays hidden, which its pages and their pictures do not notice, until a Dock click, a second page or a passkey's window shows it again, so each later Dock click hands over once too.
+  It is never hidden while a passkey's window is out for the captain (`broughtOut`), since that window would go with it.
+  Where hiding fails, the window stays in the strip and a Dock click hands nothing on until it reaches the Dock, as when Stage Manager goes off.
 
 The person's own copy starts as a new instance of its app (`open -n -a`, `ownBrowserArguments` in `src/main/host/chrome/findChrome.ts`); when it is already running it takes the address from that instance through its own profile, and the new instance exits.
 A Dock click within 3 s of anything handed on is the same click's (`HANDED_MS`), so the person's copy opens once.

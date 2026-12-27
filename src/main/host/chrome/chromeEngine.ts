@@ -18,6 +18,7 @@ import type {
 import { processRoots } from "@core/placed/processRoots";
 import { AskGrants, cookieUrl, type PageClipboard } from "../pageProtocol";
 import { CdpPipe } from "./cdpPipe";
+import { type ChromeDock, createChromeDock } from "./chromeDock";
 import { type ChromePage, driveChromePage } from "./chromePage";
 import type { InstalledBrowserPolicy } from "./chromePolicy";
 import { browserNames } from "./findChrome";
@@ -80,21 +81,11 @@ const STOP_MS = 5_000;
 const EXTENSIONS_MS = 30_000;
 /** How often the wait looks again. */
 const EXTENSION_POLL_MS = 250;
-/** How often a Mac's Chrome is checked for a task window out of the Dock. */
-const DOCK_WATCH_MS = 300;
-/**
- * How long after a page starts opening a window out of the Dock is that page
- * opening: Chrome shows the window a new page opens in until the host puts
- * it back.
- */
-const OPENING_QUIET_MS = 1_500;
 /**
  * How long a page's ask to open an address in a new tab or window marks a
  * page with that address as the page's own, never one from outside Chrome.
  */
 const ASKED_MS = 10_000;
-/** How long after the person's own browser was handed something a reopen hands it nothing more. */
-const HANDED_MS = 3_000;
 
 /**
  * Why Chrome could not open a browser: the built-in engine opens it instead,
@@ -352,6 +343,12 @@ export type ChromeEngineOptions = {
    * the person meant for their own.
    */
   ownBrowser?: (url: string | undefined) => void;
+  /**
+   * With `ownBrowser`, hide one running app, by its process. While Stage
+   * Manager is on, macOS puts a window that came out of the Dock back there
+   * only while its app is hidden. A Dock click shows the app again.
+   */
+  hideApp?: (pid: number) => Promise<void>;
 };
 
 /**
@@ -452,16 +449,8 @@ type Running = {
   clearingPages: Map<string, (sessionId: string) => void>;
   /** Each address a page asked to open in a new tab or window, with when it asked. */
   asked: Map<string, number>;
-  /** The windows the host put in the Dock, by Chrome's window id. */
-  docked: Set<number>;
-  /** Pages attached and not yet settled in their window. */
-  settling: number;
-  /** Until when a window out of the Dock is a page opening, in ms since the epoch. */
-  quietUntil: number;
-  /** When the person's own browser was last handed something, in ms since the epoch. */
-  handedAt: number;
-  /** The check for a task window out of the Dock, with `ownBrowser`. */
-  dockWatch?: NodeJS.Timeout;
+  /** Its windows and the Dock. */
+  dock: ChromeDock;
 };
 
 /** The address of a blank page the kept profile opens only to clear a site's data. */
@@ -627,17 +616,17 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
       clearingPages: new Map(),
       windowOpens: new Map(),
       asked: new Map(),
-      docked: new Set(),
-      settling: 0,
-      quietUntil: 0,
-      handedAt: 0,
+      dock: createChromeDock({
+        send: pipe.send.bind(pipe),
+        pid: child.pid,
+        name,
+        log: options.log,
+        ownBrowser: options.ownBrowser,
+        hideApp: options.hideApp,
+      }),
     };
     pipe.on((method, params, sessionId) => event(state, method, params, sessionId));
     pipe.onClose(() => ended(state, `${name} closed`));
-    if (options.ownBrowser) {
-      state.dockWatch = setInterval(() => void watchDock(state), DOCK_WATCH_MS);
-      state.dockWatch.unref();
-    }
     child.once("exit", () => pipe.close());
     // A new page in any context is held until its requests are heard.
     await pipe.send("Target.setDiscoverTargets", { discover: true });
@@ -655,7 +644,7 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
 
   /** Chrome is gone: every browser in it is gone with it. */
   const ended = (state: Running, reason: string): void => {
-    clearInterval(state.dockWatch);
+    state.dock.stop();
     if (current === state) {
       current = undefined;
       running = undefined;
@@ -814,17 +803,35 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
   };
 
   /**
+   * Close a page once `before` ran, and put the window Chrome brought out for
+   * it back in the Dock, when that is one the host keeps there.
+   */
+  const closeAndDock = async (
+    state: Running,
+    targetId: string,
+    before: () => Promise<unknown>,
+  ): Promise<void> => {
+    const windowId = await state.pipe
+      .send<{ windowId: number }>("Browser.getWindowForTarget", { targetId })
+      .then(
+        (answer) => answer.windowId,
+        () => undefined,
+      );
+    await before().catch(() => undefined);
+    await state.pipe.send("Target.closeTarget", { targetId }).catch(() => undefined);
+    if (windowId !== undefined && state.dock.keeps(windowId)) await state.dock.put(windowId);
+  };
+
+  /**
    * A page the app will not run. Closing it while Chrome holds it at its
    * start ends the page that opened it too, so it runs first with every
    * request it makes held, and never let go, until it closes.
    */
   const discard = (state: Running, sessionId: string, targetId: string): void => {
-    void state.pipe
-      .send("Fetch.enable", { patterns: [{ urlPattern: "*" }] }, sessionId)
-      .then(() => state.pipe.send("Runtime.runIfWaitingForDebugger", {}, sessionId))
-      .catch(() => undefined)
-      .then(() => state.pipe.send("Target.closeTarget", { targetId }))
-      .catch(() => undefined);
+    void closeAndDock(state, targetId, async () => {
+      await state.pipe.send("Fetch.enable", { patterns: [{ urlPattern: "*" }] }, sessionId);
+      await state.pipe.send("Runtime.runIfWaitingForDebugger", {}, sessionId);
+    });
   };
 
   /** A page asked to open `url` in a new tab or window. */
@@ -832,21 +839,6 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
     const now = Date.now();
     for (const [address, at] of state.asked) if (now - at > ASKED_MS) state.asked.delete(address);
     if (url) state.asked.set(url, now);
-  };
-
-  /**
-   * Hand the person's own browser what this browser's Chrome received for
-   * it. A reopen soon after anything was handed is the same click's.
-   */
-  const handOff = (state: Running, url: string | undefined): void => {
-    const now = Date.now();
-    if (!url && now - state.handedAt < HANDED_MS) return;
-    state.handedAt = now;
-    options.log(
-      // i18n-exempt: a line in the app's log, which no window shows
-      `[task-browser] ${name} received ${url ? "a link" : "a reopen"} meant for the person's own ${name}, handed to it`,
-    );
-    options.ownBrowser?.(url);
   };
 
   /**
@@ -869,95 +861,15 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
     }
     const from = fromOutside(info.url);
     if (!from || (info.url && state.asked.has(info.url))) return false;
-    void (async () => {
-      const windowId = await state.pipe
-        .send<{ windowId: number }>("Browser.getWindowForTarget", { targetId: info.targetId })
-        .then(
-          (answer) => answer.windowId,
-          () => undefined,
-        );
-      await state.pipe
-        .send("Target.closeTarget", { targetId: info.targetId })
-        .catch(() => undefined);
-      if (windowId !== undefined && state.docked.has(windowId)) await dock(state, windowId);
-    })();
-    handOff(state, from.url);
+    void closeAndDock(state, info.targetId, async () => undefined);
+    state.dock.handOff(from.url);
     return true;
-  };
-
-  /**
-   * On a Mac, a task window out of the Dock that the host did not bring out
-   * and no page opening explains: the person's Dock click reached this
-   * browser's Chrome, which shows its last window. It goes back, and the
-   * person's own browser opens instead.
-   */
-  const watchDock = async (state: Running): Promise<void> => {
-    if (state.settling > 0 || Date.now() < state.quietUntil || state.docked.size === 0) return;
-    let out = false;
-    for (const windowId of [...state.docked]) {
-      const shown = await outOfDock(state, windowId);
-      if (shown === undefined) {
-        state.docked.delete(windowId);
-        continue;
-      }
-      if (!shown) continue;
-      // A page that started opening meanwhile brought it out.
-      if (state.settling > 0 || Date.now() < state.quietUntil) return;
-      out = true;
-      await dock(state, windowId);
-    }
-    if (out) handOff(state, undefined);
-  };
-
-  /**
-   * Whether Chrome's window is out of the Dock, or undefined once it is gone.
-   * On a Mac, Chrome reads a zoomed window, one that fills the screen's free
-   * area, as maximized even in the Dock, and so every window that opens at a
-   * zoomed frame its profile saved (outside request #1988). Chrome refuses to
-   * maximize a window in the Dock and takes the ask as no change for a zoomed
-   * window on the screen, so the ask tells the two apart and moves neither.
-   */
-  const outOfDock = async (state: Running, windowId: number): Promise<boolean | undefined> => {
-    const bounds = await state.pipe
-      .send<{ bounds: { windowState?: string } }>("Browser.getWindowBounds", { windowId })
-      .then(
-        (answer) => answer.bounds,
-        () => undefined,
-      );
-    if (!bounds) return undefined;
-    if (bounds.windowState !== "maximized") return bounds.windowState !== "minimized";
-    return state.pipe
-      .send("Browser.setWindowBounds", { windowId, bounds: { windowState: "maximized" } })
-      .then(
-        () => true,
-        () => false,
-      );
-  };
-
-  /** Chrome's window goes to the Dock, and stays there until the host brings it out. */
-  const dock = async (state: Running, windowId: number): Promise<void> => {
-    try {
-      await state.pipe.send("Browser.setWindowBounds", {
-        windowId,
-        bounds: { windowState: "minimized" },
-      });
-      state.docked.add(windowId);
-    } catch {
-      // A window that closed, with its last page, stays nowhere.
-      state.docked.delete(windowId);
-    }
   };
 
   /** A page Chrome attached and holds before it runs: a browser's first, or one a page opened. */
   const attached = async (state: Running, params: Record<string, unknown>): Promise<void> => {
     if (outside(state, params.targetInfo as { targetId: string })) return;
-    state.settling += 1;
-    try {
-      await attachedPage(state, params);
-    } finally {
-      state.settling -= 1;
-      state.quietUntil = Date.now() + OPENING_QUIET_MS;
-    }
+    await state.dock.whileOpening(() => attachedPage(state, params));
   };
 
   const attachedPage = async (state: Running, params: Record<string, unknown>): Promise<void> => {
@@ -1127,7 +1039,7 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
         "Browser.getWindowForTarget",
         { targetId },
       );
-      await dock(state, windowId);
+      await state.dock.put(windowId);
     } catch {
       // A tab in a window already minimized has nothing more to do.
     }
@@ -1153,11 +1065,7 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
         "Browser.getWindowForTarget",
         { targetId },
       );
-      state.docked.delete(windowId);
-      await state.pipe.send("Browser.setWindowBounds", {
-        windowId,
-        bounds: { windowState: "normal" },
-      });
+      await state.dock.bringOut(windowId);
       await state.pipe.send("Page.bringToFront", {}, sessionId);
     } catch {
       // A page already gone has no window to show.
@@ -1603,7 +1511,7 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
           url: () => page?.page.url() ?? "",
           evaluate: (expression: string) =>
             page ? page.evaluate(expression) : Promise.resolve(null),
-          shown: async () => (await outOfDock(state, await windowOf())) === true,
+          shown: async () => (await state.dock.isOut(await windowOf())) === true,
           windowState: async () =>
             (
               await state.pipe.send<{ bounds: { windowState?: string } }>(
