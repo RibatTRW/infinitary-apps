@@ -1036,16 +1036,18 @@ describe("Google content on a computer that runs work", () => {
   }
 
   /**
-   * A crewmate on the computer runs one integrations command from its shell
+   * A crewmate on the computer runs integrations commands from its shell
    * there, through this Mac's Google sign-in, and reports on what it heard;
-   * answers what the command printed.
+   * answers what the first command printed. Each command is its own shell
+   * call: joined with &&, a first answer kept past the shell's limit lets
+   * the second start only to be refused as busy, and it is never run again.
    */
   async function runThere(
     at: Awaited<ReturnType<typeof world>>,
     taskId: string,
-    command: string,
+    ...commands: string[]
   ): Promise<string> {
-    const answers = collectEach([command], INTEGRATIONS_KEPT, "Lena's message is answered.");
+    const answers = collectEach(commands, INTEGRATIONS_KEPT, "Lena's message is answered.");
     await at.start(taskId, "Answer Lena.");
     await expect
       .poll(() => at.home().tasks.get(taskId)?.outcome)
@@ -1129,7 +1131,8 @@ describe("Google content on a computer that runs work", () => {
     await runThere(
       at,
       "t-lena",
-      `${INTEGRATIONS_COMMAND} call Google read_message '${JSON.stringify({ id })}' --reason '${REASON}' && ${INTEGRATIONS_COMMAND} call Google save_attachment '${JSON.stringify({ id, part: "1" })}' --reason '${REASON}'`,
+      `${INTEGRATIONS_COMMAND} call Google read_message '${JSON.stringify({ id })}' --reason '${REASON}'`,
+      `${INTEGRATIONS_COMMAND} call Google save_attachment '${JSON.stringify({ id, part: "1" })}' --reason '${REASON}'`,
     );
     const { sessions: there, temp } = at.folders("t-lena");
     const here = crewmateSessionsDir(home.paths, "t-lena");
@@ -1183,7 +1186,8 @@ describe("Google content on a computer that runs work", () => {
       await runThere(
         at,
         "t-lena",
-        `${INTEGRATIONS_COMMAND} call Google read_message '${JSON.stringify({ id })}' --reason '${REASON}' && ${INTEGRATIONS_COMMAND} call Google save_attachment '${JSON.stringify({ id, part: "1" })}' --reason '${REASON}'`,
+        `${INTEGRATIONS_COMMAND} call Google read_message '${JSON.stringify({ id })}' --reason '${REASON}'`,
+        `${INTEGRATIONS_COMMAND} call Google save_attachment '${JSON.stringify({ id, part: "1" })}' --reason '${REASON}'`,
       );
       const { sessions: there, temp } = at.folders("t-lena");
       const handover = join(temp, "handover");
@@ -1401,7 +1405,8 @@ describe("Google content on a computer that runs work", () => {
     await runThere(
       at,
       "t-lena",
-      `${INTEGRATIONS_COMMAND} call Google read_message '${JSON.stringify({ id })}' --reason '${REASON}' && ${INTEGRATIONS_COMMAND} call Google save_attachment '${JSON.stringify({ id, part: "1" })}' --reason '${REASON}'`,
+      `${INTEGRATIONS_COMMAND} call Google read_message '${JSON.stringify({ id })}' --reason '${REASON}'`,
+      `${INTEGRATIONS_COMMAND} call Google save_attachment '${JSON.stringify({ id, part: "1" })}' --reason '${REASON}'`,
     );
     const aside = join(dirname(at.dataDir), "moved-away", "move-1", "crewmates", "t-closed");
     const live = at.folders("t-lena");
