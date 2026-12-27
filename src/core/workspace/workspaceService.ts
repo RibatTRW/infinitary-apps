@@ -43,13 +43,12 @@ import {
 } from "./git";
 import { batchCountBase, countChangeLines, type LineTotals } from "./lineCount";
 import {
-  checkLocalMergeTree,
   headLandedIn,
   type LocalLanding,
   landBesideFolder,
+  landInFolder,
+  landInTurn,
   landingBranch,
-  mergeInFolder,
-  requireFolderTakesMerge,
 } from "./localLand";
 import { type FolderStartReading, ManagedCheckout } from "./managedCheckout";
 import { clearOtherFormat, initRepository, type ObjectFormat } from "./objectFormat";
@@ -183,6 +182,8 @@ export type WorkspaceServiceOptions = {
   seeds?: WorktreeSeedsOptions;
   /** Bound on the dispatch-time fetch of the branch work starts from. */
   fetchTimeoutMs?: number;
+  /** How long a local merge waits for a git lock another program holds. */
+  heldLockWaitMs?: number;
   /**
    * The branch work goes into, by name (`branchWorkGoesInto`): a task's own when its id is
    * given, else the project's working branch. Empty keeps the host default; a missing name
@@ -1199,12 +1200,24 @@ export class WorkspaceService {
    * branch the folder has checked out. Deliberately forge-agnostic: pure
    * local git, fast-forward when possible, a merge commit otherwise, and
    * never a forge API. With that branch checked out the merge runs in the
-   * folder, which must hold nothing the merge could lose
-   * (`requireFolderTakesMerge`); on any other branch the folder is never
-   * touched (`landBesideFolder`). A conflict refuses with the concrete reason
-   * and leaves the project exactly as found.
+   * folder (`landInFolder`); on any other branch the folder is never
+   * touched (`landBesideFolder`). A refusal gives the concrete reason and
+   * leaves the project as found, or says the folder could not be put back. Lands of one repository take turns,
+   * so every read here, `beforeDispatch` included, runs once this one's turn
+   * comes (`landInTurn`).
    */
-  async landTaskWork(
+  landTaskWork(
+    workspace: TaskWorkspace & { authored?: { head: string; subject: string; body: string } },
+    beforeDispatch?: (head?: string) => string | undefined,
+  ): Promise<{ mode: "fast-forward" | "merge"; into: string; landed?: LocalLanding }> {
+    return landInTurn(
+      workspace.repoDir,
+      () => this.landTaskWorkNow(workspace, beforeDispatch),
+      this.options.heldLockWaitMs,
+    );
+  }
+
+  private async landTaskWorkNow(
     workspace: TaskWorkspace & { authored?: { head: string; subject: string; body: string } },
     beforeDispatch?: (head?: string) => string | undefined,
   ): Promise<{ mode: "fast-forward" | "merge"; into: string; landed?: LocalLanding }> {
@@ -1237,36 +1250,9 @@ export class WorkspaceService {
     const message = authored
       ? [authored.subject, authored.body].filter(Boolean).join("\n\n")
       : "integrate task work";
-    if (into === current) {
-      if (base !== target) await checkLocalMergeTree(repoDir, into, target, head);
-      await requireFolderTakesMerge(repoDir, base, head);
-      check();
-      // Read just before the merge, so the commits it names as landed are
-      // the ones this merge brought, not one the folder took since `target`.
-      const from = await git(repoDir, ["rev-parse", "HEAD"]);
-      try {
-        await git(repoDir, ["merge", "--ff-only", head]);
-        return { mode: "fast-forward", into, landed: { sha: head, from } };
-      } catch {
-        // Fall through to a real merge commit.
-      }
-      check();
-      await mergeInFolder({ repoDir, branch, into, target: from, head, message });
-      return {
-        mode: "merge",
-        into,
-        landed: { sha: await git(repoDir, ["rev-parse", "HEAD"]), from },
-      };
-    }
-    const { mode, landed } = await landBesideFolder({
-      repoDir,
-      branch,
-      into,
-      target,
-      head,
-      message,
-      check,
-    });
+    const input = { repoDir, branch, into, target, head, message, check };
+    const { mode, landed } =
+      into === current ? await landInFolder({ ...input, base }) : await landBesideFolder(input);
     return { mode, into, landed };
   }
 

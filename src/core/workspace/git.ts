@@ -189,7 +189,7 @@ async function cleanAfterFetch(repoDir: string): Promise<void> {
 }
 
 /** The git folder every working copy of one repository shares, by its one real path. */
-async function gitFolderOf(
+export async function gitFolderOf(
   repoDir: string,
   options: NonNullable<Parameters<typeof git>[2]> = {},
 ): Promise<string> {
