@@ -1562,6 +1562,16 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       path === "src/core/homeMove/outgoingRecord.ts" || path === "src/core/homeMove/outgoingRun.ts",
     readers: ["src/core/homeMove/packs.test.ts", "src/core/homeMove/resume.test.ts"],
   },
+  // The integration service's own tests and the ended sign-in tests build the service
+  // through the folder's index.ts, which more than TWO_HOP_IMPORTER_CAP tests import.
+  {
+    owns: (path) => path === INTEGRATIONS_SERVICE,
+    readers: [
+      "src/core/integrations/providers/signInEnded.test.ts",
+      "src/core/integrations/service.reader.test.ts",
+      "src/core/integrations/service.test.ts",
+    ],
+  },
   // Retention tests drive the inventory through the integration service or its barrel.
   {
     owns: (path) => path === "src/core/integrations/outsideDataInventory.ts",
@@ -1645,6 +1655,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   },
 ];
 
+const INTEGRATIONS_SERVICE = "src/core/integrations/service.ts";
 const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";
 const MCP_SIGN_INS = "src/core/integrations/providers/mcp/mcpSignIns.ts";
 const ACTION_CATALOG = "src/shared/actions.ts";
