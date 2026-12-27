@@ -146,7 +146,13 @@ A release runs it again on the signed bundle the bundle job keeps, in a job with
 Each journey joins a disposable test home, so it needs a computer: `node scripts/phone-test-home.ts <output-json-outside-the-project>` starts one (`docs/ios.md`, "Disposable verification"), its control address answers `link` with an `infinitary://join` link, and `adb reverse` gives the emulator that link's port and the control address's port at 127.0.0.1.
 The journeys read both as instrumentation arguments, `joinLink` and `control`, and skip themselves without them.
 A link joins once and `revised-scroll-card` raises its cards once, so each Gradle run takes a fresh test home and a fresh link.
-It also starts with the app uninstalled (`adb uninstall com.getinfinitary.app`): an app still joined to an earlier test home opens that home out of reach without asking to join, so the first join of a run fails unless the app asks:
+The run's first round opens the link and accepts the app's question,
+waiting up to 30 seconds for it;
+every later round starts the app instead,
+since a joined app answers the link again by asking to add another computer,
+which the used key refuses.
+Each round waits for Home and answers the card alert ask with Not now, which a joined app with Play services shows as the join lands or seconds later, until answered.
+It also starts with the app uninstalled (`adb uninstall com.getinfinitary.app`), so the journeys time an app joined to this test home alone:
 
 ```sh
 ./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest \
