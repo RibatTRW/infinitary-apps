@@ -169,7 +169,7 @@ describe("the waiting batch's tip", () => {
 
   // Intent: the ask that a start after the default branch moved is quick. Reading whether a carried
   // version kept all of its work merges it again, so only one the move could reach is read.
-  it("reads again only the versions that edited a file the move changed, in a commit or while settling a merge", async () => {
+  it("reads again only the versions that edited a file the move changed, in a commit or in a merge", async () => {
     const at = host();
     const report = "src/report.ts";
     const from = run(at.work, "rev-parse", "origin/main");
@@ -188,14 +188,28 @@ describe("the waiting batch's tip", () => {
     run(at.work, "commit", "--quiet", "-m", "feat(title): settle the columns");
     const settled = run(at.work, "rev-parse", "HEAD");
     const onto = lands(at, report, "export const rows = ['date', 'total', 'fee'];\n");
+    /** A version that merged `others` into `head`; `own` keeps its own files over theirs. */
+    const merging = (head: string, own: boolean, ...others: string[]) => {
+      run(at.work, "checkout", "--quiet", "--detach", head);
+      run(at.work, "merge", "--quiet", ...(own ? ["-s", "ours"] : []), "-m", "merge", ...others);
+      return run(at.work, "rev-parse", "HEAD");
+    };
+    const keptOwn = merging(plain.head, true, onto);
+    const tookTheirs = merging(plain.head, false, onto);
+    const ofThree = merging(plain.head, false, other.head, page(at, "grid", 4_000).head);
+    const later = lands(at, report, "export const rows = ['date', 'total', 'net'];\n");
     const elsewhere = lands(at, "src/other.ts", "export const other = 1;\n");
 
-    const heads = [plain.head, edited.head, settled];
-    expect([...(await editedWhereMoved(at.work, from, onto, heads))]).toEqual([
-      edited.head,
-      settled,
-    ]);
-    expect((await editedWhereMoved(at.work, onto, elsewhere, heads)).size).toBe(0);
+    const editing = [edited.head, settled];
+    const heads = [plain.head, ...editing];
+    expect([...(await editedWhereMoved(at.work, from, onto, heads))]).toEqual(editing);
+    expect((await editedWhereMoved(at.work, later, elsewhere, heads)).size).toBe(0);
+    expect([
+      ...(await editedWhereMoved(at.work, onto, later, [plain.head, keptOwn, tookTheirs, ofThree])),
+    ]).toEqual([keptOwn, ofThree]);
+    // One this clone no longer holds leaves none read, so each counts and is tried again.
+    const lost = [plain.head, "1".repeat(40)];
+    expect([...(await editedWhereMoved(at.work, from, onto, lost))]).toEqual(lost);
   });
 
   // Intent: docs/forge.md, "Batches of your own": a change is left out with its reason when its

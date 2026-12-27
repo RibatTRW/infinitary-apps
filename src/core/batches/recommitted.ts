@@ -85,18 +85,22 @@ export async function editedWhereMoved(
   heads: readonly string[],
 ): Promise<Set<string>> {
   if (!heads.length) return new Set();
-  const [differing, history] = await Promise.all([
+  const read = await Promise.all([
     git(repoDir, ["diff", "--name-only", "--no-renames", "-z", from, onto], { trim: false }),
-    // A merge names only the files it settled itself: what it took whole is its parents' edit.
+    // A merge names each file it settled otherwise than git would, one it kept whole from its own
+    // side against the other's edit included.
     git(
       repoDir,
       [
         ...["log", "--stdin", "-z", "--format=%x01%H%x20%P%x02", "--name-only", "--no-renames"],
-        ...["--diff-merges=combined", `^${onto}`],
+        ...["--diff-merges=remerge", `^${onto}`],
       ],
       { input: `${heads.join("\n")}\n`, trim: false },
     ),
-  ]);
+  ]).catch(() => undefined);
+  // Git lists none where this clone lost one of them; `wholeVersions` then stops at that one.
+  if (!read) return new Set(heads);
+  const [differing, history] = read;
   const moved = new Set(differing.split("\0").filter(Boolean));
   const commits = new Map(
     history
@@ -105,7 +109,10 @@ export async function editedWhereMoved(
       .map((entry) => {
         const [ids = "", names = ""] = entry.split("\x02");
         const [id = "", ...parents] = ids.split(" ").filter(Boolean);
-        const edited = names.split("\0").some((path) => moved.has(path.replace(/^\n/, "")));
+        // Git says nothing of a merge of more than two parents.
+        const edited =
+          parents.length > 2 ||
+          names.split("\0").some((path) => moved.has(path.replace(/^\n/, "")));
         return [id, { parents, edited }] as const;
       }),
   );
