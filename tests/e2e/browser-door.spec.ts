@@ -32,7 +32,8 @@ import { focusOn, pressKey } from "./windowKeys";
  * and a picture, as the app does, and runs a card's own
  * script, with the library and engine it names, and loads its picture from a frame the door serves it, and it
  * offers no dictation and its Settings leaves out what only the desktop
- * program does; Remove cuts it off at
+ * program does, and a card's code that asks for the microphone is refused with
+ * nothing asked (docs/browser-door.md, "What stays with the app"); Remove cuts it off at
  * once; another origin, an unpaired key and a removed key are each refused
  * before any frame; and a page still holding a removed browser's key says it
  * is not paired. Settings is driven by keys (docs/keyboard.md).
@@ -45,6 +46,9 @@ const PICTURE_TASK = "tide-task";
 const LIBRARY = keptLibraryName(PICTURE_TASK, HARBOUR_LIBRARY, "js");
 const ENGINE = keptLibraryName(PICTURE_TASK, ADDING_ENGINE, "bin");
 const PICTURE = `${PICTURE_TASK}-${"d".repeat(32)}.png`;
+
+/** A card's own code that asks for the microphone on a press, and writes how the ask ended. */
+const LISTENER = `<button id="listen" type="button">Start microphone</button><p id="heard"></p><script>document.getElementById("listen").addEventListener("click", function () { var say = function (words) { document.getElementById("heard").textContent = words; }; navigator.mediaDevices.getUserMedia({ audio: true }).then(function () { say("microphone on"); }, function (error) { say("refused: " + error.name); }); });</script>`;
 
 /** What the door answers an upgrade, before any frame: the status, or "open" when it let the socket in. */
 function upgrade(port: number, query: URLSearchParams, origin: string): Promise<number | "open"> {
@@ -99,7 +103,7 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     author: "firstmate",
     meta: "firstmate",
     priority: 40,
-    body: `<p role="status">waiting</p><img src="app-frame://images/${PICTURE}" alt="The tide table"><script src="${cardLibraryUrl(LIBRARY.slice(0, -3), "js")}"></script><script type="application/octet-stream" id="engine" src="${cardLibraryUrl(ENGINE.slice(0, -4), "bin")}"></script><script>inf.bytes(document.getElementById("engine").getAttribute("src")).then(Harbour.start).then(function (engine) { document.querySelector("[role=status]").textContent = "ran, 2 + 3 = " + engine.add(2, 3); });</script>`,
+    body: `<p role="status">waiting</p><img src="app-frame://images/${PICTURE}" alt="The tide table"><script src="${cardLibraryUrl(LIBRARY.slice(0, -3), "js")}"></script><script type="application/octet-stream" id="engine" src="${cardLibraryUrl(ENGINE.slice(0, -4), "bin")}"></script><script>inf.bytes(document.getElementById("engine").getAttribute("src")).then(Harbour.start).then(function (engine) { document.querySelector("[role=status]").textContent = "ran, 2 + 3 = " + engine.add(2, 3); });</script>${LISTENER}`,
     status: "ready",
     createdAt: Date.now(),
     actions: [{ id: "done", label: "Done", default: true }],
@@ -198,6 +202,12 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     await expect
       .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
       .toBe(48);
+    // Its code asks for the microphone, and hears the website's own refusal: the window in a
+    // browser offers no card a device, so it draws no question that an Allow could not keep.
+    // e2e-frame-actions: native -- a website's microphone ask follows a real press, and the tab is a browser's own page
+    await cardBody(tab, SCRIPTED).getByRole("button", { name: "Start microphone" }).click();
+    await expect(cardBody(tab, SCRIPTED).locator("#heard")).toHaveText("refused: NotAllowedError");
+    await expect(tab.locator("[data-card-capture]")).toHaveCount(0);
 
     // The main window offers no dictation in a browser: the page says no recognizer runs here, so
     // the message box's hint never names the dictation key. The window decides from two reads it
