@@ -28,6 +28,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -76,6 +77,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -449,9 +451,7 @@ private fun CardRow(
         // "N new" sits beside the chevrons, outside their centred group, so they never move under a finger as it comes and goes.
         PagerPlace(stage.size > 1 && !pagerAside, PhoneMessages.`phoneCardsPagerPosition`(`position` = (pager.currentPage + 1).toString(), `total` = stage.size.toString()), undoInPill = false, pager = {
             Row(Modifier.fillMaxHeight().testTag("card-pager"), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { turn(-1) }) {
-                    Icon(PhoneIcons.chevronLeft, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
-                }
+                PagerArrow(PhoneIcons.chevronLeft, PhoneNewWalk.newBefore(stage, current, isNew), "card-new-dot-previous") { turn(-1) }
                 // The count opens a menu of the cards' titles, as the iPhone's does; a pick shows that card.
                 var pagerMenu by remember { mutableStateOf(false) }
                 Box {
@@ -471,9 +471,7 @@ private fun CardRow(
                         }
                     }
                 }
-                IconButton(onClick = { turn(1) }) {
-                    Icon(PhoneIcons.chevronRight, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
-                }
+                PagerArrow(PhoneIcons.chevronRight, PhoneNewWalk.newAfter(stage, current, isNew), "card-new-dot-next") { turn(1) }
             }
         }) {
             if (walk.unshown(stage, current, isNew).isNotEmpty()) NewCards(walk.fresh(stage, current, isNew).size, pressNew)
@@ -529,6 +527,22 @@ private class RowBefore {
     var ids: List<String> = emptyList()
     var shown: String? = null
     var alone = false
+}
+
+/**
+ * A pager arrow, carrying the new-card dot at its glyph's top end while a new card lies its way, as the iPhone's chevrons
+ * and the desktop's arrows do (INF-4541). The dot stands on the drawn arrow, not the corner of its 48 dp touch area, where
+ * it would stand alone on the pill's rim; 2 dp out from the glyph box's corner it clears the arrow's tip, as on the iPhone.
+ */
+@Composable
+internal fun PagerArrow(icon: ImageVector, newThatWay: Boolean, dotTag: String, onClick: () -> Unit) {
+    val palette = LocalPalette.current
+    IconButton(onClick = onClick) {
+        Box {
+            Icon(icon, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
+            if (newThatWay) Box(Modifier.align(Alignment.TopEnd).offset(x = 2.dp, y = (-2).dp).size(6.dp).background(palette.accent, CircleShape).testTag(dotTag))
+        }
+    }
 }
 
 /**
