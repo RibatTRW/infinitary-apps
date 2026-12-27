@@ -61,7 +61,8 @@ export type RunTempRoot = {
 export type RunLeaks = {
   entries: string[];
   programs: ProgramOutcome[];
-  unreadable: string[];
+  /** Each root whose holders could not be read, and which reading failed and why. */
+  unreadable: { root: string; why: string }[];
 };
 
 const emptyLeaks = (): RunLeaks => ({ entries: [], programs: [], unreadable: [] });
@@ -78,7 +79,7 @@ async function endPrograms(root: string, excludeFolders: string[] = []): Promise
     protectDescendants: false,
     excludeFolders,
   });
-  if (reading.status === "unreadable") leaked.unreadable.push(root);
+  if (reading.status === "unreadable") leaked.unreadable.push({ root, why: reading.why });
   if (reading.status === "checked")
     leaked.programs = await Promise.all(reading.holders.map((holder) => endHolder(holder)));
   return leaked;
@@ -248,8 +249,8 @@ export async function closeRunTempRoot(
     );
     if (canRemove(found)) removeRoot(root);
     const unreadable = [...abandoned.unreadable, ...found.unreadable];
-    for (const kept of unreadable)
-      console.warn(`Could not check programs holding ${kept}; kept it for the next run.`);
+    for (const { root: kept, why } of unreadable)
+      console.warn(`Could not check programs holding ${kept} (${why}); kept it for the next run.`);
     return {
       entries: leaked.filter((name) => !ignored.includes(name)),
       programs: [...abandoned.programs, ...found.programs],

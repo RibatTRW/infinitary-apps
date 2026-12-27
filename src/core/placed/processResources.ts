@@ -4,6 +4,7 @@ import { RESOURCE_READ_TIMEOUT_MS } from "@shared/resourceReadTimeout";
 import type { ProcessResources } from "@shared/resources";
 import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
+import { execFailure } from "./execFailure";
 import { addProgram, type MemorySize } from "./heldMemory";
 import { readProcTable } from "./linuxProcesses";
 import { addMacFootprints } from "./macFootprints";
@@ -283,6 +284,8 @@ export type ProcessPass = {
   folders?: Map<number, string>;
   /** Linux only: each program's name as `stat` lists it, cut at 15 characters. */
   names?: Map<number, string>;
+  /** Why `rows` is null, such as `ps timed out at its 5000 ms limit`. */
+  failed?: string;
 };
 
 /** The program's name from its /proc/PID/stat: the text between the first `(` and the last `)`. */
@@ -299,7 +302,15 @@ async function linuxPass(): Promise<ProcessPass> {
   const askedWall = Date.now();
   const table = pageSize === undefined ? undefined : await readProcTable(RESOURCE_READ_TIMEOUT_MS);
   if (!table || pageSize === undefined)
-    return { rows: null, began: asked, ended: performance.now(), beganWall: askedWall };
+    return {
+      rows: null,
+      began: asked,
+      ended: performance.now(),
+      beganWall: askedWall,
+      failed:
+        // i18n-exempt: a reading's cause, printed only by this repository's test runs
+        pageSize === undefined ? "getconf PAGESIZE gave no page size" : "/proc could not be read",
+    };
   // Linux birth ticks count from boot; /proc/uptime, read as the pass began, places boot on the wall clock.
   const uptime = Number(table.uptime?.split(/\s+/)[0]);
   const bootMs =
@@ -319,6 +330,8 @@ async function linuxPass(): Promise<ProcessPass> {
   }
   return {
     rows: rows.length ? rows : null,
+    // i18n-exempt: a reading's cause, printed only by this repository's test runs
+    ...(rows.length ? {} : { failed: "/proc listed no program it could read" }),
     began: table.began,
     ended: table.ended,
     beganWall: table.beganWall,
@@ -327,7 +340,8 @@ async function linuxPass(): Promise<ProcessPass> {
   };
 }
 
-async function psPass(): Promise<ProcessReading[] | null> {
+async function psPass(): Promise<{ rows: ProcessReading[] | null; failed?: string }> {
+  const began = performance.now();
   try {
     const { stdout } = await exec(
       "/bin/ps",
@@ -342,13 +356,17 @@ async function psPass(): Promise<ProcessReading[] | null> {
       },
     );
     const rows = processesFromPs(stdout);
-    if (rows) {
-      addMacFootprints(rows);
-      addMacGraphics(rows);
-    }
-    return rows;
-  } catch {
-    return null;
+    // i18n-exempt: a reading's cause, printed only by this repository's test runs
+    if (!rows) return { rows, failed: "ps listed a table it could not read" };
+    addMacFootprints(rows);
+    addMacGraphics(rows);
+    return { rows };
+  } catch (caught) {
+    return {
+      rows: null,
+      // i18n-exempt: a reading's cause, printed only by this repository's test runs
+      failed: `ps ${execFailure(caught, RESOURCE_READ_TIMEOUT_MS, performance.now() - began)}`,
+    };
   }
 }
 
@@ -357,10 +375,20 @@ async function onePass(): Promise<ProcessPass> {
   if (platform === "linux") return linuxPass();
   const began = performance.now();
   const beganWall = Date.now();
+  if (platform === "darwin") {
+    const read = await psPass();
+    return { ...read, began, ended: performance.now(), beganWall };
+  }
   // Windows lists its programs itself; each one's group is the job the app put it in.
-  const rows =
-    platform === "win32" ? readWindowsProcesses() : platform === "darwin" ? await psPass() : null;
-  return { rows, began, ended: performance.now(), beganWall };
+  const rows = platform === "win32" ? readWindowsProcesses() : null;
+  return {
+    rows,
+    began,
+    ended: performance.now(),
+    beganWall,
+    // i18n-exempt: a reading's cause, printed only by this repository's test runs
+    ...(rows ? {} : { failed: "the system's process list could not be read" }),
+  };
 }
 
 const passes = new SharedPass<ProcessPass>(onePass, (pass) => ({

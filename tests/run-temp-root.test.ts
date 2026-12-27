@@ -90,6 +90,26 @@ function runFixture(...fixture: Parameters<typeof fixtureCommand>) {
   return { status: result.status, output: `${result.stdout}\n${result.stderr}` };
 }
 
+type FixtureRun = ReturnType<typeof runFixture>;
+
+const UNREAD_HOLDERS = "Could not check programs holding ";
+
+/**
+ * The run that read which programs held `run`'s root: `run` itself, or a
+ * later plain run whose sweep did. A run whose reading fails passes and
+ * keeps its root, and the next run's sweep ends and names what it held
+ * (tests/helpers/runTempRoot.ts); a busy Mac fails one such reading now and
+ * then. Three sweeps at most, so a reading that always fails still fails the case.
+ */
+function heldRead(shared: string, run: FixtureRun): FixtureRun & { kind?: string } {
+  let read = run;
+  for (let sweeps = 0; read.output.includes(UNREAD_HOLDERS) && sweeps < 3; sweeps++) {
+    expect(read.status, read.output).toBe(0);
+    read = runFixture(shared);
+  }
+  return read === run ? run : { ...read, kind: "unit" };
+}
+
 /** `runFixture` without waiting, for what happens beside a run. */
 async function startFixture(...fixture: Parameters<typeof fixtureCommand>) {
   const { program, args, options } = fixtureCommand(...fixture);
@@ -189,10 +209,13 @@ describe("the run's private temp root", () => {
       const shared = scratchDir("infinitary-program-run-");
       const pidFile = join(shared, "leftover.pid");
       try {
-        const run = runFixture(shared, {
-          INFINITARY_FIXTURE_PROGRAM: mode,
-          INFINITARY_FIXTURE_PID: pidFile,
-        });
+        const run = heldRead(
+          shared,
+          runFixture(shared, {
+            INFINITARY_FIXTURE_PROGRAM: mode,
+            INFINITARY_FIXTURE_PID: pidFile,
+          }),
+        );
         const pids = fixturePids(pidFile);
         expect(pids).toHaveLength(mode === "multiple" ? 2 : 1);
         expect(run.status, run.output).toBe(1);
@@ -218,22 +241,25 @@ describe("the run's private temp root", () => {
       const shared = scratchDir("infinitary-journey-run-");
       const pidFile = join(shared, "journey.pid");
       try {
-        const run = runFixture(
+        const run = heldRead(
           shared,
-          {
-            INFINITARY_FIXTURE_PROGRAM: mode === "clean" ? "" : mode,
-            INFINITARY_FIXTURE_PID: pidFile,
-            INFINITARY_FIXTURE_OUTPUT: join(shared, "output"),
-            INFINITARY_E2E_MIC_PREFLIGHT: "0",
-          },
-          join(__dirname, "fixtures", "temp-leak", "playwright.config.ts"),
-          "playwright",
+          runFixture(
+            shared,
+            {
+              INFINITARY_FIXTURE_PROGRAM: mode === "clean" ? "" : mode,
+              INFINITARY_FIXTURE_PID: pidFile,
+              INFINITARY_FIXTURE_OUTPUT: join(shared, "output"),
+              INFINITARY_E2E_MIC_PREFLIGHT: "0",
+            },
+            join(__dirname, "fixtures", "temp-leak", "playwright.config.ts"),
+            "playwright",
+          ),
         );
         expect(run.status, run.output).toBe(mode === "clean" ? 0 : 1);
         if (mode === "multiple") {
           const pids = fixturePids(pidFile);
           expect(pids).toHaveLength(2);
-          expect(run.output).toContain("The e2e run left 2 program(s) behind.");
+          expect(run.output).toContain(`The ${run.kind ?? "e2e"} run left 2 program(s) behind.`);
           for (const pid of pids) {
             expect(run.output).toContain(`(pid ${pid}): ended`);
             expect(() => process.kill(pid, 0)).toThrow();
@@ -253,13 +279,16 @@ describe("the run's private temp root", () => {
       const shared = scratchDir("infinitary-browser-run-");
       const pidFile = join(shared, "unowned.pid");
       try {
-        const run = runFixture(
+        const run = heldRead(
           shared,
-          {
-            INFINITARY_FIXTURE_PROGRAM: mode === "clean" ? "" : mode,
-            INFINITARY_FIXTURE_PID: pidFile,
-          },
-          browserConfig,
+          runFixture(
+            shared,
+            {
+              INFINITARY_FIXTURE_PROGRAM: mode === "clean" ? "" : mode,
+              INFINITARY_FIXTURE_PID: pidFile,
+            },
+            browserConfig,
+          ),
         );
         expect(run.status, run.output).toBe(mode === "clean" ? 0 : 1);
         if (mode === "multiple") {
@@ -367,7 +396,7 @@ describe("the run's private temp root", () => {
     const ended = once(leftover, "exit");
     const runningEnded = once(running, "exit");
     try {
-      const run = runFixture(shared);
+      const run = heldRead(shared, runFixture(shared));
       expect(run.status, run.output).toBe(1);
       expect(run.output).toContain(`(pid ${leftover.pid}): ended`);
       expect(run.output).not.toContain(`(pid ${running.pid})`);
@@ -454,7 +483,7 @@ describe("the run's private temp root", () => {
 
         expect(unread.status, unread.output).toBe(0);
         expect(unread.output).toContain(
-          `Could not check programs holding ${join(shared, "infinitary-runs", kept)}; kept it for the next run.`,
+          `Could not check programs holding ${join(shared, "infinitary-runs", kept)} (lsof could not start (EPERM)); kept it for the next run.`,
         );
         expect(process.kill(Number(pid), 0)).toBe(true);
 

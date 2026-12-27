@@ -11,6 +11,10 @@ and the next run on the computer clears the ones whose run has ended (`tests/hel
 - A folder that still cannot be cleared stops no run: the run prints `Could not clear <folder> (<error>); kept it for the next run.` and starts its tests.
 - The run whose own test left a folder read-only names it as its leftover and clears it, as it does any other.
 - Runs started together clear the same folder safely, and one whose shared `infinitary-runs` another run has just removed makes it again.
+- A run that cannot list the programs holding its folder keeps it too and fails no run, as on a very busy Mac.
+  It prints which listing failed and why, such as `lsof timed out at its 20000 ms limit`, beside the folder it kept.
+  The next run's sweep ends a program still there and fails naming it.
+  So a case of `tests/run-temp-root.test.ts` that expects a leftover program reads it from the run that listed them: the fixture run, or up to three plain runs after it.
 
 `rmSync` waits between its `maxRetries` tries only for whole seconds: with the default `retryDelay` of 100 ms it tries again at once.
 
