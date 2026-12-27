@@ -603,14 +603,16 @@ export const CREWMATE_LOAD_LINE =
  * The served words on what a task leaves running (docs/leftover-programs.md,
  * INF-3447's approved plan): register a stop in the same command that
  * starts anything that outlives it, delete what the task created and only
- * stop what it borrowed, and never leave cleanup for after the captain's
- * click. What only a task that starts such a program needs is `infinitary-stops-axi
- * add --help`, read before it starts one (INF-19186), and a job the captain
- * asked to keep gets one pointer to `infinitary-stops-axi keep --help`, which
- * holds how to set it up (INF-4381, INF-9559 piece E).
+ * stop what it borrowed, stop a server by itself and never by a name or port
+ * that also finds the app (outside requests #772 and #881), and never leave
+ * cleanup for after the captain's click. What only a task that starts such a
+ * program needs is `infinitary-stops-axi add --help`, read before it starts one
+ * (INF-19186), and a job the captain asked to keep gets one pointer to
+ * `infinitary-stops-axi keep --help`, which holds how to set it up (INF-4381,
+ * INF-9559 piece E).
  */
 // i18n-exempt: served to a crewmate model, never shown to a person
-export const CREWMATE_STOPS_LINE = `Anything you start that outlives its command (VM, simulator, container, server, background program) is yours to stop. Before you start it, read \`${STOPS_COMMAND} add --help\`; in the same command, register its stop with \`${STOPS_COMMAND} add --label "<what it stops>" '<command that stops it>'\`. A stop deletes what this task created, such as a machine or simulator it made, and only stops what it borrowed. Never leave cleanup for after the captain's click (merge, answer or discard closes the task with no later turn). For a job the captain's words ask to keep running after the task, register no stop and run \`${STOPS_COMMAND} keep --help\` first.`;
+export const CREWMATE_STOPS_LINE = `Anything you start that outlives its command (VM, simulator, container, server, background program) is yours to stop. Before you start it, read \`${STOPS_COMMAND} add --help\`; in the same command, register its stop with \`${STOPS_COMMAND} add --label "<what it stops>" '<command that stops it>'\`. A stop deletes what this task created, such as a machine or simulator it made, and only stops what it borrowed. Stop a server only by its job id, its registered stop or its listener alone (such as \`lsof -tiTCP:<port> -sTCP:LISTEN\`), never by program name or every process on its port, which can end Infinitary or another task's work. Never leave cleanup for after the captain's click (merge, answer or discard closes the task with no later turn). For a job the captain's words ask to keep running after the task, register no stop and run \`${STOPS_COMMAND} keep --help\` first.`;
 
 /** How the Firstmate's prompt names who it is; a scripted stand-in tells its requests by it. */
 export const FIRSTMATE_PERSONA = "You are the first mate aboard Infinitary";
