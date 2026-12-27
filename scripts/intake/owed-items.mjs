@@ -70,6 +70,27 @@ export function loginsToRead({ open = [], closed = [], comments = [], permission
 
 const issueOf = (comment) => Number(String(comment.issue_url ?? comment.issue ?? "").match(/(\d+)$/)?.[1]);
 
+const writerIn = (permissions) => (thing) =>
+  !isAutomation(thing) && MAY_WRITE.has(thing.author_association) && WRITES.has(permissions[loginOf(thing)]);
+
+/** Why the list leaves an item out whatever its comments say, by its name in `skipped`; null when they decide. */
+function neverListed(item, canWrite) {
+  const labels = labelsOf(item);
+  if (isRegistryItem(labels)) return "registry";
+  if (labels.includes(NEVER_LABEL)) return "waitingOnAuthor";
+  if (isAutomation(item)) return "automation";
+  return canWrite(item) && !labels.includes(FEEDBACK_LABEL) ? "canWrite" : null;
+}
+
+/**
+ * Labels under which every comment of the workflow account counts as the crew's, unread. On an open
+ * issue that account writes only replies and the timer's reminder, which comes only after a crew
+ * reply, so this never hides that a first reply is owed. `pr-welcome` stays on for as long as the
+ * issue is open, so reading its reply would add a read for each such issue to every full sweep.
+ */
+const REPLIED_LABELS = [...HANDOFF_LABELS, PR_WELCOME];
+const repliedByLabel = (item) => labelsOf(item).some((name) => REPLIED_LABELS.includes(name));
+
 /**
  * The owed items in batches. `since` is when the previous round started, or null for the day's
  * first round, which reads every open item's comments. Returns the batches in order: items with
@@ -99,8 +120,7 @@ export function owedItems({
   const missing = loginsToRead({ open, closed, comments, permissions });
   if (missing.length) throw new Error(`No saved permission for ${missing.join(", ")}: read each first`);
   const sinceMs = since === null ? null : at(since);
-  const canWrite = (thing) =>
-    !isAutomation(thing) && MAY_WRITE.has(thing.author_association) && WRITES.has(permissions[loginOf(thing)]);
+  const canWrite = writerIn(permissions);
 
   const byItem = new Map();
   for (const comment of comments) {
@@ -130,16 +150,13 @@ export function owedItems({
   const owedSince = {};
   const consider = (item, isClosed) => {
     const labels = labelsOf(item);
-    if (listingPulls.has(item.number) || isRegistryItem(labels)) return skipped.registry++;
-    if (labels.includes(NEVER_LABEL)) return skipped.waitingOnAuthor++;
-    if (isAutomation(item)) return skipped.automation++;
-    if (canWrite(item) && !labels.includes(FEEDBACK_LABEL)) return skipped.canWrite++;
+    const never = listingPulls.has(item.number) ? "registry" : neverListed(item, canWrite);
+    if (never) return skipped[never]++;
     if (flying.has(item.number)) return skipped.inFlight++;
     const seen = byItem.get(item.number) ?? [];
     const handedOver = HANDOFF_LABELS.some((name) => labels.includes(name));
-    // On an open issue that account writes only replies and the timer's reminder, which comes only
-    // after a crew reply, so counting either as the crew's never hides that a first reply is owed.
-    const fromGitHub = (c) => c.crewReply || (handedOver && loginOf(c) === WORKFLOW_BOT);
+    const replied = repliedByLabel(item);
+    const fromGitHub = (c) => c.crewReply || (replied && loginOf(c) === WORKFLOW_BOT);
     // A bot's comment and the crew's own comments never move the item's clock.
     const crew = seen.filter((c) => fromGitHub(c) || (!isAutomation(c) && canWrite(c))).map((c) => at(c.created_at));
     const outside = seen.filter((c) => !isAutomation(c) && !canWrite(c)).map((c) => at(c.created_at));
@@ -223,14 +240,21 @@ export function splitDigests(listing, handoff, batchSize = BATCH_SIZE) {
 }
 
 /**
- * The comments of the workflow account that decide whether an item is owed: those on an open issue
- * that neither waits on its author nor was handed over. The same account writes the timer's
- * reminders, so each is read for its first line.
+ * The comments of the workflow account whose first line can change what the round lists. Each costs
+ * a GitHub read of its own from the task's fixed allowance, so one that cannot is never asked for:
+ * on a pull request, on an issue the list leaves out anyway, under a label that already says the
+ * issue was answered, or no newer than the newest reply of an account that can write, since only
+ * the newest crew reply sets the clock. Right only once every permission `loginsToRead` names is saved.
  */
-export function botCommentsToRead({ open = [], comments = [] }) {
-  const settled = [NEVER_LABEL, ...HANDOFF_LABELS];
-  const undecided = new Set(open.filter((item) => !item.pull_request && !labelsOf(item).some((name) => settled.includes(name))).map((item) => item.number));
-  return comments.filter((c) => loginOf(c) === WORKFLOW_BOT && c.id && undecided.has(issueOf(c))).map((c) => c.id);
+export function botCommentsToRead({ open = [], comments = [], permissions = {} }) {
+  const canWrite = writerIn(permissions);
+  const newestCrew = new Map();
+  for (const item of open) if (!item.pull_request && !neverListed(item, canWrite) && !repliedByLabel(item)) newestCrew.set(item.number, -Infinity);
+  for (const c of comments) {
+    const number = issueOf(c);
+    if (newestCrew.has(number) && canWrite(c)) newestCrew.set(number, Math.max(newestCrew.get(number), at(c.created_at)));
+  }
+  return comments.filter((c) => loginOf(c) === WORKFLOW_BOT && c.id && at(c.created_at) > (newestCrew.get(issueOf(c)) ?? Infinity)).map((c) => c.id);
 }
 
 /** One saved answer, as `infinitary-forge-axi read` prints it (TOON) or as JSON. */
@@ -363,10 +387,10 @@ const utc = (time) => new Date(time).toISOString().replace(/\.\d{3}Z$/, "Z");
  * when comments are read from the oldest open item's filing, so that round sees every open item's
  * comments, and pushes from the hour a day before `now`. A list's next page is owed while its last
  * saved page is full; comments wait for the first open page on the day's first round, and the
- * permission reads wait for every item and comment page, since those name the logins, as the
- * reads of the workflow account's comments do. With `handoff`, the hand-off workflow's runs on
- * `main` and the artifacts by its name are read too, then the index of the newest artifact one of
- * those runs made, since any run may upload an artifact by the same name.
+ * permission reads wait for every item and comment page, since those name the logins, and the
+ * reads of the workflow account's comments wait for every permission. With `handoff`, the hand-off
+ * workflow's runs on `main` and the artifacts by its name are read too, then the index of the newest
+ * artifact one of those runs made, since any run may upload an artifact by the same name.
  */
 export function readsToSave(saved, { repo, since = null, now = Date.now(), pageSize = PAGE_SIZE, handoff = false }) {
   const pages = saved.pages ?? {};
@@ -418,10 +442,9 @@ export function readsToSave(saved, { repo, since = null, now = Date.now(), pageS
     PUSH_FIELDS,
   );
   if (openDone && "closed-1" in pages && commentsDone) {
-    for (const login of loginsToRead(saved)) {
-      want(`permission-${login}`, `${base}/collaborators/${login}/permission`, ["permission"]);
-    }
-    for (const id of botCommentsToRead(saved)) want(`botcomment-${id}`, `${base}/issues/comments/${id}`, ["body"]);
+    const logins = loginsToRead(saved);
+    for (const login of logins) want(`permission-${login}`, `${base}/collaborators/${login}/permission`, ["permission"]);
+    if (!logins.length) for (const id of botCommentsToRead(saved)) want(`botcomment-${id}`, `${base}/issues/comments/${id}`, ["body"]);
   }
   if (handoff) {
     const { run, artifact } = saved.handoff ?? {};

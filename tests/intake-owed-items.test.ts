@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { extractRulePrompt, loadIntakePage } from "../scripts/evals/intakeFixture.ts";
+import { readMethodTemplates } from "../scripts/intake/draft-check.mjs";
 import type { Saved, SavedComment, SavedItem } from "../scripts/intake/owed-items.mjs";
 import {
   BATCH_SIZE,
@@ -804,6 +805,70 @@ describe("what a local round lists beside GitHub's side", () => {
     expect(botCommentsToRead(undecided)).toEqual([17210]);
   });
 
+  // INF-19370: on the first full sweep after GitHub's side went live, 208 such comments on six
+  // issues no round lists used up the list step's GitHub calls, so it could give no batch.
+  it("reads no workflow comment that cannot change the list, and still refuses while one that can is unread", () => {
+    const dir = mkdtempSync(join(tmpdir(), "intake-bot-comments-"));
+    dirs.push(dir);
+    const save = (file: string, body: unknown) =>
+      writeFileSync(join(dir, file), printedRead(`/${file}`, ["number"], body));
+    const from = (number: number, id: number, created: string): SavedComment => ({
+      ...byBot(number, created, false),
+      id,
+    });
+    const many = (number: number, count: number) =>
+      Array.from({ length: count }, (_, i) => from(number, number * 1000 + i, hoursAgo(40)));
+    save("open-1", [
+      item(1751, hoursAgo(50), { author: "github-actions[bot]", type: "Bot", labels: [] }),
+      item(1752, hoursAgo(50), { author: "maintainer-1", association: "OWNER", labels: [] }),
+      item(1753, hoursAgo(50), { labels: ["bug", "pr-welcome"] }),
+      item(1754, hoursAgo(50), { labels: ["bug", "pr-welcome"] }),
+      item(1755, hoursAgo(50)),
+      item(1756, hoursAgo(50)),
+    ]);
+    save("comments-1", [
+      ...many(1751, 40),
+      ...many(1752, 40),
+      from(1753, 1, hoursAgo(45)),
+      from(1754, 2, hoursAgo(45)),
+      comment(1754, hoursAgo(9), "reporter-1754"),
+      from(1755, 3, hoursAgo(45)),
+      crew(1755, hoursAgo(44)),
+      crew(1756, hoursAgo(45)),
+      comment(1756, hoursAgo(12), "reporter-1756"),
+      from(1756, 4, hoursAgo(11)),
+    ]);
+    saveEmpty(dir, ["closed-1", "pulls-1"]);
+    saveNoPushes(dir);
+    saveNoHandoff(dir);
+    saveNoneInFlight(dir);
+    const run = (command: string, ...extra: string[]) =>
+      spawnSync(
+        process.execPath,
+        [OWED_CLI, command, "--dir", dir, "--since", "none today", ...extra],
+        { encoding: "utf8" },
+      );
+    const files = () =>
+      run("reads", "--repo", "example-org/infinitary")
+        .stdout.trim()
+        .split("\n")
+        .map((line) => line.replace(/^.* > .*\//, ""));
+    expect(files()).toEqual(["permission-maintainer-1"]);
+    save("permission-maintainer-1", { permission: "admin" });
+    expect(files()).toEqual(["botcomment-4"]);
+
+    const refusal = run("batches");
+    expect(refusal.status).toBe(2);
+    expect(refusal.stdout).toBe("");
+    expect(refusal.stderr).toContain("1 GitHub read is not saved, such as botcomment-4");
+
+    save("botcomment-4", { body: "A check's note, in no reply's words." });
+    expect(files()).toEqual(["All 9 GitHub reads are saved."]);
+    expect(run("batches").stdout).toContain("Batch 1: 1756, 1754");
+    save("botcomment-4", { body: `${readMethodTemplates().crewmateLine}\n\nThanks.` });
+    expect(run("batches").stdout).toContain("Batch 1: 1754");
+  });
+
   it("lists an answered issue once a step on it finished after the crew's reply", () => {
     const listed = (finished: string) =>
       owedItems({
@@ -1023,6 +1088,82 @@ describe("owed-items.mjs property (fixed seed): every owed item lands in exactly
     }
     // The generator reaches the interesting cases: many rounds list several batches.
     expect(listedTotal).toBeGreaterThan(ROUNDS * 10);
+  });
+});
+
+describe("owed-items.mjs property (every case): a workflow comment left unread never changes the list", () => {
+  // Rule, from docs/outside-intake.md, "The list": the comments `botCommentsToRead` leaves out are
+  // those whose first line cannot change what the round lists. So for every issue of up to three
+  // comments by its reporter, the crew or the workflow account, under each author and label the
+  // rules name, the listing with every reply of that account known equals the one with only the
+  // asked ones known.
+  const NOW = Date.parse("2026-12-26T21:00:00Z");
+  const iso = (hour: number) => new Date(NOW + (hour - 100) * 3_600_000).toISOString();
+  const KINDS = ["reporter", "crew", "reply", "note"] as const;
+  const histories = [0, 1, 2, 3].flatMap((length) =>
+    Array.from({ length: KINDS.length ** length }, (_, code) =>
+      Array.from({ length }, (_, i) => KINDS[Math.floor(code / KINDS.length ** i) % KINDS.length]!),
+    ),
+  );
+  const LABELS = [
+    [],
+    ["accepted"],
+    ["waiting on author"],
+    ["needs reproduce"],
+    ["needs maintainer"],
+    ["pr-welcome"],
+    ["listing report"],
+    ["from-app"],
+  ];
+  const AUTHORS = [
+    { author: "reporter-9" },
+    { author: "maintainer-1", association: "OWNER" },
+    { author: "github-actions[bot]", type: "Bot" },
+  ];
+
+  it("holds for every history, label, author, window and GitHub setting", () => {
+    let cases = 0;
+    let unread = 0;
+    let asked = 0;
+    for (const history of histories)
+      for (const labels of LABELS)
+        for (const who of AUTHORS)
+          for (const since of [null, iso(15)])
+            for (const sends of [true, false])
+              for (const news of [[], [{ number: 9, at: iso(25) }]]) {
+                const open = [item(9, iso(0), { ...who, labels, comments: history.length })];
+                const known = history.map((kind, i) => {
+                  const at = iso(10 * (i + 1));
+                  if (kind === "reporter") return comment(9, at, "reporter-9");
+                  if (kind === "crew") return crew(9, at);
+                  const bot = comment(9, at, "github-actions[bot]", "NONE", "Bot");
+                  return { ...bot, id: i + 1, ...(kind === "reply" ? { crewReply: true } : {}) };
+                }) as SavedComment[];
+                const comments = known.filter((c) => since === null || c.created_at >= since);
+                const ask = new Set(
+                  botCommentsToRead({ open, comments, permissions: PERMISSIONS }),
+                );
+                const listed = (seen: SavedComment[]) =>
+                  owedItems({
+                    since,
+                    open,
+                    comments: seen,
+                    permissions: PERMISSIONS,
+                    local: { now: NOW, sends, news },
+                  });
+                const partly = comments.map(({ crewReply, ...c }) =>
+                  crewReply && ask.has(c.id!) ? { ...c, crewReply } : c,
+                );
+                expect(
+                  listed(partly),
+                  JSON.stringify({ history, labels, who, since, sends, news }),
+                ).toEqual(listed(comments));
+                asked += ask.size;
+                unread += comments.filter((c) => c.id && !ask.has(c.id)).length;
+                cases++;
+              }
+    expect(cases).toBe(histories.length * LABELS.length * AUTHORS.length * 8);
+    expect(Math.min(asked, unread)).toBeGreaterThan(1000);
   });
 });
 
