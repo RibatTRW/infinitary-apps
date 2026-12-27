@@ -165,8 +165,8 @@ jobs:
       # branch or a shallow history and takes no list of refs, and deepening
       # its shallow checkout took 28 seconds, so this step fetches once with
       # plain git. The fetch leaves out file contents (blob:none), as the
-      # batch's path readers do, so its time stays flat as main grows; a step
-      # that reads an older file at the change's base downloads it when read.
+      # batch's path readers do, so its time stays flat as main grows; the
+      # base step below downloads the older files later steps read, signed.
       # Each job of the branch check runs this same step.
       - &branch-checkout
         name: Check out the branch with main, the batches and the release tags
@@ -228,6 +228,7 @@ jobs:
         with:
           from: ${{ github.event_name == 'pull_request' && 'HEAD^1' || 'origin/main' }}
           size-headroom: true
+          main-files: true
       # A stand-in differs from the base's exactly when a job, need, condition
       # or output of its source workflow changed (docs/testing/job-order.md); `pnpm check` below refuses one not regenerated.
       # It runs on a branch built on a batch's version too, measured from that

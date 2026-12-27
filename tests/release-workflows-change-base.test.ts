@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { batchBase } from "../scripts/affected-phone.ts";
+import { startGitHttpHost } from "./helpers/gitHttpHost";
 import { pathWithOwnPython } from "./helpers/ownPython";
 import { ciJobs, loadCi, loadYamlFile, root } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
@@ -242,7 +243,8 @@ describe("the change's base (ci.yml)", () => {
         origin,
         serverUrl,
         sizeHeadroom = "",
-      }: { origin?: string; serverUrl?: string; sizeHeadroom?: string } = {},
+        mainFiles = "",
+      }: { origin?: string; serverUrl?: string; sizeHeadroom?: string; mainFiles?: string } = {},
     ) => {
       // GitHub with no run naming any commit of the branch, unless the test gives its own.
       const github = api ?? (await standIn({ runs: [] }));
@@ -266,6 +268,7 @@ describe("the change's base (ci.yml)", () => {
             ...env,
             FROM: event === "pull_request" ? "HEAD^1" : "origin/main",
             SIZE_HEADROOM: sizeHeadroom,
+            MAIN_FILES: mainFiles,
             EVENT: event,
             BATCH_RUNS_TOKEN: "token-of-this-run",
             GITHUB_API_URL: github.url,
@@ -996,11 +999,10 @@ describe("the change's base (ci.yml)", () => {
   describe("the size headroom's base", () => {
     const codeChecks = loadCi().jobs["code-checks"]?.steps ?? [];
     const headroom = codeChecks.find((candidate) => candidate.run?.includes("--headroom"));
-    const sizeHeadroom = String(
-      codeChecks.find((candidate) => candidate.uses === "./.github/actions/change-base")?.with?.[
-        "size-headroom"
-      ],
+    const baseStep = codeChecks.find(
+      (candidate) => candidate.uses === "./.github/actions/change-base",
     );
+    const sizeHeadroom = String(baseStep?.with?.["size-headroom"]);
     const other = "inf/split-shared-files";
 
     /** A ci.yml run of the code checks at `sha`, as GitHub lists it: the job's end and its size headroom's. */
@@ -1092,6 +1094,50 @@ describe("the change's base (ci.yml)", () => {
         sizeHeadroom,
       });
       expect(result.env).toBe(`CHANGE_BASE=${batch}\nSIZE_BASE=${batch}`);
+    });
+
+    /**
+     * INF-19372: "pnpm check in the branch check no longer fails because GitHub refuses an unsigned download of an
+     * older file at the change's base." Run 52005653565 lost four steps to it, reading the batch's version and where
+     * the branch left main. The checkout's own fetch leaves the older files behind, the host serves only the run's
+     * token, and once the step ends the origin is gone, so a file still missing cannot be read.
+     */
+    it("leaves later steps no older file to download, at any commit they compare with", async () => {
+      const { git, commit, changeBase, checkedGit, dir } = scratch();
+      const page = "docs/testing.md";
+      const left = commit(page, "as main had it\n");
+      git("checkout", "-q", "-b", "infinitary-batch/7");
+      const batch = commit(page, "as the batch has it\n");
+      git("checkout", "-q", "-b", other);
+      const below = commit(page, "as the change below has it\n");
+      git("checkout", "-q", "-b", "inf/docs-facts");
+      commit(page, "as this branch has it\n");
+      git("checkout", "-q", "main");
+      commit("docs/newer.md", "as main has it now\n");
+      git("checkout", "-q", "inf/docs-facts");
+      // GitHub leaves file contents out of a fetch that asks, and serves one by its id.
+      for (const setting of ["uploadpack.allowFilter", "uploadpack.allowAnySHA1InWant"])
+        git("--git-dir", join(dir, "origin.git"), "config", setting, "true");
+      const host = await startGitHttpHost((authorization) => authorization === `basic ${signIn}`);
+      onTestFinished(() => host.close());
+      host.setRoot(dir);
+      const github = { origin: `${host.origin}/origin.git`, serverUrl: host.origin };
+      const readable = (version: string, file: string) => {
+        checkedGit("remote", "set-url", "origin", join(dir, "gone.git"));
+        return checkedGit("show", `${version}:${file}`);
+      };
+
+      const api = await standIn({ runs: [], pushes: [checked(below, "success", "skipped")] });
+      const mainFiles = String(baseStep?.with?.["main-files"]);
+      await changeBase(api, "push", "20", { ...github, sizeHeadroom, mainFiles });
+      expect(readable(batch, page)).toBe("as the batch has it");
+      expect(readable(below, page)).toBe("as the change below has it");
+      expect(readable(left, page)).toBe("as main had it");
+      expect(readable("origin/main", "docs/newer.md")).toBe("as main has it now");
+
+      // The other jobs of the branch check read the change's base alone.
+      await changeBase(api, "push", "20", github);
+      expect(readable(batch, page)).toBe("as the batch has it");
     });
 
     // A pull request's commits may come from a fork, which could carry another branch's version,

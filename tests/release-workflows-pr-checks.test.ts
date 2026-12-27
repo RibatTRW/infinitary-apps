@@ -190,8 +190,14 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     }
     // INF-17455: only the code checks, whose size headroom reads it, also ask
     // for the size's base. That input leaves the batch and the base alone.
-    const { "size-headroom": sized, ...shared }: Record<string, unknown> = { ...base?.with };
+    // INF-19372: they alone read main's files too, so only they download them.
+    const {
+      "size-headroom": sized,
+      "main-files": mainFiles,
+      ...shared
+    }: Record<string, unknown> = { ...base?.with };
     expect(sized).toBe(true);
+    expect(mainFiles).toBe(true);
     expect(ci.jobs["code-checks"]?.steps).toContain(base);
     for (const other of bases.slice(1)) {
       expect(other.uses).toBe(base?.uses);
