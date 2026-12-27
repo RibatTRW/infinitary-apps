@@ -38,6 +38,7 @@ import { rm } from "../plainFs";
 import type { JobRowStore } from "../session/conversationRules";
 import { isStaging, removeStaging } from "../session/stagingFolders";
 import { AppendLog } from "../storage/appendLog";
+import type { Scrubbed } from "../storage/outsideDataScrub";
 import { receiveEvidenceFile } from "../tasks/evidenceFile";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { COMMAND_OUTPUT_DIR_NAME, KeptFilesStore } from "../tasks/keptFilesStore";
@@ -112,6 +113,15 @@ export type OutboxListener = {
   failed(task: string | undefined, message: string): void;
 };
 
+/** Replaces the words from outside due in a value, those with no read time of their own dated by `at`. */
+export type ScrubDated = (value: unknown, at: number) => Scrubbed<unknown>;
+
+/** How many of a file's entries lost due words, and whether the file holds none now. */
+export type ReplacedHere = { replaced: number; finished: boolean };
+
+/** What an outbox line of any build says of its event. */
+const datedLineSchema = z.object({ seq: z.number().int(), at: z.number() });
+
 const EMPTY_STATE: PlacedTaskState = { turn: 0, seq: 0, kept: 0, closed: false };
 
 const orderLineSchema = z.object({ orderId: z.string(), answer: z.unknown() });
@@ -142,6 +152,9 @@ const placedJobSchema = z.object({
     .optional(),
 });
 export type PlacedJob = z.infer<typeof placedJobSchema>;
+
+/** When a job whose end the home has not answered ended, which dates its output. */
+export const jobEndedAt = ({ startedAt, exit }: PlacedJob) => startedAt + (exit?.durationMs ?? 0);
 
 /**
  * What a task's folder here keeps for the home whatever happens to its
@@ -527,6 +540,31 @@ export class PlacedTasks {
   }
 
   /**
+   * Replaces what `scrub` finds due in the task's outbox, each event dated
+   * by when it was kept, once every write asked before is done: how many it
+   * changed, and whether the file holds none of it now. Each line is read as
+   * it was written, since this build's schema leaves out what it does not
+   * know.
+   */
+  async replaceInEvents(task: string, scrub: ScrubDated): Promise<ReplacedHere> {
+    // Never makes the folder: this pass reaches tasks whose folder may be gone.
+    const file = join(this.folders(task).root, "outbox.jsonl");
+    // An event whose write failed is written later, as it was asked, so this read misses it.
+    const whole = await this.outboxes.written(file);
+    const lines = new Map<number, string>();
+    this.log(task, "outbox.jsonl").scan(
+      (value) => (datedLineSchema.safeParse(value).success ? value : undefined),
+      (value) => {
+        const { seq, at } = datedLineSchema.parse(value);
+        const done = scrub(value, at);
+        if (done.replaced > 0) lines.set(seq, JSON.stringify(done.value));
+      },
+    );
+    const replaced = lines.size === 0 || (await this.outboxes.replace(file, lines));
+    return { replaced: lines.size, finished: whole && replaced };
+  }
+
+  /**
    * Resolves once everything asked of the task's outbox, or of every outbox,
    * so far is written, or a write of it failed and waits to be tried again.
    */
@@ -753,6 +791,20 @@ export class PlacedTasks {
       const job = placedJobSchema.safeParse(row);
       return job.success ? [job.data] : [];
     });
+  }
+
+  /**
+   * Replaces what `scrub` finds due in the rows of jobs whose end the home
+   * has not answered, each dated by that end: how much it replaced, and
+   * whether the file holds none of it now.
+   */
+  replaceInJobs(task: string, scrub: ScrubDated): ReplacedHere {
+    const done = (job: PlacedJob) => scrub(job, jobEndedAt(job));
+    const due = () => this.jobs(task).reduce((sum, job) => sum + done(job).replaced, 0);
+    const replaced = due();
+    if (replaced === 0) return { replaced, finished: true };
+    this.keepJobs(task, (jobs) => jobs.map((job) => done(job).value as PlacedJob));
+    return { replaced, finished: due() === 0 };
   }
 
   /** Written whole, then moved into place, and never into a folder that is gone. */

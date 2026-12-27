@@ -10,6 +10,7 @@ import {
 import { type FileHandle, open, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, sep } from "node:path";
 import { crewStore, standsStore } from "../antigravity/antigravityHomes";
+import type { RunningOutput } from "../jobs/jobManager";
 import {
   fenceMarks,
   JsonLineScrub,
@@ -423,6 +424,24 @@ export function dueAmong(
 }
 
 /**
+ * Whether a command still running printed something due. Its file has a
+ * writer until it ends, and only then does what it holds reach its
+ * conversation, so both are looked at again once it has.
+ */
+export async function dueInRunning(
+  running: readonly RunningOutput[],
+  rule: ScrubRule,
+  legacy: readonly LegacyCalls[],
+  at: number,
+): Promise<boolean> {
+  for (const { text, file } of running) {
+    if (scrubText(text, rule, at).replaced > 0) return true;
+    if (file && (await dueIn(file, rule, legacy, undefined))) return true;
+  }
+  return false;
+}
+
+/**
  * The files one visit to a conversation read and found nothing due in, kept
  * until a visit finishes it: a visit that could not, because a turn came
  * meanwhile, is tried again within a minute, and each try would read a
@@ -486,15 +505,19 @@ export class ClearedFiles {
  * write. The store's databases hold what the conversation read and are
  * never opened (docs/antigravity-client.md), so it goes on what is known
  * around it: `named`, the ledger says due words reached it, or some were
- * found due in the conversation's text.
+ * found due in the conversation's text. `outputs`, saved beside the
+ * conversation, say nothing of it: one can stay due for passes after the
+ * store went, and would take the next store for nothing.
  */
 export async function storeDue(
   recordDir: string,
   due: readonly DueFile[],
   named: boolean,
+  outputs: ReadonlySet<string>,
 ): Promise<{ store: string | undefined; due: readonly DueFile[] }> {
   const store = crewStore(recordDir);
-  if ((!named && due.length === 0) || !(await standsStore(store))) return { store: undefined, due };
+  const told = named || due.some(({ file }) => !outputs.has(file));
+  if (!told || !(await standsStore(store))) return { store: undefined, due };
   return { store, due: due.filter(({ file }) => !file.startsWith(store + sep)) };
 }
 
