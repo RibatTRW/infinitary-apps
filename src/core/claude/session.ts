@@ -13,6 +13,7 @@ import { SessionRecordStore } from "../storage/sessionRecordStore";
 import { assertClaudeWorkSettings } from "./claudeAccess";
 import { ClaudeCostReports } from "./claudeCostReports";
 import { withCrewShell } from "./claudeCrewShell";
+import { withClaudeNetwork } from "./claudeNetwork";
 import { ClaudeOneShotSession } from "./claudeOneShotSession";
 import {
   CLAUDE_CONTROL_PROFILE,
@@ -274,7 +275,9 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
       // inside the run, and the refresh token behind it is single use.
       const release = await acquireSessionLease(configDirFor(deps, binding.accountId));
       const access = await deps.accessSettings?.().catch(() => undefined);
-      return new ClaudeOneShotSession(spec, binding.accountId, env, deps, release, access);
+      const network = await deps.network?.().catch(() => undefined);
+      const clientEnv = network ? withClaudeNetwork(env, network) : env;
+      return new ClaudeOneShotSession(spec, binding.accountId, clientEnv, deps, release, access);
     },
   };
 }

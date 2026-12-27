@@ -84,7 +84,14 @@ Keychain reads name its exact item and accept only Claude Code's own item names 
 On a first mate's Mac, paired and unattended reads use only a login the app already holds and can still match to the store.
 Otherwise the installed client reads the allowance when the folder is free (`docs/quota.md`).
 Who is signed in and which plan come from the client's own status of that folder.
-The person's own `~/.claude` still supplies their instructions, skills, plugins and company setup: the app reads those from `~/.claude` itself and serves them, sessions run with `settingSources: []`, and access and company settings are read from `~/.claude/settings.json`, whichever folder holds the login.
+The person's own `~/.claude` still supplies their instructions,
+skills,
+plugins and company setup:
+the app reads those from `~/.claude` itself and serves them,
+sessions run with `settingSources: []`,
+and access,
+network and company settings are read from `~/.claude/settings.json`,
+whichever folder holds the login.
 
 Each account must be the person's own subscription: Anthropic's terms let a person use their own Claude plan through Claude Code, not share one (`docs/architecture.md` §16.1).
 
@@ -356,7 +363,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   So each fresh conversation reads the working copy's AGENTS.md (or its CLAUDE.md where it has none) into the appended prompt, framed as Pi frames its own, and stages its `.claude/skills` and `.agents/skills` folders as a local plugin named `project` in the session's own staging folder beside its record (`claudeProjectResources.ts`): a manifest and one link per skill folder, which the client lists as `project:<skill>` and loads with its Skill tool.
   Under an administrator's `disableRepositorySkills` ([managed policy](managed-policy.md)) it stages no `project` plugin, and the AGENTS.md or CLAUDE.md still reads in.
   Every coding session passes the client's attribution setting with empty text, `settings: { attribution: { commit: "", pr: "" } }` (`CLAUDE_CODING_SETTINGS`), so the client never tells the model to end a commit message with a `Co-Authored-By` trailer or a pull request description with a "Generated with Claude Code" line (the captain, 2026-10-15: "disable commit and PR author attribution for all claude crewmates in infinitary (it's a claude setting)").
-  It rides the client's flag settings layer, which `settingSources: []` leaves on, so the person's own Claude settings stay unread, but for the token command, address and gateway headers below ("Access a company set up").
+  It rides the client's flag settings layer,
+  which `settingSources: []` leaves on,
+  so the person's own Claude settings stay unread,
+  but for the token command,
+  address and gateway headers ("Access a company set up") and the proxy and certificate authority ("A proxy and certificate authority") below.
   `claudeAttribution.integration.test.ts` holds it on the client the product would run, with a control that serves both lines once the setting is taken out.
   Every coding session also sets the client's documented `BASH_MAX_TIMEOUT_MS` to 3 days (`CLAUDE_CODING_ENV`; the captain, 2026-11-04: "change highest to 3 days, not 24 which is too much"), over any value the host's shell has.
   The client counts a command's limit from its start, so a heavy run waiting in its computer's line ([heavy runs](heavy-runs.md)) spends its limit while it waits, and left to its default the client stops a background command after 2 hours at most.
@@ -633,7 +644,21 @@ Infinitary never runs the command and never sees what it prints: the client does
 
 The organization's tier needs nothing from the app, because the client reads it in every session whatever `settingSources` says.
 Of the person's own settings the token command, the address and a gateway's custom headers (below) reach a session, as the app's own flag settings (`accessSettings` on the session deps, laid under the app's other flag settings), read again each time a client starts, and `settingSources` stays empty.
-Two other parts of that file are read: a company's usage reporting setup, its `env` reporting keys and its `otelHeadersHelper`, which the app runs itself and passes on through its receiver (`docs/usage.md`, "A company's Claude Code setup"); and, when its `env` turns Amazon Bedrock on, the Bedrock address, region and profile an Amazon Bedrock sign-in starts from, and whether it skips AWS auth, never a key (`readClaudeBedrockSetup`, `docs/subscriptions-tab.md`, "Amazon Bedrock"); everything else in that file stays out.
+Three other parts of that file are read:
+the proxy and certificate authority ([below](#a-proxy-and-certificate-authority));
+a company's usage reporting setup,
+its `env` reporting keys and its `otelHeadersHelper`,
+which the app runs itself and passes on through its receiver (`docs/usage.md`,
+"A company's Claude Code setup");
+and,
+when its `env` turns Amazon Bedrock on,
+the Bedrock address,
+region and profile an Amazon Bedrock sign-in starts from,
+and whether it skips AWS auth,
+never a key (`readClaudeBedrockSetup`,
+`docs/subscriptions-tab.md`,
+"Amazon Bedrock");
+everything else in that file stays out.
 The organization's tier ranks above flag settings in the client, so where it sets any of these keys, its own wins.
 An address alone, with no token command, also reaches sessions, as it reaches Claude Code.
 So do the custom headers a gateway asks for (`env.ANTHROPIC_CUSTOM_HEADERS`, such as a team id), from the person's settings file or, where it sets none, their login shell, whose one-time ask (`src/core/userBin.ts`) prints that key beside the reporting keys and nothing else; `claudeAccess.integration.test.ts` holds that the header reaches the gateway from each.
@@ -653,3 +678,47 @@ When neither tier sets a token command but one names an address, the subscriptio
 A computer with neither behaves as before.
 
 A company's Claude Code usage reporting set up in the person's own settings file or shell reaches its collector through the app's local receiver, never from the client directly (`docs/usage.md`, "A company's Claude Code setup").
+
+## A proxy and certificate authority
+
+A person whose network goes through a proxy sets it in the `env` of their own Claude Code settings file, with the certificate authority the proxy signs with.
+Every client the app starts carries them (`src/core/claude/claudeNetwork.ts`):
+the first mate's,
+each crewmate's and each one-shot question's,
+on the home and on a computer that runs work,
+and the client's sign-in,
+status,
+sign-out,
+model list,
+allowance and renewal runs.
+Seven keys are read, from the person's tier alone: `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY`, each in either case, and `NODE_EXTRA_CA_CERTS`.
+They are read again each time a client starts, and a file that cannot be read sets none.
+Each computer reads its own person's file, so a proxy set on the home does not reach a computer that runs work.
+
+- **They ride the client's environment, never the flag settings.**
+  The client library puts flag settings on the client's command line, which every user of the computer can list, and a proxy address can hold a password.
+- **They are laid over the environment as Claude Code lays its settings file**:
+  an empty value turns off one the app was started with,
+  and on Windows,
+  where a variable has one value whatever its case,
+  every other spelling is removed.
+  An organization's managed settings still win, since the client lays them over its environment.
+- **Loopback stays direct.**
+  When the settings file sets a proxy or `NO_PROXY`, `127.0.0.1`, `localhost` and `::1` join the no-proxy list, so the client's usage reports reach the app's own receiver on this computer.
+- **No proxy address is logged or shown.**
+  The client quotes an address it cannot parse whole on its error stream,
+  so `withoutProxyAddresses` replaces it with `[proxy address]` before that text reaches a log,
+  a renewal's record or a failed sign-in's words.
+- **They are not part of the account's access**: a changed proxy is no new sign-in, and the row says nothing about it.
+
+A crewmate's commands inherit the client's environment, so they see these variables, as commands Claude Code runs do.
+The app's own requests, such as an allowance it reads itself, do not use them.
+Client certificates, `ALL_PROXY` and a proxy set only in a login shell are not read.
+The release's disabled node-options fuse strips `NODE_EXTRA_CA_CERTS` from the app's own environment as it starts,
+so a certificate authority set only where the app was launched does not reach a client,
+while one in the settings file does.
+
+`claudeNetwork.integration.test.ts` holds this on the client the product would run,
+with a provider reachable only through a stand-in proxy and signed by an authority no computer trusts;
+`claudeNetwork.bounded.test.ts` holds the merge over every pair of its listed environments and settings files,
+on macOS and Windows.

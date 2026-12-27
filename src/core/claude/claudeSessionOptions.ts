@@ -426,10 +426,10 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // The person's own Claude configuration is not the app's: a session
       // imports no settings source on any machine. Of the person's own
       // settings only the token command, address and gateway headers ride
-      // the flag settings (`accessFlagSettings`), a company's usage
-      // reporting setup is passed on by the app's receiver
-      // (`claudeReporting.ts`), and an organization's
-      // managed settings reach the client whatever this says. Nor is a
+      // the flag settings (`accessFlagSettings`), their proxy and certificate
+      // authority ride the environment (`claudeNetwork.ts`), a company's
+      // usage reporting setup is passed on by the app's receiver
+      // (`claudeReporting.ts`), and an organization's managed settings reach the client whatever this says. Nor is a
       // project's configuration the app's: its settings
       // file would bring its hooks, permission rules and environment, so a
       // coding session is handed its working copy's instructions and skills

@@ -50,6 +50,7 @@ import {
 } from "./claudeEvents";
 import { canonicalClaudeModelId } from "./claudeModelCatalog";
 import { claudeModelName } from "./claudeModels";
+import { withClaudeNetwork, withoutProxyAddresses } from "./claudeNetwork";
 import { clientRunsOnce } from "./claudeOrganizationHooks";
 import {
   type ClaudeModePolicy,
@@ -927,7 +928,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     await this.record.refreshMirror(this.id);
     this.stillServing(mine);
     this.reopen = false;
-    const env = this.config.env;
+    let env = this.config.env;
     // The machine's own client (F14), checked at every attachment: refuse
     // with its sentence, before anything is leased, when it is gone or old.
     await refuseMissingClient(this.deps, env);
@@ -968,6 +969,8 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       const permission: PermissionRead = { requested, role, policy };
       this.permission = permission;
       const access = await this.deps.accessSettings?.().catch(() => undefined);
+      const network = await this.deps.network?.().catch(() => undefined);
+      if (network) env = withClaudeNetwork(env, network);
       // A company's reporting keys in the launch environment are a setup the
       // receiver passes records on to (`claudeReporting.ts`), not a reason
       // to step aside; any other reporting choice there still is.
@@ -991,6 +994,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         }
         this.stillServing(mine);
       }
+      const shown = withoutProxyAddresses(env);
       const options = claudeSessionOptions({
         // Under a policy whose sandbox no command leaves, the crew's commands ride the app's tool,
         // and none of its tools starts a program outside the sandbox.
@@ -999,7 +1003,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         env,
         configDir,
         executable: resolveClaudeExecutable(env),
-        stderr: (data) => this.note((costReports?.redact(data) ?? data).trimEnd()),
+        stderr: (data) => this.note(shown(costReports?.redact(data) ?? data).trimEnd()),
         exit,
         ...(access ? { access } : {}),
         mode: requested,
