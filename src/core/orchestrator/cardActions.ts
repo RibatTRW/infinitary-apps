@@ -18,7 +18,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { notAllowedAsks, unreadableRowAnswers } from "@shared/integrations";
 import type { InvokeRequest } from "@shared/ipc";
 import { SHARE_AGREEMENT_FIELD, SHARE_AGREEMENT_VALUE } from "@shared/listingShare";
-import { VALIDATION_GAPS_FIELD } from "@shared/liveValidation";
+import { tickedRequests } from "@shared/liveValidation";
 import { heldMerges } from "@shared/mergeHeld";
 import { isTurnReferencedFile } from "@shared/pictureSets";
 import { keptDraftOfAnswers } from "@shared/putOff";
@@ -658,7 +658,7 @@ export class CardActions {
         this.core.cards.showOpenCard(card.id);
         throw new CardChoiceUnavailableError("action-changed");
       }
-      // INF-4497 finding 3: approving a checklist with no row ticked accepts
+      // INF-4497 finding 3: approving a list with no row ticked accepts
       // nothing, so it is refused and records no decision; the card stays.
       if (
         associated?.delivery?.liveValidation &&
@@ -667,7 +667,7 @@ export class CardActions {
           card: card.id,
           offer: card.offerId,
           action: actionId,
-          ticked: answers?.find((answer) => answer.name === VALIDATION_GAPS_FIELD)?.values ?? [],
+          ticked: tickedRequests(answers),
         })
       ) {
         this.core.cards.showOpenCard(card.id);
@@ -859,7 +859,7 @@ export class CardActions {
             label: chosen.label,
             words: choiceWords(chosen.label, card.title, anythingElseOf(answers)),
             head: associated?.delivery?.validationHead ?? "",
-            ticked: answers?.find((answer) => answer.name === VALIDATION_GAPS_FIELD)?.values ?? [],
+            ticked: tickedRequests(answers),
           });
         if (allowanceOffer && card.taskId)
           this.core.options.tasks.delivery.recordAllowance(card.taskId, {
