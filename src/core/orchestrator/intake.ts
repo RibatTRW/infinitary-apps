@@ -337,8 +337,8 @@ export class TaskIntake {
         input.shape.review_of.trim(),
       );
     }
-    // The title is the first mate's words: past its room it is refused
-    // before anything exists, never cut (docs/task-record.md, "A task's title").
+    // The first mate's tool cuts a long title before it gets here; any other
+    // caller's is refused before anything exists (docs/task-record.md, "A task's title").
     const titleRefused = taskTitleRefusal(input.title);
     if (titleRefused) throw new Error(`${NOTHING_SPAWNED} ${titleRefused}`);
     const shortRefused = input.shortTitle ? shortTitleRefusal(input.shortTitle) : undefined;
@@ -621,8 +621,8 @@ export class TaskIntake {
      */
     quiet?: boolean,
   ): TaskRecord {
-    // The title is its author's words - the first mate's create_task, a
-    // crewmate's start_program: past its room it is refused, never cut.
+    // The first mate's create_task cuts a long title before it gets here; a
+    // crewmate's start_program is refused one, never cut.
     const titleRefused = taskTitleRefusal(input.title);
     if (titleRefused) throw new TaskGraphRefusal(`Nothing was filed. ${titleRefused}`);
     const shortRefused = input.shortTitle ? shortTitleRefusal(input.shortTitle) : undefined;

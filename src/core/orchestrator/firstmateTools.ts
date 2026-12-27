@@ -65,7 +65,7 @@ import {
   excerptOf,
 } from "./answerDelivery";
 import type { AnswerDeliveryCheck } from "./answerDeliveryCheck";
-import { callSource, type HeldSources, withAskAttribution } from "./askAttribution";
+import { callSource, withAskAttribution } from "./askAttribution";
 import type { AskCapture } from "./askCapture";
 import {
   cancelWhyRefusal,
@@ -114,8 +114,6 @@ export type FirstmateToolHost = FirstmateTaskToolsHost & {
   unreadSteers(): readonly string[];
   /** Why an action naming no source is refused: a message of the captain's held beside another source. */
   besideSources(): string | undefined;
-  /** The captain's messages the running turn holds and the other sources it read, for an unknown origin's refusal. */
-  heldSources(): HeldSources;
   /** The app's catalog dispatch, once the window has bound it. */
   appDispatch(): CoreDispatch | undefined;
   replyEmote(emote: HostReplyEmote): void;
@@ -268,6 +266,7 @@ export function buildFirstmateTools(
   };
   const delegate: CrewDelegate = {
     checkInto: intoChecker({ repos: host.options.repos, tasks: host.options.tasks }),
+    namedWords: () => host.asks.namedWords(host.heldSources().messages),
     escalationEligible: (taskId) => supervisor.escalationEligible(taskId),
     premiumCanServe: () => premiumCanServe(host.options),
     ...(host.options.markBatchRepair ? { markBatchRepair: host.options.markBatchRepair } : {}),

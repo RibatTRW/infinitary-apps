@@ -84,9 +84,9 @@ const REQUIRED_ACTIONS_GUIDE = `${STEP_CHECK_FIRST} A required action also takes
 /** When a clock is the wrong rule and what a rule's runs do, beyond the kinds and fields schedule_prompt keeps; read before calling it. */
 const SCHEDULES_GUIDE = `schedule_prompt: every_minutes is at least 15; daily_at is HH:MM, or several comma-separated for one rule that runs at each, with optional days and IANA time_zone (default local); at_time is ISO 8601; on_event is integration/event, with event_filter from integrations; event_waits_for acts only on matching events. Put all context in prompt. Draft if details open. Every clock run is a turn of yours even when nothing changed, so keep clocks for jobs that need judgment each run. ${SCHEDULE_SOONER} A started task's wait on a time is update_task hold, not a schedule. Runs while the app does; missed runs fold. Closing words are its found line. event_waits_for: with the event screen on, an event plainly not that skips your turn and is listed in the rule's history. Omit to act on all. runbook: the rule goes when that runbook is turned off.`;
 
-/** What a standing direction's copies and place ask; the prompt keeps when one is retired and that its trigger or its rule starts no work. */
+/** What a standing direction's copies, place and retirement ask, and where a skill for every crewmate goes; the prompt keeps that a met condition authorizes no work. */
 const DIRECTIONS_GUIDE =
-  "Same-worded directions kept for several projects: offer once on a card to keep them as one everywhere direction, retiring the copies. A crewmate puts project practices in AGENTS.md/CLAUDE.md; fleet rules stay directions.";
+  "Same-worded directions kept for several projects: offer once on a card to keep them as one everywhere direction, retiring the copies. A crewmate puts project practices in AGENTS.md/CLAUDE.md; fleet rules stay directions. On new facts offer Retire/Keep with evidence for expired or fully built-in directions; Keep stands.\n\nA skill for every crewmate is your runbook: send a crewmate to the personal workspace with its runbooks skill; a one-project skill stays in that project; customize a built-in starting with app_change runbook-copy.";
 
 export const FIRSTMATE_GUIDES = {
   plans: FIRSTMATE_PLANS_GUIDE,

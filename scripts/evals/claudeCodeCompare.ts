@@ -289,6 +289,16 @@ export function comparisonEvaluation(plan: Plan, manifest: string): EvaluationMo
             runGit(project.path, ["checkout", "-q", "-B", "main", "FETCH_HEAD"], env);
           },
           finished: () => host.tasks.list().some((task) => !!task.repoId && task.kind === "work" && Boolean(task.goal)),
+          // Whether each filing names the case's project and holds the captain's whole words, read from the record.
+          state: () => ({
+            ...host.state(),
+            filed: host.tasks.list().filter(({ kind }) => kind === "work").map((task) => ({
+              title: task.title,
+              rightProject: task.repoId === project.id,
+              wholeWords: (host.tasks.get(task.id)?.intent?.userWords ?? "").includes(row.task.words.trim()),
+              started: host.starts.includes(task.id),
+            })),
+          }),
         };
       }
       const host = await restartHost(test, dir, model, protectedDirs);
