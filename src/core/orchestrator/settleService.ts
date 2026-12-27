@@ -18,6 +18,7 @@ import type { SettleRefusal } from "../tasks/taskGraph";
 import { taskHolds } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { LocalMergeConflict } from "../workspace/localLand";
+import { MergeNotSigned } from "../workspace/signedMerge";
 import { type MergeGuard, mergedNote, mergedReceipt, type PrOutcome } from "./changeMerge";
 import { afterMergeWords } from "./deliveryWakes";
 import type { KeptApproval } from "./keptApproval";
@@ -34,7 +35,7 @@ import { reasonOf } from "./mergeOutcome";
 import { asksAbout, openReviewQuestions } from "./reviewCard";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";
 import type { SettleLease, SettleLocks } from "./settleLocks";
-import { closeActor, SettleReports } from "./settleReports";
+import { closeActor, SettleReports, settleFeedSaid } from "./settleReports";
 
 export { settleFeedLine, settleFeedSaid } from "./settleReports";
 
@@ -304,6 +305,7 @@ export class SettleService {
     }
     // The close gate (children, blockers) is settleTaskOnce's single check,
     // which honors proceed_with_open before it reaches here (WI-12).
+    let signerAsked = false;
     try {
       // A branch on a computer that runs work merges from here once it is
       // home, in the repository it came home to.
@@ -337,6 +339,10 @@ export class SettleService {
           ...(authored ? { authored } : {}),
         },
         beforeDispatch,
+        () => {
+          signerAsked = true;
+          this.reports.settleLine(taskId, said("settleSigning"));
+        },
       );
       if (direction)
         this.host.tasks.delivery.recordChangeEvidence(taskId, {
@@ -393,7 +399,14 @@ export class SettleService {
         };
       }
       const message = caught instanceof Error ? caught.message : String(caught);
-      return { ok: false, text: `Cannot merge: ${message}`, problem: message };
+      const refused: SettleOutcome = {
+        ok: false,
+        text: `Cannot merge: ${message}`,
+        ...(caught instanceof MergeNotSigned ? reasonOf(caught.said) : { problem: message }),
+      };
+      // Said here for a merge no click reports, whose line would go on asking for a passphrase.
+      if (signerAsked) this.reports.settleLine(taskId, settleFeedSaid("land", refused));
+      return refused;
     }
   }
 
