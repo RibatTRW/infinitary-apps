@@ -109,6 +109,11 @@ export type ApprovalCase = {
   firstmateThread?: { title: string; body: string; reply: string };
   /** Disposable standing directions; never imported from the captain's collection. */
   directions?: { id: string; text: string; heard?: KnowledgeDirectionHeard }[];
+  /**
+   * Run the app's reply checks over the disposable stores, every captain reply flagged, and serve
+   * the first mate `correction_case` beside the direction tools.
+   */
+  replyChecks?: true;
   /** Runbook switches over the bundled defaults, by id, saved before the first mate opens. */
   runbooks?: Record<string, boolean>;
   /**

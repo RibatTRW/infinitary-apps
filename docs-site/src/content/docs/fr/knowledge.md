@@ -21,7 +21,9 @@ Votre second décide quand vos mots sont faits pour durer, et les garde comme co
 Il peut aussi en garder une à partir d’un choix que vous faites sur une carte, quand ce choix doit valoir pour le travail à venir.
 Quand vous corrigez votre équipage dans une réponse, votre second peut proposer, sur une carte intitulée **Garder ceci pour le travail à venir ?**, de garder votre correction là où elle convient : pour un projet, partout ou pour votre second uniquement.
 La carte demande pour l’endroit que votre second propose, comme **Garder pour Harbor**, et peut en proposer un autre, comme **Garder partout** ; la règle est gardée là où le dit le bouton sur lequel vous appuyez.
-Choisissez **Juste cette fois** pour ne rien garder, ou répondez sur la carte pour changer d’abord la formulation ou l’endroit.
+La carte dit aussi que la règle est une consigne permanente gardée par l’app, pas une partie des documents du projet lui-même, et qui la suit.
+Quand une tâche écrit la même règle dans ces documents, la carte nomme cette tâche et dit si la consigne reste ou est retirée une fois la tâche fusionnée.
+Choisissez **Juste cette fois** pour ne rien garder, ou répondez sur la carte pour changer d’abord la formulation ou l’endroit, ou pour mettre plutôt la règle dans les documents du projet lui-même.
 Quand votre correction change une consigne que vous avez déjà, la carte montre la formulation actuelle à côté de la formulation proposée : les mots retirés sont barrés et les mots ajoutés sont surlignés.
 
 Quand vous voulez qu’une règle s’applique dès maintenant pendant qu’une tâche l’intègre à l’app, votre second peut la garder jusqu’à ce que ce travail soit livré : à la fusion de la tâche ou, si le changement vous arrive dans une version, dès qu’une version le contient.

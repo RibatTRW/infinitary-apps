@@ -1800,17 +1800,29 @@ correctionKept	project,text
 correctionKeptEverywhere	text	
 correctionKeptFirstMate	text	
 correctionKeptHere	text	
+correctionOfferAlreadyHas	task	
 correctionOfferDecline		
+correctionOfferFileRetires	task	
+correctionOfferFileStays	task	
+correctionOfferFollowEverywhere	keep	
+correctionOfferFollowFirstMate	keep	
+correctionOfferFollowProject	keep	
 correctionOfferFromConversation		
 correctionOfferFromTask	task	
 correctionOfferKeepEverywhere		
 correctionOfferKeepFirstMate		
 correctionOfferKeepFor	project	
 correctionOfferKeepWording		
+correctionOfferPlace		
+correctionOfferPlaceBoth	everywhere,keep	
+correctionOfferPlaceEach		
+correctionOfferPlaceEverywhere		
+correctionOfferPlaceFirstMate		
 correctionOfferQuestion	project	
 correctionOfferQuestionEverywhere		
 correctionOfferQuestionFirstMate		
 correctionOfferReword		
+correctionOfferRewordOrFile		
 correctionOfferTitle		
 correctionOfferUntilDone	task,title	
 correctionOfferUntilMerges	task	

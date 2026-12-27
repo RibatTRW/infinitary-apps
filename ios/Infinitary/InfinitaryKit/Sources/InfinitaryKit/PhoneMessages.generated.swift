@@ -1806,17 +1806,29 @@ public enum PhoneMessages {
     public static func `correctionKeptEverywhere`(`text`: String) -> String { PhoneWords.format("correctionKeptEverywhere", [`text`]) }
     public static func `correctionKeptFirstMate`(`text`: String) -> String { PhoneWords.format("correctionKeptFirstMate", [`text`]) }
     public static func `correctionKeptHere`(`text`: String) -> String { PhoneWords.format("correctionKeptHere", [`text`]) }
+    public static func `correctionOfferAlreadyHas`(`task`: String) -> String { PhoneWords.format("correctionOfferAlreadyHas", [`task`]) }
     public static func `correctionOfferDecline`() -> String { PhoneWords.format("correctionOfferDecline", []) }
+    public static func `correctionOfferFileRetires`(`task`: String) -> String { PhoneWords.format("correctionOfferFileRetires", [`task`]) }
+    public static func `correctionOfferFileStays`(`task`: String) -> String { PhoneWords.format("correctionOfferFileStays", [`task`]) }
+    public static func `correctionOfferFollowEverywhere`(`keep`: String) -> String { PhoneWords.format("correctionOfferFollowEverywhere", [`keep`]) }
+    public static func `correctionOfferFollowFirstMate`(`keep`: String) -> String { PhoneWords.format("correctionOfferFollowFirstMate", [`keep`]) }
+    public static func `correctionOfferFollowProject`(`keep`: String) -> String { PhoneWords.format("correctionOfferFollowProject", [`keep`]) }
     public static func `correctionOfferFromConversation`() -> String { PhoneWords.format("correctionOfferFromConversation", []) }
     public static func `correctionOfferFromTask`(`task`: String) -> String { PhoneWords.format("correctionOfferFromTask", [`task`]) }
     public static func `correctionOfferKeepEverywhere`() -> String { PhoneWords.format("correctionOfferKeepEverywhere", []) }
     public static func `correctionOfferKeepFirstMate`() -> String { PhoneWords.format("correctionOfferKeepFirstMate", []) }
     public static func `correctionOfferKeepFor`(`project`: String) -> String { PhoneWords.format("correctionOfferKeepFor", [`project`]) }
     public static func `correctionOfferKeepWording`() -> String { PhoneWords.format("correctionOfferKeepWording", []) }
+    public static func `correctionOfferPlace`() -> String { PhoneWords.format("correctionOfferPlace", []) }
+    public static func `correctionOfferPlaceBoth`(`everywhere`: String, `keep`: String) -> String { PhoneWords.format("correctionOfferPlaceBoth", [`everywhere`, `keep`]) }
+    public static func `correctionOfferPlaceEach`() -> String { PhoneWords.format("correctionOfferPlaceEach", []) }
+    public static func `correctionOfferPlaceEverywhere`() -> String { PhoneWords.format("correctionOfferPlaceEverywhere", []) }
+    public static func `correctionOfferPlaceFirstMate`() -> String { PhoneWords.format("correctionOfferPlaceFirstMate", []) }
     public static func `correctionOfferQuestion`(`project`: String) -> String { PhoneWords.format("correctionOfferQuestion", [`project`]) }
     public static func `correctionOfferQuestionEverywhere`() -> String { PhoneWords.format("correctionOfferQuestionEverywhere", []) }
     public static func `correctionOfferQuestionFirstMate`() -> String { PhoneWords.format("correctionOfferQuestionFirstMate", []) }
     public static func `correctionOfferReword`() -> String { PhoneWords.format("correctionOfferReword", []) }
+    public static func `correctionOfferRewordOrFile`() -> String { PhoneWords.format("correctionOfferRewordOrFile", []) }
     public static func `correctionOfferTitle`() -> String { PhoneWords.format("correctionOfferTitle", []) }
     public static func `correctionOfferUntilDone`(`task`: String, `title`: String) -> String { PhoneWords.format("correctionOfferUntilDone", [`task`, `title`]) }
     public static func `correctionOfferUntilMerges`(`task`: String) -> String { PhoneWords.format("correctionOfferUntilMerges", [`task`]) }
@@ -12375,17 +12387,29 @@ extension PhoneWords {
         "correctionKeptEverywhere": ["text"],
         "correctionKeptFirstMate": ["text"],
         "correctionKeptHere": ["text"],
+        "correctionOfferAlreadyHas": ["task"],
         "correctionOfferDecline": [],
+        "correctionOfferFileRetires": ["task"],
+        "correctionOfferFileStays": ["task"],
+        "correctionOfferFollowEverywhere": ["keep"],
+        "correctionOfferFollowFirstMate": ["keep"],
+        "correctionOfferFollowProject": ["keep"],
         "correctionOfferFromConversation": [],
         "correctionOfferFromTask": ["task"],
         "correctionOfferKeepEverywhere": [],
         "correctionOfferKeepFirstMate": [],
         "correctionOfferKeepFor": ["project"],
         "correctionOfferKeepWording": [],
+        "correctionOfferPlace": [],
+        "correctionOfferPlaceBoth": ["everywhere", "keep"],
+        "correctionOfferPlaceEach": [],
+        "correctionOfferPlaceEverywhere": [],
+        "correctionOfferPlaceFirstMate": [],
         "correctionOfferQuestion": ["project"],
         "correctionOfferQuestionEverywhere": [],
         "correctionOfferQuestionFirstMate": [],
         "correctionOfferReword": [],
+        "correctionOfferRewordOrFile": [],
         "correctionOfferTitle": [],
         "correctionOfferUntilDone": ["task", "title"],
         "correctionOfferUntilMerges": ["task"],
