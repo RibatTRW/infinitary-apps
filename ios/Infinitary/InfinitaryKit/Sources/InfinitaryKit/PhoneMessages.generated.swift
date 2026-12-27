@@ -1423,9 +1423,21 @@ public enum PhoneMessages {
     public static func `cardThreadWrittenBy`(`label`: String) -> String { PhoneWords.format("cardThreadWrittenBy", [`label`]) }
     public static func `cardThreadWrittenByAfterClose`(`label`: String) -> String { PhoneWords.format("cardThreadWrittenByAfterClose", [`label`]) }
     public static func `cardTradeoffTable`() -> String { PhoneWords.format("cardTradeoffTable", []) }
+    public static func `cardUpdateChanges`() -> String { PhoneWords.format("cardUpdateChanges", []) }
+    public static func `cardUpdateFileCut`() -> String { PhoneWords.format("cardUpdateFileCut", []) }
+    public static func `cardUpdateFileUnshown`() -> String { PhoneWords.format("cardUpdateFileUnshown", []) }
+    public static func `cardUpdateIt`() -> String { PhoneWords.format("cardUpdateIt", []) }
+    public static func `cardUpdateKeep`() -> String { PhoneWords.format("cardUpdateKeep", []) }
+    public static func `cardUpdateLead`(`from`: String, `name`: String, `to`: String) -> String { PhoneWords.format("cardUpdateLead", [`from`, `name`, `to`]) }
+    public static func `cardUpdateTitle`(`name`: String) -> String { PhoneWords.format("cardUpdateTitle", [`name`]) }
     public static func `cardUseSavedReset`() -> String { PhoneWords.format("cardUseSavedReset", []) }
     public static func `cardUseSavedResets`() -> String { PhoneWords.format("cardUseSavedResets", []) }
     public static func `cardWhyOnlyYou`(`reason`: String) -> String { PhoneWords.format("cardWhyOnlyYou", [`reason`]) }
+    public static func `cardWithdrawnChoices`() -> String { PhoneWords.format("cardWithdrawnChoices", []) }
+    public static func `cardWithdrawnPanel`(`author`: String, `title`: String) -> String { PhoneWords.format("cardWithdrawnPanel", [`author`, `title`]) }
+    public static func `cardWithdrawnRemove`() -> String { PhoneWords.format("cardWithdrawnRemove", []) }
+    public static func `cardWithdrawnRunbook`(`author`: String, `title`: String) -> String { PhoneWords.format("cardWithdrawnRunbook", [`author`, `title`]) }
+    public static func `cardWithdrawnTitle`(`title`: String) -> String { PhoneWords.format("cardWithdrawnTitle", [`title`]) }
     public static func `cardWordingAfter`() -> String { PhoneWords.format("cardWordingAfter", []) }
     public static func `cardWordingBefore`() -> String { PhoneWords.format("cardWordingBefore", []) }
     public static func `cardWorkingCueLabel`() -> String { PhoneWords.format("cardWorkingCueLabel", []) }
@@ -2476,6 +2488,8 @@ public enum PhoneMessages {
     public static func `feedAddRefusedNowhere`(`title`: String) -> String { PhoneWords.format("feedAddRefusedNowhere", [`title`]) }
     public static func `feedAddRefusedSources`(`entries`: String, `title`: String) -> String { PhoneWords.format("feedAddRefusedSources", [`entries`, `title`]) }
     public static func `feedAddRefusedUnreadable`(`title`: String) -> String { PhoneWords.format("feedAddRefusedUnreadable", [`title`]) }
+    public static func `feedAddedChangeFailed`(`title`: String, `why`: String) -> String { PhoneWords.format("feedAddedChangeFailed", [`title`, `why`]) }
+    public static func `feedAddedUpdateListed`(`title`: String, `version`: String) -> String { PhoneWords.format("feedAddedUpdateListed", [`title`, `version`]) }
     public static func `feedAmbientMusicOff`(`style`: String, `volume`: String, `who`: String) -> String { PhoneWords.format("feedAmbientMusicOff", [`style`, `volume`, `who`]) }
     public static func `feedAmbientMusicOffThere`(`computer`: String, `style`: String, `volume`: String, `who`: String) -> String { PhoneWords.format("feedAmbientMusicOffThere", [`computer`, `style`, `volume`, `who`]) }
     public static func `feedAmbientMusicOn`(`style`: String, `volume`: String, `who`: String) -> String { PhoneWords.format("feedAmbientMusicOn", [`style`, `volume`, `who`]) }
@@ -2697,6 +2711,7 @@ public enum PhoneMessages {
     public static func `feedReviewUpdated`() -> String { PhoneWords.format("feedReviewUpdated", []) }
     public static func `feedRunProjectHereInstead`(`computer`: String, `here`: String, `project`: String) -> String { PhoneWords.format("feedRunProjectHereInstead", [`computer`, `here`, `project`]) }
     public static func `feedRunTaskHereInstead`(`computer`: String, `here`: String, `task`: String) -> String { PhoneWords.format("feedRunTaskHereInstead", [`computer`, `here`, `task`]) }
+    public static func `feedRunbookUpdated`(`author`: String, `title`: String, `version`: String) -> String { PhoneWords.format("feedRunbookUpdated", [`author`, `title`, `version`]) }
     public static func `feedRunsOnAutomatic`(`name`: String) -> String { PhoneWords.format("feedRunsOnAutomatic", [`name`]) }
     public static func `feedRunsOnFromHere`(`here`: String, `name`: String, `where`: String) -> String { PhoneWords.format("feedRunsOnFromHere", [`here`, `name`, `where`]) }
     public static func `feedRunsOnHere`(`computer`: String, `here`: String, `name`: String) -> String { PhoneWords.format("feedRunsOnHere", [`computer`, `here`, `name`]) }
@@ -6401,6 +6416,21 @@ public enum PhoneMessages {
     public static func `settingsAddRepositoryNew`() -> String { PhoneWords.format("settingsAddRepositoryNew", []) }
     public static func `settingsAddRepositoryNext`(`key`: String, `project`: String) -> String { PhoneWords.format("settingsAddRepositoryNext", [`key`, `project`]) }
     public static func `settingsAddRepositoryTitle`() -> String { PhoneWords.format("settingsAddRepositoryTitle", []) }
+    public static func `settingsAddedAsking`() -> String { PhoneWords.format("settingsAddedAsking", []) }
+    public static func `settingsAddedFrom`(`author`: String, `source`: String, `version`: String) -> String { PhoneWords.format("settingsAddedFrom", [`author`, `source`, `version`]) }
+    public static func `settingsAddedPanelRemoveAsk`(`name`: String) -> String { PhoneWords.format("settingsAddedPanelRemoveAsk", [`name`]) }
+    public static func `settingsAddedPanels`() -> String { PhoneWords.format("settingsAddedPanels", []) }
+    public static func `settingsAddedStopped`() -> String { PhoneWords.format("settingsAddedStopped", []) }
+    public static func `settingsAddedStoppedShort`() -> String { PhoneWords.format("settingsAddedStoppedShort", []) }
+    public static func `settingsAddedTurnOn`() -> String { PhoneWords.format("settingsAddedTurnOn", []) }
+    public static func `settingsAddedTurnOnNamed`(`name`: String) -> String { PhoneWords.format("settingsAddedTurnOnNamed", [`name`]) }
+    public static func `settingsAddedUpdate`() -> String { PhoneWords.format("settingsAddedUpdate", []) }
+    public static func `settingsAddedUpdateFailed`() -> String { PhoneWords.format("settingsAddedUpdateFailed", []) }
+    public static func `settingsAddedUpdateListed`(`version`: String) -> String { PhoneWords.format("settingsAddedUpdateListed", [`version`]) }
+    public static func `settingsAddedUpdateNamed`(`name`: String, `version`: String) -> String { PhoneWords.format("settingsAddedUpdateNamed", [`name`, `version`]) }
+    public static func `settingsAddedWithdrawnAuthor`() -> String { PhoneWords.format("settingsAddedWithdrawnAuthor", []) }
+    public static func `settingsAddedWithdrawnGone`() -> String { PhoneWords.format("settingsAddedWithdrawnGone", []) }
+    public static func `settingsAddedWithdrawnHarmful`() -> String { PhoneWords.format("settingsAddedWithdrawnHarmful", []) }
     public static func `settingsAppearanceCardFull`() -> String { PhoneWords.format("settingsAppearanceCardFull", []) }
     public static func `settingsAppearanceCardMaximized`() -> String { PhoneWords.format("settingsAppearanceCardMaximized", []) }
     public static func `settingsAppearanceCardSize`() -> String { PhoneWords.format("settingsAppearanceCardSize", []) }
@@ -12025,9 +12055,21 @@ extension PhoneWords {
         "cardThreadWrittenBy": ["label"],
         "cardThreadWrittenByAfterClose": ["label"],
         "cardTradeoffTable": [],
+        "cardUpdateChanges": [],
+        "cardUpdateFileCut": [],
+        "cardUpdateFileUnshown": [],
+        "cardUpdateIt": [],
+        "cardUpdateKeep": [],
+        "cardUpdateLead": ["from", "name", "to"],
+        "cardUpdateTitle": ["name"],
         "cardUseSavedReset": [],
         "cardUseSavedResets": [],
         "cardWhyOnlyYou": ["reason"],
+        "cardWithdrawnChoices": [],
+        "cardWithdrawnPanel": ["author", "title"],
+        "cardWithdrawnRemove": [],
+        "cardWithdrawnRunbook": ["author", "title"],
+        "cardWithdrawnTitle": ["title"],
         "cardWordingAfter": [],
         "cardWordingBefore": [],
         "cardWorkingCueLabel": [],
@@ -13078,6 +13120,8 @@ extension PhoneWords {
         "feedAddRefusedNowhere": ["title"],
         "feedAddRefusedSources": ["entries", "title"],
         "feedAddRefusedUnreadable": ["title"],
+        "feedAddedChangeFailed": ["title", "why"],
+        "feedAddedUpdateListed": ["title", "version"],
         "feedAmbientMusicOff": ["style", "volume", "who"],
         "feedAmbientMusicOffThere": ["computer", "style", "volume", "who"],
         "feedAmbientMusicOn": ["style", "volume", "who"],
@@ -13299,6 +13343,7 @@ extension PhoneWords {
         "feedReviewUpdated": [],
         "feedRunProjectHereInstead": ["computer", "here", "project"],
         "feedRunTaskHereInstead": ["computer", "here", "task"],
+        "feedRunbookUpdated": ["author", "title", "version"],
         "feedRunsOnAutomatic": ["name"],
         "feedRunsOnFromHere": ["here", "name", "where"],
         "feedRunsOnHere": ["computer", "here", "name"],
@@ -17003,6 +17048,21 @@ extension PhoneWords {
         "settingsAddRepositoryNew": [],
         "settingsAddRepositoryNext": ["key", "project"],
         "settingsAddRepositoryTitle": [],
+        "settingsAddedAsking": [],
+        "settingsAddedFrom": ["author", "source", "version"],
+        "settingsAddedPanelRemoveAsk": ["name"],
+        "settingsAddedPanels": [],
+        "settingsAddedStopped": [],
+        "settingsAddedStoppedShort": [],
+        "settingsAddedTurnOn": [],
+        "settingsAddedTurnOnNamed": ["name"],
+        "settingsAddedUpdate": [],
+        "settingsAddedUpdateFailed": [],
+        "settingsAddedUpdateListed": ["version"],
+        "settingsAddedUpdateNamed": ["name", "version"],
+        "settingsAddedWithdrawnAuthor": [],
+        "settingsAddedWithdrawnGone": [],
+        "settingsAddedWithdrawnHarmful": [],
         "settingsAppearanceCardFull": [],
         "settingsAppearanceCardMaximized": [],
         "settingsAppearanceCardSize": [],

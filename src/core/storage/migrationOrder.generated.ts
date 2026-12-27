@@ -9,6 +9,7 @@ import { migration as taskStayStateStep } from "./migration-steps/task-stay-stat
 import { migration as cardAppNoteStep } from "./migration-steps/card-app-note";
 import { migration as pluginListingStep } from "./migration-steps/plugin-listing";
 import { migration as repoMergeNotesStep } from "./migration-steps/repo-merge-notes";
+import { migration as pluginListingStateStep } from "./migration-steps/plugin-listing-state";
 
 export const MIGRATION_STEPS: readonly Migration[] = [
   cardRowEndingsStep,
@@ -20,4 +21,5 @@ export const MIGRATION_STEPS: readonly Migration[] = [
   cardAppNoteStep,
   pluginListingStep,
   repoMergeNotesStep,
+  pluginListingStateStep,
 ];

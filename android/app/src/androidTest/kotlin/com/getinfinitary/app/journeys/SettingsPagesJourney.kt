@@ -442,7 +442,52 @@ class SettingsPagesJourney : TalkJourney() {
             requireSoon("The first runbook never turned on", 20_000) { device.findObject(first)?.isChecked == true }
             keeps("runbooks.sequences", "true")
         }
+        addedRunbook()
         projectRunbooks()
+    }
+
+    /**
+     * INF-17153's approved plan, part "updates-and-withdrawals": a runbook added from Community names its author and
+     * version and says a newer one is listed. Update puts the update's card up on the phone, Update it brings the new
+     * version in, and Remove asks once before the computer removes it.
+     */
+    private fun addedRunbook() {
+        val book = By.res("runbook-standup-notes")
+        val remove = By.res("runbook-remove-standup-notes")
+        settingsReveal(remove, "the added runbook's Remove")
+        requireWordsIn(By.res("runbook-from-standup-notes"), "By ana-r", whole = false)
+        requireWordsIn(By.res("runbook-from-standup-notes"), "version 1.0.0", whole = false)
+        requireSoon("The added runbook's Update never showed", 20_000) { device.findObject(By.res("runbook-update-standup-notes")) != null }
+        appearances("settings-runbooks-added", remove, "the added runbook's Remove")
+        pressWhenOn(By.res("runbook-update-standup-notes"))
+        requireVisible(By.text("Its card is waiting for your answer."), "the row saying its card waits", 20_000)
+        backToList()
+        back()
+        requireThat(waitForGone(By.res("settings-sheet")), "Settings closes on the update's card")
+        val card = "Update Standup notes?"
+        val take = By.res("card-action-add")
+        showCard(card)
+        waitForShownBodyRevealed()
+        picture("settings-runbook-update-card")
+        keeps("runbookVersions.standup-notes", "1.0.0")
+        reveal(take, "Update it")
+        waitUntilEnabled(take, "Update it")
+        reveal(take, "Update it").tapWhenStill()
+        requireThat(waitForGone(By.res("card-title").text(card), 20_000), "The answered card leaves the phone")
+        keeps("runbookVersions.standup-notes", "1.1.0")
+
+        tap(By.res("settings-button"))
+        pressRow("runbooks")
+        settingsReveal(remove, "the added runbook's Remove")
+        requireWordsIn(By.res("runbook-from-standup-notes"), "version 1.1.0", whole = false)
+        requireThat(waitForGone(By.res("runbook-update-standup-notes"), 10_000), "Update goes once the newest version is in")
+        pressWhenOn(remove)
+        requireVisible(By.res("runbook-remove-keep"), "the question's Keep", 20_000).tapWhenStill()
+        keeps("runbooks.standup-notes", "true")
+        pressWhenOn(remove)
+        requireVisible(By.res("runbook-remove-confirm"), "the question's Remove", 20_000).tapWhenStill()
+        requireSoon("The added runbook never left the page", 20_000) { device.findObject(book) == null }
+        keeps("runbooks.standup-notes", null)
     }
 
     /**
@@ -766,8 +811,8 @@ class SettingsPagesJourney : TalkJourney() {
         settingsReveal(selector, "$selector").tapWhenStill()
     }
 
-    /** What the computer holds at a dotted path of `settings-state`, read once the page showed the change. */
-    private fun keeps(path: String, expected: String) {
+    /** What the computer holds at a dotted path of `settings-state`, null for nothing there, read once the page showed the change. */
+    private fun keeps(path: String, expected: String?) {
         var kept: String? = null
         requireSoon("The computer keeps $path = $kept, not $expected", 20_000) {
             var value: Any? = home("settings-state", method = "GET")

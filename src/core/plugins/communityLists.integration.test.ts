@@ -49,6 +49,7 @@ describe("Community's lists", () => {
       );
       const look = await lists.look("standup-notes");
       expect(look.state === "runbook" && look.files.map((file) => [file.name, file.text])).toEqual([
+        ["crew.md", "End each report with a line for the notes.\n"],
         ["guide.md", "Gather yesterday.\n"],
         ["logo.png", undefined],
         ["mark.txt", "x"],

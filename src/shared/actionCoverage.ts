@@ -483,6 +483,18 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The captain's Share on a panel's or runbook's row starts the task the first mate starts itself when asked to share one (the Share runbook)",
   ],
+  "inf:settings:added-panels:remove": [
+    "destructive",
+    "Deletes an added panel's files and saved data on the captain's Remove in Settings → Panels; the first mate removes one through personalize",
+  ],
+  "inf:settings:added:update": [
+    "consent",
+    "The captain's Update on an added panel or runbook's row; the first mate asks for the same version through install_plugin",
+  ],
+  "inf:settings:added:turn-on": [
+    "consent",
+    "The captain's Turn back on for an added panel or runbook withdrawn as harmful: only their own click serves it again",
+  ],
   "inf:plugins:remove": [
     "destructive",
     "The captain's own Remove of a panel after its question deletes its files and saved data; the first mate removes one through personalize",

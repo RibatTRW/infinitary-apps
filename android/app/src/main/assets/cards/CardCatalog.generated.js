@@ -49926,6 +49926,255 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `The tradeoff as a table`;
   }
+  function cardUpdateChanges() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الذي يتغيّر`;
+      case "cs":
+        return `Co se změní`;
+      case "de":
+        return `Was sich ändert`;
+      case "es":
+        return `Qué cambia`;
+      case "fr":
+        return `Ce qui change`;
+      case "ja":
+        return `変更内容`;
+      case "ko":
+        return `바뀌는 내용`;
+      case "pl":
+        return `Co się zmienia`;
+      case "pt-BR":
+        return `O que muda`;
+      case "ru":
+        return `Что изменится`;
+      case "vi":
+        return `Những gì thay đổi`;
+      case "zh-Hans":
+        return `更改内容`;
+      case "zh-Hant":
+        return `變更內容`;
+      case "en-XA":
+        return `[Ŵĥáţ çĥáñĝéš ~~~~]`;
+      case "ar-XB":
+        return `‮What changes‬`;
+    }
+    return `What changes`;
+  }
+  function cardUpdateFileCut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يظهر الجزء المتغيّر فقط. بقية الملف كما هي.`;
+      case "cs":
+        return `Zobrazuje se jen změněná část. Zbytek souboru je stejný.`;
+      case "de":
+        return `Nur der geänderte Teil wird gezeigt. Der Rest der Datei ist gleich.`;
+      case "es":
+        return `Solo se muestra la parte que cambió. El resto del archivo es igual.`;
+      case "fr":
+        return `Seule la partie modifiée est affichée. Le reste du fichier est identique.`;
+      case "ja":
+        return `変更された部分だけを表示しています。ファイルの残りは同じです。`;
+      case "ko":
+        return `바뀐 부분만 보여요. 파일의 나머지는 그대로예요.`;
+      case "pl":
+        return `Widać tylko zmienioną część. Reszta pliku jest taka sama.`;
+      case "pt-BR":
+        return `Só a parte alterada aparece. O resto do arquivo é igual.`;
+      case "ru":
+        return `Показана только изменённая часть. Остальной файл прежний.`;
+      case "vi":
+        return `Chỉ hiện phần đã thay đổi. Phần còn lại của tệp vẫn như cũ.`;
+      case "zh-Hans":
+        return `只显示更改的部分。文件的其余部分不变。`;
+      case "zh-Hant":
+        return `只顯示變更的部分。檔案的其餘部分不變。`;
+      case "en-XA":
+        return `[Öñļý ţĥé çĥáñĝéð þáŕţ îš šĥöŵñ. Ţĥé ŕéšţ öƒ ţĥé ƒîļé îš ţĥé šáɱé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only the changed part is shown. The rest of the file is the same.‬`;
+    }
+    return `Only the changed part is shown. The rest of the file is the same.`;
+  }
+  function cardUpdateFileUnshown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس نصًا، أو أطول من أن يُعرض هنا.`;
+      case "cs":
+        return `Není to text, nebo je na zobrazení tady příliš dlouhý.`;
+      case "de":
+        return `Kein Text oder zu lang, um hier gezeigt zu werden.`;
+      case "es":
+        return `No es texto o es demasiado largo para mostrarlo aquí.`;
+      case "fr":
+        return `Ce n’est pas du texte, ou c’est trop long pour être affiché ici.`;
+      case "ja":
+        return `テキストではないか、長すぎるためここには表示できません。`;
+      case "ko":
+        return `텍스트가 아니거나 여기에 보여주기에는 너무 길어요.`;
+      case "pl":
+        return `To nie jest tekst albo jest zbyt długi, by go tu pokazać.`;
+      case "pt-BR":
+        return `Não é texto ou é longo demais para mostrar aqui.`;
+      case "ru":
+        return `Это не текст, или он слишком длинный, чтобы показать его здесь.`;
+      case "vi":
+        return `Không phải văn bản, hoặc quá dài để hiện ở đây.`;
+      case "zh-Hans":
+        return `它不是文本，或者太长，无法在这里显示。`;
+      case "zh-Hant":
+        return `它不是文字，或者太長，無法在這裡顯示。`;
+      case "en-XA":
+        return `[Îţ îš ñöţ ţéẋţ, öŕ ţöö ļöñĝ ţö šĥöŵ ĥéŕé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is not text, or too long to show here.‬`;
+    }
+    return `It is not text, or too long to show here.`;
+  }
+  function cardUpdateIt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحديثه`;
+      case "cs":
+        return `Aktualizovat`;
+      case "de":
+        return `Aktualisieren`;
+      case "es":
+        return `Actualizar`;
+      case "fr":
+        return `Mettre à jour`;
+      case "ja":
+        return `更新する`;
+      case "ko":
+        return `업데이트하기`;
+      case "pl":
+        return `Zaktualizuj`;
+      case "pt-BR":
+        return `Atualizar`;
+      case "ru":
+        return `Обновить`;
+      case "vi":
+        return `Cập nhật`;
+      case "zh-Hans":
+        return `更新`;
+      case "zh-Hant":
+        return `更新`;
+      case "en-XA":
+        return `[Ûþðáţé îţ ~~~]`;
+      case "ar-XB":
+        return `‮Update it‬`;
+    }
+    return `Update it`;
+  }
+  function cardUpdateKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاحتفاظ بالقديم`;
+      case "cs":
+        return `Ponechat starou verzi`;
+      case "de":
+        return `Alte Version behalten`;
+      case "es":
+        return `Conservar la anterior`;
+      case "fr":
+        return `Garder l’ancienne version`;
+      case "ja":
+        return `今の版のままにする`;
+      case "ko":
+        return `이전 버전 유지`;
+      case "pl":
+        return `Zostaw starą wersję`;
+      case "pt-BR":
+        return `Manter a antiga`;
+      case "ru":
+        return `Оставить старую версию`;
+      case "vi":
+        return `Giữ bản cũ`;
+      case "zh-Hans":
+        return `保留旧版本`;
+      case "zh-Hant":
+        return `保留舊版本`;
+      case "en-XA":
+        return `[Ķééþ ţĥé öļð öñé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep the old one‬`;
+    }
+    return `Keep the old one`;
+  }
+  function cardUpdateLead(input) {
+    const from = input.from;
+    const name = input.name;
+    const to = input.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستحل النسخة ${to} من ${name} محل النسخة ${from} التي أضفتها.`;
+      case "cs":
+        return `Verze ${to} položky ${name} by nahradila verzi ${from}, kterou jste přidali.`;
+      case "de":
+        return `Version ${to} von ${name} würde die Version ${from} ersetzen, die du hinzugefügt hast.`;
+      case "es":
+        return `La versión ${to} de ${name} reemplazaría la versión ${from} que agregaste.`;
+      case "fr":
+        return `La version ${to} de ${name} remplacerait la version ${from} que vous avez ajoutée.`;
+      case "ja":
+        return `${name} のバージョン ${to} が、追加済みのバージョン ${from} を置き換えます。`;
+      case "ko":
+        return `${name}의 버전 ${to}이(가) 추가해 둔 버전 ${from}을(를) 대신하게 돼요.`;
+      case "pl":
+        return `Wersja ${to} pozycji ${name} zastąpi dodaną przez ciebie wersję ${from}.`;
+      case "pt-BR":
+        return `A versão ${to} de ${name} substituiria a versão ${from} que você adicionou.`;
+      case "ru":
+        return `Версия ${to} «${name}» заменит добавленную вами версию ${from}.`;
+      case "vi":
+        return `Phiên bản ${to} của ${name} sẽ thay phiên bản ${from} mà bạn đã thêm.`;
+      case "zh-Hans":
+        return `${name} 的版本 ${to} 将替换你添加的版本 ${from}。`;
+      case "zh-Hant":
+        return `${name} 的版本 ${to} 將取代你加入的版本 ${from}。`;
+      case "en-XA":
+        return `[Ṽéŕšîöñ ${to} öƒ ${name} ŵöûļð ŕéþļáçé ţĥé ṽéŕšîöñ ${from} ýöû áððéð. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Version ‬${to}‮ of ‬${name}‮ would replace the version ‬${from}‮ you added.‬`;
+    }
+    return `Version ${to} of ${name} would replace the version ${from} you added.`;
+  }
+  function cardUpdateTitle(input) {
+    const name = input.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحديث ${name}؟`;
+      case "cs":
+        return `Aktualizovat ${name}?`;
+      case "de":
+        return `${name} aktualisieren?`;
+      case "es":
+        return `¿Actualizar ${name}?`;
+      case "fr":
+        return `Mettre à jour ${name} ?`;
+      case "ja":
+        return `${name} を更新しますか？`;
+      case "ko":
+        return `${name}을(를) 업데이트할까요?`;
+      case "pl":
+        return `Zaktualizować ${name}?`;
+      case "pt-BR":
+        return `Atualizar ${name}?`;
+      case "ru":
+        return `Обновить ${name}?`;
+      case "vi":
+        return `Cập nhật ${name}?`;
+      case "zh-Hans":
+        return `更新 ${name}？`;
+      case "zh-Hant":
+        return `更新 ${name}？`;
+      case "en-XA":
+        return `[Ûþðáţé ${name}? ~~~]`;
+      case "ar-XB":
+        return `‮Update ‬${name}‮?‬`;
+    }
+    return `Update ${name}?`;
+  }
   function cardUseSavedReset() {
     switch (currentLanguage()) {
       case "ar":
@@ -50031,6 +50280,186 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Why only you: ‬${reason}`;
     }
     return `Why only you: ${reason}`;
+  }
+  function cardWithdrawnChoices() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحذف الإزالة ملفاته وبياناته المحفوظة. ويستخدم التشغيل مجددًا النسخة التي أضفتها كما هي.`;
+      case "cs":
+        return `Odebrat smaže soubory a uložená data. Znovu zapnout použije kopii, kterou jste přidali, beze změny.`;
+      case "de":
+        return `Entfernen löscht die Dateien und gespeicherten Daten. Wieder einschalten nutzt die Kopie, die du hinzugefügt hast, unverändert.`;
+      case "es":
+        return `Quitar borra sus archivos y datos guardados. Volver a activar usa la copia que agregaste, sin cambios.`;
+      case "fr":
+        return `Retirer supprime ses fichiers et ses données enregistrées. Réactiver utilise la copie que vous avez ajoutée, inchangée.`;
+      case "ja":
+        return `「削除」を選ぶと、ファイルと保存データが削除されます。「オンに戻す」を選ぶと、追加したコピーをそのまま使います。`;
+      case "ko":
+        return `제거하면 파일과 저장된 데이터가 삭제돼요. 다시 켜면 추가해 둔 사본을 그대로 사용해요.`;
+      case "pl":
+        return `Usunięcie kasuje pliki i zapisane dane. Ponowne włączenie używa dodanej przez ciebie kopii bez zmian.`;
+      case "pt-BR":
+        return `Remover apaga os arquivos e os dados salvos. Ativar de novo usa a cópia que você adicionou, sem alterações.`;
+      case "ru":
+        return `«Удалить» сотрёт файлы и сохранённые данные. «Включить снова» вернёт добавленную вами копию без изменений.`;
+      case "vi":
+        return `Gỡ bỏ sẽ xóa các tệp và dữ liệu đã lưu. Bật lại sẽ dùng đúng bản bạn đã thêm, không thay đổi.`;
+      case "zh-Hans":
+        return `“移除”会删除它的文件和保存的数据。“重新开启”会原样使用你添加的副本。`;
+      case "zh-Hant":
+        return `「移除」會刪除它的檔案和儲存的資料。「重新開啟」會原樣使用你加入的副本。`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ðéļéţéš îţš ƒîļéš áñð šáṽéð ðáţá. Ţûŕñ ƀáçķ öñ ûšéš ţĥé çöþý ýöû áððéð, ûñçĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove deletes its files and saved data. Turn back on uses the copy you added, unchanged.‬`;
+    }
+    return `Remove deletes its files and saved data. Turn back on uses the copy you added, unchanged.`;
+  }
+  function cardWithdrawnPanel(input) {
+    const author = input.author;
+    const title = input.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُحبت ${title}، وهي لوحة من ${author}، من المجتمع لأن مراجعةً وجدت أنها ضارة. نسختك متوقفة: لا ترسم شيئًا ولا تقرأ شيئًا.`;
+      case "cs":
+        return `${title}, panel od autora ${author}, byl stažen z Komunity, protože ho posouzení označilo jako škodlivý. Vaše kopie je zastavená: nic nekreslí a nic nečte.`;
+      case "de":
+        return `${title}, ein Panel von ${author}, wurde aus Community zurückgezogen, weil ein Review es als schädlich eingestuft hat. Deine Kopie ist gestoppt: Sie zeigt nichts an und liest nichts.`;
+      case "es":
+        return `${title}, un panel de ${author}, se retiró de Comunidad porque una revisión lo consideró dañino. Tu copia está detenida: no muestra ni lee nada.`;
+      case "fr":
+        return `${title}, un panneau de ${author}, a été retiré de Communauté parce qu’une revue l’a jugé nuisible. Votre copie est arrêtée : elle n’affiche rien et ne lit rien.`;
+      case "ja":
+        return `${author} のパネル ${title} は、審査で有害と判断されたため、コミュニティから取り下げられました。手元のコピーは停止中で、何も表示せず、何も読み取りません。`;
+      case "ko":
+        return `${author}의 패널 ${title}은(는) 검토에서 해롭다고 판단되어 커뮤니티에서 내려갔어요. 사본은 중지되어 아무것도 그리거나 읽지 않아요.`;
+      case "pl":
+        return `${title}, panel od ${author}, wycofano z sekcji Społeczność, bo recenzja uznała go za szkodliwy. Twoja kopia jest zatrzymana: niczego nie rysuje i nie odczytuje.`;
+      case "pt-BR":
+        return `${title}, um painel de ${author}, foi retirado de Comunidade porque uma revisão o considerou nocivo. Sua cópia está parada: não mostra nem lê nada.`;
+      case "ru":
+        return `Панель ${title} (автор: ${author}) отозвана из раздела «Сообщество»: ревью признало её вредоносной. Ваша копия остановлена: она ничего не показывает и не читает.`;
+      case "vi":
+        return `${title}, một bảng của ${author}, đã bị rút khỏi Cộng đồng vì một lượt rà soát cho thấy nó gây hại. Bản của bạn đã dừng: không hiển thị và không đọc gì.`;
+      case "zh-Hans":
+        return `${author} 的面板 ${title} 已从社区撤下，因为审查认定它有害。你的副本已停止：不显示也不读取任何内容。`;
+      case "zh-Hant":
+        return `${author} 的面板 ${title} 已從社群撤下，因為審查認定它有害。你的副本已停止：不顯示也不讀取任何內容。`;
+      case "en-XA":
+        return `[${title}, á þáñéļ ƀý ${author}, ŵáš ŵîţĥðŕáŵñ ƒŕöɱ Çöɱɱûñîţý ƀéçáûšé á ŕéṽîéŵ ƒöûñð îţ ĥáŕɱƒûļ. Ýöûŕ çöþý îš šţöþþéð: îţ ðŕáŵš ñöţĥîñĝ áñð ŕéáðš ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${title}‮, a panel by ‬${author}‮, was withdrawn from Community because a review found it harmful. Your copy is stopped: it draws nothing and reads nothing.‬`;
+    }
+    return `${title}, a panel by ${author}, was withdrawn from Community because a review found it harmful. Your copy is stopped: it draws nothing and reads nothing.`;
+  }
+  function cardWithdrawnRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "cs":
+        return `Odebrat`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `제거`;
+      case "pl":
+        return `Usuń`;
+      case "pt-BR":
+        return `Remover`;
+      case "ru":
+        return `Удалить`;
+      case "vi":
+        return `Gỡ bỏ`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function cardWithdrawnRunbook(input) {
+    const author = input.author;
+    const title = input.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُحب ${title}، وهو دليل تشغيل من ${author}، من المجتمع لأن مراجعةً وجدت أنه ضار. نسختك متوقفة: لم يعد نائب القبطان والطاقم يتلقون إرشاداته.`;
+      case "cs":
+        return `${title}, postup od autora ${author}, byl stažen z Komunity, protože ho posouzení označilo jako škodlivý. Vaše kopie je zastavená: první důstojník a posádka už jeho pokyny nedostávají.`;
+      case "de":
+        return `${title}, ein Leitfaden von ${author}, wurde aus Community zurückgezogen, weil ein Review ihn als schädlich eingestuft hat. Deine Kopie ist gestoppt: Dein erster Offizier und deine Crew bekommen seine Anleitungen nicht mehr.`;
+      case "es":
+        return `${title}, un manual de ${author}, se retiró de Comunidad porque una revisión lo consideró dañino. Tu copia está detenida: tu primer oficial y tu tripulación ya no reciben sus guías.`;
+      case "fr":
+        return `${title}, une procédure de ${author}, a été retirée de Communauté parce qu’une revue l’a jugée nuisible. Votre copie est arrêtée : votre second et votre équipage ne reçoivent plus ses consignes.`;
+      case "ja":
+        return `${author} のランブック ${title} は、審査で有害と判断されたため、コミュニティから取り下げられました。手元のコピーは停止中で、一等航海士と乗組員にはこのガイダンスが渡りません。`;
+      case "ko":
+        return `${author}의 런북 ${title}은(는) 검토에서 해롭다고 판단되어 커뮤니티에서 내려갔어요. 사본은 중지되어 일등항해사와 선원들이 더 이상 이 안내를 받지 않아요.`;
+      case "pl":
+        return `${title}, procedurę od ${author}, wycofano z sekcji Społeczność, bo recenzja uznała ją za szkodliwą. Twoja kopia jest zatrzymana: pierwszy oficer i załoga nie dostają już jej wskazówek.`;
+      case "pt-BR":
+        return `${title}, um manual de ${author}, foi retirado de Comunidade porque uma revisão o considerou nocivo. Sua cópia está parada: seu imediato e sua tripulação não recebem mais as orientações dele.`;
+      case "ru":
+        return `Руководство ${title} (автор: ${author}) отозвано из раздела «Сообщество»: ревью признало его вредоносным. Ваша копия остановлена: старпом и экипаж больше не получают его рекомендаций.`;
+      case "vi":
+        return `${title}, một quy trình của ${author}, đã bị rút khỏi Cộng đồng vì một lượt rà soát cho thấy nó gây hại. Bản của bạn đã dừng: thuyền phó và thủy thủ đoàn không còn nhận hướng dẫn của nó.`;
+      case "zh-Hans":
+        return `${author} 的操作手册 ${title} 已从社区撤下，因为审查认定它有害。你的副本已停止：你的大副和船员不再收到它的指导。`;
+      case "zh-Hant":
+        return `${author} 的作業手冊 ${title} 已從社群撤下，因為審查認定它有害。你的副本已停止：你的大副和船員不再收到它的指引。`;
+      case "en-XA":
+        return `[${title}, á ŕûñƀööķ ƀý ${author}, ŵáš ŵîţĥðŕáŵñ ƒŕöɱ Çöɱɱûñîţý ƀéçáûšé á ŕéṽîéŵ ƒöûñð îţ ĥáŕɱƒûļ. Ýöûŕ çöþý îš šţöþþéð: ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ñö ļöñĝéŕ ĝéţ îţš ĝûîðáñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${title}‮, a runbook by ‬${author}‮, was withdrawn from Community because a review found it harmful. Your copy is stopped: your first mate and crew no longer get its guidance.‬`;
+    }
+    return `${title}, a runbook by ${author}, was withdrawn from Community because a review found it harmful. Your copy is stopped: your first mate and crew no longer get its guidance.`;
+  }
+  function cardWithdrawnTitle(input) {
+    const title = input.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُحب ${title} لأنه ضار`;
+      case "cs":
+        return `Položka ${title} byla stažena jako škodlivá`;
+      case "de":
+        return `${title} wurde als schädlich zurückgezogen`;
+      case "es":
+        return `${title} se retiró por ser dañino`;
+      case "fr":
+        return `${title} : élément retiré car nuisible`;
+      case "ja":
+        return `${title} は有害なため取り下げられました`;
+      case "ko":
+        return `${title}이(가) 해로워서 내려갔어요`;
+      case "pl":
+        return `Pozycję ${title} wycofano jako szkodliwą`;
+      case "pt-BR":
+        return `${title} foi retirado por ser nocivo`;
+      case "ru":
+        return `Публикация ${title} отозвана как вредоносная`;
+      case "vi":
+        return `${title} đã bị rút vì gây hại`;
+      case "zh-Hans":
+        return `${title} 因有害已被撤下`;
+      case "zh-Hant":
+        return `${title} 因有害已被撤下`;
+      case "en-XA":
+        return `[${title} ŵáš ŵîţĥðŕáŵñ áš ĥáŕɱƒûļ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${title}‮ was withdrawn as harmful‬`;
+    }
+    return `${title} was withdrawn as harmful`;
   }
   function cardWordingAfter() {
     switch (currentLanguage()) {
@@ -87901,6 +88330,80 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Could not add "${title}": a source of your organization's policy could not be read, so no runbook or panel can be added from anywhere.`;
   }
+  function feedAddedChangeFailed(input) {
+    const title = input.title;
+    const why = input.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تغيير "${title}": ${why}`;
+      case "cs":
+        return `„${title}“ se nepodařilo změnit: ${why}`;
+      case "de":
+        return `„${title}“ konnte nicht geändert werden: ${why}`;
+      case "es":
+        return `No se pudo cambiar «${title}»: ${why}`;
+      case "fr":
+        return `Impossible de modifier « ${title} » : ${why}`;
+      case "ja":
+        return `「${title}」を変更できませんでした：${why}`;
+      case "ko":
+        return `"${title}"을(를) 변경하지 못했어요: ${why}`;
+      case "pl":
+        return `Nie udało się zmienić „${title}”: ${why}`;
+      case "pt-BR":
+        return `Não foi possível alterar "${title}": ${why}`;
+      case "ru":
+        return `Не удалось изменить «${title}»: ${why}`;
+      case "vi":
+        return `Không thể thay đổi "${title}": ${why}`;
+      case "zh-Hans":
+        return `无法更改“${title}”：${why}`;
+      case "zh-Hant":
+        return `無法變更「${title}」：${why}`;
+      case "en-XA":
+        return `[Çöûļð ñöţ çĥáñĝé "${title}": ${why} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not change "‬${title}‮": ‬${why}`;
+    }
+    return `Could not change "${title}": ${why}`;
+  }
+  function feedAddedUpdateListed(input) {
+    const title = input.title;
+    const version = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لـ"${title}" نسخة أحدث في المجتمع، ${version}. حدّثه من الإعدادات.`;
+      case "cs":
+        return `„${title}“ má v Komunitě novější verzi ${version}. Aktualizujte ji v Nastavení.`;
+      case "de":
+        return `„${title}“ hat in Community eine neuere Version, ${version}. Aktualisiere in den Einstellungen.`;
+      case "es":
+        return `«${title}» tiene una versión más nueva en Comunidad, ${version}. Actualízalo en Configuración.`;
+      case "fr":
+        return `« ${title} » a une version plus récente dans Communauté, ${version}. Mettez à jour dans les Réglages.`;
+      case "ja":
+        return `「${title}」の新しいバージョン ${version} がコミュニティにあります。設定で更新できます。`;
+      case "ko":
+        return `"${title}"의 새 버전 ${version}이(가) 커뮤니티에 있어요. 설정에서 업데이트하세요.`;
+      case "pl":
+        return `„${title}” ma nowszą wersję w sekcji Społeczność: ${version}. Zaktualizuj ją w Ustawieniach.`;
+      case "pt-BR":
+        return `"${title}" tem uma versão mais nova em Comunidade, ${version}. Atualize em Ajustes.`;
+      case "ru":
+        return `У «${title}» есть новая версия в разделе «Сообщество»: ${version}. Обновите в настройках.`;
+      case "vi":
+        return `"${title}" có phiên bản mới hơn trong Cộng đồng, ${version}. Hãy cập nhật trong Cài đặt.`;
+      case "zh-Hans":
+        return `“${title}”在社区有新版本 ${version}。请在设置中更新。`;
+      case "zh-Hant":
+        return `「${title}」在社群有新版本 ${version}。請在設定中更新。`;
+      case "en-XA":
+        return `["${title}" ĥáš á ñéŵéŕ ṽéŕšîöñ îñ Çöɱɱûñîţý, ${version}. Ûþðáţé îţ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮"‬${title}‮" has a newer version in Community, ‬${version}‮. Update it in Settings.‬`;
+    }
+    return `"${title}" has a newer version in Community, ${version}. Update it in Settings.`;
+  }
   function feedAmbientMusicOff(input) {
     const style = input.style;
     const volume = input.volume;
@@ -96422,6 +96925,44 @@ var PhoneCardCatalog = (function(exports) {
         return `‮To run it ‬${here}‮ instead, ask your first mate to run ‬${task}‮ on ‬${computer}‮.‬`;
     }
     return `To run it ${here} instead, ask your first mate to run ${task} on ${computer}.`;
+  }
+  function feedRunbookUpdated(input) {
+    const author = input.author;
+    const title = input.title;
+    const version = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُدّث "${title}"، وهو دليل تشغيل من ${author}، إلى ${version}`;
+      case "cs":
+        return `„${title}“, postup od autora ${author}, aktualizován na ${version}`;
+      case "de":
+        return `„${title}“, ein Leitfaden von ${author}, auf ${version} aktualisiert`;
+      case "es":
+        return `Se actualizó «${title}», un manual de ${author}, a ${version}`;
+      case "fr":
+        return `« ${title} », une procédure de ${author}, mise à jour vers ${version}`;
+      case "ja":
+        return `${author} のランブック「${title}」を ${version} に更新しました`;
+      case "ko":
+        return `${author}의 런북 "${title}"을(를) ${version}(으)로 업데이트했어요`;
+      case "pl":
+        return `Zaktualizowano „${title}”, procedurę od ${author}, do ${version}`;
+      case "pt-BR":
+        return `"${title}", um manual de ${author}, atualizado para ${version}`;
+      case "ru":
+        return `Руководство «${title}» (автор: ${author}) обновлено до ${version}`;
+      case "vi":
+        return `Đã cập nhật "${title}", một quy trình của ${author}, lên ${version}`;
+      case "zh-Hans":
+        return `已将 ${author} 的操作手册“${title}”更新到 ${version}`;
+      case "zh-Hant":
+        return `已將 ${author} 的作業手冊「${title}」更新到 ${version}`;
+      case "en-XA":
+        return `[Ûþðáţéð "${title}", á ŕûñƀööķ ƀý ${author}, ţö ${version} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Updated "‬${title}‮", a runbook by ‬${author}‮, to ‬${version}`;
+    }
+    return `Updated "${title}", a runbook by ${author}, to ${version}`;
   }
   function feedRunsOnAutomatic(input) {
     const name = input.name;
@@ -193097,6 +193638,539 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Add a repository‬`;
     }
     return `Add a repository`;
+  }
+  function settingsAddedAsking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقته بانتظار إجابتك.`;
+      case "cs":
+        return `Jeho karta čeká na vaši odpověď.`;
+      case "de":
+        return `Die Karte wartet auf deine Antwort.`;
+      case "es":
+        return `Su tarjeta espera tu respuesta.`;
+      case "fr":
+        return `Sa carte attend votre réponse.`;
+      case "ja":
+        return `カードが回答を待っています。`;
+      case "ko":
+        return `카드가 답을 기다리고 있어요.`;
+      case "pl":
+        return `Karta tej pozycji czeka na twoją odpowiedź.`;
+      case "pt-BR":
+        return `O cartão dele espera a sua resposta.`;
+      case "ru":
+        return `Карточка ждёт вашего ответа.`;
+      case "vi":
+        return `Thẻ của mục này đang chờ câu trả lời của bạn.`;
+      case "zh-Hans":
+        return `它的卡片正在等你回答。`;
+      case "zh-Hant":
+        return `它的卡片正在等你回答。`;
+      case "en-XA":
+        return `[Îţš çáŕð îš ŵáîţîñĝ ƒöŕ ýöûŕ áñšŵéŕ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its card is waiting for your answer.‬`;
+    }
+    return `Its card is waiting for your answer.`;
+  }
+  function settingsAddedFrom(input) {
+    const author = input.author;
+    const source = input.source;
+    const version = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `من ${author} · ${source} · النسخة ${version}`;
+      case "cs":
+        return `Autor ${author} · ${source} · verze ${version}`;
+      case "de":
+        return `Von ${author} · ${source} · Version ${version}`;
+      case "es":
+        return `De ${author} · ${source} · versión ${version}`;
+      case "fr":
+        return `Par ${author} · ${source} · version ${version}`;
+      case "ja":
+        return `作者 ${author} · ${source} · バージョン ${version}`;
+      case "ko":
+        return `제작 ${author} · ${source} · 버전 ${version}`;
+      case "pl":
+        return `Od ${author} · ${source} · wersja ${version}`;
+      case "pt-BR":
+        return `De ${author} · ${source} · versão ${version}`;
+      case "ru":
+        return `Автор: ${author} · ${source} · версия ${version}`;
+      case "vi":
+        return `Của ${author} · ${source} · phiên bản ${version}`;
+      case "zh-Hans":
+        return `作者 ${author} · ${source} · 版本 ${version}`;
+      case "zh-Hant":
+        return `作者 ${author} · ${source} · 版本 ${version}`;
+      case "en-XA":
+        return `[Ɓý ${author} · ${source} · ṽéŕšîöñ ${version} ~~~~~~]`;
+      case "ar-XB":
+        return `‮By ‬${author}‮ · ‬${source}‮ · version ‬${version}`;
+    }
+    return `By ${author} · ${source} · version ${version}`;
+  }
+  function settingsAddedPanelRemoveAsk(input) {
+    const name = input.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة ${name}؟ تُزال معه ملفاته وبياناته المحفوظة.`;
+      case "cs":
+        return `Odebrat ${name}? Odeberou se i soubory a uložená data.`;
+      case "de":
+        return `${name} entfernen? Die Dateien und gespeicherten Daten werden mit entfernt.`;
+      case "es":
+        return `¿Quitar ${name}? Sus archivos y datos guardados se quitan con él.`;
+      case "fr":
+        return `Retirer ${name} ? Ses fichiers et ses données enregistrées sont supprimés aussi.`;
+      case "ja":
+        return `${name} を削除しますか？ファイルと保存データも一緒に削除されます。`;
+      case "ko":
+        return `${name}을(를) 제거할까요? 파일과 저장된 데이터도 함께 제거돼요.`;
+      case "pl":
+        return `Usunąć ${name}? Znikną też pliki i zapisane dane.`;
+      case "pt-BR":
+        return `Remover ${name}? Os arquivos e os dados salvos vão junto.`;
+      case "ru":
+        return `Удалить ${name}? Файлы и сохранённые данные тоже удалятся.`;
+      case "vi":
+        return `Gỡ bỏ ${name}? Các tệp và dữ liệu đã lưu sẽ bị gỡ cùng.`;
+      case "zh-Hans":
+        return `移除 ${name}？它的文件和保存的数据会一并移除。`;
+      case "zh-Hant":
+        return `移除 ${name}？它的檔案和儲存的資料會一併移除。`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${name}? Îţš ƒîļéš áñð šáṽéð ðáţá ĝö ŵîţĥ îţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${name}‮? Its files and saved data go with it.‬`;
+    }
+    return `Remove ${name}? Its files and saved data go with it.`;
+  }
+  function settingsAddedPanels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المُضافة`;
+      case "cs":
+        return `Přidané`;
+      case "de":
+        return `Hinzugefügt`;
+      case "es":
+        return `Agregados`;
+      case "fr":
+        return `Ajoutés`;
+      case "ja":
+        return `追加済み`;
+      case "ko":
+        return `추가한 항목`;
+      case "pl":
+        return `Dodane`;
+      case "pt-BR":
+        return `Adicionados`;
+      case "ru":
+        return `Добавленные`;
+      case "vi":
+        return `Đã thêm`;
+      case "zh-Hans":
+        return `已添加`;
+      case "zh-Hant":
+        return `已加入`;
+      case "en-XA":
+        return `[Åððéð ~~]`;
+      case "ar-XB":
+        return `‮Added‬`;
+    }
+    return `Added`;
+  }
+  function settingsAddedStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف: سُحب من المجتمع لأنه ضار. لن يفعل شيئًا حتى تشغّله مجددًا.`;
+      case "cs":
+        return `Zastaveno: položka byla stažena z Komunity jako škodlivá. Nic nedělá, dokud ji znovu nezapnete.`;
+      case "de":
+        return `Gestoppt: als schädlich aus Community zurückgezogen. Es passiert nichts, bis du es wieder einschaltest.`;
+      case "es":
+        return `Detenido: se retiró de Comunidad por ser dañino. No hace nada hasta que lo vuelvas a activar.`;
+      case "fr":
+        return `Arrêt : élément retiré de Communauté car nuisible. Il ne fait rien tant que vous ne le réactivez pas.`;
+      case "ja":
+        return `停止中：有害なためコミュニティから取り下げられました。オンに戻すまで何もしません。`;
+      case "ko":
+        return `중지됨: 해로워서 커뮤니티에서 내려갔어요. 다시 켜기 전까지 아무것도 하지 않아요.`;
+      case "pl":
+        return `Zatrzymano: pozycję wycofano z sekcji Społeczność jako szkodliwą. Nic nie robi, dopóki nie włączysz jej ponownie.`;
+      case "pt-BR":
+        return `Parado: foi retirado de Comunidade por ser nocivo. Não faz nada até você ativar de novo.`;
+      case "ru":
+        return `Остановлено: публикация отозвана из раздела «Сообщество» как вредоносная. Ничего не делает, пока вы не включите снова.`;
+      case "vi":
+        return `Đã dừng: mục này bị rút khỏi Cộng đồng vì gây hại. Nó không làm gì cho đến khi bạn bật lại.`;
+      case "zh-Hans":
+        return `已停止：它因有害已从社区撤下。在你重新开启之前，它不会做任何事。`;
+      case "zh-Hant":
+        return `已停止：它因有害已從社群撤下。在你重新開啟之前，它不會做任何事。`;
+      case "en-XA":
+        return `[Šţöþþéð: îţ ŵáš ŵîţĥðŕáŵñ ƒŕöɱ Çöɱɱûñîţý áš ĥáŕɱƒûļ. Îţ ðöéš ñöţĥîñĝ ûñţîļ ýöû ţûŕñ îţ ƀáçķ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stopped: it was withdrawn from Community as harmful. It does nothing until you turn it back on.‬`;
+    }
+    return `Stopped: it was withdrawn from Community as harmful. It does nothing until you turn it back on.`;
+  }
+  function settingsAddedStoppedShort() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف`;
+      case "cs":
+        return `Zastaveno`;
+      case "de":
+        return `Gestoppt`;
+      case "es":
+        return `Detenido`;
+      case "fr":
+        return `À l’arrêt`;
+      case "ja":
+        return `停止中`;
+      case "ko":
+        return `중지됨`;
+      case "pl":
+        return `Zatrzymano`;
+      case "pt-BR":
+        return `Parado`;
+      case "ru":
+        return `Остановлено`;
+      case "vi":
+        return `Đã dừng`;
+      case "zh-Hans":
+        return `已停止`;
+      case "zh-Hant":
+        return `已停止`;
+      case "en-XA":
+        return `[Šţöþþéð ~~~]`;
+      case "ar-XB":
+        return `‮Stopped‬`;
+    }
+    return `Stopped`;
+  }
+  function settingsAddedTurnOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التشغيل مجددًا`;
+      case "cs":
+        return `Znovu zapnout`;
+      case "de":
+        return `Wieder einschalten`;
+      case "es":
+        return `Volver a activar`;
+      case "fr":
+        return `Réactiver`;
+      case "ja":
+        return `オンに戻す`;
+      case "ko":
+        return `다시 켜기`;
+      case "pl":
+        return `Włącz ponownie`;
+      case "pt-BR":
+        return `Ativar de novo`;
+      case "ru":
+        return `Включить снова`;
+      case "vi":
+        return `Bật lại`;
+      case "zh-Hans":
+        return `重新开启`;
+      case "zh-Hant":
+        return `重新開啟`;
+      case "en-XA":
+        return `[Ţûŕñ ƀáçķ öñ ~~~~]`;
+      case "ar-XB":
+        return `‮Turn back on‬`;
+    }
+    return `Turn back on`;
+  }
+  function settingsAddedTurnOnNamed(input) {
+    const name = input.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل ${name} مجددًا`;
+      case "cs":
+        return `Znovu zapnout ${name}`;
+      case "de":
+        return `${name} wieder einschalten`;
+      case "es":
+        return `Volver a activar ${name}`;
+      case "fr":
+        return `Réactiver ${name}`;
+      case "ja":
+        return `${name} をオンに戻す`;
+      case "ko":
+        return `${name} 다시 켜기`;
+      case "pl":
+        return `Włącz ponownie ${name}`;
+      case "pt-BR":
+        return `Ativar ${name} de novo`;
+      case "ru":
+        return `Включить ${name} снова`;
+      case "vi":
+        return `Bật lại ${name}`;
+      case "zh-Hans":
+        return `重新开启 ${name}`;
+      case "zh-Hant":
+        return `重新開啟 ${name}`;
+      case "en-XA":
+        return `[Ţûŕñ ${name} ƀáçķ öñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Turn ‬${name}‮ back on‬`;
+    }
+    return `Turn ${name} back on`;
+  }
+  function settingsAddedUpdate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحديث`;
+      case "cs":
+        return `Aktualizovat`;
+      case "de":
+        return `Aktualisieren`;
+      case "es":
+        return `Actualizar`;
+      case "fr":
+        return `Mettre à jour`;
+      case "ja":
+        return `更新`;
+      case "ko":
+        return `업데이트`;
+      case "pl":
+        return `Aktualizuj`;
+      case "pt-BR":
+        return `Atualizar`;
+      case "ru":
+        return `Обновить`;
+      case "vi":
+        return `Cập nhật`;
+      case "zh-Hans":
+        return `更新`;
+      case "zh-Hant":
+        return `更新`;
+      case "en-XA":
+        return `[Ûþðáţé ~~]`;
+      case "ar-XB":
+        return `‮Update‬`;
+    }
+    return `Update`;
+  }
+  function settingsAddedUpdateFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تحديثه، ولم يتغيّر شيء. حاول مرة أخرى، أو اطلب من نائب القبطان تحديثه لتعرف السبب.`;
+      case "cs":
+        return `Aktualizace se nezdařila a nic se nezměnilo. Zkuste to znovu, nebo o ni požádejte prvního důstojníka, který vám řekne proč.`;
+      case "de":
+        return `Das Aktualisieren hat nicht geklappt, und nichts wurde geändert. Versuch es noch einmal oder bitte deinen ersten Offizier darum, um den Grund zu erfahren.`;
+      case "es":
+        return `No se pudo actualizar y nada cambió. Inténtalo de nuevo, o pídele a tu primer oficial que lo actualice para saber por qué.`;
+      case "fr":
+        return `La mise à jour a échoué et rien n’a changé. Réessayez, ou demandez-la à votre second pour savoir pourquoi.`;
+      case "ja":
+        return `更新できませんでした。何も変わっていません。もう一度試すか、一等航海士に更新を頼むと理由がわかります。`;
+      case "ko":
+        return `업데이트하지 못했고 바뀐 것은 없어요. 다시 시도하거나, 일등항해사에게 업데이트를 부탁해 이유를 들어보세요.`;
+      case "pl":
+        return `Aktualizacja się nie udała i nic się nie zmieniło. Spróbuj ponownie albo poproś o nią pierwszego oficera, by poznać powód.`;
+      case "pt-BR":
+        return `Não foi possível atualizar, e nada mudou. Tente de novo ou peça ao seu imediato para atualizar e saber o motivo.`;
+      case "ru":
+        return `Обновить не удалось, ничего не изменилось. Попробуйте ещё раз или попросите старпома обновить, чтобы узнать причину.`;
+      case "vi":
+        return `Không thể cập nhật, và không có gì thay đổi. Hãy thử lại, hoặc nhờ thuyền phó cập nhật để biết lý do.`;
+      case "zh-Hans":
+        return `无法更新，没有任何更改。请重试，或让你的大副更新它以了解原因。`;
+      case "zh-Hant":
+        return `無法更新，沒有任何變更。請再試一次，或請你的大副更新它以了解原因。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ûþðáţé îţ, áñð ñöţĥîñĝ çĥáñĝéð. Ţŕý áĝáîñ, öŕ ášķ ýöûŕ ƒîŕšţ ɱáţé ţö ûþðáţé îţ ţö ĥéáŕ ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not update it, and nothing changed. Try again, or ask your first mate to update it to hear why.‬`;
+    }
+    return `Could not update it, and nothing changed. Try again, or ask your first mate to update it to hear why.`;
+  }
+  function settingsAddedUpdateListed(input) {
+    const version = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `النسخة ${version} متاحة في المجتمع.`;
+      case "cs":
+        return `V Komunitě je verze ${version}.`;
+      case "de":
+        return `Version ${version} ist in Community.`;
+      case "es":
+        return `La versión ${version} está en Comunidad.`;
+      case "fr":
+        return `La version ${version} est dans Communauté.`;
+      case "ja":
+        return `バージョン ${version} がコミュニティにあります。`;
+      case "ko":
+        return `버전 ${version}이(가) 커뮤니티에 있어요.`;
+      case "pl":
+        return `Wersja ${version} jest w sekcji Społeczność.`;
+      case "pt-BR":
+        return `A versão ${version} está em Comunidade.`;
+      case "ru":
+        return `Версия ${version} есть в разделе «Сообщество».`;
+      case "vi":
+        return `Phiên bản ${version} có trong Cộng đồng.`;
+      case "zh-Hans":
+        return `社区中有版本 ${version}。`;
+      case "zh-Hant":
+        return `社群中有版本 ${version}。`;
+      case "en-XA":
+        return `[Ṽéŕšîöñ ${version} îš îñ Çöɱɱûñîţý. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Version ‬${version}‮ is in Community.‬`;
+    }
+    return `Version ${version} is in Community.`;
+  }
+  function settingsAddedUpdateNamed(input) {
+    const name = input.name;
+    const version = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحديث ${name} إلى النسخة ${version}`;
+      case "cs":
+        return `Aktualizovat ${name} na verzi ${version}`;
+      case "de":
+        return `${name} auf Version ${version} aktualisieren`;
+      case "es":
+        return `Actualizar ${name} a la versión ${version}`;
+      case "fr":
+        return `Mettre à jour ${name} vers la version ${version}`;
+      case "ja":
+        return `${name} をバージョン ${version} に更新`;
+      case "ko":
+        return `${name}을(를) 버전 ${version}(으)로 업데이트`;
+      case "pl":
+        return `Zaktualizuj ${name} do wersji ${version}`;
+      case "pt-BR":
+        return `Atualizar ${name} para a versão ${version}`;
+      case "ru":
+        return `Обновить ${name} до версии ${version}`;
+      case "vi":
+        return `Cập nhật ${name} lên phiên bản ${version}`;
+      case "zh-Hans":
+        return `将 ${name} 更新到版本 ${version}`;
+      case "zh-Hant":
+        return `將 ${name} 更新到版本 ${version}`;
+      case "en-XA":
+        return `[Ûþðáţé ${name} ţö ṽéŕšîöñ ${version} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update ‬${name}‮ to version ‬${version}`;
+    }
+    return `Update ${name} to version ${version}`;
+  }
+  function settingsAddedWithdrawnAuthor() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سحبه صاحبه من المجتمع. تستمر نسختك في العمل.`;
+      case "cs":
+        return `Autor položku z Komunity stáhl. Vaše kopie funguje dál.`;
+      case "de":
+        return `Vom Autor aus Community zurückgezogen. Deine Kopie funktioniert weiter.`;
+      case "es":
+        return `Su autor lo retiró de Comunidad. Tu copia sigue funcionando.`;
+      case "fr":
+        return `Son auteur l’a retiré de Communauté. Votre copie continue de fonctionner.`;
+      case "ja":
+        return `作者がコミュニティから取り下げました。手元のコピーは引き続き使えます。`;
+      case "ko":
+        return `제작자가 커뮤니티에서 내렸어요. 사본은 계속 작동해요.`;
+      case "pl":
+        return `Autor wycofał tę pozycję z sekcji Społeczność. Twoja kopia nadal działa.`;
+      case "pt-BR":
+        return `O autor retirou de Comunidade. Sua cópia continua funcionando.`;
+      case "ru":
+        return `Автор отозвал публикацию из раздела «Сообщество». Ваша копия продолжает работать.`;
+      case "vi":
+        return `Tác giả đã rút mục này khỏi Cộng đồng. Bản của bạn vẫn hoạt động.`;
+      case "zh-Hans":
+        return `作者已将它从社区撤下。你的副本继续可用。`;
+      case "zh-Hant":
+        return `作者已將它從社群撤下。你的副本繼續可用。`;
+      case "en-XA":
+        return `[Îţš áûţĥöŕ ŵîţĥðŕéŵ îţ ƒŕöɱ Çöɱɱûñîţý. Ýöûŕ çöþý ķééþš ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its author withdrew it from Community. Your copy keeps working.‬`;
+    }
+    return `Its author withdrew it from Community. Your copy keeps working.`;
+  }
+  function settingsAddedWithdrawnGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد موجودًا في مستودع صاحبه، فلم يعد المجتمع يعرضه. تستمر نسختك في العمل.`;
+      case "cs":
+        return `V repozitáři autora už není, takže ji Komunita nenabízí. Vaše kopie funguje dál.`;
+      case "de":
+        return `Im Repository des Autors nicht mehr vorhanden, daher bietet Community es nicht mehr an. Deine Kopie funktioniert weiter.`;
+      case "es":
+        return `Ya no está en el repositorio de su autor, así que Comunidad dejó de ofrecerlo. Tu copia sigue funcionando.`;
+      case "fr":
+        return `Il n’est plus dans le dépôt de son auteur, donc Communauté ne le propose plus. Votre copie continue de fonctionner.`;
+      case "ja":
+        return `作者のリポジトリからなくなったため、コミュニティでは提供されなくなりました。手元のコピーは引き続き使えます。`;
+      case "ko":
+        return `제작자의 저장소에서 사라져 커뮤니티에서 더 이상 제공하지 않아요. 사본은 계속 작동해요.`;
+      case "pl":
+        return `Nie ma jej już w repozytorium autora, więc sekcja Społeczność jej nie oferuje. Twoja kopia nadal działa.`;
+      case "pt-BR":
+        return `Não está mais no repositório do autor, então Comunidade deixou de oferecer. Sua cópia continua funcionando.`;
+      case "ru":
+        return `В репозитории автора этого больше нет, поэтому раздел «Сообщество» это не предлагает. Ваша копия продолжает работать.`;
+      case "vi":
+        return `Mục này không còn trong kho mã của tác giả, nên Cộng đồng không cung cấp nữa. Bản của bạn vẫn hoạt động.`;
+      case "zh-Hans":
+        return `它已不在作者的仓库中，因此社区不再提供。你的副本继续可用。`;
+      case "zh-Hant":
+        return `它已不在作者的儲存庫中，因此社群不再提供。你的副本繼續可用。`;
+      case "en-XA":
+        return `[Îţ îš ĝöñé ƒŕöɱ îţš áûţĥöŕ'š ŕéþöšîţöŕý, šö Çöɱɱûñîţý ñö ļöñĝéŕ öƒƒéŕš îţ. Ýöûŕ çöþý ķééþš ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is gone from its author's repository, so Community no longer offers it. Your copy keeps working.‬`;
+    }
+    return `It is gone from its author's repository, so Community no longer offers it. Your copy keeps working.`;
+  }
+  function settingsAddedWithdrawnHarmful() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُحب من المجتمع لأنه ضار. وقد شغّلته مجددًا.`;
+      case "cs":
+        return `Staženo z Komunity jako škodlivé. Znovu jste to zapnuli.`;
+      case "de":
+        return `Als schädlich aus Community zurückgezogen. Du hast es wieder eingeschaltet.`;
+      case "es":
+        return `Se retiró de Comunidad por ser dañino. Lo volviste a activar.`;
+      case "fr":
+        return `Élément retiré de Communauté car nuisible. Vous l’avez réactivé.`;
+      case "ja":
+        return `有害なためコミュニティから取り下げられました。あなたがオンに戻しました。`;
+      case "ko":
+        return `해로워서 커뮤니티에서 내려갔어요. 직접 다시 켰어요.`;
+      case "pl":
+        return `Wycofano z sekcji Społeczność jako szkodliwe. Ponownie to włączono na twoje polecenie.`;
+      case "pt-BR":
+        return `Retirado de Comunidade por ser nocivo. Você ativou de novo.`;
+      case "ru":
+        return `Отозвано из раздела «Сообщество» как вредоносное. Вы включили это снова.`;
+      case "vi":
+        return `Đã bị rút khỏi Cộng đồng vì gây hại. Bạn đã bật lại.`;
+      case "zh-Hans":
+        return `因有害已从社区撤下。你已重新开启它。`;
+      case "zh-Hant":
+        return `因有害已從社群撤下。你已重新開啟它。`;
+      case "en-XA":
+        return `[Ŵîţĥðŕáŵñ ƒŕöɱ Çöɱɱûñîţý áš ĥáŕɱƒûļ. Ýöû ţûŕñéð îţ ƀáçķ öñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Withdrawn from Community as harmful. You turned it back on.‬`;
+    }
+    return `Withdrawn from Community as harmful. You turned it back on.`;
   }
   function settingsAppearanceCardFull() {
     switch (currentLanguage()) {
@@ -354800,9 +355874,21 @@ var PhoneCardCatalog = (function(exports) {
     cardThreadWrittenBy,
     cardThreadWrittenByAfterClose,
     cardTradeoffTable,
+    cardUpdateChanges,
+    cardUpdateFileCut,
+    cardUpdateFileUnshown,
+    cardUpdateIt,
+    cardUpdateKeep,
+    cardUpdateLead,
+    cardUpdateTitle,
     cardUseSavedReset,
     cardUseSavedResets,
     cardWhyOnlyYou,
+    cardWithdrawnChoices,
+    cardWithdrawnPanel,
+    cardWithdrawnRemove,
+    cardWithdrawnRunbook,
+    cardWithdrawnTitle,
     cardWordingAfter,
     cardWordingBefore,
     cardWorkingCueLabel,
@@ -355841,6 +356927,8 @@ var PhoneCardCatalog = (function(exports) {
     feedAddRefusedNowhere,
     feedAddRefusedSources,
     feedAddRefusedUnreadable,
+    feedAddedChangeFailed,
+    feedAddedUpdateListed,
     feedAmbientMusicOff,
     feedAmbientMusicOffThere,
     feedAmbientMusicOn,
@@ -356062,6 +357150,7 @@ var PhoneCardCatalog = (function(exports) {
     feedReviewUpdated,
     feedRunProjectHereInstead,
     feedRunTaskHereInstead,
+    feedRunbookUpdated,
     feedRunsOnAutomatic,
     feedRunsOnFromHere,
     feedRunsOnHere,
@@ -358538,6 +359627,21 @@ var PhoneCardCatalog = (function(exports) {
     settingsAddRepositoryNew,
     settingsAddRepositoryNext,
     settingsAddRepositoryTitle,
+    settingsAddedAsking,
+    settingsAddedFrom,
+    settingsAddedPanelRemoveAsk,
+    settingsAddedPanels,
+    settingsAddedStopped,
+    settingsAddedStoppedShort,
+    settingsAddedTurnOn,
+    settingsAddedTurnOnNamed,
+    settingsAddedUpdate,
+    settingsAddedUpdateFailed,
+    settingsAddedUpdateListed,
+    settingsAddedUpdateNamed,
+    settingsAddedWithdrawnAuthor,
+    settingsAddedWithdrawnGone,
+    settingsAddedWithdrawnHarmful,
     settingsAppearanceCardFull,
     settingsAppearanceCardMaximized,
     settingsAppearanceCardSize,
@@ -363993,9 +365097,21 @@ var PhoneCardCatalog = (function(exports) {
     "cardThreadWrittenBy": ["label"],
     "cardThreadWrittenByAfterClose": ["label"],
     "cardTradeoffTable": [],
+    "cardUpdateChanges": [],
+    "cardUpdateFileCut": [],
+    "cardUpdateFileUnshown": [],
+    "cardUpdateIt": [],
+    "cardUpdateKeep": [],
+    "cardUpdateLead": ["from", "name", "to"],
+    "cardUpdateTitle": ["name"],
     "cardUseSavedReset": [],
     "cardUseSavedResets": [],
     "cardWhyOnlyYou": ["reason"],
+    "cardWithdrawnChoices": [],
+    "cardWithdrawnPanel": ["author", "title"],
+    "cardWithdrawnRemove": [],
+    "cardWithdrawnRunbook": ["author", "title"],
+    "cardWithdrawnTitle": ["title"],
     "cardWordingAfter": [],
     "cardWordingBefore": [],
     "cardWorkingCueLabel": [],
@@ -365034,6 +366150,8 @@ var PhoneCardCatalog = (function(exports) {
     "feedAddRefusedNowhere": ["title"],
     "feedAddRefusedSources": ["entries", "title"],
     "feedAddRefusedUnreadable": ["title"],
+    "feedAddedChangeFailed": ["title", "why"],
+    "feedAddedUpdateListed": ["title", "version"],
     "feedAmbientMusicOff": ["style", "volume", "who"],
     "feedAmbientMusicOffThere": ["computer", "style", "volume", "who"],
     "feedAmbientMusicOn": ["style", "volume", "who"],
@@ -365255,6 +366373,7 @@ var PhoneCardCatalog = (function(exports) {
     "feedReviewUpdated": [],
     "feedRunProjectHereInstead": ["computer", "here", "project"],
     "feedRunTaskHereInstead": ["computer", "here", "task"],
+    "feedRunbookUpdated": ["author", "title", "version"],
     "feedRunsOnAutomatic": ["name"],
     "feedRunsOnFromHere": ["here", "name", "where"],
     "feedRunsOnHere": ["computer", "here", "name"],
@@ -367731,6 +368850,21 @@ var PhoneCardCatalog = (function(exports) {
     "settingsAddRepositoryNew": [],
     "settingsAddRepositoryNext": ["key", "project"],
     "settingsAddRepositoryTitle": [],
+    "settingsAddedAsking": [],
+    "settingsAddedFrom": ["author", "source", "version"],
+    "settingsAddedPanelRemoveAsk": ["name"],
+    "settingsAddedPanels": [],
+    "settingsAddedStopped": [],
+    "settingsAddedStoppedShort": [],
+    "settingsAddedTurnOn": [],
+    "settingsAddedTurnOnNamed": ["name"],
+    "settingsAddedUpdate": [],
+    "settingsAddedUpdateFailed": [],
+    "settingsAddedUpdateListed": ["version"],
+    "settingsAddedUpdateNamed": ["name", "version"],
+    "settingsAddedWithdrawnAuthor": [],
+    "settingsAddedWithdrawnGone": [],
+    "settingsAddedWithdrawnHarmful": [],
     "settingsAppearanceCardFull": [],
     "settingsAppearanceCardMaximized": [],
     "settingsAppearanceCardSize": [],
@@ -373191,9 +374325,21 @@ var PhoneCardCatalog = (function(exports) {
     cardThreadWrittenBy,
     cardThreadWrittenByAfterClose,
     cardTradeoffTable,
+    cardUpdateChanges,
+    cardUpdateFileCut,
+    cardUpdateFileUnshown,
+    cardUpdateIt,
+    cardUpdateKeep,
+    cardUpdateLead,
+    cardUpdateTitle,
     cardUseSavedReset,
     cardUseSavedResets,
     cardWhyOnlyYou,
+    cardWithdrawnChoices,
+    cardWithdrawnPanel,
+    cardWithdrawnRemove,
+    cardWithdrawnRunbook,
+    cardWithdrawnTitle,
     cardWordingAfter,
     cardWordingBefore,
     cardWorkingCueLabel,
@@ -374232,6 +375378,8 @@ var PhoneCardCatalog = (function(exports) {
     feedAddRefusedNowhere,
     feedAddRefusedSources,
     feedAddRefusedUnreadable,
+    feedAddedChangeFailed,
+    feedAddedUpdateListed,
     feedAmbientMusicOff,
     feedAmbientMusicOffThere,
     feedAmbientMusicOn,
@@ -374453,6 +375601,7 @@ var PhoneCardCatalog = (function(exports) {
     feedReviewUpdated,
     feedRunProjectHereInstead,
     feedRunTaskHereInstead,
+    feedRunbookUpdated,
     feedRunsOnAutomatic,
     feedRunsOnFromHere,
     feedRunsOnHere,
@@ -376929,6 +378078,21 @@ var PhoneCardCatalog = (function(exports) {
     settingsAddRepositoryNew,
     settingsAddRepositoryNext,
     settingsAddRepositoryTitle,
+    settingsAddedAsking,
+    settingsAddedFrom,
+    settingsAddedPanelRemoveAsk,
+    settingsAddedPanels,
+    settingsAddedStopped,
+    settingsAddedStoppedShort,
+    settingsAddedTurnOn,
+    settingsAddedTurnOnNamed,
+    settingsAddedUpdate,
+    settingsAddedUpdateFailed,
+    settingsAddedUpdateListed,
+    settingsAddedUpdateNamed,
+    settingsAddedWithdrawnAuthor,
+    settingsAddedWithdrawnGone,
+    settingsAddedWithdrawnHarmful,
     settingsAppearanceCardFull,
     settingsAppearanceCardMaximized,
     settingsAppearanceCardSize,

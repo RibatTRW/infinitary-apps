@@ -29,6 +29,7 @@ import { createRemoveFlow, removablePanel, useRemoveFlow } from "../plugins/pane
 import { RemoveQuestion } from "../plugins/RemoveQuestion";
 import { railFolds } from "../plugins/railFolds";
 import { railStore, useRailLayout } from "../plugins/railStore";
+import { AddedPanelGroup } from "./AddedPanelGroup";
 import { CommunityDoor } from "./CommunityDoor";
 import { RowKeptLine } from "./PanelRowRemove";
 import { ProjectPanelGroup } from "./ProjectPanelRows";
@@ -657,6 +658,7 @@ export function PanelsTab() {
         <KeyCap>{chordLabel({ key: "Backspace" }, keys)}</KeyCap>
         <span>{PANELS_WORDS.keys.remove}</span>
       </p>
+      <AddedPanelGroup />
       <ProjectPanelGroup />
       <CommunityDoor to="community-panels" />
       <div style={{ marginTop: SECTION_GAP }}>

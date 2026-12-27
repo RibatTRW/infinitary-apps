@@ -1,4 +1,6 @@
 import type { AccountView } from "@shared/accounts";
+import type { AddedItem } from "@shared/addedItems";
+import { addedStateLine } from "@shared/addedItemWords";
 import type {
   AutomationList,
   AutomationRule,
@@ -1156,6 +1158,18 @@ export type PhoneRunbook = {
   notes?: string[];
   /** A project's runbook: the commit of the change waiting for Apply, and the button's words. */
   apply?: { commit: string; label: string };
+  /** An added runbook: its Update or Turn back on, and its Remove. */
+  presses?: PhoneAddedPress[];
+};
+
+/** A press on an added runbook's row, by its record's id; `ask` is the question that comes first. */
+export type PhoneAddedPress = {
+  kind: "update" | "turn-on" | "remove";
+  id: string;
+  label: string;
+  ask?: { question: string; confirm: string; keep: string };
+  /** What an Update that changed nothing says. */
+  refused?: string;
 };
 
 export type PhoneRunbooks = {
@@ -1216,6 +1230,42 @@ function projectRunbookLines(
   };
 }
 
+/** An added runbook's lines and presses on the phone, as its row on the computer has them. */
+function addedLines(
+  name: string,
+  added: AddedItem,
+): Pick<PhoneRunbook, "from" | "notes" | "error" | "presses"> {
+  const line = addedStateLine(added);
+  return {
+    from: m.settingsAddedFrom(added),
+    ...(line ? (added.stopped ? { error: line } : { notes: [line] }) : {}),
+    presses: [
+      ...(added.stopped
+        ? [{ kind: "turn-on" as const, id: added.id, label: m.settingsAddedTurnOn() }]
+        : added.update !== undefined
+          ? [
+              {
+                kind: "update" as const,
+                id: added.id,
+                label: m.settingsAddedUpdate(),
+                refused: m.settingsAddedUpdateFailed(),
+              },
+            ]
+          : []),
+      {
+        kind: "remove",
+        id: added.id,
+        label: m.settingsRunbooksRemoveConfirm(),
+        ask: {
+          question: m.settingsRunbooksRemoveAsk({ name }),
+          confirm: m.settingsRunbooksRemoveConfirm(),
+          keep: m.settingsRunbooksRemoveKeep(),
+        },
+      },
+    ],
+  };
+}
+
 /** Settings → Runbooks on the phone: the built-in ones and the person's own, each with its switch. */
 export function runbooksPage(input: { books: RunbookView[]; home: string }): PhoneRunbooks {
   const { books, home } = input;
@@ -1224,6 +1274,7 @@ export function runbooksPage(input: { books: RunbookView[]; home: string }): Pho
     name: book.name,
     description: book.description,
     enabled: book.enabled,
+    ...(book.added ? addedLines(runbookName(book), book.added) : {}),
     ...(book.error ? { error: book.error } : {}),
     // The phone's row has one line beside a runbook it cannot switch: the policy's words ride it.
     ...(book.policyOff && !book.error ? { error: m.settingsRunbooksPersonalPolicy() } : {}),
