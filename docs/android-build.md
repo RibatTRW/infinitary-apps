@@ -132,6 +132,11 @@ every other crash fails it,
 the app's web view's included.
 Its artifact keeps the screen and window after each step, the reading it judged and the device's log.
 
+The same check caught a second kind of break, which no debug build shows.
+R8 gave two values of `CardPage` that were both still needed one register, so Android refused the class with a `VerifyError` as the app started.
+Which version of so large a method R8 gets wrong cannot be told from its source or its size: one with more registers started.
+Its self-contained parts are composables of their own in `CardPageParts.kt`, which leaves R8 fewer values to place, so a new part that needs little of the page's state goes there.
+
 The Android check runs it wherever it runs the journeys, on a bundle it builds unsigned (`android.yml`, the `release-launch` job).
 A release runs it again on the signed bundle the bundle job keeps, in a job with no key or Play credential, and the upload to Play's internal track waits for it (`android-release.yml`; `docs/android.md`, "Releases on Google Play").
 

@@ -2,9 +2,6 @@ import type { CardAnswer, CardWidth } from "@shared/cards";
 import type { MoveKey } from "@shared/keyboard";
 import {
   PERSONAL_STORE_VALUE_MAX_BYTES,
-  type PersonalStoreChange,
-  type PersonalStoreRequest,
-  type PersonalStoreResponse,
   personalStoreRequestSchema,
 } from "@shared/personal/manifest";
 import type { FrameAnnotationTarget } from "@shared/plugins/bridge";
@@ -30,10 +27,8 @@ import {
   type HostMessage,
 } from "@shared/plugins/bridge";
 import type { CaptureAsk, CapturePermissions } from "@shared/plugins/capture";
-import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
-import type { ReadExecutor } from "../reads/executor";
 import {
   captureAnswer,
   type FrameCaptureSpec,
@@ -42,12 +37,15 @@ import {
   heldRequest,
   onceAllowed,
 } from "./frameCapture";
+import type { FrameControllerDeps, WatchdogTimers } from "./frameControllerDeps";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { questionsOf } from "./frameQuestions";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { byteLength, plainAnswer, widthMessage } from "./frameValues";
 import { type CardFileRequest, namedCardFile } from "./namedCardFile";
 import { StoreSeen } from "./storeSeen";
+
+export type { FrameStoreDeps } from "./frameControllerDeps";
 
 /**
  * The host side of bridge v2 (docs/ui-plugins.md, phase 1): one controller
@@ -202,6 +200,12 @@ export type FrameMountSpec = FrameCaptureSpec & {
    * (INF-7045), where a panel's words stay as written.
    */
   addresses?: true;
+  /**
+   * The captain's Private sites list as the window heard it from the home,
+   * for a mount with `addresses`: the bridge links plain http to a name it
+   * covers (src/shared/linkify.ts). Pushed after `keys` and on every change.
+   */
+  privateSites?: readonly string[];
   /**
    * The one of those keys a rest elsewhere in the window lights (INF-237),
    * or null: pushed with the keys and again to every new document.
@@ -382,63 +386,9 @@ export const FRAME_WATCHDOG_MISSES = 4;
  */
 export const FRAME_WATCHDOG_STOP_INTERVALS = FRAME_WATCHDOG_MISSES + 2;
 
-export type WatchdogTimers = {
-  setInterval: (callback: () => void, ms: number) => unknown;
-  clearInterval: (handle: unknown) => void;
-};
-
 const browserTimers: WatchdogTimers = {
   setInterval: (callback, ms) => globalThis.setInterval(callback, ms),
   clearInterval: (handle) => globalThis.clearInterval(handle as ReturnType<typeof setInterval>),
-};
-
-/** The extension store's two ends, as the app's IPC serves them (`inf:plugins:db`). */
-export type FrameStoreDeps = {
-  request: (request: PersonalStoreRequest) => Promise<PersonalStoreResponse>;
-  onChange: (listener: (change: PersonalStoreChange) => void) => () => void;
-  /**
-   * Hears each time the view this frame is drawn in read everything again
-   * (docs/view.md, "A gap"), when the store's changes it missed meanwhile
-   * were not sent again. Absent, the view never misses one.
-   */
-  onResync?: (listener: () => void) => () => void;
-};
-
-export type FrameControllerDeps = {
-  executor: ReadExecutor;
-  fetch: (call: MediatedFetchCall) => Promise<MediatedFetchResult>;
-  /** Absent, every store request is refused whatever the mount was bound to. */
-  store?: FrameStoreDeps;
-  /** A card's kept data file's text by its minted name; absent, every data request is refused. */
-  data?: (name: string) => Promise<string>;
-  /** A card's kept binary file by its minted name, a buffer the frame may take; absent, every bytes request is refused. */
-  bytes?: (name: string) => Promise<ArrayBuffer>;
-  /** The watchdog's clock; tests drive a fake one. */
-  timers?: WatchdogTimers;
-  /**
-   * While this is true, a missed ping is not a wedge: the page is hidden
-   * (a collapsed or off-rail panel, or the window itself) and may not run.
-   * Absent, every miss counts, as a showing card does.
-   */
-  paused?: () => boolean;
-  /**
-   * Whether the window's page is hidden, as a covered or minimized window's
-   * is, and its word once the page shows again. A frame of a hidden page is
-   * hidden too, so a paused tick there stops the watchdog's clock until the
-   * page shows, and a window at rest out of sight wakes for no tick. Absent,
-   * the clock runs while the document is watched.
-   */
-  page?: { hidden: () => boolean; onShown: (listener: () => void) => () => void };
-  /**
-   * Asks the main process for an answer that changes nothing. Every message
-   * between the window and a frame passes through the main process, so a
-   * second in which it has not answered says nothing about the frame: that
-   * tick counts no miss (INF-935), and a ping is judged only by the answer
-   * to a question asked after the main process passed it on (INF-3798).
-   * Absent, the main process is taken to answer each question by the next
-   * tick.
-   */
-  askMain?: () => Promise<unknown>;
 };
 
 const V = FRAME_BRIDGE_VERSION;
@@ -648,6 +598,13 @@ export class FrameController {
     if (this.ready && keys) this.port.post({ fm: V, type: "tasks", keys: [...keys] });
   }
 
+  /** Pushes the Private sites list a card body links by; a document not yet born gets it on its `ready`. */
+  setPrivateSites(sites: readonly string[] | undefined): void {
+    this.spec = { ...this.spec, privateSites: sites };
+    if (this.ready && sites && this.spec.addresses)
+      this.port.post({ fm: V, type: "sites", sites: [...sites] });
+  }
+
   /** Pushes the key a rest elsewhere lights; a document not yet born gets it on its `ready`. */
   setLitKey(key: string | null): void {
     if ((this.spec.litKey ?? null) === key) return;
@@ -773,6 +730,9 @@ export class FrameController {
             ...(this.spec.addresses ? { addresses: true as const } : {}),
             ...(this.spec.capture ? { capture: true as const } : {}),
           });
+        }
+        if (this.spec.addresses && this.spec.privateSites) {
+          this.port.post({ fm: V, type: "sites", sites: [...this.spec.privateSites] });
         }
         if (this.spec.taskKeys) {
           this.port.post({ fm: V, type: "tasks", keys: [...this.spec.taskKeys] });
