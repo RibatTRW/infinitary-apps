@@ -1797,6 +1797,13 @@ and any other bot account's comment (`user.type` `Bot`) counts on neither side,
 as it never moves the round's clock ("What a round lists").
 It names that waiting task in its report, which stays open, and the next round reads the comment and drafts the thank-you ("A comment after the crew's last reply").
 
+For an issue whose outstanding part welcomes a pull request, do not send the closing thank-you below.
+If the issue is open with `pr-welcome` and the welcome was the last crew reply, before the holding release's `published_at`, use the unmarked reply in "An offer still unanswered".
+The waiting task stays open after a welcome sent before release; just before the follow-up, check the issue is still open with `pr-welcome` and that no new comment arrived.
+Check this draft with `node scripts/intake/draft-check.mjs --welcome-release`, passing `--item-kind issue`, `--author`, `--release`, `--release-url` and `--prerelease` from the same reads as below.
+Leave the issue and its labels as they are, and ask for the waiting task's drop only after GitHub accepts the reply.
+If the latest crew reply was at or after that release's publication or the check cannot tell, do not send another update for that welcome.
+
 For every other item it drafts the reply word for word, each part in brackets only where its rule says, and adds nothing, whatever its goal or the record says about the work's scope.
 For an issue:
 
@@ -1888,6 +1895,13 @@ The pick then decides:
   so no thank-you goes out;
   the `pr-welcome` reply also names the release that shipped the other part,
   and once it reached GitHub the report that says so asks the first mate to drop the waiting task.
+  When that reply went out before a published release held the other part,
+  the thank-you send task sends one reply with no mark once a release does,
+  saying after the crewmate line,
+  word for word,
+  "@author,
+  part of this has shipped in [release](release page).[ That is an alpha release; an alpha release is usually promoted to stable within a day.]
+  A pull request for the rest is still welcome, so this issue stays open.", and once it reached GitHub its report asks the first mate to drop the waiting task.
 
 An offer no live task holds would never be asked again while a waiting task carries the issue,
 so the thank-you send task leaves it to a round, which asks it again.
