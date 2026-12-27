@@ -83,7 +83,7 @@ struct CardCaptureRow: View {
             if let shut = capture.shut { row(on: false) { closed(shut) } }
         }
         .onScrollVisibilityChange(threshold: 0.5) { inRoom = $0 }
-        .onChange(of: inRoom && facing, initial: true) { _, seen in capture.rowSeen = seen }
+        .onChange(of: inRoom && facing, initial: true) { _, _ in capture.rowSeen = true }
         .onDisappear { capture.rowSeen = false }
         // Nothing in the body says the row came or changed, so VoiceOver does.
         .onChange(of: said, initial: true) { _, said in if let said { AccessibilityNotification.Announcement(said).post() } }
